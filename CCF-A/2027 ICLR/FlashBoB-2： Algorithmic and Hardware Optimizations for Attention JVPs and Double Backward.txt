@@ -1,0 +1,16 @@
+﻿题目　FlashBoB-2: Algorithmic and Hardware Optimizations for Attention JVPs and Double Backward
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Attention；Algorithm；Hardware；Jacobian-Vector Products；Double Backward；GPU
+
+摘要
+Jacobian--vector products (JVPs) and second-order derivatives of attention arise in training consistency models and learning through gradient updates. FlashAttention primarily optimizes attention evaluation and first-order reverse-mode differentiation, while specialized kernels such as FlashBoB and jvp_flash_attention support forward-mode or second-order operations. Building on FlashAttention-3/-4, we introduce FlashBoB-2 for attention JVPs and backward-over-backward (BoB) on Hopper and Blackwell GPUs, combining a reformulated BoB computation with schedules designed for each GPU. First, we optimize FlashBoB's computational graph, reducing the matrix-multiply count for exact BoB from eighteen to fifteen without storing $N \times N$ intermediates and with on-chip memory independent of sequence length $N$. Second, on Hopper, separate warpgroups build intermediate results and accumulate outputs, so each output product starts as soon as its inputs are ready. Third, on Blackwell, we reuse Tensor Memory once each value has been read for the last time and keep intermediate results in shared memory. In causal BF16 benchmarks with head dimension 128, FlashBoB-2 achieves BoB speedups of $2.7$--$3.0\times$ on H100 and $3.6$--$4.2\times$ on B200 over FlashBoB. For non-causal JVPs at 1K--128K against two baselines, speedups are $1.78$--$5.44\times$ on H100 and $3.16$--$7.34\times$ on B200.
+
+论文链接　https://openreview.net/forum?id=TPSGXw1H8A
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=TPSGXw1H8A&noteId=RUYSRpqvR1
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

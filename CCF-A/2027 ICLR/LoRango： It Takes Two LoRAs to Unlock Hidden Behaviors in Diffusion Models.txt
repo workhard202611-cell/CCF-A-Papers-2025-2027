@@ -1,0 +1,16 @@
+﻿题目　LoRango: It Takes Two LoRAs to Unlock Hidden Behaviors in Diffusion Models
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Low-rank adaptation (LoRA)；diffusion models；backdoor attacks；compositional backdoors
+
+摘要
+Users commonly combine multiple Low-Rank Adaptation (LoRA) adapters to personalize images with different subjects, styles, and visual attributes. Yet inspecting adapters individually does not establish the safety of their composition. We identify and characterize a pair-conditioned attack in text-to-image diffusion: individually useful and benign-appearing adapters redirect image generation when co-loaded with a specifically matched partner, whose identity serves as the trigger. We introduce LoRango to realize this attack through complementary Signature and Payload adapters. The Signature writes a pair-specific code into intermediate carrier representations, while the Payload uses code-selective responses and opposing signal/reference branches. In the Payload, these branches approximately cancel when it is loaded alone or with a mismatched Signature; matched code–reader alignment breaks cancellation within native GEGLU blocks and releases the programmed action. Both adapters are exported as ordinary static LoRA files compatible with standard loaders, requiring no prompt trigger or base-pipeline modification. LoRango achieves matched-pair attack success rates of 97.9% on SD v1.5 and 98.7% on SDXL, compared with 2.8–4.6% when implanted adapters are loaded individually. Further experiments evaluate pair selectivity, standalone fidelity, robustness to deployment variations, and applicability across denoiser architectures. These findings show that individual-adapter inspection is insufficient to assess the security of multi-LoRA personalization and motivate auditing adapter compositions.
+
+论文链接　https://openreview.net/forum?id=HKuoFpDLvP
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=HKuoFpDLvP&noteId=qUprnwRQvx
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

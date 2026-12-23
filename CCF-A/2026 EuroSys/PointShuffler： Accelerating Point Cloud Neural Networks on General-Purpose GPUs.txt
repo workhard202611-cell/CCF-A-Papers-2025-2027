@@ -1,0 +1,15 @@
+﻿题目　PointShuffler: Accelerating Point Cloud Neural Networks on General-Purpose GPUs
+会议　2026 EuroSys
+展示形式　【Oral】
+论文类别　主会论文
+
+关键词（自动提取自题目和摘要）　PointShuffler；Point Cloud Neural Networks；General-Purpose GPUs；branch divergence；operations
+
+摘要
+Point Cloud Neural Networks (PCNNs) have emerged as a vital tool for latency-sensitive 3D perception applications, such as autonomous driving and AR/VR. However, their inherent computational redundancy—arising from excessive global sampling/search operations and repeated feature updates/aggregations caused by shared neighbors—severely constrains execution efficiency. More critically, conventional redundancy elimination methods usually introduce operations that are highly GPU-unfriendly, resulting in high memory overhead, increased branch divergence, irregular memory access, and serial dependencies, which together pose a significant challenge to PCNN acceleration. To this end, we propose PointShuffler, the first-of-its-kind GPU-friendly inference engine that efficiently eliminates PCNN redundancy with preserved accuracy. It consists of three enabling optimizations: (1) Network Architecture Transformation, which can convert a typical PCNN into an architecture variant with well-eliminated redundancy while negligible accuracy losses; (2) Data Orchestration, which arranges the irregular data access inherent in 3D point clouds into deterministic and contiguous data access, to fundamentally alleviate the costs from data access, branch divergence, and data movement; and (3) Operation Parallelization, which enables parallel sampling and neighbor searching by eliminating serial dependencies lie in the core operations of PCNNs. Extensive experimental results demonstrate the effectiveness of PointShuffler, achieving an average of 6.15× speedup and at least 5.30× memory saving without accuracy loss. The codes of PointShuffler are released at https://github.com/Jeff5trick/PointShuffler.
+
+论文链接　https://doi.org/10.1145/3767295.3803611
+录用依据　DBLP 所列正式论文集 EuroSys · 1483-1498
+核对链接　https://dblp.org/rec/conf/eurosys/LiJTLTZC26
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W7155529547
+备注　Oral 依据为EuroSys 官网的初步报告日程，场次可能调整。 https://2026.eurosys.org/preliminary-program.html

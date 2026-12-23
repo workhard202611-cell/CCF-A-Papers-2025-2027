@@ -1,0 +1,14 @@
+﻿题目　SubSan: Efficient Memory Error Detection via Subtraction Checks
+会议　2026 ACM SIGOPS ATC
+展示形式　【Oral】
+论文类别　主会正式论文集
+
+关键词（自动提取自题目和摘要）　SubSan；Subtraction Checks；Efficient Memory Error Detection；HWASan；multi-granule accesses
+
+摘要
+Memory sanitizers are widely used to find memory errors in C/C++ programs, and their runtime efficiency determines how much testing fits within a fixed time budget. Hardware-assisted AddressSanitizer (HWASan) checks object identity by binding tagged pointers to objects and keeps pointer tagging practical with hardware features such as Arm Top-Byte Ignore (TBI) and Intel Linear Address Masking (LAM). However, HWASan nearly doubles native execution time. A major cause is the granule-level semantics of its metadata. Since each metadata entry stores only the memory tag for one granule, a tag check confirms only that a tagged pointer may access that granule, forcing per-granule checks for multi-granule accesses. In this paper, we present SubSan, a tag-based sanitizer that extends per-granule metadata with the upper bound of the object. The tag checks object identity, while the upper bound checks object extent and enables check reduction over multi-granule accesses. This extension makes each check more demanding because a straightforward check must evaluate two conditions and consume two metadata fields. SubSan keeps the checking logic lightweight with a subtraction check, which checks object identity and object extent with one unsigned subtraction followed by one zero test. We implement SubSan for Arm TBI and Intel LAM. On SPEC CPU2017, SubSan lowers the runtime overhead of HWASan by 30.4 and 130.9 percentage points on Arm and Intel, respectively, and improves fuzzing throughput over HWASan by 59.9% in AFL++.
+
+论文链接　https://doi.org/10.1145/3828523.3857103
+录用依据　Crossref 出版登记 · Proceedings of the 2026 ACM SIGOPS Annual Technical Conference · 208-222
+核对链接　https://atc.sigops.org/2026/schedule.html
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W7229748618

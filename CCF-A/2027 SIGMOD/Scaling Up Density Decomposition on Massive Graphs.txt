@@ -1,0 +1,14 @@
+﻿题目　Scaling Up Density Decomposition on Massive Graphs
+会议　2027 SIGMOD
+展示形式　未核实具体展示形式
+论文类别　SIGMOD Research Papers · Round 1
+
+关键词（自动提取自题目和摘要）　Density Decomposition；Massive Graphs；binary-search-based pivot selection；shared-memory setting；Scaling
+
+摘要
+Density decomposition characterizes the multi-level dense structure of large networks and supports a wide range of graph mining applications. Given a graph G = (V, E) , it assigns each vertex an integral dense number (IDN) and produces a nested sequence of layers D _{0} ⊇ D _{1} ⊇ ... ⊇ D _{p} that capture increasingly dense and structurally important regions of the graph. However, existing algorithms for computing density decomposition are computationally expensive. The state-of-the-art divide-and-conquer algorithm BinaryDC runs in O(?og p • |E| ^{1.5} ) time, but its binary-search-based pivot selection incurs multiple max-flow computations per divide step, making it prohibitively slow on massive graphs. To address this problem, we focus on the shared-memory setting and scale density decomposition through algorithmic improvements that reduce global max-flow computation and improve locality. We first propose MeanDC, which replaces binary-search-based pivot selection with a mean-based strategy, significantly reducing the number of max-flow computations while preserving the same asymptotic complexity. We then propose a novel core-prepartition technique and develop CoreDC, which leverages the k -core hierarchy to pre-split the graph into O(?og p) disjoint regions and performs localized divide-and-conquer within each region, greatly shrinking the size of flow networks. For parallel computation, we develop a heat-extraction technique via a lightweight, edge-local heat-diffusion iteration that is highly parallelizable and can extract many layers without any max-flow calls. Building on this idea, we design HeatDC and further combine heat-extraction with core-prepartition into our fastest parallel algorithm CoreHeatDC. Experiments on 10 real-world graphs with up to 1.81 billion edges demonstrate that our algorithms consistently outperform existing approaches, and that CoreHeatDC is able to compute density decomposition of billion-edge graphs within a few hundred seconds in the shared-memory setting.
+
+论文链接　https://doi.org/10.1145/3837122
+录用依据　SIGMOD 2027 研究论文录用名单与 PACMMOD 第 4 卷第 4 期出版记录
+核对链接　https://2027.sigmod.org/sigmod_papers.shtml
+摘要来源　ACM 在 Crossref 登记的正式摘要　https://api.crossref.org/works/10.1145/3837122

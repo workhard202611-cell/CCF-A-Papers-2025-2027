@@ -1,0 +1,16 @@
+﻿题目　SwiftVR: Real-Time One-Step Generative Video Restoration
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　video restoration；generative model
+
+摘要
+Real-time video restoration (VR) for live streams requires high-resolution outputs at the source frame rate. Existing one-step diffusion-based VR models remain difficult to deploy on consumer-grade GPUs due to two main bottlenecks: quadratic spatial attention at high resolutions and the latency-memory overhead of large video autoencoders. We present SwiftVR, a streaming one-step generative VR framework that reduces both bottlenecks under a causal chunk-wise protocol. For attention, mask-free shifted-window self-attention uses deterministic indexing to gather spatial windows into dense tensors. This design keeps all attention operations on the dense scaled dot-product attention path, eliminating masks, cyclic shifts, padding, and hardware-specific sparse kernels. Consequently, the trained model transfers directly to consumer-grade GPUs without retraining or custom kernels. For autoencoding, a lightweight Restoration-aware Autoencoder enables fast chunk-wise decoding while preserving reconstruction quality. On a single H100, SwiftVR sustains 31 FPS at $ 2560 \times1440 $ and 14 FPS at $ 3840 \times 2160 $ (4K), whereas all compared diffusion-based VR baselines exceed the memory limit at 4K. On a consumer-grade RTX 5090 GPU, SwiftVR reaches 26 FPS at $ 1920 \times 1080 $ (1080p). To our knowledge, SwiftVR is the first generative VR model to achieve real-time 1080p streaming on a consumer-grade GPU, while attaining strong no-reference perceptual quality with lower inference cost.
+
+论文链接　https://openreview.net/forum?id=Jzb31Lw4EY
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=Jzb31Lw4EY&noteId=T9iuvjquHJ
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

@@ -1,0 +1,14 @@
+﻿题目　Same Code ≠ Same Speed: Exposing and Mitigating Cacheline Contention Asymmetry on Multicore Processors
+会议　2026 MICRO
+展示形式　【Oral】
+论文类别　Session 7D: Cache & Memory-Level Parallelism
+
+关键词（自动提取自题目和摘要）　NUCC；Same Code；Same Speed；Multicore Processors；Mitigating Cacheline Contention Asymmetry
+
+摘要
+Shared-memory software commonly assumes that threads contending on the same synchronization hotspot make roughly equal progress. We show that this assumption can fail even within a single socket: repeated contention on a shared cacheline systematically favors some cores over others through the non-uniform coherence substrate. We call this effect non-uniform cacheline contention (NUCC), a form of intra-socket non-uniformity that extends beyond the conventional NUCA view of static cache access cost. In our measurements, the throughput ratio between the fastest and slowest cores reaches 1.45× under otherwise symmetric execution, with more extreme cases approaching starvation. Although individual ownership transfers appear irregular, the resulting skew is stable, reproducible, and predictable from the contention configuration: a shallow placement-aware predictor estimates the normalized steady-state throughput map with a mean absolute error (MAE) of 0.0207. Because many real software fast paths coordinate through one or a few hotspot cachelines, NUCC can directly shape fairness, effective throughput, and tail latency in deployed systems. To mitigate NUCC, we introduce Iso-Performance Domains (IPDs) and IPD-guided placement, a thread-placement method that minimizes throughput skew. In a real RDMA shared-queue-pair (SQP) fast path, IPD reduces throughput skew from 1.56× to approximately 1.05× and lowers p99 latency by up to 26% with no throughput loss. Together, these results show that NUCC is not just observable, but stable and predictable enough to guide practical mitigation.
+
+论文链接　https://www.microarch.org/micro59/program/#:~:text=Same%20Code%20%E2%89%A0%20Same%20Speed%3A%20Exposing%20and%20Mitigating%20Cacheline%20Contention%20Asymmetry%20on%20Multicore%20Processo
+录用依据　会议官网录用名单、论文集或正式日程
+核对链接　https://www.microarch.org/micro59/program/
+摘要来源　PaperHub 整理库所列英文摘要（按 MICRO 2026 报告场次和题名比对，可能与最终版有差异） https://xuanway.github.io/paperhub/MICRO/2026/Session-7D/same-code-same-speed-exposing-and-mitigating-cacheline-contention-asymmetry-on-multicore-processors/

@@ -1,0 +1,14 @@
+﻿题目　A Unified Model for Cross-Domain Clone Detection via Model Merging
+会议　2026 ASE
+展示形式　【Oral】
+论文类别　Research Papers
+
+关键词（自动提取自题目和摘要）　Model Merging；Unified Model；Cross-Domain Clone Detection；unseen AI-generated clones；TIES
+
+摘要
+The growing diversity of code clone types, from syntactic copies to cross-language semantic clones to AI-generated duplicates, has created a fragmentation crisis in clone detection. Current deep learning detectors are domain specialists that degrade significantly outside their training distribution. In our evaluation, F1 drops exceed 70% across domains. Deploying multiple specialized models is impractical, yet training a single cross-domain detector requires simultaneous access to all training data. To address this, we investigate model merging, a family of post-hoc techniques that operate solely on trained checkpoints. We systematically evaluate parameter merging with five task-vector methods (Task Arithmetic, TIES, DARE-TIES, WUDI, PCB), architecture merging via greedy layer stitching, and cross-tokenizer alignment. Our study spans four pre-trained code models, three benchmarks, and twelve merging configurations. Same-base TIES merging creates effective cross-domain detectors, validated across two model families and three random seeds. It reaches 0.865 combined F1 on UniXcoder, 93% of multi-task training performance without any training data at the merging step. WUDI achieves the highest in-distribution combined F1 at 0.899, but TIES generalizes better to unseen AI-generated clones. We therefore recommend TIES for the practical recipe. Cross-base merging yields only marginal and high-variance gains across all five methods. This indicates that task vector compatibility through a shared pre-trained base is the binding factor for effective merging in our setting. Merged encoder-based detectors also outperform zero-shot instruction-tuned code LLMs on GPTCloneBench (0.609 vs. 0.454 F1 for the strongest LLM baseline) at substantially lower per-pair inference cost. They also generalize up to 4× better than multi-task training to unseen AI-generated clones, suggesting a trade-off between in-domain performance and OOD robustness. This work provides one of the first systematic empirical studies of model merging for software engineering and a practical recipe for building cross-domain code clone detectors.
+
+论文链接　https://doi.org/10.1145/3832783.3837415
+录用依据　Crossref 出版登记 · Proceedings of the 41st IEEE/ACM International Conference on Automated Software Engineering · 1496-1508
+核对链接　https://conf.researchr.org/track/ase-2026/ase-2026-research-track
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W7201855294

@@ -1,0 +1,15 @@
+﻿题目　The Post-Training Dilemma: Why We Should Rethink the Sequential SFT-RL Paradigm
+会议　2026 NeurIPS
+展示形式　【Poster】
+录用类别　Accept
+论文类别　Position Paper Track
+
+关键词（作者关键词，OpenReview）　large language models；post-training；supervised fine-tuning；reinforcement learning
+
+摘要
+This position paper argues that the sequential supervised fine-tuning followed by reinforcement learning (SFT-then-RL) pipeline---the de facto paradigm for large language model (LLM) post-training---has a fundamental property that cannot be fixed by hyperparameter tuning: SFT and RL optimize over nearly orthogonal parameter subspaces, so RL inevitably degrades the capabilities acquired during the preceding SFT phase. Under the Polyak-Łojasiewicz (PL) condition, which is empirically observed for over-parameterized networks, we show that RL increases the SFT loss by at least $\frac{\mu}{2}\mathrm{dist}(\theta_{\mathrm{RL}}, \Theta^*_{\mathrm{SFT}})^2$ for some $\mu>0$. Although the KL penalty can constrain distributional shift, it cannot correct the underlying gradient misalignment between the two objectives. Experiments on Qwen3-0.6B across four tasks confirm the theoretical predictions: on MATH-500, Alpaca, HH-RLHF, and SST-2, the SFT loss increases after the RL phase. We identify the underlying mechanism as persistent near-orthogonality between the gradients of the two objectives, paired with opposing landscape dynamics: SFT flattens the loss landscape while RL re-sharpens it. Based on our analysis, we propose three promising research directions: (1) joint optimization of the two objectives with gradient surgery to resolve conflicting updates; (2) landscape-aware scheduling that terminates RL training at the theoretically optimal point; and (3) characterizing the model scale threshold above which SFT becomes unnecessary.
+
+论文链接　https://openreview.net/forum?id=cFJUO84S9g
+录用依据　NeurIPS 正式会议日程
+核对链接　https://neurips.cc/virtual/2026/poster/140043
+摘要来源　NeurIPS 官网

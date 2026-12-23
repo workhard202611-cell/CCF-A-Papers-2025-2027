@@ -1,0 +1,16 @@
+﻿题目　Beyond Prompt Selection: Learning to Allocate Rollouts for Efficient GRPO Training
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　LLM；GRPO；RL efficiency
+
+摘要
+GRPO, a widely used RL method for reasoning models, allocates the same number of rollouts to every prompt, despite differences in the value of additional rollouts. This is particularly wasteful for degenerated prompts, for which sampled responses receive identical rewards and therefore provide no policy gradient. We introduce AdaRoll, an adaptive rollout allocation framework that dynamically concentrates computation on prompts where additional rollouts are most likely to be useful. In the first training epoch, AdaRoll performs pilot rollout initialization, using one rollout per prompt and its entropy and reward to predict prompt degeneracy and the distribution of future correct and incorrect rollouts. It then progressively allocates additional rollouts over multiple rounds according to a cost-benefit tradeoff between their predicted learning value and generation cost. In subsequent epochs, the predictor continuously adapts to the evolving policy using historical and newly generated rollout information, without requiring additional pilot rollouts. Across model scales and mathematical reasoning tasks, AdaRoll use 26% less rollouts to obtain predictions 22% more accurate than the baselines, providing a consistent and significant 1.5x to 2.0x average speed up against baselines across different models and training configurations.
+
+论文链接　https://openreview.net/forum?id=5okwaPNsME
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=5okwaPNsME&noteId=mqdYbA90XP
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

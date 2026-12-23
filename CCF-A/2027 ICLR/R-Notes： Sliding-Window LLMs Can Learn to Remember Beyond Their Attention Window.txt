@@ -1,0 +1,16 @@
+﻿题目　R-Notes: Sliding-Window LLMs Can Learn to Remember Beyond Their Attention Window
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　LLM；Long context；Sliding window attention；Memory management
+
+摘要
+Real-world LLM deployments increasingly require processing inputs of effectively unbounded length, calling for models that can handle arbitrarily long inputs with bounded memory. However, existing constant-memory architectures, such as linear attention and pure sliding window attention (SWA), lose information beyond their fixed state or window. To address this, we observe that an SWA model can preserve information much like a reader taking notes: brief self-written notes stay in the recent window and carry key content forward, even as the original tokens scroll out. Trained to do this consistently, pure SWA models already suffice for lengthy inputs. Building on this observation, we propose R-Notes, which feeds fixed-size chunks of the input as a multi-turn conversation under a single SWA session and trains the model to emit brief notes that propagate key information across chunks within the window. Built on Qwen3-8B, R-Notes matches or exceeds the 1.75x larger Qwen3-14B full-attention baseline on LongBench cross-task QA (73.4\% vs 71.3\%) and on the longest settings of RULER-HQA at 112K and RULER-SQuAD at 128K (87.50\% vs 78.12\% on both), while keeping the KV cache bounded by the window size and total compute linear in the number of processed chunks.
+
+论文链接　https://openreview.net/forum?id=HdZogiR5K1
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=HdZogiR5K1&noteId=8etGHgX5w7
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

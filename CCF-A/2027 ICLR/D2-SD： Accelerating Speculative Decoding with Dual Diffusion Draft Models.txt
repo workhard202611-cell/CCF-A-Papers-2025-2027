@@ -1,0 +1,16 @@
+﻿题目　D2-SD: Accelerating Speculative Decoding with Dual Diffusion Draft Models
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Speculative Decoding；Machine Learning；ML System
+
+摘要
+Speculative decoding accelerates autoregressive large language model inference by drafting multiple tokens and verifying them in a single target-model forward pass. Recent diffusion-based drafters produce an entire block in parallel but usually commit to a single draft sequence per verification: once the first mismatch occurs, all subsequent draft tokens are discarded, resulting in a limited acceptance rate. Naively batching more draft candidate sequences only introduces a marginal improvement, as redundant or poorly placed branches increase the cost of drafting and verification without proportionally increasing the number of accepted tokens. We propose $D^2$ -SD, a dual diffusion draft speculative decoding framework that organizes candidates into a confidence-guided prefix tree, where the first diffusion drafter generates a block together with per-position confidence scores that are used to identify the most likely rejection boundary and select the top- prefix ranges for recovery; the second variable-prefix diffusion drafter re-anchors at each selected prefix and proposes alternative continuations in one batched pass; the resulting shared-prefix candidates are jointly verified via cascade attention. Empirically, $D^2$ -SD shows clear improvements over both the underlying diffusion approach and strong autoregressive speculative decoding baselines.
+
+论文链接　https://openreview.net/forum?id=M8d3T9zDTc
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=M8d3T9zDTc&noteId=jVOASyuYB4
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

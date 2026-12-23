@@ -1,0 +1,16 @@
+﻿题目　SpecKCast: Spectral Kalman Forecasting for Diffusion Acceleration
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Diffusion Models；Sampling Acceleration；Diffusion Forecasting；Training-free Inference；Image Generation
+
+摘要
+Diffusion Transformers (DiTs) achieve high-fidelity image and video generation, but they suffer from substantial inference costs due to repeated transformer evaluations across many denoising steps. Feature caching reduces this cost by reusing features across denoising steps, and recent forecasting methods extend it by extrapolating features to skipped steps. However, these methods forecast the signal uniformly, even though its spatial-frequency components evolve at different stages of denoising. They also overlook that denoising progresses nonuniformly, so equal step intervals can correspond to very different amounts of change. These mismatches amplify forecast errors as more steps are skipped, limiting the achievable acceleration. We propose SpecKCast, a training-free method that forecasts the model output in the frequency domain. SpecKCast applies a 2D discrete cosine transform (DCT) to the output and tracks each coefficient with a lightweight Kalman filter along a band-specific time coordinate derived from the noise schedule. The filter maintains each coefficient's value and rate of change, and its forecast uncertainty determines when to evaluate the transformer. Experiments on FLUX.1-dev, Qwen-Image, Wan2.1-14B, and HunyuanVideo show that SpecKCast achieves a better trade-off between acceleration and fidelity than existing caching and forecasting methods, reaching up to $6\times$ speedup with negligible memory overhead.
+
+论文链接　https://openreview.net/forum?id=MXqyJatpLb
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=MXqyJatpLb&noteId=CeatK0BCwI
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

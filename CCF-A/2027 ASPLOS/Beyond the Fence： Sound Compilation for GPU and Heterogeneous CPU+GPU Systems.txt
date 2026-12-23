@@ -1,0 +1,13 @@
+﻿题目　Beyond the Fence: Sound Compilation for GPU and Heterogeneous CPU+GPU Systems
+会议　2027 ASPLOS
+展示形式　未核实具体展示形式
+论文类别　Volume 1
+
+关键词（自动提取自题目和摘要）　Sound Compilation；Heterogeneous CPU+GPU Systems；Fence；NVIDIA
+
+摘要
+Modern heterogeneous processors like NVIDIA's Grace Hopper tightly integrate CPUs and GPUs with shared coherent memory, relying on independent compilation of CPU and GPU code. We show that the standard compilation path for such heterogeneous CUDA programs is unsound: Independently compiled code can violate the guarantees of the scoped-C/C++ concurrency model. In diagnosing this failure, we uncover a deeper flaw in the PTX memory model itself. The compilation from scoped-C/C++ to PTX-which NVIDIA formally verified and considered ''an important prerequisite to the official release of the model''-is unsound; NVIDIA has confirmed our finding. The flaw stems from the model treating full fences specially, unlike other ordering primitives. We resolve both the heterogeneous and homogeneous flaws with a single, targeted change to the PTX SC ordering. Our modified model preserves non-multicopy-atomic behaviors, respects scope boundaries, and-as we confirm through empirical litmus testing on NVIDIA A100, H100, GH200, and GB10 GPUs-imposes no new requirements beyond what the hardware already enforces. All soundness proofs are mechanized in Agda. Although our model is specific to PTX and ARM-PTX, the lesson is general: Ordering between fences should not be treated specially but should instead be derived from existing primitive relations.
+
+论文链接　https://doi.org/10.1145/3845814.3850083
+录用依据　Crossref 出版登记 · Proceedings of the 32nd ACM International Conference on Architectural Support for Programming Languages and Operating Systems, Volume 1 · 103-119
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W7225231535

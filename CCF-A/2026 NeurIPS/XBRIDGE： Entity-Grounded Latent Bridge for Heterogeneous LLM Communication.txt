@@ -1,0 +1,15 @@
+﻿题目　XBRIDGE: Entity-Grounded Latent Bridge for Heterogeneous LLM Communication
+会议　2026 NeurIPS
+展示形式　【Poster】
+录用类别　Accept (poster)
+论文类别　主会研究论文
+
+关键词（自动提取自题目和摘要）　XBRIDGE；Entity-Grounded Latent Bridge；Heterogeneous LLM Communication；receiver；model families
+
+摘要
+Heterogeneous multi-agent LLM systems, where agents are powered by different model families, can outperform homogeneous configurations by reducing redundant reasoning patterns. Yet existing communication protocols either operate through text, discarding the sender's internal representations, or require architectural homogeneity, such as a shared tokenizer or matching KV cache layouts, for latent-level transfer. We identify the entity grounding problem in cross-architecture communication: cross-attention bridges that transfer continuous representations across different LLM families suffer from rare-token compression collapse, where entity identity is lost in the continuous bottleneck (bridge-only F1 ~30%). We propose XBRIDGE, a decode-free protocol for latent communication between heterogeneous LLMs, which addresses this through two mechanisms. Lexical Anchor Mapping (LAM) maps the sender's original context tokens to the receiver's vocabulary, providing discrete entity anchors. A Latent Enrichment Bridge (LEB) lets the receiver query the sender's hidden states for contextual enrichment. The entity anchors ground the bridge's contextual signals to specific entities through the receiver's own self-attention. Across three model families (Llama, Qwen, and Mistral), seven long-context and multi-hop QA benchmarks, and both communication directions, XBRIDGE outperforms text-based communication on all seven tasks for each model pair while achieving 11x lower latency, and in a same-architecture setting it also exceeds a KV-sharing baseline on six of seven tasks. Both models stay frozen, and LEB requires only 264M trainable parameters (3.8% of the receiver), is trained on a small balanced sample set, and adds negligible inference overhead. Our implementation is available at https://github.com/WooseongYang/XBridge.
+
+论文链接　https://openreview.net/forum?id=LNfGvRotT3
+录用依据　NeurIPS 正式会议日程
+核对链接　https://neurips.cc/virtual/2026/poster/153433
+摘要来源　NeurIPS 官网

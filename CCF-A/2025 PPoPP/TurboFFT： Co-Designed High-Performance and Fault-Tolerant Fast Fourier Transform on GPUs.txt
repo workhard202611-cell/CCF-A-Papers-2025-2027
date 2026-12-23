@@ -1,0 +1,15 @@
+﻿题目　TurboFFT: Co-Designed High-Performance and Fault-Tolerant Fast Fourier Transform on GPUs
+会议　2025 PPoPP
+展示形式　【Oral】
+论文类别　Main Conference Papers
+
+关键词（自动提取自题目和摘要）　fault tolerance；TurboFFT；Co-Designed High-Performance；ABFT；Fault-Tolerant Fast Fourier Transform
+
+摘要
+GPU-based fast Fourier transform (FFT) is extremely important for scientific computing and signal processing. However, we find the inefficiency of existing FFT libraries and the absence of fault tolerance against soft error. To address these issues, we introduce TurboFFT, a new FFT prototype co-designed for high performance and online fault tolerance. For FFT, we propose an architecture-aware, padding-free, and template-based prototype to maximize hardware resource utilization, achieving a competitive or superior performance compared to the state-of-the-art closed-source library, cuFFT. For fault tolerance, we 1) explore algorithm-based fault tolerance (ABFT) at the thread and threadblock levels to reduce additional memory footprint, 2) address the error propagation by introducing a two-side ABFT with location encoding, and 3) further modify the threadblock-level FFT from 1-transaction to multi-transaction in order to bring more parallelism for ABFT. Our two-side strategy enables online correction without additional global memory while our multi-transaction design averages the expensive threadblock-level reduction in ABFT with zero additional operations. Experimental results on an NVIDIA A100 server GPU and a Tesla Turing T4 GPU demonstrate that TurboFFT without fault tolerance is comparable to or up to 300% faster than cuFFT and outperforms VkFFT. TurboFFT with fault tolerance maintains an overhead of 7% to 15%, even under tens of error injections per minute for both FP32 and FP64.
+
+论文链接　https://doi.org/10.1145/3710848.3710853
+录用依据　DBLP 所列正式论文集 PPoPP · 70-84
+核对链接　https://dblp.org/rec/conf/ppopp/WuZ0HJDDCC25
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W4408049837
+备注　Oral 依据为会议官网的 Talk 或 Poster 分项日程。 https://ppopp25.sigplan.org/track/PPoPP-2025-Main-Conference-1

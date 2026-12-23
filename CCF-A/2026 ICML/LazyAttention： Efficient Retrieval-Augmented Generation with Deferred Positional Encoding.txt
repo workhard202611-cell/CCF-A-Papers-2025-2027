@@ -1,0 +1,15 @@
+﻿题目　LazyAttention: Efficient Retrieval-Augmented Generation with Deferred Positional Encoding
+会议　2026 ICML
+展示形式　【Poster】
+录用类别　Accept (regular)
+论文类别　主会研究论文
+
+关键词（作者关键词，OpenReview）　Large-language model；retrieval-augmented generation；KV cache
+
+摘要
+Key-value (KV) caching accelerates inference of large language models (LLMs) by reusing past computations for generated tokens. Its importance becomes even greater in long-context applications such as retrieval-augmented generation (RAG) and in-context learning (ICL). However, conventional KV caching embeds positional information directly into the cache, limiting its reusability. Existing solutions either restrict reuse to prefixes or require expensive memory materialization for positional re-encoding. We introduce LazyAttention, a novel attention mechanism that kernelizes deferred positional encoding to enable zero-copy, position-agnostic KV reuse. By adjusting positional encoding within attention kernels on-the-fly, LazyAttention resolves the materialization bottleneck, allowing a single physical KV copy to serve multiple logical requests at arbitrary positions. Leveraging attention kernels tailored for prefilling and decoding, our system achieves significant efficiency improvements: under skewed document distributions, it reduces time-to-first-token (TTFT) by 1.37× and increases inference throughput by 1.40× compared to the state-of-the-art Block-Attention, while maintaining comparable output quality.
+
+论文链接　https://openreview.net/forum?id=M9kHwqreN9
+录用依据　ICML 正式会议日程
+核对链接　https://icml.cc/virtual/2026/poster/64563
+摘要来源　ICML 官网

@@ -1,0 +1,14 @@
+﻿题目　Borges: A Low-Latency Distributed Shared Log on a CXL Memory/SSD Hybrid
+会议　2026 SOSP
+展示形式　【Oral】
+论文类别　主会论文
+
+关键词（自动提取自题目和摘要）　Borges；CXL Memory/SSD Hybrid；Low-Latency Distributed Shared Log；stream
+
+摘要
+Fault-tolerant, distributed shared logs are a useful substrate for distributed applications, but existing designs coordinate shard servers, sequencers, and replicas over the network, so append and replay latency is dominated by message exchange. We present Borges, to our knowledge the first fault-tolerant shared log whose data and ordering state reside in a DRAM/SSD hybrid device accessed with Compute Express Link (CXL). Because current CXL pods lack inter-host cache coherence, Borges assigns every shared metadata word a single writer, atomically publishes each committed prefix as a matching global cut and stream index pair, and tracks each stream with compact byte offsets, so replay stays cheap even when a stream spans shards. We evaluate Borges on Samsung's CMM-H device against CXL ports of Scalog and Boki, using a linearizable lock, a key-value store, and a fault-tolerant workflow with exactly-once semantics. Borges achieves 2.87× lower append p99 latency and 2.16× higher throughput than the Scalog port, and for the Retwis workflow application it lowers p50 latency by 5.7×/22.5× relative to the Scalog/Boki ports.
+
+论文链接　https://doi.org/10.1145/3830418.3843906
+录用依据　DBLP 所列正式论文集 SOSP · 211-228
+核对链接　https://sigops.org/s/conferences/sosp/2026/schedule.html
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W7214716053

@@ -1,0 +1,15 @@
+﻿题目　TurboFNO: High-Performance Fourier Neural Operator with Fused FFT-GEMM-iFFT on GPU
+会议　2025 SC
+展示形式　【Oral】
+论文类别　Technical Papers
+
+关键词（自动提取自题目和摘要）　Fused FFT-GEMM-iFFT；TurboFNO；High-Performance Fourier Neural Operator；GPU；cuFFT
+
+摘要
+Fourier Neural Operators (FNO) are widely used for learning partial differential equation solution operators. However, FNO lacks architecture-aware optimizations,with its Fourier layers executing FFT, filtering, GEMM, zero padding, and iFFT as separate stages, incurring multiple kernel launches and significant global memory traffic. We propose TurboFNO, the first fully fused FFT-GEMM-iFFT GPU kernel with built-in FFT optimizations. We first develop FFT and GEMM kernels from scratch, achieving performance comparable to or faster than the closed-source SOTA cuBLAS and cuFFT. Additionally, our FFT kernel integrates a built-in high-frequency truncation, input zero-padding, and pruning feature to avoid additional memory copy kernels. To fuse the FFT and GEMM workloads, we propose an FFT variant in which a single thread block iterates over the hidden dimension, aligning with the k-loop in GEMM. Additionally, we design two shared memory swizzling patterns to achieve 100% memory bank utilization when forwarding FFT output to GEMM and enabling the iFFT to retrieve GEMM results directly from shared memory. Experimental result on an NVIDIA A100 GPU shows TurboFNO outperforms PyTorch, cuBLAS, and cuFFT by up to 150%.
+
+论文链接　https://doi.org/10.1145/3712285.3759772
+录用依据　DBLP 所列正式论文集 SC · 991-1005
+核对链接　https://dblp.org/rec/conf/sc/WuZDZHC25
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W4416203815
+备注　Oral 依据为会议日程的逐篇报告时间。 https://sc25.conference-program.com/?post_type=page&p=14&id=pap137&sess=sess183

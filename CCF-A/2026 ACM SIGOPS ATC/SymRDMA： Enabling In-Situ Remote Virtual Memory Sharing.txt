@@ -1,0 +1,14 @@
+﻿题目　SymRDMA: Enabling In-Situ Remote Virtual Memory Sharing
+会议　2026 ACM SIGOPS ATC
+展示形式　【Oral】
+论文类别　主会正式论文集
+
+关键词（自动提取自题目和摘要）　Remote Virtual Memory Sharing；SymRDMA；ODP；Spark
+
+摘要
+Data-intensive distributed applications, including in-memory analytics, distributed storage, and graph systems, increasingly demand in-situ remote virtual memory sharing, which refers to application-managed virtual memory (typically unpinned and dynamically changing) that remote peers access directly (e.g., the live JVM heap used by Spark). Realizing this on RDMA forces a dilemma: either copy into small pinned buffers, sacrificing zero-copy, or pin the entire heap—which disables OS elasticity and, for managed runtimes, is often architecturally impossible. Hardware-based On-Demand Paging (ODP) bridges the gap but suffers throughput collapse. This paper presents SymRDMA, the first system to enable high-performance in-situ remote virtual memory sharing on commodity RDMA hardware, transparently and with no hardware modifications. SymRDMA handles page faults optimistically via three mechanisms: (1) Optimistic Fault Suppression , using a hardware-enforced Sentinel Page to trap faults without breaking connections; (2) lightweight Remote Seqlocks to detect host-side changes without blocking the OS; and (3) Server-Initiated Repair , converting faults into targeted reverse-RDMA operations that avoid head-of-line blocking and timeouts. As a user-space library compatible with unmodified applications and hardware, SymRDMA achieves 11–14 × lower graph-traversal latency than gRPC and 5–7 × than ODP, runs Spark 1.5–1.7 × faster than production, and expands storage capacity 5 × with only 9% latency increase (vs. 45% for copying, 6 × for ODP).
+
+论文链接　https://doi.org/10.1145/3828523.3857051
+录用依据　Crossref 出版登记 · Proceedings of the 2026 ACM SIGOPS Annual Technical Conference · 1060-1074
+核对链接　https://atc.sigops.org/2026/schedule.html
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W7227080322

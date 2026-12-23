@@ -1,0 +1,14 @@
+﻿题目　ARMOR: Accelerating RTL Simulation by Mitigating the Front-End Bottleneck Using Node Compression
+会议　2026 MICRO
+展示形式　【Oral】
+论文类别　Session 7B: Performance & Power Modeling for DSE
+
+关键词（自动提取自题目和摘要）　Front-End Bottleneck；Node Compression；ARMOR；Accelerating RTL Simulation；RTL graph
+
+摘要
+Register-transfer level (RTL) simulation is indispensable in chip design. High-performance simulators typically lower each node in the RTL graph into an instruction sequence. Although this per-node lowering enables aggressive compiler optimizations, it dramatically increases the code footprint, severely exceeding instruction cache capacity and causing front-end bottlenecks. Our profiling reveals that over 50% of pipeline stalls are caused by the CPU front-end, becoming a key performance bottleneck in state-of-the-art RTL simulators. However, reaping the optimization benefits of fully unrolling the RTL graph while simultaneously reducing the code footprint to mitigate front-end bottlenecks remains highly challenging. In this paper, we propose ARMOR, an efficient RTL simulator designed to alleviate the front-end bottleneck through node compression. The key idea is to exploit the data parallelism exposed by the unrolling RTL graph and the insufficient bit-space utilization revealed by per-node lowering, leveraging bit-level data parallelism to compress multiple nodes simultaneously, so that a single instruction sequence can serve multiple nodes instead of one per node. To achieve profitable node compression, we first propose a module-aware isomorphic subgraph identification method that leverages structural isomorphism across module instances to systematically identify compression opportunities at the subgraph level. We then propose an alignment-aware dense packing strategy that groups nodes into packs according to dataflow dependencies while preserving data reuse, complemented by greedy merging strategies to enhance bit-space utilization. Finally, we implement a unified bit-level parallelism scheme to support bit-level parallel execution of compressed nodes. Experimental results show that ARMOR compresses 57% of nodes on average, effectively mitigating front-end bottlenecks, and achieving 1.6x speedup on CPU designs and 2.7x speedup on AI accelerators compared to state-of-the-art simulators.
+
+论文链接　https://www.microarch.org/micro59/program/#:~:text=ARMOR%3A%20Accelerating%20RTL%20Simulation%20by%20Mitigating%20the%20Front-End%20Bottleneck%20Using%20Node%20Compression
+录用依据　会议官网录用名单、论文集或正式日程
+核对链接　https://www.microarch.org/micro59/program/
+摘要来源　PaperHub 整理库所列英文摘要（按 MICRO 2026 报告场次和题名比对，可能与最终版有差异） https://xuanway.github.io/paperhub/MICRO/2026/Session-7B/armor-accelerating-rtl-simulation-by-mitigating-the-front-end-bottleneck-using-node-compression/

@@ -1,0 +1,15 @@
+﻿题目　Fantastic Pretraining Optimizers and Where to Find Them
+会议　2026 ICLR
+展示形式　【Poster】
+录用类别　Accept (Poster)
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　optimizer；benchmarking；pretrain
+
+摘要
+AdamW has long been the dominant optimizer in language model pretraining, despite numerous claims that alternative optimizers offer 1.4 to 2$\times$ speedup. We posit that two methodological shortcomings have obscured fair comparisons and hindered practical adoption: (i) unequal hyperparameter tuning and (ii) limited or misleading evaluation setups. To address these two issues, we conduct a systematic study of ten deep learning optimizers across four model scales (0.1B–1.2B parameters) and data-to-model ratios (1--8$\times$ the Chinchilla optimum). We find that fair and informative comparisons require rigorous hyperparameter tuning and evaluations across a range of model scales and data-to-model ratios, performed at the end of training. First, optimal hyperparameters for one optimizer may be suboptimal for another, making blind hyperparameter transfer unfair. Second, the actual speedup of many proposed optimizers over well-tuned baselines is lower than claimed and decreases with model size to only 1.1$\times$ for 1.2B parameter models. Thirdly, comparing intermediate checkpoints before reaching the target training budgets can be misleading, as rankings between two optimizers can flip during training due to learning rate decay. Through our thorough investigation, we find that all the fastest optimizers such as Muon and Soap, use matrices as preconditioners --- multiplying gradients with matrices rather than entry-wise scalars. However, the speedup of matrix-based optimizers is inversely proportional to model scale, decreasing from 1.4$\times$ over AdamW for 0.1B parameter models to merely 1.1$\times$ for 1.2B parameter models.
+
+论文链接　https://openreview.net/forum?id=2J51qUZ0iG
+录用依据　ICLR 官方日程与 OpenReview 录用记录（Paper Copilot 快照）按论坛 ID 交叉核对
+核对链接　https://iclr.cc/virtual/2026/poster/10011758
+摘要来源　ICLR 官网

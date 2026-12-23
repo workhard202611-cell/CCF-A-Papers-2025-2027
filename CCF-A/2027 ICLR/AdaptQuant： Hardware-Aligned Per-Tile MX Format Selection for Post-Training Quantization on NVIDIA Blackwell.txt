@@ -1,0 +1,16 @@
+﻿题目　AdaptQuant: Hardware-Aligned Per-Tile MX Format Selection for Post-Training Quantization on NVIDIA Blackwell
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Quantization；model acceleration；model compression；microscaling quantization
+
+摘要
+Post-Training Quantization cuts the cost of serving Large Language Models, and NVIDIA Blackwell's native support for microscaling (MX) formats pushes the speedup further. Yet uniform MXFP4 still incurs substantial quantization error, and existing fixes assign higher-precision formats to sensitive regions using calibration data: a cost repeated for every new model before it can be served at all. We propose AdaptQuant, which assigns an MX element format per $16\times32$ tile, the granularity at which Blackwell's block-scaled MMA reads its operands, from a single statistic computed in one pass over the tile. The rule mapping this statistic to a format is derived once, offline, on a single reference model against NVFP4 and reused unchanged on every other model. Across 13 open-weight LLMs on a single RTX 5090, AdaptQuant raises mean perplexity over BF16 by only $5.0\%$ on WikiText-2 and $3.9\%$ on C4 while spending fewer effective weight bits on average than the strongest mixed-precision baseline and quantizing $2.9\times$ faster, cutting stored weight memory by up to $3.08\times$ over BF16 and reaching $1.81\times$ BF16's prefill throughput.
+
+论文链接　https://openreview.net/forum?id=ZGeR4gkEZq
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=ZGeR4gkEZq&noteId=HoA4SZmo8i
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

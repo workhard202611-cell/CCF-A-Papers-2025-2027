@@ -1,0 +1,16 @@
+﻿题目　Future Discrepancy Knowledge Distillation for Diffusion Model Compression
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Diffusion Models；Knowledge Distillation；Model Compression
+
+摘要
+Diffusion model capacity distillation trains a compact Student to imitate a high-capacity Teacher, reducing the computation required for each network evaluation during generation. Classic knowledge distillation (KD) typically matches their current predictions at states independently constructed by noising real data. During generation, however, the current state is produced recursively through preceding model predictions and state updates. Different Teacher and Student sampling histories can therefore yield different states for local supervision. Under a common local objective, we compare Teacher- and Student-rollout states and find that their relative performance depends on the Teacher--Student configuration. Even with the training-state source fixed, local prediction matching measures only the immediate discrepancy without accounting for its evolution during subsequent sampling. Local errors of similar magnitude can produce different future state deviations under shared reference dynamics. To address this gap, we introduce \emph{Future Discrepancy} (FD). Starting from a common state, the Teacher and Student each perform one state update. We then propagate the two next states with the same frozen Teacher and use their discrepancy at a selected future position to supervise the current Student state update. FD applies to either Teacher- or Student-rollout states. We use \emph{Temporal Sampling} to reduce Teacher continuation queries during training and combine FD with complementary classic KD on independently noised data states to form \emph{Future-Discrepancy Knowledge Distillation} (\method). Experiments across Student construction strategies, Teacher--Student configurations, and image generation tasks demonstrate the gains of FD over local supervision using the same state source and the effectiveness of the complete FD-KD method.
+
+论文链接　https://openreview.net/forum?id=ebfjkdhvk4
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=ebfjkdhvk4&noteId=0GLFaH00tw
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

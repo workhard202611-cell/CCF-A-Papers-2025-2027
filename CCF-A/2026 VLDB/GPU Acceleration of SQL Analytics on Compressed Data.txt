@@ -1,0 +1,15 @@
+﻿题目　GPU Acceleration of SQL Analytics on Compressed Data
+会议　2026 VLDB
+展示形式　【Oral】 【Poster】
+论文类别　PVLDB Vol. 19 No. 3（至少 8 页）
+
+关键词（自动提取自题目和摘要）　Compressed Data；GPU Acceleration；SQL Analytics
+
+摘要
+GPUs are uniquely suited to accelerate (SQL) analytics workloads when datasets fit in the GPU High Bandwidth Memory (HBM). Unfortunately, GPU HBMs remain typically small when compared with lower-bandwidth CPU main memory. Current solutions to accelerate queries on large datasets include multi-GPU execution, processing smaller data batches, and hybrid execution with a connected device (e.g., CPUs). Unfortunately, these approaches are exposed to the limitations of lower main memory and host-to-device interconnect bandwidths, introduce additional I/O overheads, or incur higher costs. This is a substantial problem when trying to scale adoption of GPUs on larger datasets. Data compression can alleviate this bottleneck, but to avoid paying for costly decompression/decoding, an ideal solution must include computation primitives to operate directly on data in compressed form. This is the focus of our paper: a set of new methods for running queries directly on light-weight compressed data using schemes such as Run-Length Encoding (RLE), index encoding, bit-width reductions, and dictionary encoding. Our novelty includes operating on multiple RLE columns without decompression, handling heterogeneous column encodings, and leveraging PyTorch tensor operations for portability across devices. Experimental evaluations show speedups of an order of magnitude compared to state-of-theart commercial CPU-only analytics systems, for real-world queries on a production dataset that would not fit into GPU memory uncompressed. This work paves the road for GPU adoption in a much broader set of use cases, and it is complementary to most other scale-out or fallback mechanisms.
+
+论文链接　https://www.vldb.org/pvldb/vol19/p320-sen.pdf
+录用依据　会议官网录用名单、论文集或正式日程
+核对链接　https://www.vldb.org/pvldb/volumes/19/
+摘要来源　PVLDB 论文首页，按双栏提取　https://www.vldb.org/pvldb/vol19/p320-sen.pdf
+备注　Oral 依据为会议官网的论文报告场次或报告时间表。 https://vldb.org/2026/program.html Poster 依据为会议公布的逐篇海报安排。

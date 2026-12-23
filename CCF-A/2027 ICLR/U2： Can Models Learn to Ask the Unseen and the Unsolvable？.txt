@@ -1,0 +1,16 @@
+﻿题目　U2: Can Models Learn to Ask the Unseen and the Unsolvable?
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Deep Research；Data Synthesis；Reinforcement Learning；Self Improvement
+
+摘要
+As models become increasingly capable, recent benchmarks have introduced challenging questions that require models to perform complex reasoning and utilize external tools, such as web search or coding sandboxes. However, these benchmarks are costly to construct and typically demand significant effort from human experts for question design and annotation. Consequently, these datasets are difficult to scale up and update over time, posing a challenge as models risk training on similar, static questions. To address this problem, we propose training a question generator that takes academic materials, such as research papers, as input and outputs complex questions requiring a comprehensive understanding of the source text. Specifically, we employ reinforcement learning (RL) and design several rewards to incentivize the model to generate increasingly difficult questions. The most critical of these is the ``difficulty reward,'' which utilizes another powerful model to answer the generated questions during rollout. This solver model yields an answer distribution, where higher uncertainty indicates a more challenging question. Following training, we employ the generator to construct the \underline{U}nseen and $\underline{U}$nsolvable $\underline{Bench}$mark ($\texttt{U2-Bench}$), composed of three 500-question tracks: (1) open-ended questions requiring comprehensive, citation-grounded reports; (2) fact-heavy non-STEM QA requiring extensive searching and reasoning; and (3) calculation-heavy STEM QA requiring source-grounded derivation and computation. Across these fixed evaluation sets, frontier models equipped with external tools retain substantial room for improvement. We further introduce $\texttt{U2-Train}$, a fully self-evolving setting in which the question generator, difficulty model, and target solver are all derived from the same base model. The generator produces questions that the base model itself finds difficult, and the validated questions are then used to train a fresh solver initialized from the same base model. The resulting GPT-OSS-20B model improves over the base by 4.8, 3.3, and 3.6 points on GAIA, FRAMES, and HLE.
+
+论文链接　https://openreview.net/forum?id=l8tEyXhOG6
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=l8tEyXhOG6&noteId=E82uxRCDhd
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

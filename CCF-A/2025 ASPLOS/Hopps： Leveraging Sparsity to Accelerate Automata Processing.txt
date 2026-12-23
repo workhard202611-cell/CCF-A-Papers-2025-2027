@@ -1,0 +1,14 @@
+﻿题目　Hopps: Leveraging Sparsity to Accelerate Automata Processing
+会议　2025 ASPLOS
+展示形式　未核实具体展示形式
+论文类别　主会论文
+
+关键词（自动提取自题目和摘要）　Automata Processing；Hopps；graphs；Sparsity；accelerators
+
+摘要
+Automata processing (AP) is a key kernel in data analytics and scientific computing. AP workloads process a stream of symbols with many automata (FSMs) in parallel, e.g., pattern-matching network traffic against many malicious strings. The need for high-performance AP has sparked the design of specialized accelerators. But prior AP accelerators are inefficient: AP workloads have substantial sparsity, but accelerators exploit no or limited sparsity. Specifically, each AP workload can be expressed as the concurrent traversal of all automata, which are encoded as graphs. But state-of-the-art accelerators store these graphs uncompressed, using bitsets. This allows the use of specialized memory crossbars that provide high parallelism and efficiency when graphs are dense. But many graphs are highly sparse, making crossbar-based accelerators inefficient. We present Hopps, the first automata processing accelerator that exploits sparse data representations. Hopps combines two types of processing units: one represents data uncompressed, which achieves high throughput but is space-inefficient, while the other uses a compressed-sparse representation, which achieves high space efficiency but lower and more variable throughput. To use Hopps well, we present a novel automata mapping algorithm that maps most work to high-throughput units, while keeping a large fraction of state in space-efficient units. Hopps's hybrid design relaxes several constraints in crossbar-based designs, allowing for more efficient high-throughput units (e.g., by using a large number of smaller crossbars). Thus, by making the uncommon case cheap, Hopps makes the common case even faster. We evaluate Hopps on AutomataZoo benchmarks. Hopps outperforms prior state-of-the-art accelerators Impala and SpAP by gmean 2.5x and 2.2x when using equal area.
+
+论文链接　https://doi.org/10.1145/3676642.3736126
+录用依据　DBLP 所列正式论文集 ASPLOS (3) · 96-111
+核对链接　https://dblp.org/rec/conf/asplos/DuE025
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W4413014973

@@ -1,0 +1,16 @@
+﻿题目　BitMoE: Post-Training Binarization for MoE-based Large Language Models
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Binarization；PTQ；MoE
+
+摘要
+Large language models (LLMs) with Mixture-of-Experts (MoE) architectures have achieved remarkable progress, yet their substantial weight storage and memory traffic hinder practical deployment. Weight binarization offers extreme compression, but transferring dense-model methods to MoE faces three coupled challenges: decomposition--binarization mismatch, interaction-dependent residual allocation, and quantization-induced expert-shift. To address these challenges, we propose \textbf{BitMoE}, a post-training binarization framework coordinating shared representation, residual capacity, and routing stability. First, Routing-Coupled Binary Factorization alternately refines higher-precision shared factors and expert-specific binary factors to reduce the reconstruction error of routed expert aggregation. Second, Conditional Expert Residual Allocation selects additional binary residual blocks by their conditional reconstruction gain per added storage bit after readapting the shared output factor, updating gains as corrections accumulate. Third, Margin-Aware Optimal Brain Routing uses boundary-aware curvature to preserve selected--unselected expert margins and mitigate expert-shift. BitMoE retains all experts and performs optimization offline under an explicit storage budget. Extensive experiments demonstrate that BitMoE consistently outperforms state-of-the-art binary baselines across multiple MoE models and benchmarks. For instance, on Qwen3-30B-A3B, BitMoE delivers 54.2\% lower perplexity and improves average zero-shot accuracy by 19.71 percentage points over the strongest binary baseline, alongside an over 2$\times$ inference speedup over the BF16 model.
+
+论文链接　https://openreview.net/forum?id=eTic76nLQW
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=eTic76nLQW&noteId=mTaekB6RA0
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

@@ -1,0 +1,16 @@
+﻿题目　PixelPrune: Pixel-Level Adaptive Visual Token Reduction via Predictive Coding
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　vision-language models；visual token pruning；efficient inference；predictive coding；pre-ViT compression；document understanding；GUI grounding；native-resolution ViT
+
+摘要
+Document and GUI understanding are among the highest-value applications of Vision-Language Models (VLMs), yet they impose exceptionally heavy computational burden: fine-grained text and small UI elements demand high-resolution inputs that produce tens of thousands of visual tokens. We observe that this cost is largely wasteful: across document and GUI benchmarks, 29--78\% of patches within an image are pixel-level duplicates of others. We propose \textbf{PixelPrune}, which exploits this pixel-level redundancy through predictive-coding-based compression, pruning redundant patches \emph{before} the Vision Transformer (ViT) encoder. Because it operates in pixel space prior to any neural computation, PixelPrune accelerates the entire inference pipeline---ViT encoder, patch merger, and LLM decoder---and applies equally to training. PixelPrune is parameter-free and supports pixel-lossless ($\tau{=}0$) as well as controlled lossy ($\tau{>}0$) compression. Without any training, it stays on average within 0.9 points of full-token accuracy on documents and similarly close on GUI question answering. On GUI grounding, where predicting precise coordinates makes the model more sensitive to the mismatch between full-token training and pruned inference, distillation from the model's own full-token outputs restores full-token accuracy. Trained from scratch on GUI grounding with PixelPrune, a model matches full-token training and can be served with either pruned or full-token input. PixelPrune speeds up inference by 3.0--4.2$\times$ and training by 1.9$\times$.
+
+论文链接　https://openreview.net/forum?id=IaDWNAgIx1
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=IaDWNAgIx1&noteId=4tzGISAojy
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

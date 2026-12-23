@@ -1,0 +1,16 @@
+﻿题目　Target Scale Is Readout Scale: One Ratio Orders How Long Collapse Lasts
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　self-supervised learning；representation collapse；dimensional collapse；target normalization；initialization；layer normalization；speech representation learning
+
+摘要
+Many self-supervised methods train an encoder through a linear readout that regresses a dense target. Behind a layer normalization, a default readout's initial output has a size set by the layer widths alone, so the target's scale enters through one ratio $r$, that output's norm over the target's. Scaling the target is scaling the readout. The standard recipe, with a target normalized per coordinate, fixes $r \approx 1/\sqrt{3}$ at every width, but other targets can move it far. We vary it in MelHuBERT on LibriSpeech at nine ratios with three seeds each: every run above $r \approx 0.2$ collapses within twenty steps onto one vector shared by all frames. The ratio orders how long the collapse lasts: 60 to 80 steps at the standard 0.58, about 2,000 at 4.52 and more than 11,000 at 37.3. Of the 188 pairs of runs whose order is clear, 183 end in the order of $r$. The order holds on 960 hours, in MAE on ImageNet-100 and with a data2vec-style teacher. Phone-probe accuracy falls as $r$ grows from 0.14 and stays lower after the collapse ends. The collapse's start barely depends on $r$ from the standard value up, because Adam's first, sign-like steps turn the batch-mean part of each layer's gradient into a shift shared by all inputs. The length grows with $r$: the readout's output starts at about $r$ times the target's size, and a target-free gradient term shrinks it along the same path until the target's pull takes over. With our main target, no collapse ends before the output is down to about a third of the target's size, and from $r = 1.6$ up most end near a quarter, roughly a $4r$-fold shrink; raising this target mid-run ends a collapse like a run started at the new $r$. The readout's learning rate, Adam's $\beta_2$ and a warmup change the pace but not the order; a warmup also lowers later accuracy, and at $r = 13$ the collapse then comes back in every run. Checking $r$ takes one forward pass.
+
+论文链接　https://openreview.net/forum?id=MwFdOxduVP
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=MwFdOxduVP&noteId=USQ4RLQRuV
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

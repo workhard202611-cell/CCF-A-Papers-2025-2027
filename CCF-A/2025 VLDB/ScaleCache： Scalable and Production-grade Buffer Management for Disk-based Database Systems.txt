@@ -1,0 +1,15 @@
+﻿题目　ScaleCache: Scalable and Production-grade Buffer Management for Disk-based Database Systems
+会议　2025 VLDB
+展示形式　【Oral】
+论文类别　PVLDB Vol. 18 No. 12（至少 8 页）
+
+关键词（自动提取自题目和摘要）　ScaleCache；Production-grade Buffer Management；Disk-based Database Systems
+
+摘要
+Buffer management is critical for DBMSs but often suffers from scalability bottlenecks and poor cache locality, which stems from centralized reference counting in page access and intensive locking in page-to-buffer translation. However, prior radical approaches like pointer swizzling or optimistic lock can hardly be adopted in production-grade DBMSs due to its inherent complexity and incompatibility. This paper proposes ScaleCache, a scalable, highly-efficient and production-grade buffer management system with three key designs. ScaleCache first incorporates a novel compact per-group buffer reference counting technique, which enables scalable buffer pinning and unpinning by concurrent threads on many-core servers. It then devised a novel read-write lock based on copy-on-write and per-group reference counting, which is suitable for B-link tree. At last, we propose an optimistic, CPU-cache friendly and SIMD-accelerated hash table for fast and scalable page-to-buffer translation, which eliminates most contention on modern many-core hardware. ScaleCache has been adopted in Huawei GaussDB, a commercial high-performance DBMS. Evaluation on a 128-core server demonstrates that ScaleCache exhibits near-linear scalability and can significantly improve index query throughput of both classic B-link tree index and complex graph-based vector index.
+
+论文链接　https://doi.org/10.14778/3750601.3750628
+录用依据　会议官网录用名单、论文集或正式日程
+核对链接　https://www.vldb.org/pvldb/volumes/18/
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W4414267091
+备注　Oral 依据为会议官网的论文报告场次或报告时间表。 https://vldb.org/2025/?program-schedule-2025

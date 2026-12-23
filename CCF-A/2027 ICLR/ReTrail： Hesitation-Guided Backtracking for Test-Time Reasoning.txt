@@ -1,0 +1,16 @@
+﻿题目　ReTrail: Hesitation-Guided Backtracking for Test-Time Reasoning
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　large reasoning models；test-time reasoning；chain-of-thought reasoning；self-reflection；adaptive decoding；backtracking
+
+摘要
+Large reasoning models (LRMs) often revise earlier steps through reflection, but insufficient reflection leaves mistakes uncorrected, whereas excessive reflection leads to repetitive reasoning. Existing approaches that regulate reflection using fixed schedules cannot adequately address this difficulty because they do not adapt to whether the model needs to reconsider its reasoning or move forward. To address this limitation, we propose ReTrail, a training-free decoding method that uses the model's own reflection-token probabilities to guide when and how it revises its reasoning. To determine when to intervene, ReTrail monitors the hesitation mass, defined as the total probability the model assigns to reflection tokens at the end of each reasoning step. This probability measures the model's tendency to reflect, and it remains available even when no reflection token is sampled into the output text. When this signal rises sharply above its earlier values, ReTrail selects an earlier step with high hesitation mass as the starting point for revision. It rolls back to that step and regenerates the continuation. During regeneration, ReTrail first raises reflection-token logits to encourage the model to reconsider that step, and then lowers them to prevent repetitive reflection. The method operates on a single generation trajectory without requiring an external verifier model or multi-candidate search. Across four reasoning models and four benchmarks in mathematics and code generation, ReTrail achieves the highest or tied-highest mean accuracy in all sixteen evaluated settings under identical retained-output token limits. It improves accuracy over unmodified decoding by an average of 3.25 and up to 8.08 percentage points, with a 15.2% average increase in total generated tokens, including tokens discarded during rollback. Component ablations show that rollback improves accuracy while reducing generation length compared to applying reflection bias in place. Furthermore, controlled comparisons of revision timing and restart location show higher mean accuracy with hesitation mass than with representative alternatives like entropy. Code is available at https://anonymous.4open.science/r/retrail-8FC5/.
+
+论文链接　https://openreview.net/forum?id=49qOted6gS
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=49qOted6gS&noteId=WOQUfXIlRT
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

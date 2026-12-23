@@ -1,0 +1,15 @@
+﻿题目　High Throughput and Low Latency LLM Serving via Adaptive KV Caching
+会议　2026 EuroSys
+展示形式　【Oral】
+论文类别　主会论文
+
+关键词（自动提取自题目和摘要）　High Throughput；Adaptive KV Caching；Low Latency LLM Serving；decoding
+
+摘要
+The substantial memory demands of model weights and key-value (KV) caches often lead to severe memory bottlenecks in LLM serving. Existing systems address this by offloading KV caches to host memory and rapidly restoring them on demand before decoding. However, these approaches are too coarse-grained and fail to fully exploit the combined computational and storage capabilities of GPUs. In this paper, we introduce eLLM, a novel LLM serving system designed to achieve high throughput and low latency through fine-grained KV caching. The core innovation lies in adaptively storing partial tokens with KV caches while dynamically recomputing non-cached tokens in parallel with decoding, thereby balancing memory usage and computational efficiency. This new mechanism enables dual-level optimizations: At the request level, eLLM employs token-wise caching to adaptively adjust batch sizes and uncached token ratios in real time. At the layer level, eLLM leverages communication-computation overlap and kernel fusion for resource-complementary operations to further enhance throughput and reduce latency. Experiments demonstrate that eLLM achieves 3.03x higher throughput while satisfying strict per-output-token latency SLOs. It also reduces first-token latency by 2.63x compared to state-of-the-art systems.
+
+论文链接　https://doi.org/10.1145/3767295.3803570
+录用依据　DBLP 所列正式论文集 EuroSys · 56-71
+核对链接　https://dblp.org/rec/conf/eurosys/ChenLXYX26
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W7155558250
+备注　Oral 依据为EuroSys 官网的初步报告日程，场次可能调整。 https://2026.eurosys.org/preliminary-program.html

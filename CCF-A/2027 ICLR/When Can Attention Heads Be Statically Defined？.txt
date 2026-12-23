@@ -1,0 +1,16 @@
+﻿题目　When Can Attention Heads Be Statically Defined?
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Static attention；Attention head selection；Pretraining；GPU kernels
+
+摘要
+Self-attention recomputes token interactions for each input, although some heads learn similar attention patterns across inputs. Reusing fixed patterns for these heads could reduce training cost by removing query-key score computation and softmax. Through controlled pretraining comparisons, we identify Selective Attention Freezing (SAF), a recipe that selects heads with low attention-pattern variance and fixes their attention weights to fitted post-softmax means halfway through training. We represent these fixed causal patterns with absolute-position and relative-distance preferences, reducing their storage from quadratic to linear in sequence length. A fused kernel reconstructs the patterns during execution and processes ordinary and replaced heads in a single launch. At matched training-token budgets, our preferred 25% replacement setting gives 1.056× faster post-replacement optimiser updates at 124M parameters and 4K context, with a 0.77% increase in perplexity. SAF transfers to 1B parameters at 8K context, giving a 1.066× update speedup with a 0.51% perplexity increase. Replacing 50% of heads extends the speedups to 1.119× and 1.165×, with perplexity increases of 2.49% and 2.03%, respectively. The resulting checkpoints also support downstream finetuning with faster updates for long inputs and faster causal prefill.
+
+论文链接　https://openreview.net/forum?id=LRFbpNsCXd
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=LRFbpNsCXd&noteId=woFmZ8JO3D
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

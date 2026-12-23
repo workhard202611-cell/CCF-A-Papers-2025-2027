@@ -1,0 +1,16 @@
+﻿题目　Scale-aware Identifiers for Generative Recommendation
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Generative recommendation；semantic identifier；scale-aware residual quantization
+
+摘要
+Generative recommendation predicts the next item by autoregressively generating its semantic identifier (SID), making SID construction critical to recommendation performance. Existing hierarchical SID methods commonly use residual quantization (RQ), where each level selects a codeword and directly subtracts it from the residual. This update ignores the projection magnitude along the selected codeword and can produce non-orthogonal, non-minimum-norm residuals, leading to redundant decomposition across levels. Therefore, we propose Scale-aware Residual Quantization (SRQ), which computes projection magnitudes and subtracts the selected codeword with its corresponding scale, yielding an orthogonal, minimum-norm residual. To use the continuous magnitudes for autoregressive generation, we discretize them into quantile-based magnitude tokens. Together with codeword tokens, they form Scale-aware Identifiers for Generative Recommendation (SIGER). Moreover, SIGER can be integrated into two-stage training, unified tokenizer--recommender training, and LLM-based post-training. Analysis shows that SIGER improves residual orthogonality and codebook utilization, reducing SID collision from 5.26\% to 2.99\% with codeword tokens alone and to 0.04\% with 128 magnitude bin size. These identifier-level improvements translate into stronger recommendation performance: SIGER improves two-stage baselines by up to 9.6\% Recall@5 and 9.9\% NDCG@5, improves over unified baselines by up to 2.4\% NDCG@5 on Beauty and 8.0\% Recall@10 on Pet, and achieves the best performance on the Office in the LLM-based setting. Further ablations on 2-level and code-only variants show that SIGER encodes semantic information more compactly and demonstrate the effectiveness of scale-aware decomposition.
+
+论文链接　https://openreview.net/forum?id=Zinxc0GU6h
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=Zinxc0GU6h&noteId=5pd9PU0RV6
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

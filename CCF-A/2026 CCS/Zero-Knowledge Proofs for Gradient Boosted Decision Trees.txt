@@ -1,0 +1,15 @@
+﻿题目　Zero-Knowledge Proofs for Gradient Boosted Decision Trees
+会议　2026 CCS
+展示形式　【Oral】
+论文类别　主会正式论文集
+
+关键词（自动提取自题目和摘要）　Zero-Knowledge Proofs；GBDT training；Gradient Boosted Decision Trees；inference；proving
+
+摘要
+Gradient boosted decision trees (GBDTs) are widely used for tabular data in finance, healthcare, and risk assessment. As GBDT training and inference are increasingly outsourced, clients need to verify that models are trained as claimed and predictions are consistent with those models, while providers may need to keep training data and model parameters private. This makes zero-knowledge proofs for GBDT training and inference a natural solution. Existing approaches typically compile training certification into circuits and prove their execution using generic ZKP backends, incurring high prover costs. Directly proving the underlying algebraic relations offers an alternative, but proving each relation separately incurs substantial costs for committing to and opening auxiliary witnesses. Batching is challenging because these witnesses have different shapes and sizes and are encoded over different domains. We present Terrae , a zero-knowledge proof system for quantized GBDT training and inference based on KZG polynomial commitments. Terrae avoids both proving circuit computation and proving each constraint separately by leveraging the structure of GBDT training and two new batching techniques: domain-lifting batching for low-degree algebraic constraints and interleaving batching for same-form non-native constraints. Both techniques work over differently-sized domains and reduce many constraints to a single claim without introducing extra polynomial commitments. We also design a histogram proof that proves the correctness of aggregating sample-wise updates into histograms, which may be of independent interest. Our evaluation shows that, compared with prior work CertXGB instantiated with the same KZG backend, Terrae achieves proof-generation speedups of 3.18--13.55× for training and 1.96--4.31× for inference across completed benchmark comparisons, with lower peak prover memory, at the cost of moderately larger proofs and higher verification time.
+
+论文链接　https://doi.org/10.1145/3830454.3846711
+录用依据　Crossref 出版登记 · Proceedings of the 2026 ACM SIGSAC Conference on Computer and Communications Security · 5538-5552
+核对链接　https://sigsac.org/ccs/CCS2026/program/accepted-papers.html
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W7225920992
+备注　Oral 依据为会议官网的论文报告场次或报告时间表。 https://www.sigsac.org/ccs/CCS2026/program/schedule.html

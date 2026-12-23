@@ -1,0 +1,14 @@
+﻿题目　Subspace Entropic Contrastive Decoding for Faithful Video Temporal Grounding
+会议　2026 ACM MM
+展示形式　【Poster】
+论文类别　Main Track
+
+关键词（自动提取自题目和摘要）　Subspace Entropic Contrastive Decoding；Faithful Video Temporal Grounding；temporal hallucination；numerical subspace；SECD
+
+摘要
+Multimodal Large Language Models (MLLMs) have advanced video temporal grounding (VTG) by formulating timestamp prediction as autoregressive token generation. However, this discrete formulation is susceptible to temporal hallucination. When visual evidence is insufficient, models default to linguistic priors, yielding plausible but ungrounded timestamps. While Contrastive Decoding (CD) offers a promising training-free strategy for mitigating such hallucination, it operates uniformly across the entire vocabulary. Since accurate temporal grounding hinges on probability distinctions among a small set of numerical tokens, this uniform operation dilutes fine-grained numerical distinctions, often causing format collapse or numerically invalid outputs. In this paper, we diagnose this limitation through the grouping property of Shannon entropy, revealing that the entropy contribution from non-numerical tokens dominates the total predictive entropy. This entropy imbalance pushes the task-relevant numerical uncertainty to the margin, limiting the effectiveness of full-vocabulary CD. Building on this analysis, we propose Subspace Entropic Contrastive Decoding (SECD), which dynamically isolates the numerical subspace and confines contrastive operations to tokens that determine temporal boundaries. Since the strength of linguistic priors varies across the layer hierarchy, a single-layer reference alone is insufficient. SECD further computes renormalized entropy of the numerical subspace at multiple intermediate layers. These entropy values serve as dynamic coefficients to aggregate layer-wise predictions into a unified contrastive reference. Extensive experiments across five widely used VTG benchmarks demonstrate that SECD, as a training-free and plug-and-play module, effectively mitigates temporal hallucination and yields precise and visually grounded timestamp predictions.
+
+论文链接　https://doi.org/10.1145/3767308.3836515
+录用依据　会议官网录用名单、论文集或正式日程
+核对链接　https://2026.acmmm.org/site/technical-programme.html
+摘要来源　会议官网

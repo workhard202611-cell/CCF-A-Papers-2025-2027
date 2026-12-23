@@ -1,0 +1,16 @@
+﻿题目　CRAFT: Coupled Rotation-Aware Action-Field Caching and Two-Bit Quantization for Vision-Language-Action Models
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Vision-language-action models；efficient robotic inference；post-training quantization；extreme-low-bit quantization；predicted-field caching；training-free acceleration
+
+摘要
+Diffusion and flow-matching vision-language-action (VLA) policies incur substantial weight traffic through repeated action-head evaluations. Prior VLA quantization typically retains head weights at W4 or higher, while scalar W2 can severely degrade task success. Adaptive caching introduces per-step decision overhead that can offset savings on short trajectories ($T\leq10$), despite often selecting identical evaluation steps. We introduce Coupled Rotation-Aware Action-Field Caching and Two-Bit Quantization (CRAFT), a training-free framework that jointly reduces action-head precision and evaluation frequency. Motivated by scalar-W2 error concentration in a few high-activation-energy directions, CRAFT quantizes the head to W2A4 using lattice codewords. It selects modules for rotation before deployment using the original weights' tail statistics and reuses the latest predicted field at fixed steps, skipping head evaluation while continuing solver-state updates. With a W4 backbone, W2A4 head, and caching, CRAFT achieves LIBERO-Object success rates of 98.4\% and 97.8\% on GR00T N1.5 and $\pi_{0.5}$ (FP16: 96.4\% and 98.0\%). On the same kernels as success (W4A8 backbone: 98.1\% and 98.3\%), batch-1 speedups on RTX 3090 reach $1.88\times$ and $2.36\times$, versus $1.40\times$ and $1.38\times$ for the fastest prior methods. On GR00T N1.5, nominal weight traffic decreases by 79.6\% relative to FP16 and by a factor of 2.1--3.2 relative to prior methods. Head-only W2A4 quantization achieves 80.45\% average success across eight models, exceeding the strongest matched-precision baseline by 15.3 percentage points.
+
+论文链接　https://openreview.net/forum?id=AVXqDYsi04
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=AVXqDYsi04&noteId=iu5agy1HyC
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

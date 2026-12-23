@@ -1,0 +1,15 @@
+﻿题目　Supercharging Packet-level Network Simulation of Large Model Training via Memoization and Fast-Forwarding
+会议　2026 NSDI
+展示形式　【Oral】
+论文类别　主会论文
+
+关键词（自动提取自题目和摘要）　Memoization；Supercharging Packet-level Network Simulation；Fast-Forwarding；PLDES；Wormhole
+
+摘要
+Packet-level discrete-event simulation (PLDES) is a prevalent tool for evaluating detailed performance of large model training. Although PLDES offers high fidelity and generality, its slow performance has plagued networking practitioners. Existing optimization techniques either simplify the network model, resulting in large errors; or execute it in parallel using multiple processors, with an upper bound on speedup. This paper explores an alternative optimization direction that reduces the computational loads of PLDES while maintaining high fidelity. Our key insight is that, in distributed LLM training, packet-level traffic behaviors often exhibit repetitive contention patterns and steady-states where flow rates stabilize, ignoring these redundant discrete events speeds up the simulation considerably and the error is negligible. We realize this idea by proposing Wormhole, a user-transparent PLDES kernel capable of automatically memoization for unsteady-states and skipping for steady-states. Wormhole adopts network partitioning, state memoization and reuse, and rate-based steady-state identification to accurately determine the periods of each flow’s steady-state, while maintaining simulation consistency after fast-forwarding. Experiments demonstrate that Wormhole can achieve a 744× speedup over the original ns-3 (510× for MoE workload), with a bounded error of <1%. Applying current multithreading parallel techniques and Wormhole together allows a 1012× speedup, reducing the simulation time for one GPT-13B training under 128 GPUs from 9 hours to 5 minutes.
+
+论文链接　https://www.usenix.org/conference/nsdi26/presentation/long
+录用依据　USENIX 主会技术日程
+核对链接　https://www.usenix.org/conference/nsdi26/technical-sessions
+摘要来源　USENIX 会议官网
+备注　Oral 依据为USENIX 技术日程中该文所在的论文报告场次。

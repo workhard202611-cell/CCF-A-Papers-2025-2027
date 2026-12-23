@@ -1,0 +1,15 @@
+﻿题目　Meridian: In-Memory Acceleration for RAG with Document Attention Decomposition
+会议　2026 ISCA
+展示形式　【Oral】
+论文类别　主会论文
+
+关键词（自动提取自题目和摘要）　Document Attention Decomposition；RAG；In-Memory Acceleration；device
+
+摘要
+Retrieval-Augmented Generation (RAG) improves the factuality and timeliness of large language model outputs by incorporating external knowledge during inference. Recent systems accelerate RAG by precomputing and caching documentside Key-Value (KV) pairs, eliminating repeated encoding of long retrieved documents. However, this centralized KV-reuse paradigm introduces two fundamental bottlenecks: (1) massive off-chip KV transfers, since large-scale document KVs must reside in host memory and be moved to the device at query time, and (2) severely underutilized compute resources, as short queries yield skinny GEMMs during prefilling and memory-bound GEMVs during decoding. We address these limitations with Meridian, a decentralized RAG system built on two key components. First, we introduce document attention decomposition, which replaces centralized KV processing with a distributed execution model: document-side$K$and$V$matrices are sharded across PIM-enabled memory modules, and each device computes attention over its local shard, producing compact partial summaries that are merged through a lightweight global aggregation step. This sharply reduces offchip KV movement. Second, to improve compute efficiency, Meridian incorporates a PIM-based accelerator co-designed with the decomposition mechanism. It provides a resource-conscious in-memory compute substrate for accelerating skinny GEMM and nonlinear operations, and employs a coordination-aware hybrid scheduler to sustain efficient intra-device execution and scalable inter-device parallelism. Evaluations show that Meridian achieves average throughput improvements of 5.36×/6.64×/3.98×/3.32×/3.91× and latency reductions of 4.30×/5.34×/3.31×/2.73×/2.79× over TurboRAG, BlockAttention, CENT, PAPI, and HeterRAG, respectively.
+
+论文链接　https://doi.org/10.1109/ISCA66397.2026.00041
+录用依据　DBLP 所列正式论文集 ISCA · 387-401
+核对链接　https://dblp.org/rec/conf/isca/LiuHLZQLZLJX26
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W7172442808
+备注　Oral 依据为会议官网的论文报告场次或报告时间表。 https://iscaconf.org/isca2026/program/

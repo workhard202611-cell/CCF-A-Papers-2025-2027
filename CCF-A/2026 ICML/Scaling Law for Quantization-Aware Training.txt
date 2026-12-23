@@ -1,0 +1,15 @@
+﻿题目　Scaling Law for Quantization-Aware Training
+会议　2026 ICML
+展示形式　【Spotlight】 【Poster】
+录用类别　Accept (spotlight)
+论文类别　主会研究论文
+
+关键词（作者关键词，OpenReview）　Large language models；Scaling law，Quantization-aware training
+
+摘要
+Large language models (LLMs) demand substantial computational and memory resources, creating deployment challenges. Quantization-aware training (QAT) addresses these challenges by reducing model precision while maintaining performance. However, the scaling behavior of QAT, especially at 4-bit precision (W4A4), is not well understood. Existing QAT scaling laws often ignore key factors such as the number of training tokens and quantization granularity, which limits their applicability. This paper proposes a unified scaling law for QAT that models quantization error as a function of model size, training data volume, and quantization group size. Through 268 QAT experiments, we show that quantization error decreases as model size increases, but rises with more training tokens and coarser quantization granularity. To identify the sources of W4A4 quantization error, we decompose it into weight and activation components. Both components follow the overall trend of W4A4 quantization error, but with different sensitivities. Specifically, weight quantization error increases more rapidly with more training tokens. Further analysis shows that the activation quantization error in the FC2 layer, caused by outliers, is the primary bottleneck of W4A4 QAT quantization error. By applying mixed-precision quantization to address this bottleneck, we demonstrate that weight and activation quantization errors can converge to similar levels. Additionally, with more training data, weight quantization error eventually exceeds activation quantization error, suggesting that reducing weight quantization error is also important in such scenarios. These findings offer key insights for improving QAT research and development.
+
+论文链接　https://openreview.net/forum?id=fXr3uPr1G5
+录用依据　ICML 正式会议日程
+核对链接　https://icml.cc/virtual/2026/poster/62561
+摘要来源　ICML 官网

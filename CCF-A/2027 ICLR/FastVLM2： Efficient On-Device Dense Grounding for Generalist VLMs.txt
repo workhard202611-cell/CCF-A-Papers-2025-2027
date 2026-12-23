@@ -1,0 +1,16 @@
+﻿题目　FastVLM2: Efficient On-Device Dense Grounding for Generalist VLMs
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Vision-Language Models；Efficient Inference；Visual Grounding；Native-Resolution Vision；Structured Prediction；Confidence Estimation
+
+摘要
+Generalist vision-language models (VLMs) with dense grounding capabilities can perform a broad range of classical vision tasks through a single model and natural-language interface. However, efficient on-device inference with such models faces two complementary bottlenecks: costly high-resolution visual encoding and lengthy autoregressive decoding of numerous spatial locations. We introduce FastVLM2, a unified framework that addresses both. For input-side efficiency, we introduce a native-resolution strategy that adapts pretrained convolutional and hybrid convolution-transformer backbones (ConvNeXt and FastViTHD, respectively) through VLM instruction tuning, enabling arbitrary image resolutions and aspect ratios without additional vision pretraining, image tiling, or explicit layout tokens. On a MacBook with an M1 Max, FastVLM2-4B achieves VQA accuracy comparable to Qwen3-VL-4B with $4.6\times$ lower prefill latency. For output-side efficiency, we use quantized location tokens to compactly represent grounding outputs, reducing the output-token budget by over $60\%$ relative to textual coordinate representations. To recover the localization accuracy lost to quantization, we introduce a simple Gaussian distance-aware soft cross-entropy objective that brings quantized grounding close to textual-coordinate performance while preserving this decoding advantage. At higher grounding accuracy, FastVLM2-1.8B achieves $7.3\times$ lower end-to-end latency than Rex-Omni. We further introduce a training-free, geometry-aware box confidence estimator that directly exploits the predictive distributions of quantized location tokens. We show that this scoring rule generalizes across three independently trained grounding models and consistently improves COCO mAP by more than $8$ points over the score-free ranking protocol used in Rex-Omni. Together, FastVLM2 makes accurate, confidence-aware dense grounding practical for on-device generalist VLMs.
+
+论文链接　https://openreview.net/forum?id=zOQ0HAXFKi
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=zOQ0HAXFKi&noteId=Z6S8G1znuK
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

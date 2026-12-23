@@ -1,0 +1,16 @@
+﻿题目　Same Beliefs, Different Policies: Learning Reusable Representations for Early Stopping in LLM Reasoning
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Test-Time Scaling；Large Reasoning Model；Adaptive Reasoning；Overthinking
+
+摘要
+Reasoning LLMs often overthink: they keep reasoning after they have already reached a correct answer. The extra reasoning wastes computation and can even lead the model to replace the correct answer with a wrong one. Stopping at the right time requires estimating how likely the current answer is to be correct and whether further reasoning is likely to improve it enough to justify the cost of generating additional tokens. We introduce BELT (BELief-based Termination), a two-stage early-stopping method for reasoning LLMs. First, it trains a compact probe on the hidden states of the frozen LLM to predict four outcomes at each reasoning step: whether the current answer is correct, whether the final answer will be correct, whether a correct answer will appear later, and whether the final answer will be the same as the current one. We call these predictions outcome beliefs. Second, it fits a linear policy that decides from these beliefs when to stop. The policy maximizes stopping utility, defined as accuracy minus the cost of the generated tokens at a given price per token. Since the probe does not depend on the price, it is trained only once, and changing the price requires refitting only the linear policy. As policy features, outcome beliefs yield higher utility than the LLM's raw hidden states or features trained to maximize stopping utility directly. Averaged over five out-of-distribution math benchmarks, BELT reduces generated tokens by 66% on Qwen3-1.7B and by 53% on OLMo-3-7B-Think at the same test accuracy as reasoning to completion. On the larger K2-Horizon-MoVA-36B-A4B, it reduces them by about half on hard math problems at an accuracy loss below one percentage point. Although trained only on math, the same probe and policy transfer to coding and agent tasks without further training. Across these tasks, BELT achieves accuracy-cost trade-offs competitive with or better than those of controllers trained end-to-end. For example, on Qwen3, it uses 6.3× fewer controller parameters than the strongest baseline and approximately 25× less training compute to cover five token prices.
+
+论文链接　https://openreview.net/forum?id=ccyaUp74tp
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=ccyaUp74tp&noteId=tZExLIbZUF
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

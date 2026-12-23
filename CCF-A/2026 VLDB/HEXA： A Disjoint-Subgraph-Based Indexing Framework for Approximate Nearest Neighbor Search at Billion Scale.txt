@@ -1,0 +1,15 @@
+﻿题目　HEXA: A Disjoint-Subgraph-Based Indexing Framework for Approximate Nearest Neighbor Search at Billion Scale
+会议　2026 VLDB
+展示形式　【Oral】 【Poster】
+论文类别　PVLDB Vol. 19 No. 10（至少 8 页）
+
+关键词（自动提取自题目和摘要）　Disjoint-Subgraph-Based Indexing Framework；HEXA；Billion Scale；Approximate Nearest Neighbor Search；billion-scale datasets
+
+摘要
+Approximate Nearest Neighbor (ANN) search is a core operation in large-scale vector databases that support recommendation, semantic search, and retrieval-augmented generation. Graph-based indexes are widely used for their superior search performance at million scale, but scaling them to billion-scale datasets exposes a fundamental trade-off between construction efficiency and search performance. CPU-based methods produce high-quality graphs enabling fast search but require multiple days to construct, while GPU-based methods accelerate construction at the cost of degraded search performance. This trade-off stems from the traditional requirement of enforcing global connectivity during graph construction. We observe that graph-based search primarily depends on local connectivity between entry points and a query’s nearest neighbors, making global connectivity unnecessary for high search performance. In this paper, we introduce HEXA, a disjoint-subgraph-based indexing framework that partitions the dataset into disjoint clusters and constructs refined proximity subgraphs independently on GPUs. At query time, HEXA employs a two-level routing structure to select relevant subgraphs and query-close entry points, then applies a budget-adaptive search algorithm that allocates exploration effort based on each subgraph’s likelihood of containing nearest neighbors. Experiments on billion-scale datasets demonstrate that HEXA achieves up to 14.7 times higher query throughput at the same recall levels compared with various indexing methods, and reduces construction time to approximately one hour.
+
+论文链接　https://www.vldb.org/pvldb/vol19/p2922-shen.pdf
+录用依据　会议官网录用名单、论文集或正式日程
+核对链接　https://www.vldb.org/pvldb/volumes/19/
+摘要来源　PVLDB 论文首页，按双栏提取　https://www.vldb.org/pvldb/vol19/p2922-shen.pdf
+备注　Oral 依据为会议官网的论文报告场次或报告时间表。 https://vldb.org/2026/program.html Poster 依据为会议公布的逐篇海报安排。

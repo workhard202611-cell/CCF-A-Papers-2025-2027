@@ -1,0 +1,14 @@
+﻿题目　FlashKL: Fast and Memory-Efficient KL Divergence for Boosting Attention Distillation
+会议　2027 PPoPP
+展示形式　【Oral】
+论文类别　主会初步日程 · Talk
+
+关键词（自动提取自题目和摘要）　StreamKL；Memory-Efficient KL Divergence；Boosting Attention Distillation；N QN K；FlashKL
+
+摘要
+Attention distillation, which trains one attention distribution to match another by minimizing their Kullback-Leibler (KL) divergence, is widely used in knowledge distillation, model compression, continual learning, and sparse-attention LLM training. However, existing approaches materialize both attention distributions before computing the KL reduction, incurring $O(N_QN_K)$ memory and IO costs that become prohibitive at long context lengths. We present StreamKL, the first fused GPU primitive for attention KL divergence that eliminates this quadratic materialization. StreamKL derives a novel online formulation for the coupled two-distribution KL reduction, enabling a single one-pass forward kernel that streams query-key tiles through on-chip SRAM. For the backward pass, StreamKL recomputes attention probabilities tile-by-tile, avoiding storage of quadratic intermediates. We further design and implement efficient GPU kernels with dedicated optimizations. Experiments show StreamKL delivers up to $43\times$ and $14\times$ speedups over baseline methods in the forward and backward passes, respectively. Most importantly, StreamKL reduces the extra HBM footprint of attention distillation from $O(N_QN_K)$ to $O(1)$, enabling long-context distillation on a single GPU.
+
+论文链接　https://ppopp27.sigplan.org/info/ppopp-2027-preliminary-program#:~:text=FlashKL%3A%20Fast%20and%20Memory-Efficient%20KL%20Divergence%20for%20Boosting%20Attention%20Distillation
+录用依据　会议官网录用名单、论文集或正式日程
+核对链接　https://ppopp27.sigplan.org/info/ppopp-2027-preliminary-program
+摘要来源　按作者及题名变体核对的预印本，可能与最终版不同　https://arxiv.org/abs/2606.20005　预印本题名　StreamKL: Fast and Memory-Efficient KL Divergence for Boosting Attention Distillation

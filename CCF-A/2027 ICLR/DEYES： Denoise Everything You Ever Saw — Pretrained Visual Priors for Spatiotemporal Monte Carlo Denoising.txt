@@ -1,0 +1,16 @@
+﻿题目　DEYES: Denoise Everything You Ever Saw — Pretrained Visual Priors for Spatiotemporal Monte Carlo Denoising
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Monte Carlo denoising；transfer learning；pretrained visual representations；self-supervised learning；DINOv3；physically based rendering；HDR image reconstruction；kernel prediction；video denoising；scaling laws
+
+摘要
+Physically based rendering produces much of the synthetic data that vision models train on, and Monte Carlo sampling sets its cost. A denoiser must reconstruct unbounded linear HDR radiance corrupted by heavy-tailed noise, a problem unlike photographic restoration. We ask whether visual representations learned from photographs transfer to Monte Carlo denoising. DEYES reads the features of a pretrained DINOv3 ConvNeXt encoder out as a multi-scale kernel pyramid that filters linear radiance with non-negative weights. Fine-tuned only on the open Noisebase corpus, it beats OIDN 2.5 and OptiX 9 on PSNR at every sample count from 1 to 512 on 39 scenes from an unseen renderer (Mitsuba 3), and beats OIDN, OptiX and NPPD on all temporal metrics on Noisebase video. Fine-tuned for 3,750 steps (about 4.5 A40-hours), it already beats the best of OIDN, OptiX and NPPD on PSNR and L1 at every sample count on Mitsuba, NB-warm and NB-cold. With one eighth of the training data and 9 A40-hours, DEYES beats all baselines on mean PSNR. Controls attribute a significant part of the gain to the prior: the identical network trained from scratch needs 10–13 times the training steps to match the fine-tune on the held-out renderer and, trained three times as long as the default model, beats the production denoisers but stays 0.31 dB below the fine-tune; a ConvNeXt pretrained by masked reconstruction on ImageNet-1k recovers nearly all of DINOv3’s gain, while DINOv3’s weights with their structure shuffled recover none of it, so what transfers is a generic pretrained visual prior, not something specific to DINOv3. Measured end to end over the 39 Mitsuba scenes, DEYES saves over half of the total render-plus-denoise time needed to reach the best baseline’s L1 and LPIPS (50–81%), and 35–45% to reach its PSNR, over a wide range of quality targets. Deployed in INT8, two variants run at about 5 and 18 frames per second at 1920×1024 on one A40. Project page: https://deyes-denoise.pages.dev (anonymous).
+
+论文链接　https://openreview.net/forum?id=gwq5z1yx1s
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=gwq5z1yx1s&noteId=q1yGYJRTOl
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

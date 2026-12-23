@@ -1,0 +1,14 @@
+﻿题目　MatKV: Trading Compute for Flash Storage in LLM Inference
+会议　2026 ICDE
+展示形式　【Oral】
+论文类别　Research Papers
+
+关键词（自动提取自题目和摘要）　MatKV；Flash Storage；Trading Compute；LLM Inference；power consumption
+
+摘要
+We observe two major trends in LLM-based generative AI: (1) inference is becoming the dominant factor in terms of cost and power consumption, surpassing training, and (2) retrieval augmented generation (RAG) is becoming prevalent. When processing long inputs in RAG, the prefill phase of computing the key-value vectors of input text is energy-intensive and time-consuming even with high-end GPUs. Thus, it is crucial to make the prefill phase in RAG inference efficient. To address this issue, we propose MatKV, a scheme that precomputes the key-value vectors (KVs) of RAG objects (e.g., documents), materializes them in inexpensive but fast and power-efficient flash storage, and reuses them at inference time instead of recomputing the KVs using costly and power-inefficient GPU.11https://github.com/kunwooshin/MatKV Experimental results using Hugging Face's Transformers library across stateof-the-art GPUs and flash memory SSDs confirm that, compared to full KV computation on GPUs, MatKV reduces both inference time and power consumption by half for RAG workloads, without severely impacting accuracy in the question-answering task. Furthermore, we demonstrate that MatKV enables additional optimizations in two ways. First, a GPU can decode text while simultaneously loading the materialized KVs for the next instance, reducing load latency. Second, since decoding speed is less sensitive to GPU performance than KV computation, lowend GPUs can be leveraged for decoding without significantly compromising speed once the materialized KVs are loaded into GPU memory. These findings underscore MatKV's potential to make large-scale generative AI applications more cost-effective, power-efficient, and accessible across a wider range of tasks and hardware environments.
+
+论文链接　https://doi.org/10.1109/ICDE65706.2026.00071
+录用依据　DBLP 所列正式论文集 ICDE · 877-890
+核对链接　https://icde2026.github.io/program_details.html
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W7117743347

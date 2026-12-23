@@ -1,0 +1,15 @@
+﻿题目　Balanced and Elastic End-to-end Training of Dynamic LLMs
+会议　2025 SC
+展示形式　【Oral】
+论文类别　Technical Papers
+
+关键词（自动提取自题目和摘要）　Elastic End-to-end Training；Dynamic LLMs；DynMo；early exit；workload imbalance
+
+摘要
+To reduce the computational and memory overhead of Large Language Models, various approaches have been proposed. These include a) Mixture of Experts (MoEs), where token routing affects compute balance; b) gradual pruning of model parameters; c) dynamically freezing layers; d) dynamic sparse attention mechanisms; e) early exit of tokens as they pass through model layers; and f) Mixture of Depths (MoDs), where tokens bypass certain blocks. While these approaches are effective in reducing overall computation, they often introduce significant workload imbalance across workers. In many cases, this imbalance is severe enough to render the techniques impractical for large-scale distributed training, limiting their applicability to toy models due to poor efficiency. We propose an autonomous dynamic load balancing solution, DynMo , which provably achieves maximum reduction in workload imbalance and adaptively equalizes compute loads across workers in pipeline-parallel training. In addition, DynMo dynamically consolidates computation onto fewer workers without sacrificing training throughput, allowing idle workers to be released back to the job manager. DynMo supports both single-node multi-GPU systems and multi-node GPU clusters, and can be used in practical deployment. Compared to static distributed training solutions such as Megatron-LM and DeepSpeed, DynMo accelerates the end-to-end training of dynamic GPT models by up to 1.23x for MoEs, 3.18x for parameter pruning, 2.23x for layer freezing, 4.02x for sparse attention, 4.52x for early exit, and 1.17x for MoDs.
+
+论文链接　https://doi.org/10.1145/3712285.3759775
+录用依据　DBLP 所列正式论文集 SC · 1351-1367
+核对链接　https://dblp.org/rec/conf/sc/WahibSU25
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W4415326873
+备注　Oral 依据为会议日程的逐篇报告时间。 https://sc25.conference-program.com/?post_type=page&p=14&id=pap160&sess=sess302

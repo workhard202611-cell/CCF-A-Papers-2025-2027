@@ -1,0 +1,15 @@
+﻿题目　Oracle Supervision Transfers for Hyperparameter Prediction in Model-Based Image Denoising
+会议　2026 NeurIPS
+展示形式　【Poster】
+录用类别　Accept (poster)
+论文类别　主会研究论文
+
+关键词（自动提取自题目和摘要）　Hyperparameter Prediction；Oracle Supervision Transfers；Image Denoising；source configurations；target oracle labels
+
+摘要
+Hyperparameter prediction is a critical practical bottleneck for model-based image denoisers, ranging from classical TV/TGV variational solvers to modern diffusion-based models such as DiffPIR. While existing learned predictors can achieve near-oracle performance, this approach scales poorly: each new configuration conventionally requires its own oracle-labeled training set, and each label requires a hierarchical grid search evaluated against clean ground truth. We therefore ask whether oracle supervision collected on source configurations can transfer to target configurations with few or no target oracle labels. We propose HyperDn, a single configuration-conditioned predictor that pools oracle supervision across source configurations and predicts heterogeneous hyperparameters for new denoiser--noise configurations. In a cross-paradigm experiment, HyperDn transfers from relatively cheap TV/TGV variational sources to more expensive diffusion-based DiffPIR. With $2$ target labels for predictor fitting after shared configuration calibration, it comes within $0.90$\,dB of the oracle and matches the $64$-label Afkham baseline trained from scratch while using $1/32$ as many target labels. In addition, transfer remains effective when oracle labels are defined by SSIM or LPIPS. We also observe clear transfer gains from variational models to NLM and CBM3D, despite substantial differences in hyperparameter semantics. Without any target oracle labels, HyperDn also reaches near-oracle PSNR on two unseen mixtures of seen noise types, on transfer from mostly $96{\times}96$ source images to targets as large as roughly $1024{\times}768$, and under simultaneous shifts in image domain and diffusion prior, from WED natural images with an ImageNet-trained DiffPIR prior to FFHQ faces with an FFHQ-trained prior. Together, these results show that transferable oracle supervision can replace repeated per-configuration labeling with a shared upfront cost amortized across configurations, plus a small marginal labeling cost for the evaluated targets.
+
+论文链接　https://openreview.net/forum?id=vXGWG7Z20k
+录用依据　NeurIPS 正式会议日程
+核对链接　https://neurips.cc/virtual/2026/poster/148723
+摘要来源　NeurIPS 官网

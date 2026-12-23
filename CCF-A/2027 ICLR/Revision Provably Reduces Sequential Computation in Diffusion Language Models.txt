@@ -1,0 +1,16 @@
+﻿题目　Revision Provably Reduces Sequential Computation in Diffusion Language Models
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Theory；Diffusion Language Models；Circuit Complexity
+
+摘要
+Diffusion language models (DLMs) generate multiple tokens with a single forward pass per decoding round, achieving greater parallelism than autoregressive models (ARMs). Revision promises further reductions in sequential computation by allowing a DLM to overwrite previously generated tokens. Yet it remains unclear whether this advantage persists as DLMs evolve and what mechanisms drive the speedup. To assess the expressive power of DLMs with and without revision, we work in a model where each Transformer's decoding round uses $\mathsf{AC}^0$ computation. We compare the minimum number of rounds each class needs to sample $(X,f_L(X))$, where the word $X$ is uniform on $\{0,1\}^n$ and $f_L$ is the membership function of a binary regular language $L$. We show that revision yields an asymptotic advantage. A DLM with revision samples this distribution in at most two rounds without chain-of-thought (CoT) positions. However, a DLM without revision has tight round complexity $\Theta(\log n/\log\log n)$ even with a constant number of CoT positions for every $L\notin\mathsf{AC}^0$, i.e., every regular language whose membership cannot be computed by such circuits. Moreover, for every such $L$ and every constant $\theta>0$, $O(n^{1-\theta})$ CoT positions do not suffice to sample this distribution in constant rounds without revision. We further show that a round separation persists when approximately sampling a length-$n$ word uniformly from some regular language $L$, even under unrestricted per-round computation. Together, we reveal two mechanisms through which revision reduces sequential computation, namely exploiting the gap between sampling and recognition complexity of regular languages and overcoming the barrier of conditionally independent, irrevocable parallel draws. Experiments on trained Transformers for parity confirm that our constructions are recoverable with measurable wall-clock speedups.
+
+论文链接　https://openreview.net/forum?id=t5xTNmR1Dd
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=t5xTNmR1Dd&noteId=QY38Ry3Qoe
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

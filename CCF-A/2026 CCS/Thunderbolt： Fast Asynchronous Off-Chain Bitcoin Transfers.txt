@@ -1,0 +1,15 @@
+﻿题目　Thunderbolt: Fast Asynchronous Off-Chain Bitcoin Transfers
+会议　2026 CCS
+展示形式　【Oral】
+论文类别　主会正式论文集
+
+关键词（自动提取自题目和摘要）　Thunderbolt；Asynchronous Off-Chain Bitcoin Transfers；recipient；committee；3.8 KB
+
+摘要
+We present Thunderbolt , an off-chain protocol that transfers Bitcoin UTXO ownership with seconds-scale latency, requires no channel graph, routing, or liquidity rebalancing, and lets the recipient be offline during transfer. A single UTXO is locked once on-chain under a fixed public key shared by the current holder and a threshold committee; ownership then passes through an unbounded sequence of holders; each transfer is a purely off-chain, asynchronous operation at zero on-chain cost, and the chain sees exactly two transactions regardless of how many transfers occur. The core invariant is an algebraic cancellation: at each transfer the recipient's fresh secret is added to the holder's share and subtracted from the committee's share, so both shares rotate while the key stays fixed. To enforce this, the recipient publishes an invoice to a shared append-only ledger (the Thunderbolt Ledger): a public commitment and encrypted copies for himself and the committee, with a zero-knowledge proof that all three encode the same secret. The sender fetches and verifies the invoice, homomorphically folds her secret into the recipient's ciphertext, and publishes the resulting ownership credential under a second zero-knowledge proof. Both proofs use a single Sigma-protocol response to force the same witness across elliptic-curve and Paillier equations, requiring no trusted setup. The committee operates under a standard (t,n) -threshold honest-majority assumption, tolerating up to t −1 corrupt members, and subtracts the fresh secret from its share. Distinct fresh secrets and context identifiers let UTXOs transfer in parallel. On our benchmark machine, a complete off-chain transfer finishes in 1022 ms with 3.8 KB of proofs. General-purpose SNARK backends are far slower on these relations: a reduced-parameter instantiation already proves two orders of magnitude slower, and a faithful one at the deployed modulus exhausts consumer memory.
+
+论文链接　https://doi.org/10.1145/3830454.3846597
+录用依据　Crossref 出版登记 · Proceedings of the 2026 ACM SIGSAC Conference on Computer and Communications Security · 3085-3099
+核对链接　https://sigsac.org/ccs/CCS2026/program/accepted-papers.html
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W7225854995
+备注　Oral 依据为会议官网的论文报告场次或报告时间表。 https://www.sigsac.org/ccs/CCS2026/program/schedule.html

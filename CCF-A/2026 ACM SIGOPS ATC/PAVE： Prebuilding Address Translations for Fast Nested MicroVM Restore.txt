@@ -1,0 +1,14 @@
+﻿题目　PAVE: Prebuilding Address Translations for Fast Nested MicroVM Restore
+会议　2026 ACM SIGOPS ATC
+展示形式　【Oral】
+论文类别　主会正式论文集
+
+关键词（自动提取自题目和摘要）　PAVE；Prebuilding Address Translations；Nested MicroVM Restore；page
+
+摘要
+Nested virtualization lets serverless platforms run MicroVM-based function runtimes on virtualized cloud infrastructure, but it makes snapshot restore substantially more expensive. Existing systems either overlap snapshot-page loading with execution to achieve data readiness , or reduce the cost of individual nested EPT faults. However, neither makes final nested translations ready before restored pages are first touched. Nested KVM still constructs these translations reactively, one page at a time, on the synchronous first-touch path, causing severe latency under high-concurrency same-snapshot restore bursts. We present PAVE , a nested-hypervisor extension that makes translation readiness a first-class restore objective. PAVE combines two mechanisms. Latency-hidden EPT prebuilding uses recorded working-set and snapshot metadata to construct validated final nested translations at L0 concurrently with MicroVM execution; if a MicroVM reaches a page first, the L0 fault handler installs the same translation directly, avoiding the normal nested fault path through L1. Cross-VM EPT sharing places clean, non-writable translations in a snapshot-scoped shared EPT hierarchy so that MicroVMs restored from the same snapshot can reuse them without repeated construction. PAVE preserves isolation with a simple invariant—shared EPT entries are append-only and non-writable—and routes writes through per-VM copy-on-write EPT overlays without cross-VM TLB shootdowns. Our evaluation on serverless benchmarks shows that PAVE reduces high-concurrency restore latency by 7.11 × over FaaSnap-Nested and by 3.23 × over FaaSnap+HT .
+
+论文链接　https://doi.org/10.1145/3828523.3857031
+录用依据　Crossref 出版登记 · Proceedings of the 2026 ACM SIGOPS Annual Technical Conference · 368-382
+核对链接　https://atc.sigops.org/2026/schedule.html
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W7230136763

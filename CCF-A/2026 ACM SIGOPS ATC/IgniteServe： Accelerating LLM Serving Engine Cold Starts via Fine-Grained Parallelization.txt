@@ -1,0 +1,14 @@
+﻿题目　IgniteServe: Accelerating LLM Serving Engine Cold Starts via Fine-Grained Parallelization
+会议　2026 ACM SIGOPS ATC
+展示形式　【Oral】
+论文类别　主会正式论文集
+
+关键词（自动提取自题目和摘要）　Fine-Grained Parallelization；IgniteServe；LLM Serving Engine Cold；compilation
+
+摘要
+Elasticity is central to the economics of Model-as-a-Service (MaaS) platforms, where LLMs are exposed as managed APIs and backend serving capacity must track rapidly changing demand. In this setting, cold start determines how quickly newly allocated GPU resources can be converted into useful inference capacity. Modern LLM serving engines complicate this path by embedding steady-state optimizations such as compilation and CUDA graph capture into startup. Although these optimizations improve warm-engine efficiency, they introduce expensive, state-dependent tasks that are still commonly organized into a fixed serial pipeline. As a result, the primary bottleneck in engine cold start is shifting from model loading to an orchestration problem over heterogeneous optimization state on the scale-out critical path. In this paper, we present IgniteServe , a system that accelerates cold starts in LLM serving engines through fine-grained parallelization. IgniteServe is built on the insight that much of the startup serialization reflects implementation order rather than true dependency. It models initialization as a state-aware execution graph and breaks coarse startup barriers into schedulable units across and within stages. This enables loosely coupled initialization tasks to overlap, compilation to be parallelized and reused at subgraph granularity, and CUDA graphs to be materialized according to runtime utility without disabling optimized inference. Comprehensive evaluations with real-world LLM workloads show that IgniteServe improves cold-start responsiveness while preserving steady-state efficiency. It reduces startup latency over vLLM by 69.3% and 56% on average across fully cold and cache-resident states, and outperforms state-of-the-art static optimization approaches, ServerlessLLM by 65.4% and 46% and Medusa by 61% and 40.1%, respectively. IgniteServe further reduces cold-start TTFT by 69% while maintaining post-startup TTFT and TPOT comparable to optimized vLLM.
+
+论文链接　https://doi.org/10.1145/3828523.3857102
+录用依据　Crossref 出版登记 · Proceedings of the 2026 ACM SIGOPS Annual Technical Conference · 239-254
+核对链接　https://atc.sigops.org/2026/schedule.html
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W7232302362

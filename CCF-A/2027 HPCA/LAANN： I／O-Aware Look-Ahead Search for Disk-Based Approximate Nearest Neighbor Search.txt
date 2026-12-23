@@ -1,0 +1,14 @@
+﻿题目　LAANN: I/O-Aware Look-Ahead Search for Disk-Based Approximate Nearest Neighbor Search
+会议　2027 HPCA
+展示形式　未核实具体展示形式
+论文类别　Main Track
+
+关键词（自动提取自题目和摘要）　disk-based ANNS systems；LAANN；Approximate Nearest Neighbor Search；I/O-Aware Look-Ahead Search；I/O access
+
+摘要
+Approximate nearest neighbor search (ANNS) is a fundamental primitive in large-scale retrieval, recommendation, and AI systems. As vector datasets grow to billions or even trillions of items, disk-based ANNS systems have emerged to handle this scale by storing vector data and index structures on storage systems, but their query performance remains dominated by I/O latency. Existing disk-based ANNS systems primarily optimize I/O efficiency or overlap I/O with computation, but they treat CPU computation and I/O access as largely separate components. This separation misses a critical opportunity: selectively processing candidates already cached in memory before making I/O decisions can reduce unnecessary disk accesses and improve search quality. However, exploiting this opportunity is challenging because excessive computation can delay critical I/O operations, while poorly chosen computation provides little benefit, potentially increasing overall query latency. In this paper, we present LAANN, a disk-based ANNS system that makes graph search explicitly I/O-aware by co-optimizing CPU computation and I/O access. LAANN combines three techniques: look-ahead search, which adapts the search strategy across query stages to balance I/O reduction and timely I/O issuance; a priority I/O-CPU pipeline, which uses I/O waiting time to process candidates cached in memory according to their expected impact on upcoming I/O decisions; and a fast lightweight in-memory graph index, which provides high-quality initial candidates to accelerate convergence and reduce disk accesses. Experiments on million- and billion-scale datasets demonstrate that LAANN substantially outperforms state-of-the-art disk-based ANNS systems. At Recall@10 = 0.9, LAANN achieves 1.41x-4.66x higher throughput, 29%-79% lower latency, and 1.59x-6.34x fewer I/O operations.
+
+论文链接　https://conf.researchr.org/track/hpca-2027/hpca-2027-main-conference#laann-io-aware-look-ahead-search-for-disk-based-approximate-nearest-neighbor-search
+录用依据　会议官网录用名单、论文集或正式日程
+核对链接　https://conf.researchr.org/track/hpca-2027/hpca-2027-main-conference
+摘要来源　同题预印本，可能与最终版不同　https://arxiv.org/abs/2606.02784

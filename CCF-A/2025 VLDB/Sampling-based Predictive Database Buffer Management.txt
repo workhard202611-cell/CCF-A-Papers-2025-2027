@@ -1,0 +1,14 @@
+﻿题目　Sampling-based Predictive Database Buffer Management
+会议　2025 VLDB
+展示形式　未核实具体展示形式
+论文类别　PVLDB Vol. 18 No. 13（至少 8 页）
+
+关键词（自动提取自题目和摘要）　Predictive Database Buffer Management；future accesses；access time estimates；workloads
+
+摘要
+Systems often need to support analytical (OLAP) workloads that perform concurrent scans of data on secondary storage. The buffer manager is tasked with fetching data into the database system’s buffer pool and caching it there so as to increase the hit rate on these data, thereby lowering query latencies. This paper presents a database buffer caching policy that uses information about long-running scans to estimate future accesses. These estimates are used to approximate an optimal buffer caching policy that would otherwise infeasibly require knowledge about future accesses. Since a buffer caching policy must be efficient with low overhead, we present sampling-based predictive buffer management techniques where buffer eviction considers only a small random sample of buffers and access time estimates are used to select from the sample. This design is advantageous as it is easily tuned by adjusting the sample size, and easily modified to improve access time estimates and to expand the set of workload types that can be predicted effectively. We evaluate our techniques through both simulation studies on real Amazon Redshift workload traces and through implementation into the well-known open-source PostgreSQL database system on the popular TPC-H and YCSB benchmarks. We show that our approach delivers substantial performance improvements for workloads with scans, reducing I/O volume significantly by up to 40% over PostgreSQL’s Clock-sweep policy and over prior predictive approaches for workloads using sequential scans and index accesses.
+
+论文链接　https://www.vldb.org/pvldb/vol18/p5569-khalaji.pdf
+录用依据　会议官网录用名单、论文集或正式日程
+核对链接　https://www.vldb.org/pvldb/volumes/18/
+摘要来源　PVLDB 论文首页，按双栏提取　https://www.vldb.org/pvldb/vol18/p5569-khalaji.pdf

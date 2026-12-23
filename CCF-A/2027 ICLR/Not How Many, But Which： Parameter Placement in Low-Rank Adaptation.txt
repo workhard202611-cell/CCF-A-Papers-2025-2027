@@ -1,0 +1,16 @@
+﻿题目　Not How Many, But Which: Parameter Placement in Low-Rank Adaptation
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　lora；parameter efficient fine-tuning；grpo；sparse fine-tuning
+
+摘要
+LoRA introduces low-rank adapter parameters for fine-tuning. We study whether, given a fixed budget of $k$ trainable entries in the $\mathbf{B}$ matrix of a LoRA adapter ($\mathbf{A}$ frozen), it matters which entries are trained. We call this the \textit{parameter placement problem}: which $k$ entries should be trained? Under supervised fine-tuning, random and informed subsets perform comparably in most settings. Under GRPO on base models, random placement stays close to the base model, whereas, on mathematical reasoning and on text-to-SQL, gradient-informed placement recovers standard LoRA accuracy. This behavior tracks the gradient structure: SFT gradients are low-rank and directionally stable, so any subset accumulates coherent updates; GRPO gradients are higher-rank and less aligned across steps, so only elements with consistently signed gradients retain the learning signal. Our scoring procedure identifies these parameters in under 10 seconds at less than 0.5\% of training cost. Selected parameters over-represent the attention value projection relative to its parameter share, across model families and scales.
+
+论文链接　https://openreview.net/forum?id=v9o0A0YbXt
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=v9o0A0YbXt&noteId=qPTzskA3ZX
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

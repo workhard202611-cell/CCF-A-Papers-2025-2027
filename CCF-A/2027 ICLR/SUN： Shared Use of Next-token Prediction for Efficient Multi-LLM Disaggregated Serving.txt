@@ -1,0 +1,16 @@
+﻿题目　SUN: Shared Use of Next-token Prediction for Efficient Multi-LLM Disaggregated Serving
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　LLM Serving；Disaggregated Inference；Multi-LLM Serving；Prefill-Decode Disaggregation；KV cache
+
+摘要
+In multi-model LLM serving, decode execution remains inefficient due to model-specific resource partitioning: since cross-model batching is not possible, memory-bound decoding often suffers from severe GPU underutilization, especially under skewed workloads. We propose Shared Use of Next-token Prediction (SUN), the first approach that enables cross-model sharing of decode execution in disaggregated multi-LLM serving of task-specialized variants of a shared backbone. SUN decomposes the execution of a decoder-only Transformer into a prefill module and a decode module, and fine-tunes only the task-specific prefill module, enabling a frozen decode module to be shared across models. This design enables a model-agnostic decode routing policy that balances decode requests across shared workers to maximize utilization. Across diverse tasks and model families, SUN achieves accuracy comparable to full fine-tuning while maintaining system throughput with fewer decode workers. In particular, SUN improves throughput per decode GPU by up to 2.0$\times$ over conventional disaggregation while keeping time-per-output-token (TPOT) degradation within 10\%. In eight-model multi-node serving, SUN matches baseline throughput with 25\% fewer total GPUs at moderate load and increases throughput by 15.5\% on the same hardware at higher load. SUN also outperforms popularity-aware allocation and GPU colocation.
+
+论文链接　https://openreview.net/forum?id=DX9dhk8rzq
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=DX9dhk8rzq&noteId=azUuBG1XiF
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

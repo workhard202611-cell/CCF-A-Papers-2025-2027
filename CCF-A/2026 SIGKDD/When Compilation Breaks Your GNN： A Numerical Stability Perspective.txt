@@ -1,0 +1,15 @@
+﻿题目　When Compilation Breaks Your GNN: A Numerical Stability Perspective
+会议　2026 SIGKDD
+展示形式　【Oral】 【Poster】
+论文类别　Research Track · Cycle 2
+
+关键词（自动提取自题目和摘要）　Numerical Stability Perspective；GNN；Compilation；NAGC
+
+摘要
+Deep learning compilers like torch.compile accelerate GNNs through operator fusion and computation reordering, yet often introduce numerical instability that causes models to diverge under hyperparameters that work in eager mode. We trace this fragility to the interaction between compiler optimizations and GNN structure. Compilers reorder floating-point additions assuming associativity, but rounding errors from different summation orders, though typically negligible, can be catastrophically amplified by ill-conditioned computations. We show that GNN neighbor aggregation is structurally prone to such ill-conditioning: power-law degree distributions create highly variable aggregation lengths, while normalized features induce message cancellation during summation. This yields a long-tailed distribution of condition numbers across nodes, where a critical minority of aggregations amplify rounding differences into macroscopic output deviations. Based on this analysis, we propose Numerics-Aware Graph Compilation (NAGC), which estimates per-aggregation numerical risk through lightweight profiling and selectively applies aggressive optimizations only to well-conditioned operations. Experiments on Open Graph Benchmark datasets show that NAGC preserves over 95% of compilation speedups while reducing numerical deviation by 10 to 100 times and eliminating compilation-induced training failures.
+
+论文链接　https://doi.org/10.1145/3770855.3817799
+录用依据　DBLP 所列正式论文集 KDD (2) · 1334-1345
+核对链接　https://kdd2026.kdd.org/papers/
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W7197032118
+备注　会议说明所有录用论文均有口头时段，Poster 另按海报分配表核对。https://kdd2026.kdd.org/author-presentation-instructions/

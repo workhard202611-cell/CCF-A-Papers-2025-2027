@@ -1,0 +1,15 @@
+﻿题目　SKernel: An Elastic and Efficient Secure Container System at Scale with a Split-Kernel Architecture
+会议　2026 EuroSys
+展示形式　【Oral】
+论文类别　主会论文
+
+关键词（自动提取自题目和摘要）　Split-Kernel Architecture；SKernel；Efficient Secure Container System；bursty workloads；Scale
+
+摘要
+Secure containers leverage hardware virtualization to isolate container sandboxes, enabling dedicated guest kernels to mitigate shared kernel attacks prevalent in traditional systems. However, existing approaches struggle with a fundamental trade-off: VM-based solutions (e.g., Kata) prioritize performance but lack elasticity and on-demand usage for volatile and bursty workloads, while lightweight methods (e.g., gVisor) rely on the host kernel for dynamic resource management at the cost of significant performance degradation due to guest-host dependencies. We present SKernel, a production-proven secure container system that resolves this trade-off through a novel split-kernel architecture. Observing I/O stacks dominate performance for cloud-native apps, SKernel decouples the guest kernel into two components: SKernel-R (resource management via host collaboration) and SKernel-D (high-performance I/O operations without host involvement). Key innovations of SKernel include (1) a fast syscall forwarding approach that minimizes context switch overheads; (2) a device passthrough-based network stack that offers improved compatibility and resource flexibility, combined with an advanced thread model and I/O notification mechanism to handle volatile and bursty workloads; (3) a file descriptor-based container filesystem that enhances security, eliminates unnecessary indirection, and reduces costs. Macrobenchmarks evaluations show SKernel achieves 4.49× throughput gains over gVisor while matching its elasticity. SKernel reduces CPU usage compared to runc under production workloads, supporting over 2,000 long-running microservices applications across 40,000+ nodes (with 100,000+ secure containers) at Ant Group. SKernel represents a milestone as a production-ready secure container that delivers both efficiency and elasticity.
+
+论文链接　https://doi.org/10.1145/3767295.3769332
+录用依据　DBLP 所列正式论文集 EuroSys · 605-623
+核对链接　https://dblp.org/rec/conf/eurosys/ChaiHTBTZSSYCWY26
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W7155565392
+备注　Oral 依据为EuroSys 官网的初步报告日程，场次可能调整。 https://2026.eurosys.org/preliminary-program.html

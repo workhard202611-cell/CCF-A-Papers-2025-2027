@@ -1,0 +1,15 @@
+﻿题目　Least-Loaded Expert Parallelism: Load Balancing An Imbalanced Mixture-of-Experts
+会议　2026 ICML
+展示形式　【Poster】
+录用类别　Accept (regular)
+论文类别　主会研究论文
+
+关键词（作者关键词，OpenReview）　mixture-of-experts；moe；expert parallelism；EP；training；inference；distributed training
+
+摘要
+Mixture-of-Experts (MoE) models are typically pre-trained with explicit load-balancing constraints to ensure statistically balanced expert routing. Despite this, we observe that even well-trained MoE models exhibit significantly imbalanced routing. This behavior is arguably natural—and even desirable—as imbalanced routing allows models to concentrate domain-specific knowledge within a subset of experts. Expert parallelism (EP) is designed to scale MoE models by distributing experts across multiple devices, but with a less-discussed assumption of balanced routing. Under extreme imbalance, EP can funnel a disproportionate number of tokens to a small number of experts, leading to compute- and memory-bound failures on overloaded devices during post-training or inference, where explicit load balancing is often inapplicable. We propose Least-Loaded Expert Parallelism (LLEP), a novel EP algorithm that dynamically reroutes excess tokens and associated expert parameters from overloaded devices to underutilized ones. This ensures that all devices complete their workloads within the minimum collective latency while respecting memory constraints. Across different model scales, LLEP achieves up to 5x speedup and 4x reduction in peak memory usage compared to standard EP. This enables faster and higher-throughput post-training and inference, with ~1.9x faster for gpt-oss-120b. We support our method with extensive theoretical analysis and comprehensive empirical evaluations, including ablation studies. These results illuminate key trade-offs and enable a principled framework for hardware-specific hyper-parameter tuning to achieve optimal performance.
+
+论文链接　https://openreview.net/forum?id=DFi6hHce5t
+录用依据　ICML 正式会议日程
+核对链接　https://icml.cc/virtual/2026/poster/65476
+摘要来源　ICML 官网

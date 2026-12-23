@@ -1,0 +1,16 @@
+﻿题目　Elastic Decoding: Controlling LLM Inference Speed via Contextual Sparsity
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Large Language Models；Contextual Sparsity；Memory-Bound Inference；Mixture of Experts
+
+摘要
+Large language model (LLM) inference in memory-bound regimes is constrained by a fundamental trade-off between generation quality and decoding speed. In this regime, contextual sparsity (e.g., mixtures of experts) accelerates autoregressive generation by reducing the number of active parameters loaded per token, while preserving the model's total parameter count. We introduce Elastic Decoding, a contextual sparsity method that can be applied post-hoc to any trained LLM, dense or MoE, returns a single checkpoint with controllable sparsity levels, requires less than 5B finetuning tokens, and is at the Pareto frontier of speed and accuracy within its model family. To achieve this, we frame contextual sparsification as a multiple-choice knapsack problem with bytes-per-token as the budget, allocating capacity heterogeneously across the architecture before distilling the model into a single sparse checkpoint. Elastic Decoding can reduce the active number of parameters by up to $83\,\%$ and, paired with optimized on-device kernels, achieves end-to-end speed-ups of up to $4.6\times$ (e.g., on Gemma4-31B). Our sparsified Qwen3-14B runs faster and more accurately than Qwen3-8B and Qwen3-4B. Importantly, the quality-speed trade-off can be controlled during decoding in real-time, on a token-by-token basis, with negligible switching overhead.
+
+论文链接　https://openreview.net/forum?id=YBgwqExyFZ
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=YBgwqExyFZ&noteId=yspv3T72Wi
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

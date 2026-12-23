@@ -1,0 +1,16 @@
+﻿题目　Gradient–Update Mismatch: Rethinking Conflict-Free Training of Physics-Informed Neural Networks
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Physics Informed Neural Networks；Conflicting gradients
+
+摘要
+Training Physics-Informed Neural Networks (PINNs) requires jointly optimizing physics residual and initial/boundary condition loss terms, which often induce conflicting gradients. Gradient surgery methods mitigate this issue by constructing directions from loss-specific gradients to reduce conflict before optimizer transformation. However, even when the constructed direction is conflict-free, this property may not be preserved after optimizer transformation. Let $a_t$ denote the direction constructed by gradient surgery, $u_t$ the optimizer proposal, and $\mathcal C_t$ the conflict-free cone induced by the loss-specific gradients. We show that modern optimizers can transform $a_t$ through mechanisms including historical state, adaptive scaling, preconditioning, and decoupled weight decay, so $a_t\in\mathcal C_t$ does not generally imply $u_t\in\mathcal C_t$. We refer to this optimizer-induced discrepancy in conflict-freeness between $a_t$ and $u_t$ as **Gradient-Update Mismatch** (GUM). Accordingly, we propose **Gradient-Update Alignment** (GUA), which performs conflict handling on the update actually applied to the parameters. Specifically, after the optimizer transforms $a_t$ into $u_t$, GUA projects $u_t$ onto $\mathcal C_t$ to obtain the aligned update $p_t$, which is then applied to the parameters. For optimizers with internal state, GUA further aligns the state with targets derived from the applied update. Extensive experiments show that GUM is widespread across diverse optimizers, with conflict rates reaching up to 86.3\%. Across all PINN settings, GUA achieves conflict-free applied updates and consistently improves various gradient surgery methods, reducing relative $L_2$ error by up to 98.2\%. Data and code are available at [https://anonymous.4open.science/r/GUA-F010](https://anonymous.4open.science/r/GUA-F010).
+
+论文链接　https://openreview.net/forum?id=AFB7bSu4ee
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=AFB7bSu4ee&noteId=PI50mqrJGT
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

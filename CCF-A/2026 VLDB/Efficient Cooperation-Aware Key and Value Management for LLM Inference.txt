@@ -1,0 +1,15 @@
+﻿题目　Efficient Cooperation-Aware Key and Value Management for LLM Inference
+会议　2026 VLDB
+展示形式　【Oral】 【Poster】
+论文类别　PVLDB Vol. 19 No. 9（至少 8 页）
+
+关键词（自动提取自题目和摘要）　LLM Inference；KV cache；attention heads；Efficient Cooperation-Aware Key；Value Management
+
+摘要
+Key-value (KV) caching is a widely used technique for boosting performance in database and storage systems. It keeps frequently accessed data in fast storage to minimize redundant data fetching and improve throughput. This same idea has been adopted in Large Language Models (LLMs), where it avoids recomputing the key and value states of previous tokens in attention heads during autoregressive decoding, thereby greatly accelerating inference. However, the KV cache in LLMs faces a significant challenge due to the substantial memory required to store these KV pairs in the inference process. This issue arises because each attention head in the LLM stores its own KV cache for all context tokens, leading to the cache size that grows linearly with sequence length. This has spurred research into efficient management of the KV cache of LLMs. One of the promising directions is KV cache budget allocation, with several approaches proposing head-level allocation as they recognize that different attention heads play distinct roles. However, these methods assess each head in isolation, overlooking their cooperative contributions within the model, which results in a deviation from their true impact. To address this limitation, we propose CoKV, a novel method that efficiently manages the KV cache in LLM inference by modeling the cooperation among attention heads as a cooperative game. By attributing the contribution of each head within the model in advance, CoKV can more effectively allocate the global KV cache budget in KV cache optimization techniques such as eviction and quantization. Extensive experiments demonstrate the effectiveness of CoKV on long-context benchmarks (e.g., LongBench, NIAH, and RULER) and mathematical reasoning benchmarks (e.g., GSM8K and MATH) across multiple model families, including Qwen, Llama, and Mistral.
+
+论文链接　https://www.vldb.org/pvldb/vol19/p2154-hu.pdf
+录用依据　会议官网录用名单、论文集或正式日程
+核对链接　https://www.vldb.org/pvldb/volumes/19/
+摘要来源　PVLDB 论文首页，按双栏提取　https://www.vldb.org/pvldb/vol19/p2154-hu.pdf
+备注　Oral 依据为会议官网的论文报告场次或报告时间表。 https://vldb.org/2026/program.html Poster 依据为会议公布的逐篇海报安排。

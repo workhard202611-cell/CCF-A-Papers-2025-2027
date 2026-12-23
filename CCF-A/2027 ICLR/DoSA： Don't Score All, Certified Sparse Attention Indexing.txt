@@ -1,0 +1,16 @@
+﻿题目　DoSA: Don't Score All, Certified Sparse Attention Indexing
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　DSA；Indexer；topk；kv cache；attention
+
+摘要
+Sparse attention visits few keys, yet finding them can still require scoring every key with every indexer head, leaving a dense computation bottleneck inside the attention module. We introduce DoSA (Don't Score All), a lossless optimization that makes token selection conditional while preserving exact Top-$K$ results. Its central observation is that rejecting a candidate requires a sufficiently tight score bound, rather than its full score. A seed set supplies a lower bound on the selection threshold. Nonnegative head projections and joint residual bounds upper-bound positive contributions, while activation-informed aggregation bounds the magnitude subtracted by negative heads. These certificates eliminate unnecessary full-head scoring, and sparse writeback further reduces memory traffic and selection work. We establish the conditions for exact selection and analyze how score geometry and selection margins determine pruning effectiveness. Across English, Chinese, and code workloads, our GPU implementation accelerates the complete Indexer by up to $2.74\times$ over SGLang and $1.69\times$ over LiteTopK. End-to-end evaluation on GLM-5.2 and DeepSeek-V3.2 achieves up to $1.94\times$ and $1.50\times$ time-to-first-token speedups over the two baselines, respectively. By extending conditional computation to token selection, DoSA takes a step toward scalable attention.
+
+论文链接　https://openreview.net/forum?id=98KjQO9zI8
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=98KjQO9zI8&noteId=btI7VPFvcW
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

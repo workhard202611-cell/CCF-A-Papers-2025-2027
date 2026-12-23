@@ -1,0 +1,15 @@
+﻿题目　Structure Is All You Need to Reuse: Accelerating GraphRAG via Meta-Structure-Aware KV Caching
+会议　2026 SIGKDD
+展示形式　【Oral】 【Poster】
+论文类别　Research Track · Cycle 2
+
+关键词（自动提取自题目和摘要）　Accelerating GraphRAG；Meta-Structure-Aware KV Caching；MetaKV；queries
+
+摘要
+Retrieval-Augmented Generation over Knowledge Graphs (GraphRAG) enhances Large Language Models (LLMs) with structured, multi-hop evidence. However, existing GraphRAG systems predominantly linearize retrieved subgraphs into long textual prompts, forcing LLMs to recompute identical schema-level reasoning across queries repeatedly. This text-centric design incurs substantial prefilling latency, memory overhead, and severely limited cache reuse under entity-level variations. We observe that although retrieved entities differ across queries, their underlying logical schemas (meta-structures) recur with high frequency, indicating that most computational cost is spent on repeatedly encoding invariant structural logic. In this paper, we propose MetaKV, the first structure-aware KV caching mechanism that explicitly decouples static structural logic from dynamic entity semantics in GraphRAG inference. In a preparation phase, MetaKV mines frequent meta-structures and pre-computes their Key-Value (KV) caches as reusable Skeleton KVs. During inference, query-specific entity representations are injected into reserved structural slots to assemble the context without recomputing graph topology. To further enforce faithfulness to graph reasoning, MetaKV introduces a Topological Mask that constrains attention to valid graph edges. Extensive experiments conducted on HotpotQA and MetaQA datasets demonstrate that MetaKV achieves up to 6.4× prefilling speedup and a 73% effective cache-hit rate while maintaining competitive reasoning accuracy, enabling high-throughput, low-latency GraphRAG without sacrificing adherence to graph topology.
+
+论文链接　https://doi.org/10.1145/3770855.3817942
+录用依据　DBLP 所列正式论文集 KDD (2) · 3492-3503
+核对链接　https://kdd2026.kdd.org/papers/
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W7197016772
+备注　会议说明所有录用论文均有口头时段，Poster 另按海报分配表核对。https://kdd2026.kdd.org/author-presentation-instructions/

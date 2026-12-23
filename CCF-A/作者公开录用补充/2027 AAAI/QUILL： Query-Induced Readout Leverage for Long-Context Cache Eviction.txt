@@ -1,0 +1,15 @@
+﻿题目　QUILL: Query-Induced Readout Leverage for Long-Context Cache Eviction
+会议　2027 AAAI
+展示形式　未核实具体展示形式
+录用类别　作者明确声明已录用，未计入主目录统计
+论文类别　作者说明未细分或未核实轨道
+
+关键词（自动提取自题目和摘要）　Query-Induced Readout Leverage；QUILL；Long-Context Cache Eviction；channel；pair
+
+摘要
+Key--Value (KV) cache eviction is a powerful technique for long-context inference in large language models, bounding the memory and latency of decoding by keeping only a fixed budget of cached pairs. Existing training-free methods keep the pairs that are atypical in a single channel, either the key or the value. We find, however, that the channel in which atypicality signals importance is not fixed: it varies across models, some key-dominant and others value-dominant. What a pair contributes is neither channel in isolation but the readout it offers to the queries that attend to it, which couples the two. We therefore introduce QUILL (QUery-Induced readout Leverage for Long-context eviction), a training-free score that measures the atypicality of each pair on this readout. Under a mild assumption, the atypicality admits a closed form as a ridge leverage score that couples the values with the keys through the query covariance. A random-feature approximation further reduces the cost of the score from cubic to linear in the cache size for a fixed feature dimension, with a worst-case guarantee on the selected pairs. Extensive experiments demonstrate that QUILL surpasses state-of-the-art eviction baselines on both prefill-heavy and decoding-heavy tasks under tight cache budgets, and is the only method robust across models.
+
+论文链接　https://arxiv.org/abs/2612.08713
+录用依据　arXiv 作者提交的公开说明，记录更新于 2026-12-08
+摘要来源　作者预印本，可能与会议最终版本不同
+备注　录用说明原文或节选　Accepted at AAAI 2027. Extended version with appendix. 45 pages, 19 figures, 21 tables. Code: https://github.com/nguyenngocbaocmt02/QUILL

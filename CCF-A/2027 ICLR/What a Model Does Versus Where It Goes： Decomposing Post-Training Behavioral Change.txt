@@ -1,0 +1,16 @@
+﻿题目　What a Model Does Versus Where It Goes: Decomposing Post-Training Behavioral Change
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　post-training；language model behavior；behavioral evaluation；teacher forcing；causal mediation；lexical overuse
+
+摘要
+Post-training is often said to change a behavior, such as how often a model writes “delve” or “wait”, based on counts in each model’s responses. Yet this counted change is the sum of two changes. The post-trained model, the successor, may be more likely than its predecessor to produce the behavior in the same context (the prompt and the response so far): a change in propensity. Or its earlier choices may bring it more often to contexts where the behavior is likely: a change in reach. Teacher-forcing the predecessor on the successor’s responses splits the counted change exactly into the two, a decomposition we call the split. Across released model pairs, the share of each varies widely, and the two can have opposite signs. After reinforcement learning on code, Olmo-3 opens more lines with connectives such as “However” on general prompts and fewer on coding problems, yet on both it is less likely to do so in the same context: the counts give opposite answers, and the split gives one. The split also explains why a fix works or fails. For a fix that sets the successor’s probability of the behavior to the predecessor’s, whether the change in propensity runs with or against the counted change predicts before the run whether the fix’s effect at the same contexts narrows or widens the gap in counts, correctly in all five cases we checked. After the run, the split separates that effect from the effect of the contexts the fix changes, which can offset or add to the first. When reach carries most of the change, handing the successor the predecessor’s response up to a chosen position can locate where the change enters, which is where to act; at every position so located, this reduced the gap on held-out prompts by point estimate, at a cost in accuracy. We recommend reporting the split beside raw counts; computing it needs only the two checkpoints.
+
+论文链接　https://openreview.net/forum?id=sExnSJkndM
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=sExnSJkndM&noteId=chlPECPWnO
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

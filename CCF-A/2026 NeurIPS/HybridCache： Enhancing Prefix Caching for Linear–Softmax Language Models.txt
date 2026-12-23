@@ -1,0 +1,15 @@
+﻿题目　HybridCache: Enhancing Prefix Caching for Linear–Softmax Language Models
+会议　2026 NeurIPS
+展示形式　【Poster】
+录用类别　Accept (poster)
+论文类别　主会研究论文
+
+关键词（自动提取自题目和摘要）　Prefix Caching；Softmax Language Models；HybridCache；softmax LLMs；states
+
+摘要
+The efficiency of Large Language Model (LLM) serving has been significantly improved by prefix caching, which enables reuse of previously computed activations. However, extending prefix caching to hybrid linear--softmax language models remains challenging due to the presence of large recurrent states in linear attention modules. In practice, these states cannot be stored at every token position due to their substantial memory footprint, and are instead saved periodically (e.g., at chunk boundaries). This leads to a fundamental mismatch between token-level KV caching and coarse-grained state caching, resulting in reduced effective cache hit rates and additional recomputation overhead. In this work, we propose HybridCache, a system designed to address the limitations of prefix caching in hybrid linear--softmax LLMs. HybridCache is built on two key observations: (1) recurrent states exhibit different degrees of state variation across heads, and (2) the distribution of state values presents structured outliers that hinder effective compression. Based on these insights, HybridCache introduces two key designs. First, we develop a recurrent-aware state reuse mechanism that selectively caches head states with significant changes while reusing previously cached states for relatively stable heads, enabling fine-grained alignment with KV caching without incurring prohibitive memory cost. Second, we propose a dual-scale state quantization method that applies scaling along both row and column dimensions to effectively compress states with structured outliers. We evaluate HybridCache on hybrid linear--softmax LLMs under realistic serving workloads. Experimental results show that HybridCache improves effective prefix cache utilization, reduces recomputation overhead, and achieves substantial throughput gains while maintaining comparable model accuracy.
+
+论文链接　https://openreview.net/forum?id=ZlPah7doRw
+录用依据　NeurIPS 正式会议日程
+核对链接　https://neurips.cc/virtual/2026/poster/151555
+摘要来源　NeurIPS 官网

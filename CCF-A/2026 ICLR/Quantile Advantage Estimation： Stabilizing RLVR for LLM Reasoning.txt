@@ -1,0 +1,15 @@
+﻿题目　Quantile Advantage Estimation: Stabilizing RLVR for LLM Reasoning
+会议　2026 ICLR
+展示形式　【Poster】
+录用类别　Accept (Poster)
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　RLVR；LLM reasoning；entropy explosion；advantage estimation
+
+摘要
+Reinforcement Learning with Verifiable Rewards (RLVR) strengthens LLM reasoning but training often oscillates between {entropy collapse} and {entropy explosion}. We trace both hazards to the mean-baseline used in value-free RL (\eg GRPO/DAPO), which improperly penalizes negative-advantage samples under reward outliers. We propose {Quantile Advantage Estimation} (QAE), replacing the mean with a group-wise $K$-quantile baseline. QAE induces a response-level, two-regime gate: on hard queries ($p \le 1{-}K$) it reinforces rare successes, while on easy queries ($p > 1{-}K$) it targets remaining failures. Under first-order softmax updates, we prove {two-sided entropy safety}, giving lower/upper bounds on one-step entropy change that curb explosion and prevent collapse. Empirically, this minimal modification stabilizes entropy, sparsifies credit assignment (with tuned $K$, roughly 80\% of responses receive zero advantage), and yields sustained pass@1 gains on Qwen3-8B/14B-Base across AIME'24/'25 and AMC'23. These results identify {baseline design}—rather than token-level heuristics—as the primary mechanism for scaling RLVR.
+
+论文链接　https://openreview.net/forum?id=WDP5b3mtFV
+录用依据　ICLR 官方日程与 OpenReview 录用记录（Paper Copilot 快照）按论坛 ID 交叉核对
+核对链接　https://iclr.cc/virtual/2026/poster/10009065
+摘要来源　ICLR 官网

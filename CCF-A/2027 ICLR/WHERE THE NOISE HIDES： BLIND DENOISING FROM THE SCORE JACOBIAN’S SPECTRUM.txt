@@ -1,0 +1,16 @@
+﻿题目　WHERE THE NOISE HIDES: BLIND DENOISING FROM THE SCORE JACOBIAN’S SPECTRUM
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　blind denoising；noise estimation；score Jacobian；eigenvalue spectrum
+
+摘要
+Blind denoising, i.e., recovering a clean signal when the noise level is unknown, is a long-standing challenge in signal processing and machine learning. Differentiating Tweedie's formula ties the Jacobian of the score function to the posterior covariance of the clean signal, and hence to the noise variance. However, conventional methods built on it assume the true score function, ignoring the approximation error that neural network training introduces. In this work, we target the noise estimation and denoising problem by analysing the effect of that error on the spectrum. We first show that when the clean signal is supported on a low-dimensional manifold, the true score Jacobian has a cluster of eigenvalues at $-1/\sigma^2$ displaced only slightly by signal manifold curvature, making the smallest eigenvalue an optimal noise estimator with the exact score. Using neural tangent kernel theory, we illustrate that score matching perturbs the learned score Jacobian with zero mean initialization randomness, even for a network that interpolates its training samples exactly. In an idealized case the resulting distribution of the Jacobian noise eigenvalues is symmetric about $-1/\sigma^2$ for any covariance of the perturbation, implying that the centre of the eigenvalue cluster is robust to learning perturbation while the smallest eigenvalue drifts to underestimate noise. A practical algorithm, JAcobian-spectrum Noise Estimation (JANE), is hence proposed to estimate $\sigma^2$ from the leftmost mode of the eigenvalue density, with no knowledge of the noise level, the signal dimension, or a clean reference. Two low-complexity variants, based on crops of the Jacobian and on stochastic Lanczos quadrature, extend JANE to high-resolution images. Across twelve dataset configurations, JANE's average error in $\sigma^2$ is $2.5$%, about half that of the strongest baseline, Noise2Score, and its PSNR is on average within $0.01$ dB of an oracle step-size denoiser.
+
+论文链接　https://openreview.net/forum?id=3HplOYAxUZ
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=3HplOYAxUZ&noteId=wEMW0Ry38Q
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

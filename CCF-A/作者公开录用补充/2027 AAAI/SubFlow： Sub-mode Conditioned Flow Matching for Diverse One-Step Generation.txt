@@ -1,0 +1,15 @@
+﻿题目　SubFlow: Sub-mode Conditioned Flow Matching for Diverse One-Step Generation
+会议　2027 AAAI
+展示形式　未核实具体展示形式
+录用类别　作者明确声明已录用，未计入主目录统计
+论文类别　作者说明未细分或未核实轨道
+
+关键词（自动提取自题目和摘要）　Flow Matching；One-Step Generation；averaging distortion；SubFlow
+
+摘要
+Flow matching has emerged as a powerful generative framework, with recent few-step methods achieving remarkable inference acceleration. However, we identify a critical yet overlooked limitation: these models suffer from severe diversity degradation, concentrating samples on dominant modes while neglecting rare but valid variations of the target distribution. We trace this degradation in few-step generation to averaging distortion: when trained with MSE objectives, class-conditional flows learn a frequency-weighted mean over intra-class sub-modes, causing few-step models to over-represent high-density modes while systematically neglecting low-density ones. To address this, we propose SubFlow, Sub-Mode Conditioned Flow Matching, which mitigates averaging distortion by decomposing each class into fine-grained sub-modes via semantic clustering and conditioning the flow on sub-mode indices. Each conditioned sub-distribution is approximately unimodal, so the learned flow accurately targets individual modes with reduced averaging distortion, improving mode coverage in a single inference step. Crucially, SubFlow is entirely plug-and-play: it integrates seamlessly into existing one-step models such as MeanFlow and Shortcut Models without backbone or solver redesign. Extensive experiments on ImageNet-256 demonstrate that SubFlow consistently improves both diversity and overall quality. For MeanFlow-B/2, SubFlow increases Recall from 43.45% to 48.84% while reducing FID from 6.17 to 5.86.
+
+论文链接　https://arxiv.org/abs/2604.12273
+录用依据　arXiv 作者提交的公开说明，记录更新于 2026-12-15
+摘要来源　作者预印本，可能与会议最终版本不同
+备注　录用说明原文或节选　Accepted at AAAI 2027. Project page at https://yexionglin.github.io/subflow

@@ -1,0 +1,15 @@
+﻿题目　BTX and SimpleBTE: Efficient Batched Threshold Encryption
+会议　2026 CCS
+展示形式　【Oral】
+论文类别　主会正式论文集
+
+关键词（自动提取自题目和摘要）　Threshold Encryption；scheme；group exponentiations；batch size B；BTX
+
+摘要
+Batched threshold encryption (BTE) enables a committee of servers to jointly decrypt any chosen subset of ciphertexts from a large pool, while keeping all remaining ciphertexts private. BTE is a key building block for encrypted mempools, where transactions remain encrypted until block inclusion to mitigate maximal extractable value (MEV). Existing BTE schemes either require each ciphertext to be bound at the encryption time to a batch label or a slot index within a batch - introducing coordination and censorship concerns - or incur substantial computational overhead during batch decryption. In this paper, we present a simple and concretely efficient BTE construction based on pairing-based cryptography that eliminates the need to bind ciphertexts to batch-specific information during encryption. Our scheme achieves the shortest ciphertext size among all known BTE constructions, matching the size of a standard ElGamal ciphertext. By designing the scheme to be FFT-compatible, we obtain batch decryption complexity of O(B log B) group exponentiations and O(B) pairings, where B denotes the size of the dynamically selected batch. We implement our scheme alongside three baseline schemes in an optimized C++ codebase over BLS12-381, using AVX-512 vectorization, FFT-based backends where applicable, and additional low-level optimizations. At batch size B = 512, on a single core, our scheme requires approximately 767 ms total for decryption, compared with 1325 ms for an FFT optimized version of a recent baseline based on partial-fractions (Boneh et. al.), yielding an overall 1.7x improvement. We also formalize and construct helper-aided decryption, in which an untrusted helper provides cryptographic hints that allow others to verify decryption using group exponentiations and hashes rather than pairings, and prove completeness and soundness against malicious helpers. For a batch size B = 512 of well-formed ciphertexts, the verification cost is 15.8x faster in the bandwidth-optimized mode and 82.4x faster in the verification-optimized mode than helper-side decryption.
+
+论文链接　https://doi.org/10.1145/3830454.3846659
+录用依据　Crossref 出版登记 · Proceedings of the 2026 ACM SIGSAC Conference on Computer and Communications Security · 1447-1461
+核对链接　https://sigsac.org/ccs/CCS2026/program/accepted-papers.html
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W7225872419
+备注　Oral 依据为会议官网的论文报告场次或报告时间表。 https://www.sigsac.org/ccs/CCS2026/program/schedule.html

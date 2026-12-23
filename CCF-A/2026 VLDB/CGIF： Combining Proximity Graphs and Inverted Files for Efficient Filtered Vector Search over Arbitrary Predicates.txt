@@ -1,0 +1,15 @@
+﻿题目　CGIF: Combining Proximity Graphs and Inverted Files for Efficient Filtered Vector Search over Arbitrary Predicates
+会议　2026 VLDB
+展示形式　【Oral】 【Poster】
+论文类别　PVLDB Vol. 19 No. 11（至少 8 页）
+
+关键词（自动提取自题目和摘要）　CGIF；Combining Proximity Graphs；Inverted Files；Arbitrary Predicates；Efficient Filtered Vector Search
+
+摘要
+Modern retrieval systems increasingly require filtered vector search under arbitrary predicate constraints, where users filter results by attributes such as category, price, location, keywords, and their combinations. Existing solutions either specialize in a single predicate type (e.g., range or equality filters), rely on dense, high-overhead indexes, or fail to handle predicates with diverse selectivities. As a result, they fail to simultaneously achieve efficiency, scalability, and flexibility. In this paper, we propose CGIF, an index that effi-ciently supports approximate nearest neighbor search (ANNS) both with and without predicates, while preserving the lightweight and scalable structure of the widely adopted vector index HNSW. Our design builds on an observation from previous works that HNSW traversal naturally consists of two phases: (1) a navigation phase, where the search rapidly moves toward the query’s vicinity, and (2) a local exploration phase, where traversal expands locally to refine results. CGIF retains the original HNSW search strategy during navigation to efficiently reach the query region, and introduces a predicate-aware traversal during local exploration. When a neighbor does not satisfy the query predicates, CGIF replaces it with alternative candidates drawn via inverted-file (IVF) indexing, ensuring effective local exploration under diverse predicates. Extensive experiments on multiple real-world datasets show that CGIF consistently outperforms state-of-the-art filtered vector search methods, delivering up to 2× faster query performance while maintaining high recall across diverse predicate types and selectivities.
+
+论文链接　https://www.vldb.org/pvldb/vol19/p3663-luo.pdf
+录用依据　会议官网录用名单、论文集或正式日程
+核对链接　https://www.vldb.org/pvldb/volumes/19/
+摘要来源　PVLDB 论文首页，按双栏提取　https://www.vldb.org/pvldb/vol19/p3663-luo.pdf
+备注　Oral 依据为会议官网的论文报告场次或报告时间表。 https://vldb.org/2026/program.html Poster 依据为会议公布的逐篇海报安排。

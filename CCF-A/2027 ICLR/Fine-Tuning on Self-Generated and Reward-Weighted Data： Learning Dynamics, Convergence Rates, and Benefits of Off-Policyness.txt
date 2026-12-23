@@ -1,0 +1,16 @@
+﻿题目　Fine-Tuning on Self-Generated and Reward-Weighted Data: Learning Dynamics, Convergence Rates, and Benefits of Off-Policyness
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　multi-arm bandit；reinforcement learning；off-policy RL；policy gradient；learning dynamics；convergence analysis
+
+摘要
+We study the learning dynamics of fine-tuning a policy model on self-generated and reward-weighted rollout data, with particular focus on a generalized version of classic REINFORCE --- referred to as RE(S) --- that updates the rollout distribution once every $S \ge 1$ gradient steps. Prior work in bandits and reinforcement learning has developed rich theory for REINFORCE and policy gradient methods, and on-policy sampling (i.e., a small value of $S$, ideally $1$) is often viewed as crucial to their success; yet in prominent application like post-training large language models, reward-guided self-training has proved to be effective even when the rollout distribution is updated infrequently, but theoretical understanding remains limited for the learning dynamics and convergence properties of these off-policy methods. To bridge these gaps, we develop a unified theory for RE(S) that covers the full spectrum of $S \ge 1$: it can be interpreted as a stage-wise iterative optimization process, where each stage takes $S$ gradient steps for minimizing the Kullback–Leibler distance to a fixed reward-weighted rollout distribution. For multi-arm bandits with softmax policies, our in-depth analysis and numerical experiments reveal three key findings: (1) for any fixed $S$, RE(S) enjoys global convergence to the optimal policy as the number of rollout distribution updates $B = \lfloor T / S \rfloor \rightarrow \infty$, where $T$ denotes the total number of gradient steps; (2) we prove tight two-sided bounds for the convergence rate of RE(S), and show that its suboptimality gap achieves an asymptotic $\Theta(1 / T)$ convergence rate, while $S$ only affects the length of a burn-in phase; (3) when initialized at a weak policy with a small optimal-action probability, RE(1) gets trapped around suboptimal policies for a long period, whereas RE(S) with a suitable $S$ avoids the detour and achieves significantly faster convergence to the global optimum, highlighting the benefits of off-policyness in this case.
+
+论文链接　https://openreview.net/forum?id=9jX7SBDfMl
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=9jX7SBDfMl&noteId=OFEkX73xdY
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

@@ -1,0 +1,15 @@
+﻿题目　OPAL: Optimizing Proofs at Library Scale via Metric-Driven Coding Agents
+会议　2027 AAAI
+展示形式　未核实具体展示形式
+录用类别　作者明确声明已录用，未计入主目录统计
+论文类别　作者说明未细分或未核实轨道
+
+关键词（自动提取自题目和摘要）　OPAL；Optimizing Proofs；Library Scale；Metric-Driven Coding Agents；contract
+
+摘要
+Driven by rapid progress in autoformalization and automated theorem proving, formal mathematics is scaling up: mathematicians, often with AI assistance, advance large formalization projects around Lean blueprints, which tightly link a LaTeX proof plan to the Lean codebase. As mathlib and proof automation evolve, finished proofs accumulate optimization opportunities. Yet even in the mature mathlib library, 41% of commits add no new mathematics but improve existing proofs (shortening, deduplication, faster compilation), and 62% of these span multiple files, beyond the reach of theorem-level methods. We introduce OPAL, the first repository-level, metric-driven proof-optimization task, where an agent freely refactors a blueprint repository toward repository-level objectives. We instantiate OPAL with six metrics grounded in empirically mined human maintenance tendencies, including proof length, import closure, mathlib duplication, and elaboration cost. Optimizing these metrics freely, however, invites reward hacking, such as deleting a theorem to shorten the code, so evaluation needs a contract on what must stay intact. Our key observation is that blueprint structure itself supplies this contract: \lean{} links pin down which theorems constitute a project's final targets (5-19% of all declarations), whose statements must be preserved, while the remaining 81-95% of auxiliary code may be freely refactored. We implement this contract as an executable semantic-preservation checker. Building on it, we release OPAL-Bench, comprising 162 task instances from 18 real-world Lean blueprint projects, together with a sandboxed agent harness. Experiments show that coding agents can deliver genuine optimization gains beyond the level of single human commits, while ablations show that with the contract absent from the agent's world nearly half of accepted improvements do not survive semantic verification.
+
+论文链接　https://arxiv.org/abs/2611.40707
+录用依据　arXiv 作者提交的公开说明，记录更新于 2026-12-02
+摘要来源　作者预印本，可能与会议最终版本不同
+备注　录用说明原文或节选　Accepted to AAAI 2027. 17 pages, 5 figures. Code: https://github.com/liuchengwucn/opal ; data: https://hf.co/datasets/liuchengwu/OPAL-Bench

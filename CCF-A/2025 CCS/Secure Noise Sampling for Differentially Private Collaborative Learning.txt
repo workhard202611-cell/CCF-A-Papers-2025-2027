@@ -1,0 +1,15 @@
+﻿题目　Secure Noise Sampling for Differentially Private Collaborative Learning
+会议　2025 CCS
+展示形式　【Oral】
+论文类别　Main Conference Papers
+
+关键词（自动提取自题目和摘要）　Private Collaborative Learning；Secure Noise Sampling；less communication；MPC；runtime
+
+摘要
+Differentially private stochastic gradient descent (DP-SGD) trains machine learning (ML) models with formal privacy guarantees for the training set by adding random noise to gradient updates. In collaborative learning (CL), where multiple parties jointly train a model, noise addition occurs either (i) before or (ii) during secure gradient aggregation. The first option is deployed in distributed DP methods, which require greater amounts of total noise to achieve security, resulting in degraded model utility. The second approach preserves model utility but requires a secure multiparty computation (MPC) protocol. Existing methods for MPC noise generation require tens to hundreds of seconds of runtime per noise sample because of the number of parties involved. This makes them impractical for collaborative learning, which often requires thousands or more samples of noise in each training step. We present a novel protocol for MPC noise sampling tailored to the collaborative learning setting. It works by constructing an approximation of the distribution of interest which can be efficiently sampled by a series of table lookups. Our method achieves significant runtime improvements and requires much less communication compared to previous work, especially at higher numbers of parties. It is also highly flexible -- while previous MPC sampling methods tend to be optimized for specific distributions, we prove that our method can generically sample noise from statistically close approximations of arbitrary discrete distributions. This makes it compatible with a wide variety of DP mechanisms. Our experiments demonstrate the efficiency and utility of our method applied to a discrete Gaussian mechanism for differentially private collaborative learning. For 16 parties, we achieve a runtime of 0.06 seconds and 11.59 MB total communication per sample, a 230× runtime improvement and 3× less communication compared to the prior state-of-the-art for sampling from discrete Gaussian distribution in MPC.
+
+论文链接　https://doi.org/10.1145/3719027.3744834
+录用依据　DBLP 所列正式论文集 CCS · 4649-4663
+核对链接　https://dblp.org/rec/conf/ccs/FranzeseF00JPD25
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W4416549481
+备注　Oral 依据为ACM CCS 官网的分场报告时间表。 https://www.sigsac.org/ccs/CCS2025/schedule/

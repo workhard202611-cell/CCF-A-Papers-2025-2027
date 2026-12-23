@@ -1,0 +1,16 @@
+﻿题目　Confidence Is Not Enough: Decision-Value Finding Selection Beats Confidence-Gated Test-Time Compute
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　large language models；test-time compute；value of information；confidence calibration；active information acquisition
+
+摘要
+Test-time compute methods decide how much extra computation to spend by reading the model's own confidence. We show that signal is invalid exactly when the model lacks the information it needs to answer: on interactive MedQA-USMLE the confidence--correctness correlation is near zero under minimal information and becomes predictive only as the record is read. 16$\times$ self-consistency at low information buys nothing ($+0.017$, $p{=}0.72$) while revealing two findings gains $+0.197$ ($p{<}2{\times}10^{-4}$), even beating a gold-aware compute allocator ($+0.092$, $p{=}0.044$). We make finding selection first-class and control it by the classical \emph{decision} value of information: the finding most likely to flip the model's greedy answer. The criterion is training-free \rev{and gold-free; the flip, an ordinal, behavioral event, is unchanged by temperature scaling}. The prevailing selection criterion, greedy entropy reduction (the literature's ``EIG''), is empirically indistinguishable from confidence gain and inherits the same pathology. Decision-value and entropy-reduction coincide under calibration and diverge under insufficiency at two layers, selection and stopping, with which layer pays off set by \emph{how} the belief is miscalibrated: selection \rev{reaches a correct answer first under rank miscalibration ($+0.13$--$0.16$ over fixed order at two findings; 9--20 fewer tokens than entropy reduction to a first correct answer, tying it over a whole token budget),} stopping under level miscalibration, where the continuous signal saturates ($72$--$95\%$ of states $<10^{-3}$) but the binary flip transfers ($+0.05$--$+0.13$ across Qwen2.5 scales, $+0.24$/$+0.29$ on reasoning models, at matched reading budget). One decision-value \rev{rule for reading, computing and stopping beats the deployed confidence-gated controller by $+0.164$/$+0.239$ ($n{=}1255$, two model families, $p{<}2{\times}10^{-4}$) while reading $1.5$--$1.6$ findings; its savings are in reading, so where the whole record is free to read, reading it all and voting is better.} \emph{Scope:} four-way multiple-choice reading over an available record, against a self-consistency compute baseline; we do not evaluate acquisition of genuinely unobserved outcomes, nor compute controllers built on verifiers, process rewards, or search.
+
+论文链接　https://openreview.net/forum?id=DFBebstNto
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=DFBebstNto&noteId=tvznwd2mjv
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

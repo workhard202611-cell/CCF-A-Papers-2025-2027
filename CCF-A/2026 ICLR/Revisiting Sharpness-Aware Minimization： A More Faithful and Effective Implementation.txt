@@ -1,0 +1,15 @@
+﻿题目　Revisiting Sharpness-Aware Minimization: A More Faithful and Effective Implementation
+会议　2026 ICLR
+展示形式　【Poster】
+录用类别　Accept (Poster)
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Sharpness-Aware Minimization；Optimization；Generalization
+
+摘要
+Sharpness-Aware Minimization (SAM) enhances generalization by minimizing the maximum training loss within a predefined neighborhood around the parameters. However, its practical implementation approximates this as gradient ascent(s) followed by applying the gradient at the ascent point to update the current parameters. This practice can be justified as approximately optimizing the objective by neglecting the (full) derivative of the ascent point with respect to the current parameters. Nevertheless, a direct and intuitive understanding of why using the gradient at the ascent point to update the current parameters works superiorly, despite being computed at a shifted location, is still lacking. Our work bridges this gap by proposing a novel and intuitive interpretation. We show that the gradient at the single-step ascent point, when applied to the current parameters, provides a better approximation of the direction from the current parameters toward the maximum within the local neighborhood than the local gradient. This improved approximation thereby enables a more direct escape from the maximum within the local neighborhood. Nevertheless, our analysis further reveals two issues. First, the approximation by the gradient at the single-step ascent point is often inaccurate. Second, the approximation quality may degrade as the number of ascent steps increases. To address these limitations, we propose in this paper eXplicit Sharpness-Aware Minimization (XSAM). It tackles the first by explicitly estimating the direction of the maximum during training, and addresses the second by crafting a search space that effectively leverages the gradient information at the multi-step ascent point. XSAM features a unified formulation that applies to both single-step and multi-step settings and only incurs negligible computational overhead. Extensive experiments demonstrate the consistent superiority of XSAM against existing counterparts across various models, datasets, and settings.
+
+论文链接　https://openreview.net/forum?id=qTRqmMOOrH
+录用依据　ICLR 官方日程与 OpenReview 录用记录（Paper Copilot 快照）按论坛 ID 交叉核对
+核对链接　https://iclr.cc/virtual/2026/poster/10007242
+摘要来源　ICLR 官网

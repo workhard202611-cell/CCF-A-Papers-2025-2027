@@ -1,0 +1,15 @@
+﻿题目　DAP: A Software/Hardware Co-design for Accelerating Multi-chip-based distributed Sparse-Dense Matrix Multiplication
+会议　2026 DAC
+展示形式　【Oral】 【Poster】
+论文类别　Research Manuscript
+
+关键词（自动提取自题目和摘要）　DAP；Software/Hardware Co-design；SPU；distributed Sparse-Dense Matrix Multiplication；COO format
+
+摘要
+Sparse-dense matrix multiplication (SpMM) is a core component in many critical applications such as deep learning and scientific computing. Existing SpMM accelerators employ the COO format to compress sparse matrices and rely on high-bandwidth off-chip memory for performance gains. However, four major challenges remain unaddressed: 1) Fixed 2-D partitioning strategies lead to workload imbalance among processing nodes due to irregular distribution of non-zero elements in sparse matrices. 2) Redundant metadata from the COO format results in a communication bottleneck that hinders the scalability of existing SpMM accelerators. 3) To accommodate irregular memory access patterns, the use of multiple data replicas significantly increases the pressure on on-chip storage resources. 4) Handling RAW hazards from floating-point adders in software incurs substantial pre-processing overhead. To address these challenges, we propose DAP, the first 2-D multi-chip-based architecture composed of dedicated accelerators, and SPU, a novel communication-friendly SpMM accelerator. To mitigate load imbalance caused by irregular non-zero distribution, we design a two-level matrix partitioning framework that effectively balances workloads across nodes in a 2-D computing array, achieving an average performance improvement of 1.63×. Furthermore, the SPU adopts CSC over COO format to reduce communication traffic. SPU also minimizes redundant on-chip storage from dense matrix replication, with only a performance penalty of 0.067× due to memory access conflicts. By employing a reservation buffer, the SPU resolves RAW dependencies without time-consuming element-wise pre-processing. Our simulation-based evaluation demonstrates that DAP achieves geometric mean throughputs of 2.69× relative to NVIDIA A100 GPU at 500MHz frequency.
+
+论文链接　https://doi.org/10.1145/3770743.3805990
+录用依据　DBLP 所列正式论文集 DAC · 117:1-117:7
+核对链接　https://dblp.org/rec/conf/dac/YangJDCHZMH26
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W7223219103
+备注　Oral 依据为会议日程的逐篇报告时间。 https://63dac.conference-program.com/?post_type=page&p=16&id=RESEARCH1256&sess=sess130 Poster 依据为会议日程的RM Poster Session 海报专场。

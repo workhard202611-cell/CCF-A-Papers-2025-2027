@@ -1,0 +1,14 @@
+﻿题目　SpecVLA: Enabling Efficient Robotic Manipulation via Speculative VLA Inference and Verification
+会议　2026 MICRO
+展示形式　【Oral】
+论文类别　Session 7C: Vision-Language & Multimodal Model Acceleration
+
+关键词（自动提取自题目和摘要）　SpecVLA；Efficient Robotic Manipulation；Speculative VLA Inference；active states；long-action-length speculative prediction
+
+摘要
+Vision-Language-Action (VLA) models have demonstrated remarkable capabilities in the field of embodied AI, but their high computational cost and limited predicted action length hinder real-time deployment. Although Dadu-Corki, a dedicated accelerator for efficient embodied AI, has been introduced, it does not exploit the inherent interaction patterns between the robot and its environment, which results in a relatively short predicted action length. We observe that robotic environments naturally alternate between active states—where precise actions are crucial—and inactive states—where actions have limited impact on task success. This insight enables a new scheduling opportunity: long-action-length speculative prediction in inactive states, paired with selective verification in active states. We propose SpecVLA, an algorithm–system co-design framework that adaptively balances action length, inference latency, and task reliability. On the algorithm side, SpecVLA introduces a state-aware VLA inference execution paradigm and a hardware-friendly construction of a smaller verification model (sVLA) using differential residuals and block-wise mixed-precision quantization. On the system side, we develop a heterogeneous architecture consisting of a GPU and a robotic-specific hardware module, along with a speculative dataflow that decouples VLA and sVLA through parallel execution. The hardware module integrates preprocessing, state prediction, and low-precision compute units into a single tightly coupled pipeline, eliminating redundant data movement and enabling low-latency verification. Comprehensive evaluations on OpenVLA and RDT across LIBERO and ManiSkill benchmarks show that SpecVLA achieves a 2.9x reduction in end-to-end latency while preserving task success rate. By enabling long-action-length speculative prediction with timely verification, SpecVLA achieves real-time robotic manipulation with both high efficiency and reliability.
+
+论文链接　https://www.microarch.org/micro59/program/#:~:text=SpecVLA%3A%20Enabling%20Efficient%20Robotic%20Manipulation%20via%20Speculative%20VLA%20Inference%20and%20Verification
+录用依据　会议官网录用名单、论文集或正式日程
+核对链接　https://www.microarch.org/micro59/program/
+摘要来源　PaperHub 整理库所列英文摘要（按 MICRO 2026 报告场次和题名比对，可能与最终版有差异） https://xuanway.github.io/paperhub/MICRO/2026/Session-7C/specvla-enabling-efficient-robotic-manipulation-via-speculative-vla-inference-and-verification/

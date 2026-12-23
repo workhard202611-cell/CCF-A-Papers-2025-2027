@@ -1,0 +1,15 @@
+﻿题目　Symbiotic MLLM Serving: Dynamically Balancing Parallelism Across GPUs and Resources Within GPUs
+会议　2026 ISCA
+展示形式　【Oral】
+论文类别　主会论文
+
+关键词（自动提取自题目和摘要）　GPUs；Symbiotic MLLM Serving；Balancing Parallelism；encoder；decoder
+
+摘要
+Multimodal Large Language Models (MLLMs) present a key serving challenge. Existing systems usually extend text-only LLM stacks. They either co-locate the vision encoder with the decoder on the same GPUs or move it to a fixed GPU pool. Both choices rely on ahead-of-time, static decisions for parallelism and GPU allocation. They ignore a key asymmetry in MLLMs: the encoder has a small memory footprint but inputdependent, often quadratic, compute cost, while the decoder is both memory-and compute-intensive. With mixed highand low-resolution requests, this leads to interference between encoder and decoder, persistent SM and HBM slack, poor GPU utilization, and frequent SLO violations. In this paper, we propose Resonator, an efficient MLLM serving system that uses fine-grained runtime scheduling along two axes. First, an intra-GPU sharing engine manages SM and HBM sharing between encoder and decoder. It exploits stagelevel complementarity and kernel-level slack to run computebound encoder kernels and memory-bound LLM kernels in a work-conserving way on the same GPU. Second, an interGPU parallelism engine selects the encoder's data-parallel and tensor-parallel plan at runtime based on input resolution, batch composition, and a lightweight Performance Atlas, and switches plans with near-zero overhead. Evaluation on three state-of-theart MLLMs against strong baselines shows that Resonator improves mean TTFT by up to $5.1 \times$, TPOT by up to $3.0 \times$, mean end-to-end latency by up to $4.9 \times$, and overall throughput by up to $3.4 \times$, while adapting efficiently to highly concurrent and dynamic workloads.
+
+论文链接　https://doi.org/10.1109/ISCA66397.2026.00173
+录用依据　DBLP 所列正式论文集 ISCA · 2475-2489
+核对链接　https://dblp.org/rec/conf/isca/LiZZDLLZLYWXSC26
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W7172449109
+备注　Oral 依据为会议官网的论文报告场次或报告时间表。 https://iscaconf.org/isca2026/program/

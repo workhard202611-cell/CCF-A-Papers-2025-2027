@@ -1,0 +1,15 @@
+﻿题目　ZenFlow: Enabling Stall-Free Offloading for LLM Training
+会议　2027 SIGMOD
+展示形式　未核实具体展示形式
+论文类别　SIGMOD Research Papers · Round 1
+
+关键词（自动提取自题目和摘要）　ZenFlow；Stall-Free Offloading；LLM Training；CPU；GPU
+
+摘要
+Fine-tuning large language models (LLMs) often exceeds GPU memory limits, prompting systems to offload model states to CPU memory. However, existing offloaded training frameworks like ZeRO-Offload treat all parameters equally and update the full model on the CPU, causing severe GPU stalls, where fast, expensive GPUs sit idle, waiting for slow CPU updates and limited-bandwidth PCIe transfers. We present ZenFlow, a new offloaded training framework that decouples updates between GPU and CPU by prioritizing important gradients. ZenFlow performs in-place updates of important gradients on GPU while offloading and accumulating less important ones on CPU without blocking training iterations, fully overlapping CPU work with GPU computation. To make this importance-aware design scalable, ZenFlow leverages a novel spatio-temporal locality of important gradients—concentrated in specific positions that remain stable across iterations—to make important gradient identification efficient and lightweight while preserving fidelity. Evaluation shows that ZenFlow achieves up to 5× end-to-end speedup, 2× lower PCIe traffic, 85% less GPU stalls, and up to 72% lower cloud GPU cost, all while preserving accuracy.
+
+论文链接　https://doi.org/10.1145/3837130
+录用依据　SIGMOD 2027 研究论文录用名单与 PACMMOD 第 4 卷第 4 期出版记录
+核对链接　https://2027.sigmod.org/sigmod_papers.shtml
+摘要来源　ACM 在 Crossref 登记的正式摘要　https://api.crossref.org/works/10.1145/3837130
+备注　会议原题为“Update, Fast and Slow: Enabling Stall-Free Offloaded Training via Importance-aware Pipelining”，已核对出版题名。

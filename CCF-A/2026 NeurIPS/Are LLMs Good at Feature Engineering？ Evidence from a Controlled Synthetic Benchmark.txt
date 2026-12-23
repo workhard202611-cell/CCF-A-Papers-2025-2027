@@ -1,0 +1,15 @@
+﻿题目　Are LLMs Good at Feature Engineering? Evidence from a Controlled Synthetic Benchmark
+会议　2026 NeurIPS
+展示形式　【Poster】
+录用类别　Accept (poster)
+论文类别　Evaluations and Datasets Track
+
+关键词（自动提取自题目和摘要）　Feature Engineering；Controlled Synthetic Benchmark；LLMs；TabGen；Evidence
+
+摘要
+Large Language Models (LLMs) are increasingly used for automated feature engineering (FE) on tabular data, but prevailing benchmarks are ill-suited to evaluate this capability. They often assume i.i.d. samples, lack temporal dynamics and distribution shifts common in production, and provide no known performance ceiling; their artifacts (e.g., winning solutions) may also enter LLM training corpora—blurring genuine discovery vs. memorization or spurious correlation. We introduce TabGen, a controllable synthetic generator that produces two synchronized views: an observable view for learners and a ground-truth view containing the features used to construct the target. This representation is Bayes-sufficient: conditioned on it, the target is independent of the remaining observable history, so no additional observable-derived feature can reduce Bayes risk. CatBoost performance on this representation supplies a model-matched, finite-sample estimate of the performance available from the ground-truth features. TabGen composes non-i.i.d. dynamics to control inter-row interactions and distribution shift. Using TabGen, we evaluate several FE strategies, including CAAFE, Codex, and Analyze&Act—a hypothesis-driven FE workflow proposed here. In no-drift settings, methods that instruct LLMs to iteratively analyze and refine data hypotheses consistently outperform alternatives, though LLM-driven FE shows substantial variance. Under drift, all methods degrade, and many fail to generalize—often underperforming the no-FE baseline—indicating FE-level overfitting to training-period correlations that do not transfer to future dynamics. Traditional i.i.d. benchmarks, by design, cannot reveal this failure mode. Code and data are available at https://github.com/surkovv/TabGen and https://huggingface.co/datasets/surokpro2/TabGen/, respectively.
+
+论文链接　https://openreview.net/forum?id=HuY0OF2zX6
+录用依据　NeurIPS 正式会议日程
+核对链接　https://neurips.cc/virtual/2026/poster/139570
+摘要来源　NeurIPS 官网

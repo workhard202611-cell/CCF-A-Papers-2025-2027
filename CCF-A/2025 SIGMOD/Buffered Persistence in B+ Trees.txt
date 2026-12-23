@@ -1,0 +1,15 @@
+﻿题目　Buffered Persistence in B+ Trees
+会议　2025 SIGMOD
+展示形式　【Poster】
+论文类别　SIGMOD Research Papers · Round 2
+
+关键词（自动提取自题目和摘要）　cache reuse；Trees；Buffered Persistence；NVM；working sets
+
+摘要
+Non-volatile Memory (NVM) offers the opportunity to build large, durable B+ trees with markedly higher performance and faster post-crash recovery than is possible with traditional disk- or flash-based persistence. Unfortunately, cache flush and fence instructions, required for crash consistency and failure atomicity on many machines, introduce substantial overhead not present in non-persistent trees, and force additional NVM reads and writes. The overhead is particularly pronounced in workloads that benefit from cache reuse due to good temporal locality or small working sets---traits commonly observed in real-world applications. In this paper, we propose a buffered durable B+ tree (BD+Tree) that improves performance and reduces NVM traffic via relaxed persistence. Execution of a BD+Tree is divided into epochs of a few milliseconds each; if a crash occurs in epoch e, the tree recovers to its state as of the end of epoch e -2. (The persistence boundary can always be made current with an explicit sync operation, which quickly advances the epoch by 2.) NVM writes within an epoch are aggregated for delayed persistence, thereby increasing cache reuse and reducing traffic to NVM. In comparison to state-of-the-art persistent B+ trees, our micro-benchmark experiments show that BD+Tree can improve throughput by up to 2.4x and reduce NVM writes by up to 90% when working sets are small or workloads exhibit strong temporal locality. On real-world workloads that benefit from cache reuse, BD+Tree realizes throughput improvements of 1.1--2.4x and up to a 99% decrease in NVM writes. Even on uniform workloads, with working sets that significantly exceed cache capacity, BD+Tree still improves throughput by 1--1.3x. The performance advantage of BD+Tree increases with larger caches, suggesting ongoing benefits as CPUs evolve toward gigabyte cache capacities.
+
+论文链接　https://doi.org/10.1145/3698801
+录用依据　会议官网录用名单、论文集或正式日程
+核对链接　https://2025.sigmod.org/sigmod_papers.shtml
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W4405623330
+备注　Poster 依据为大会逐篇海报分配表。 https://2025.sigmod.org/program_full_detail.shtml

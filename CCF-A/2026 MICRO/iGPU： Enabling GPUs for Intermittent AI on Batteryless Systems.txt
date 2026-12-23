@@ -1,0 +1,14 @@
+﻿题目　iGPU: Enabling GPUs for Intermittent AI on Batteryless Systems
+会议　2026 MICRO
+展示形式　【Oral】
+论文类别　Session 6B: Energy-Constrained & Fault-Tolerant Systems
+
+关键词（自动提取自题目和摘要）　power failure；Intermittent AI；iGPU；Batteryless Systems；JIT checkpointing
+
+摘要
+This paper proposes iGPU, the first GPU proposal for energy harvesting systems (EHSs), enabling intermittent AI workloads where power failure is the norm. The key advantage of iGPU is that it completely eliminates the need for costly just-in-time (JIT) checkpointing of GPU's huge register file (RF). Instead, iGPU leverages compiler support to ensure correct recovery from power failure. The compiler divides the program into idempotent regions, each persisting only a small set of live-out register updates, allowing the vast RF to remain volatile. However, applying idempotent recovery to GPU's SIMT architecture poses a unique challenge because the standard post-dominator (PDOM) stack inherently discards the state of completed branch paths before divergent threads re-converge; if power failure occurs in between, the interrupted region may fail to re-execute correctly. To address this, iGPU lets the PDOM stack retain recovery metadata for all divergent subgroups until re-convergence, while aligning the idempotent region boundaries with divergence points. This hardware/software co-design keeps the PDOM hardware simple—still small enough for JIT checkpointing—while ensuring correct recovery even when power failure occurs while a warp is diverged. As a result, iGPU makes GPUs a viable and high-performance option for EHSs for the first time. Experimental results show that across 21 applications, iGPU delivers an average speedup of 2.40–2.74× over jGPU, which adopts JIT checkpointing, 7.82–8.93× over a CPU-based EHS, and 1.56–1.69× over MOUSE, an intermittent compute-in-memory accelerator.
+
+论文链接　https://www.microarch.org/micro59/program/#:~:text=iGPU%3A%20Enabling%20GPUs%20for%20Intermittent%20AI%20on%20Batteryless%20Systems
+录用依据　会议官网录用名单、论文集或正式日程
+核对链接　https://www.microarch.org/micro59/program/
+摘要来源　PaperHub 整理库所列英文摘要（按 MICRO 2026 报告场次和题名比对，可能与最终版有差异） https://xuanway.github.io/paperhub/MICRO/2026/Session-6B/igpu-enabling-gpus-for-intermittent-ai-on-batteryless-systems/

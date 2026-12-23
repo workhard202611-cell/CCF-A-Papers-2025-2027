@@ -1,0 +1,15 @@
+﻿题目　AsymPipe: Accelerating Large-scale DiTs Image Editing via Asymmetry-Aware Pipeline Parallelism
+会议　2026 NeurIPS
+展示形式　【Poster】
+录用类别　Accept (poster)
+论文类别　主会研究论文
+
+关键词（自动提取自题目和摘要）　non-edit regions；AsymPipe；Asymmetry-Aware Pipeline Parallelism；Large-scale DiTs Image Editing；PSNR
+
+摘要
+Instruction-driven mask-free image editing with large-scale Diffusion Transformers (DiTs) has enabled high-fidelity local edits while maintaining global consistency. However, these models incur a prohibitive inference cost due to a pronounced semantic-computation mismatch, where dense computation is performed over all high-resolution tokens regardless of localized editing instructions. Building on prior observations of distinct denoising behavior between edit and non-edit regions, we reveal how spatio-temporal asymmetry manifests in whole DiT block outputs, with non-edit regions exhibiting highly stable outputs across denoising steps. Furthermore, we identify a critical system-level challenge: introducing such asymmetric computation into pipeline-parallel execution for ultra-large models triggers severe workload imbalance and pipeline bubbles, preventing algorithmic savings from fully translating into end-to-end latency gains. To address these issues, we propose AsymPipe, a training-free algorithm-system co-design framework that accelerates image editing with large-scale DiTs. The framework identifies edit versus non-edit regions on the fly using a zero-overhead velocity-based probe that reuses the predicted velocity field from the existing denoising process. For non-edit regions, AsymPipe caches and reuses block-level outputs, while for edit regions, it introduces a source-aware sparse attention module to precisely eliminate redundant contributions from static text and image sources. Finally, to bridge the gap between algorithmic optimization and hardware speedup, the framework incorporates a load-balanced token rearrangement scheme. This scheme deconstructs the original spatial topology to distribute tokens evenly across devices, physically restoring compute balance in pipeline-parallel systems. On HunyuanImage-3.0-Instruct and Qwen-Image-Edit-2511, AsymPipe achieves end-to-end speedups of 2.862x (PSNR 33.69) and 2.707x (PSNR 29.74), respectively, delivering substantial acceleration with virtually no loss in editing quality. Our source code is available at https://github.com/Yaegaki1Erika/AsymPipe.
+
+论文链接　https://openreview.net/forum?id=zvdQTz8byr
+录用依据　NeurIPS 正式会议日程
+核对链接　https://neurips.cc/virtual/2026/poster/148143
+摘要来源　NeurIPS 官网

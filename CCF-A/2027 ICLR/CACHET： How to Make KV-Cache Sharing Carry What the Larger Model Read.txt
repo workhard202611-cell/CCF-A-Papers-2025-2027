@@ -1,0 +1,16 @@
+﻿题目　CACHET: How to Make KV-Cache Sharing Carry What the Larger Model Read
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　large language models；cross-model communication；KV cache translation；representation alignment
+
+摘要
+Collaborative inference lets a small language model use the understanding of a larger one. Rather than passing that understanding through lossy text, recent methods share the larger model's KV cache, reshaped by a learned translator for the small model. When both models read the same prompt, accuracy rises. Yet the released C2C fuser still retains half of its gain when handed the cache of an unrelated question. The receiver question is the dominant source of variation in its cache updates (61.7% for keys and 82.5% for values). We propose CACHET, a translator designed so that the small model's answer depends on what the larger model read. It reads only the larger model's cache, removing direct receiver-cache access, and is trained to reproduce, jointly across all heads, keys, and values, the cache the small model would have built from the same input. Because most of the key cache is common to all inputs, this training emphasizes the part that differs between inputs. The loss is kept throughout answer training, to preserve alignment during task adaptation. When only the larger model sees the passage and both see the question and options, a 0.6B model assisted by a 4B one selects the correct option 97.3% of the time without training on this task and drops to 1.0% when given the cache of a passage supporting a different answer. Since this letter readout is label-dependent, we add a label-free test: when the larger model reads only the passage, the small model ranks the correct value first among four candidates in 85.3% of items (23.8% without it). On four benchmarks, CACHET recovers 87.5% of this pair's accuracy gap, against 73.0% for DLC-SI and 36.0% for the C2C fuser.
+
+论文链接　https://openreview.net/forum?id=zutN2WMqUl
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=zutN2WMqUl&noteId=7xtA8bIybY
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

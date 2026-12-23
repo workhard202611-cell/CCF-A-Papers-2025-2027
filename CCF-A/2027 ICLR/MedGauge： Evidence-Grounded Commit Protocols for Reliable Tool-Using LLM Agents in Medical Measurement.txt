@@ -1,0 +1,16 @@
+﻿题目　MedGauge: Evidence-Grounded Commit Protocols for Reliable Tool-Using LLM Agents in Medical Measurement
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　tool-using LLM agents；agent safety；reliability；trustworthy AI；AI for healthcare
+
+摘要
+When a language-model agent runs a medical imaging pipeline, it must decide whether each number the pipeline returns, such as a ventricular volume or a cardiothoracic ratio, can be reported as trusted. A pipeline error leaves the output well formed and physiologically plausible, and an agent given quality signals still explains them away in favour of the value it holds. Runtime enforcement moves the decision to a program that blocks a violating action or substitutes a predefined one, but neither response states what evidence would make a blocked measurement reportable. We present MedGauge, a small commit layer that decides which values may be signed as trusted and which action would make a rejected value acceptable. Its observation channels compute evidence without executing the stage they audit, and sources that share an origin count as one witness. Each alarm names the call that clears it, which turns a blocked report into a repair the agent can execute, and a commit protocol accepts a report only when preconditions checked on the tool-call record hold. On a benchmark of 1,068 cases spanning cardiac MRI, abdominal CT and chest radiography, MedGauge signs no wrong value across the 812 covered fault-and-reasoner combinations of its two primary reasoners, and across four reasoners it releases none of 416 conflicts that the available evidence cannot resolve. It also achieves the highest usable output of any compared agent on every task (56% to 66%), because declared discharge conditions let the agent clear false alarms and repair faulty cases. On abdominal CT, repairs rise from 3 cases to 62. Against expert annotations of 161 natural CT studies, MedGauge signs none of the 35 errors inside its calibrated coverage. With channels, alarms and discharge conditions fixed, removing only the commit check produces 30 silent commits and 107 released conflicts. Enforced by AgentSpec on abdominal CT, the same contract matches MedGauge, while a conventional block-on-alarm rule repairs 3 of 131 faults. One adapter per task extends the layer from volumes to a two-dimensional ratio, and we release the code and the benchmark construction.
+
+论文链接　https://openreview.net/forum?id=yyPDGf8fN9
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=yyPDGf8fN9&noteId=2WpadgHJt8
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

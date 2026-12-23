@@ -1,0 +1,14 @@
+﻿题目　RPCShield: Defending Microservices Against Cascading Failures
+会议　2026 SOSP
+展示形式　【Oral】
+论文类别　主会论文
+
+关键词（自动提取自题目和摘要）　RPCShield；Defending Microservices；Cascading Failures；error
+
+摘要
+Microservice-based systems are tightly interdependent. A failure in one service can propagate to a dependent service, potentially bringing down critical, user-facing functionality. We have developed and deployed RPCShield, a suite of program analyses for Go and Java that detects such cascading-failure risks. RPCShield uses static program analysis to track error and exception propagation through service code. Two insights make this practical. First, error propagation needs to be only checked per service, so the analysis is intra-service and avoids inter-service analysis entirely. Second, deciding the property counterfactually, by asking whether an endpoint could have succeeded had a given call succeeded, attributes the failure to the specific responsible dependency rather than to every dependency whose error reaches the caller. We have deployed RPCShield at Uber, across a fleet of over 6K microservices. Since deployment, it has detected over 3,800 cascading failure risks, of which service owners have already remediated more than 1,300. Manual review indicates that RPCShield has a false positive rate of around 5%.
+
+论文链接　https://doi.org/10.1145/3830418.3843878
+录用依据　DBLP 所列正式论文集 SOSP · 802-826
+核对链接　https://sigops.org/s/conferences/sosp/2026/schedule.html
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W7214585990

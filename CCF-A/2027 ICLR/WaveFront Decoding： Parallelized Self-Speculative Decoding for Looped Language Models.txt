@@ -1,0 +1,16 @@
+﻿题目　WaveFront Decoding: Parallelized Self-Speculative Decoding for Looped Language Models
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　efficient AI；efficient LLM inference；looped language models；recurrent-depth transformers；speculative decoding；self-speculative decoding
+
+摘要
+Looped language models repeatedly apply a weight-shared block to increase effective depth without increasing parameter count, but the resulting $T$ sequential recurrent-block calls per generated token substantially increase decoding latency. To address the issue, we introduce Wavefront Decoding (WFD), a training-free self-speculative decoding framework designed for looped language models. WFD exploits two properties of these architectures: intermediate recurrence outputs provide effective draft predictions, and weight sharing allows token states at different positions and recurrence depths to be processed in one batched recurrent-block call. WFD organizes these mixed-depth states into a diagonal wavefront, continuously drafting new positions at shallow depth while advancing earlier positions toward full-depth verification. Unlike the phase-separated draft-then-verify schedule, WFD therefore concurrently batches drafting and verification within the same recurrent calls, while rejected drafts are corrected using full-depth predictions. Across six Spec-Bench task categories, WFD achieves $2.42\times$ speedup on Ouro-2.6B and $3.54\times$ on Huginn-3.5B over autoregressive decoding, consistently outperforming draft-then-verify. Cross-recurrence KV sharing further reduces wavefront KV traffic and increases WFD's speedup to $4.81\times$ on Huginn-3.5B.
+
+论文链接　https://openreview.net/forum?id=RIXrEpabOM
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=RIXrEpabOM&noteId=15wM6Tc0Gx
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

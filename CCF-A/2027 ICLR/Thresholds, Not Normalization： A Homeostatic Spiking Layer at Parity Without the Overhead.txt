@@ -1,0 +1,16 @@
+﻿题目　Thresholds, Not Normalization: A Homeostatic Spiking Layer at Parity Without the Overhead
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　spiking neural network；homeostasis；threshold；normalization
+
+摘要
+Spiking neural networks processing long event streams frequently rely on normalization to match input currents to a fixed firing threshold. During training, this reliance introduces batch reductions, square roots, and divisions at every timestep; at inference, per-timestep normalization folds into $T$ stored scale-and-shift pairs per neuron, and per-sample normalization cannot be folded at all. We propose adapting the threshold itself instead of the incoming current. We introduce HomeoLayer, a leaky integrate-and-fire layer featuring $\ell_2$-normalized weights, a per-feature affine transform, closed-form spike-probability gradients, and an end-to-end learned threshold controller. Pooling this controller over the batch or layer recovers the classic BatchNorm/LayerNorm dichotomy. At inference, HomeoLayer utilizes only additions and multiplications, stores no running statistics, and remains completely batch-independent. Across two architectures and four datasets (SHD, SSC, GSC, and N-MNIST), HomeoLayer achieves parity with per-timestep batch normalization while maintaining a fraction of the per-neuron state. Furthermore, learning the firing rate target eliminates the need for manual threshold tuning. Transplanting the controller into existing adaptive models (C-SiLIF and RadLIF) successfully replaces native normalization with a marginal accuracy cost. This work is open-sourced at \url{https://anonymous.4open.science/r/snn_homeolayer-E003}.
+
+论文链接　https://openreview.net/forum?id=DJi2Bvtotc
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=DJi2Bvtotc&noteId=AZxDfwIBP1
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

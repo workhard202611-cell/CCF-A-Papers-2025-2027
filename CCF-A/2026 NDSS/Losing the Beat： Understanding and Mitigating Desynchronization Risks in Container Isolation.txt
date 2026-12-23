@@ -1,0 +1,15 @@
+﻿题目　Losing the Beat: Understanding and Mitigating Desynchronization Risks in Container Isolation
+会议　2026 NDSS
+展示形式　【未展示】
+论文类别　主会论文
+
+关键词（自动提取自题目和摘要）　Mitigating Desynchronization Risks；Container Isolation；cgroups；NCD risks；namespace sharing
+
+摘要
+The isolation offered by containers today is achieved through leveraging Linux namespaces and cgroups in a highly coordinated way. This foundation for container protection, however, has been shaken by the evolution of computing paradigms, particularly the emergence of serverless computing with strong demands for resource sharing across namespaces. Such sharing weakens the container’s isolation model, inducing namespace-cgroup desynchronization (NCD) vulnerabilities, as discovered in our research. In this paper, we present a study on such risks, aiming at identifying their root causes and understanding their implications. Our research reveals that popular container tools all suffer from NCD risks, as evidenced by our discovery of four new vulnerabilities and one bug. Fundamentally, namespace sharing expands a container’s isolation boundary, which may contravene the restrictions set by the cgroups, thereby undermining the combined protection provided by both mechanisms. This contention often cannot be reconciled by existing container tools. To address this challenge and meet the demands for namespace sharing, we propose a kernel-level solution to unify the fragmented responsibilities of namespaces and cgroups in monitoring the resources for container instances. Our design bonds the resource management handled by namespaces with the resource restrictions enforced by cgroups, and identifies the collaborative policies that they should follow. The analysis and evaluation demonstrate that our approach effectively mitigates the NCD risks, as well as incurs a negligible cost to the Linux kernel, mainstream container tools, and real-world applications, maintaining full compatibility with these systems.
+
+论文链接　https://www.ndss-symposium.org/ndss-paper/losing-the-beat-understanding-and-mitigating-desynchronization-risks-in-container-isolation/
+录用依据　会议官网录用名单、论文集或正式日程
+核对链接　https://www.ndss-symposium.org/ndss2026/accepted-papers/
+摘要来源　NDSS 主会论文详情页
+备注　论文集的 Accepted Papers Not Presented at the Symposium 名单列明本篇已录用、未在大会展示。见前言 PDF 第 38 页。 https://www.ndss-symposium.org/wp-content/uploads/NDSS2026_Proceedings_Front_Matter.pdf#page=38

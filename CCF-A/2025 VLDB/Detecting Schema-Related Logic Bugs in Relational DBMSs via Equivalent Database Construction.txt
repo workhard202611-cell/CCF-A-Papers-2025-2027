@@ -1,0 +1,15 @@
+﻿题目　Detecting Schema-Related Logic Bugs in Relational DBMSs via Equivalent Database Construction
+会议　2025 VLDB
+展示形式　【Oral】
+论文类别　PVLDB Vol. 18 No. 7（至少 8 页）
+
+关键词（自动提取自题目和摘要）　Relational DBMSs；schema-related logic bugs；Equivalent Database Construction；schema-related information；seq gen
+
+摘要
+Relational Database Management Systems (DBMSs) provide flexible DDL (Data Definition Language) statements that enable the creation, modification, and deletion of database schemas. In addition to database schemas, relational DBMSs typically manage various schema-related information internally, e.g., schema changes, tablespace allocation, and block-level data layout. However, incorrect implementations related to schema-related information maintenance and utilization can introduce schema-related logic bugs. These bugs can cause DQL (Data Query Language) statements to return incorrect query results and DML (Data Manipulation Language) statements to create incorrect database states. Existing approaches mainly focus on detecting logic bugs in DQL statements, but are ineffective in detecting schema-related logic bugs. In this paper, we propose a novel and general testing approach, DDLCheck, to effectively detect schema-related logic bugs in relational DBMSs. We first generate a complex DDL sequence seq gen that consists of various types of DDL statements, and then synthesize a rather simple DDL sequence seq syn, which utilizes CREATE statements to create the same database schema as seq gen. Executing the same SQL statements on the two databases created by seq gen and Seq syn should yield the same execution results. Any discrepancy between their execution results indicates a schema-related logic bug. To improve the testing efficiency of DDLCheck, we further design a DDL-sequence-oriented testing optimization strategy, which can help DDLCheck explore diverse schema-related information and detect schema-related logic bugs quickly. We implement and evaluate DDLCheck on six widely-used relational DBMSs. We have detected 34 bugs in these DBMSs, of which 29 bugs have been confirmed as previously unknown bugs and 9 bugs have been fixed.
+
+论文链接　https://doi.org/10.14778/3734839.3734861
+录用依据　会议官网录用名单、论文集或正式日程
+核对链接　https://www.vldb.org/pvldb/volumes/18/
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W4413845003
+备注　Oral 依据为会议官网的论文报告场次或报告时间表。 https://vldb.org/2025/?program-schedule-2025

@@ -1,0 +1,14 @@
+﻿题目　XCG: Decoupling Control from Configuration to Improve Cgroup Scalability with Flat Mapping
+会议　2026 ACM SIGOPS ATC
+展示形式　【Oral】
+论文类别　主会正式论文集
+
+关键词（自动提取自题目和摘要）　XCG；Configuration；Decoupling Control；Cgroup Scalability；Flat Mapping
+
+摘要
+Cgroup (control group) is the Linux kernel mechanism that underpins resource management for containers, a foundational building block of modern cloud systems. A cgroup combines a core , which maintains hierarchical configuration and process-controller mappings, with resource controllers , which enforce limits on the connected processes. This coupled design provides flexible resource management, but it serializes cgroup creation and process attachment through coarse-grained kernel synchronization, compromising scalability when launching many short-lived containers simultaneously. Existing pooling-based mitigations move cgroup creation off the startup path but do not remove the underlying cost: pools must be provisioned for bursts, can miss during spikes, and add management overhead. We observe that serverless platforms typically organize processes into per-container groups and enforce resource limitations at the granularity of individual containers, and thus there is no correlation between processes across different containers. Based on this observation, in this paper we present XCG, a novel e x tension to cg roup for improving its scalability. The basic idea of XCG is to decouple control (by the controllers) from configuration (by the core), allowing container startup to involve only the creation of controllers for predefined resource usage control, while avoiding the creation of the core. The removal of cgroup core enables flat process-controller mapping, i.e., directly attaching the processes to the controllers, which allows XCG to use fine-grained locks to protect cgroup operations thus effectively improving scalability. XCG further reduces controller setup cost through lazy release and on-demand initialization, and streamlines configuration by extending cgroupfs with an ioctl interface that batches creation and configuration into a single operation. We have implemented XCG on Linux kernel v6.7.2. Extensive evaluation shows that XCG significantly outperforms the original cgroup design when launching a large number of containers in parallel.
+
+论文链接　https://doi.org/10.1145/3828523.3857116
+录用依据　Crossref 出版登记 · Proceedings of the 2026 ACM SIGOPS Annual Technical Conference · 1228-1242
+核对链接　https://atc.sigops.org/2026/schedule.html
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W7228972421

@@ -1,0 +1,15 @@
+﻿题目　Forcrat: Automatic I/O API Translation from C to Rust via Origin and Capability Analysis
+会议　2025 ASE
+展示形式　【Poster】
+论文类别　Research Papers
+
+关键词（自动提取自题目和摘要）　I/O API；Capability Analysis；Origin；Rust std；Forcrat
+
+摘要
+Translating C to Rust is a promising way to enhance the reliability of legacy system programs. Although the industry has developed an automatic C-to-Rust translator, C2Rust, its translation remains unsatisfactory. One major reason is that C2Rust retains C standard library (libc) function calls instead of replacing them with functions from the Rust standard library (Rust std). However, little work has been done on replacing library functions in C2Rust-generated code. In this work, we focus on replacing the I/O API, an important subset of library functions. This poses challenges due to the semantically different designs of I/O APIs in libc and Rust std. First, the two APIs offer different sets of types that represent the origins (e.g., standard input, files) and capabilities (e.g., read, write) of streams used for I/O. Second, they use different error-checking mechanisms: libc uses internal indicators, while Rust std uses return values. To address these challenges, we propose two static analysis techniques, origin and capability analysis and error source analysis, and use their results to replace the I/O API. Our evaluation shows that the proposed approach is (1) correct, with all 32 programs that have test suites passing the tests after transformation, (2) efficient, analyzing and transforming 422k LOC in 14 seconds, and (3) widely applicable, replacing 82% of I/O API calls.
+
+论文链接　https://doi.org/10.1109/ASE63991.2025.00130
+录用依据　DBLP 所列正式论文集 ASE · 1541-1552
+核对链接　https://conf.researchr.org/track/ase-2025/ase-2025-papers
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W7125980312
+备注　官网将研究论文安排为短预告及海报，短预告不记作 Oral。https://conf.researchr.org/home/ase-2025

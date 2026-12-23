@@ -1,0 +1,15 @@
+﻿题目　Bw-Graph: An Efficient Graph Storage System Harmonizing Topology-Aware Tree with Paged CSR
+会议　2026 SIGMOD
+展示形式　【Oral】 【Poster】
+论文类别　SIGMOD Research Papers · Round 4
+
+关键词（自动提取自题目和摘要）　Paged CSR；Bw-Graph；structural modification operations；Topology-Aware Tree
+
+摘要
+As digital transformation accelerates, modern graph datasets routinely scale to billions of vertices and edges, demanding storage systems that simultaneously support dynamic updates, rapid neighbor retrieval, and high-performance analytics. However, existing systems face significant performance bottlenecks. While LSM-Tree-based approaches have gained popularity for their write efficiency, they suffer from fundamental read amplification problems that remain unresolved despite various optimization attempts. Moreover, most systems organize data by vertex IDs for simplicity, thereby sacrificing topological locality that could benefit graph algorithms. Although recent topology-aware methods offer improvements, they suffer from severe partition imbalance and fragility under updates. These challenges are further compounded by concurrency control designs in which structural modification operations block user requests, thereby limiting system throughput. To address these challenges, we present Bw-Graph, a graph storage system that harmonizes a Topology-Aware Tree with Paged CSR. Bw-Graph employs CSR pages for efficient neighbor access, while utilizing append-only Δ Pages to enable sequential writes to subgraphs. To enable efficient graph analytics, we propose a Topology-Aware Tree that hierarchically organizes graph data to co-locate densely connected vertices in contiguous physical storage. The underlying weight-constrained graph partitioning scheme ensures balanced partition sizes while preserving topological locality. To support high concurrency, we develop a tailored MVCC mechanism that leverages the append-only nature of Δ Pages for lightweight version management, and exploits a multi-version vertex index to guarantee consistency without blocking user requests during structural modification operations. Comprehensive evaluations demonstrate that Bw-Graph achieves significant performance improvements across diverse workloads. For analytics tasks, Bw-Graph further delivers performance comparable to that of dedicated graph processing systems (e.g., GridGraph).
+
+论文链接　https://doi.org/10.1145/3802025
+录用依据　会议官网录用名单、论文集或正式日程
+核对链接　https://2026.sigmod.org/sigmod_papers.shtml
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W7161589794
+备注　Oral 依据为SIGMOD Research 报告时段，按出版 DOI 核对。 https://2026.sigmod.org/sigmod_program_detailed.shtml Poster 依据为大会逐篇海报分配表，改题项按作者名单核对。 https://2026.sigmod.org/sigmod-pods_poster_session.shtml

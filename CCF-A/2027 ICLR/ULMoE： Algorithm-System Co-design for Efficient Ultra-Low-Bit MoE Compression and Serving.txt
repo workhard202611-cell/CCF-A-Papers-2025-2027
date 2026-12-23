@@ -1,0 +1,16 @@
+﻿题目　ULMoE: Algorithm-System Co-design for Efficient Ultra-Low-Bit MoE Compression and Serving
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Mixture of Experts；Large Language Models；Model Compression
+
+摘要
+Mixture-of-Experts (MoE) models now dominate frontier LLMs. However, the massive parameter count of experts makes them expensive to fit into GPU memory, and the traffic of reading expert weights on every decode step makes them expensive to serve. We show that ultra-low-bit weight quantization addresses both challenges, and that it pays off more in MoE than in dense models, because sparse routing makes the memory-bound region of grouped GEMM wider than dense GEMM, covering the practical serving batch sizes. Achieving practical serving speedup requires the quantization format and the kernel to be designed together. Methods such as vector quantization and expert-level mixed precision are designed for accuracy alone, and although they reach two bits, no grouped GEMM kernel can execute them efficiently. Methods designed around kernels achieve efficient serving performance but stop at four bits. We present \emph{ULMoE}, an algorithm-system co-design for accurate and efficient ultra-low-bit MoE serving. The quantization format spends 2.5 bits per weight and places the quantization group scales on two integer levels. The metadata for 64 weights fits in one aligned 32-bit word for efficient memory access. On top of the format we build a fast W2A16 grouped GEMM kernel and integrate it into SGLang. Across seven MoE models from three families, ULMoE compresses expert weights ${\sim}6\times$ at $2.6$ to $2.8$ effective bits and loses $1.8$ average accuracy points. At matched interactivity it delivers $7.55\times$ the serving throughput of BF16 on Qwen3.5-35B and $1.77\times$ that of Int4 on Qwen3.5-122B.
+
+论文链接　https://openreview.net/forum?id=wcQVK7UR0H
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=wcQVK7UR0H&noteId=hc63X2rNzy
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

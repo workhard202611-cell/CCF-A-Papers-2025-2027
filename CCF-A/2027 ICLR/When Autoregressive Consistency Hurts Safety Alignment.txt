@@ -1,0 +1,16 @@
+﻿题目　When Autoregressive Consistency Hurts Safety Alignment
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　safety alignment；autoregressive consistency；random insertion attack；shallow alignment
+
+摘要
+Safety alignment in large language models (LLMs) is fragile in part because it is often shallow: fine-tuning mainly reshapes the model's behavior near the first few output tokens. We argue that this phenomenon can be understood through **autoregressive consistency**, the tendency of next-token prediction to preserve and extend the current response trajectory consistently. By analyzing safety-alignment learning dynamics in a strong-consistency regime, we establish a sufficient mechanism for shallow alignment: late-position gradients are suppressed and late conditional distributions remain stable. This perspective also motivates an empirical study of a broader class of attacks on LLMs: attacks that induce harmful continuation states at arbitrary positions in the output trajectory. As a concrete example, we introduce random insertion attack, which inserts a short harmful span into an otherwise safe refusal trajectory and exploits autoregressive consistency to sustain the resulting harmful branch, thereby bypassing safety alignment. Notably, a short harmful span can redirect the generation to be harmful even after a long refusal prefix, highlighting autoregressive consistency as a potential broader failure mechanism. This suggests that safety alignment should also **break harmful autoregressive consistency** throughout the output trajectory. We therefore propose adversarial safety alignment, an initial framework based on worst-case harmful continuation states, and instantiate it with random worst-insertion training. Overall, our results suggest that autoregressive consistency should be treated as a central consideration in both safety alignment and attack design.
+
+论文链接　https://openreview.net/forum?id=l09t6heq83
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=l09t6heq83&noteId=DCgrTT1gIs
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

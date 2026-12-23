@@ -1,0 +1,15 @@
+﻿题目　RB-LDC: Redundancy-Balanced Latent Coding for Noise-Robust Diffusion Latents
+会议　2026 NeurIPS
+展示形式　【Poster】
+录用类别　Accept (poster)
+论文类别　主会研究论文
+
+关键词（自动提取自题目和摘要）　Redundancy-Balanced Latent Coding；Noise-Robust Diffusion Latents；latent direction；decoder；RB-LDC
+
+摘要
+Latent diffusion models decode generated latents that are only approximately correct, so the sensitivity of the decoder to latent perturbations affects the images they produce. After whitening, the forward diffusion process corrupts every latent direction at the same signal-to-noise ratio (SNR), although a decoder can be far more sensitive to some directions than to others. We study an invertible linear layer inserted between the encoder and the diffusion process. In the eigenbasis of its Gram matrix, this layer shifts the log-SNR of each latent direction, and its effect on linear minimum mean-square-error (LMMSE) recovery admits an exact spectral expression for any whitened latent distribution. Minimizing the decoder-sensitivity-weighted LMMSE risk, integrated over the diffusion schedule under a latent-energy budget with a floor that keeps the layer invertible, gives a unique solution that a deterministic spectral solver computes: the optimal layer aligns with the decoder's expected pullback metric and equalizes the marginal reduction of risk across directions. In the large-budget limit this solution becomes a power law in sensitivity whose exponent is set by the low-SNR tail of the loss weighting, one half for noise prediction and two thirds for data prediction under the cosine schedule, with a crossover between the two on a truncated schedule. We instantiate this principle as RB-LDC, which requires only a Jacobian-based estimate of decoder sensitivity. On ImageNet $256\times256$ with the SD-VAE and VA-VAE tokenizers, our trained implementation of RB-LDC improves reconstruction from noisy latents over budget-matched isotropic coding in all four metrics and all five coding configurations when averaged over 15 SNRs and three pipeline seeds, reducing the average perturbed FID by 17.1 on VA-VAE block-local coding, while leaving clean reconstruction unchanged; we also report the intermediate SNRs at which it degrades perturbed FID. With a frozen diffusion model, RB-LDC also yields lower FID point estimates in all 12 tested combinations of sampling progress and channel SNR during sampling.
+
+论文链接　https://openreview.net/forum?id=PJDxN5JBij
+录用依据　NeurIPS 正式会议日程
+核对链接　https://neurips.cc/virtual/2026/poster/152929
+摘要来源　NeurIPS 官网

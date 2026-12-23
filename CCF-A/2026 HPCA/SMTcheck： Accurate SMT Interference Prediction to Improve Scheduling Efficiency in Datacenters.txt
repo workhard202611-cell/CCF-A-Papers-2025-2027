@@ -1,0 +1,14 @@
+﻿题目　SMTcheck: Accurate SMT Interference Prediction to Improve Scheduling Efficiency in Datacenters
+会议　2026 HPCA
+展示形式　【Oral】
+论文类别　主会论文
+
+关键词（自动提取自题目和摘要）　SMTcheck；SMT Interference Prediction；Scheduling Efficiency；tail latency；contention-aware scheduler
+
+摘要
+Simultaneous multithreading (SMT) is widely used in modern x86 processors to improve core utilization by sharing hardware resources between co-located threads. However, such resource sharing often leads to severe performance interference, making efficient workload co-scheduling difficult, especially given the complexity and diversity of modern x86 CPUs. Our analysis reveals that SMT-aware workload scheduling can significantly improve system throughput and reduce tail latency for datacenter workloads, but identifying optimal thread combinations is challenging due to the lack of visibility into platform-specific resource sharing behaviors. In this paper, we present SMTcheck, a lightweight, accurate, and platformindependent methodology for predicting SMT interference for diverse x86 processors. SMTcheck uses carefully designed code snippets (Diags) to extract hidden microarchitectural features of performance-critical shared resources. With these extracted features, SMTcheck builds per-resource microbenchmarks (Injectors) to apply pinpoint pressure to specific target resources in order to capture workload-specific contention characteristics. SMTcheck then constructs a hardware-aware contention model to predict performance interference between arbitrary workload pairs without requiring exhaustive profiling. We evaluate SMTcheck on six x86 desktop processors and five x86 server processors from Intel and AMD across different generations and show that it achieves high prediction accuracy by up to 95.5 % (94.6 % on average). We further demonstrate its effectiveness by implementing a contention-aware scheduler in the Linux kernel. Compared to the default Linux scheduler, our contention-aware scheduler significantly reduces tail latency for latency-critical workloads (e.g., database, key-value store) by up to 36.09 %, and improves the overall system throughput by up to $1.072 \times$. Finally, using real-world cluster traces from Alibaba and Google, we demonstrate that SMTcheck incurs negligible profiling overheads ($\approx 0.113 \%$), making it practical for deployment in productionscale datacenter environments.
+
+论文链接　https://doi.org/10.1109/HPCA68181.2026.11408462
+录用依据　DBLP 所列正式论文集 HPCA · 1-15
+核对链接　https://conf.researchr.org/track/hpca-2026/hpca-2026-main-conference
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W7133513366

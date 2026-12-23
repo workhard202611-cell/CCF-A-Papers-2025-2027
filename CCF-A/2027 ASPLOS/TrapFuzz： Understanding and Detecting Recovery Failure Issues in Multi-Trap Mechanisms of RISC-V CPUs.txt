@@ -1,0 +1,13 @@
+﻿题目　TrapFuzz: Understanding and Detecting Recovery Failure Issues in Multi-Trap Mechanisms of RISC-V CPUs
+会议　2027 ASPLOS
+展示形式　未核实具体展示形式
+论文类别　Volume 1
+
+关键词（自动提取自题目和摘要）　TrapFuzz；RISC-V CPUs；Multi-Trap Mechanisms；Detecting Recovery Failure Issues；nested traps
+
+摘要
+Modern RISC-V processors support a rich trap mechanism that handles exceptions and interrupts across multiple privilege levels. While the ISA specification defines the expected behavior of nested traps, real CPU implementations introduce many microarchitectural optimizations for trap entry, context saving, and trap return, which makes multi-trap handling particularly error-prone. However, existing CPU testing techniques rarely explore nested traps and therefore miss a large space of recovery-failure issues. This paper first presents a study of real-world multi-trap issues in six widely used open-source RISC-V CPUs, analyzing their symptoms, triggering conditions, and root causes. We find that deeply nested trap sequences, where exceptions or interrupts recur inside trap handlers, are essential for exposing these correctness issues, yet are difficult to generate due to the combinatorial interactions of trap-entry constraints, privilege rules, delegation settings, and CSR state transitions. Guided by this study, we design TrapFuzz. TrapFuzz first builds a Multi-Trap Sequence Model that encodes trap-entry, delegation, priority, and trap-return constraints to generate legal nested-trap sequences. It then uses trap-state volatility as feedback to guide execution toward deeper and more error-prone trap interactions. Finally, TrapFuzz employs an MTSM-derived recovery oracle that validates CSR consistency, privilege-flow legality, and forward progress. In total, TrapFuzz detected 21 new recovery-failure issues in eight real-world RISC-V CPUs.
+
+论文链接　https://doi.org/10.1145/3845814.3850036
+录用依据　Crossref 出版登记 · Proceedings of the 32nd ACM International Conference on Architectural Support for Programming Languages and Operating Systems, Volume 1 · 989-1003
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W7225252937

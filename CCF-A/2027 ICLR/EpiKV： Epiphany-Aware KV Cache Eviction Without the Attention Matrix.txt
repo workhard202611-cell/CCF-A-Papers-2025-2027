@@ -1,0 +1,16 @@
+﻿题目　EpiKV: Epiphany-Aware KV Cache Eviction Without the Attention Matrix
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　KV cache eviction；efficient LLM inference；reasoning models；long chain-of-thought；hidden states；FlashAttention；vLLM；non-termination
+
+摘要
+Reasoning models can generate chains of thought tens of thousands of tokens long, which makes the key--value (KV) cache that holds them a major bottleneck for inference throughput. Eviction policies built for these traces rank cached tokens by their attention weights, so they must give up fast inference kernels, which never form the attention matrix, or install attention code of their own in the model. In this work we study where such policies lose accuracy under tight cache budgets. Surprisingly, under the strongest of them, the generations that finish are wrong about as often as without eviction. Most of the lost accuracy comes instead from generations that enter a loop and run to the length limit, a failure that keeping more tokens by a fixed importance score makes worse. The looping stops when the cache keeps the tokens that the model's recent queries point to, which the forward pass already exposes without the attention matrix. Building on this, we introduce epiphany-aware KV cache eviction (EpiKV), which ranks cached tokens by hidden-state shifts and recent query--key relevance without ever forming the attention matrix. Across five reasoning models, EpiKV matches or significantly outperforms the strongest attention-based baselines, with its largest gains at the tightest cache budgets. It runs directly in vLLM on unmodified attention kernels and it serves ${\sim}3.4\times$ of the strongest attention-based baseline's throughput.
+
+论文链接　https://openreview.net/forum?id=VpsesG8S7U
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=VpsesG8S7U&noteId=WOXncWG8zD
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

@@ -1,0 +1,16 @@
+﻿题目　A Two-Neuron Edit To Mitigate Prompt Injections with Minimal Model Drift
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Prompt Injections；Language Models；Alignment
+
+摘要
+Indirect prompt injection causes language agents to follow instructions embedded in untrusted tool outputs instead of the user's request. Its success across several language models raises a fundamental question: does a prompt injection succeed because the model cannot identify where the instruction came from? We find that this is not necessarily true. Across Qwen models from 4B--27B, we find that successfully injected instructions remain strongly identifiable as tool-originating in internal representations, even when the model follows them. We call this dissociation the \textbf{\emph{source--behavior gap}}: source is represented, but behavior does not reliably respect it. This gap suggests a localized defense: reuse the model's existing tool-source information and learn the behavioral correction needed to make it actually be used by the model. Our method compiles this behavioral correction into \textbf{just two existing SwiGLU neurons} of the model: an internal tool-content signal determines when the edit should be applied, while a learned residual-stream correction determines what should be written to restore clean behavior under attack. This approach improves robustness while mostly preserving original model behavior. On Qwen3.6-27B, our method reduces AgentDojo attack success from $28.9\%$ to $0.9\%$ while maintaining clean utility at $90.7\%$. On ordinary prompts, $79.5\%$ of outputs remain exactly unchanged from the base model with next-token KL divergence at only $4.0\times10^{-4}$ from it, compared with $2.3\times10^{-3}$ - $1.65\times10^{-1}$ for other baseline defenses. This robustness also persists under adaptive attacks like AutoDojo, where attack success remains $1.6\%$ compared with $59.7\%$ for the undefended model.
+
+论文链接　https://openreview.net/forum?id=tuVoXYPM4s
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=tuVoXYPM4s&noteId=XKAayNZWNN
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

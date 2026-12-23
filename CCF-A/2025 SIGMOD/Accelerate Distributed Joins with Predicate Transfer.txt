@@ -1,0 +1,15 @@
+﻿题目　Accelerate Distributed Joins with Predicate Transfer
+会议　2025 SIGMOD
+展示形式　【Poster】
+论文类别　SIGMOD Research Papers · Round 4
+
+关键词（自动提取自题目和摘要）　Predicate Transfer；Accelerate；Joins
+
+摘要
+Join is one of the most critical operators in query processing. One effective way to optimize multi-join performance is to pre-filter rows that do not contribute to the query output. Techniques that reflect this principle include predicate pushdown, semi-join, Yannakakis algorithm, Bloom join, predicate transfer, etc. Among these, predicate transfer is the state-of-the-art pre-filtering technique that removes most non-contributing rows through a series of Bloom filters thereby delivering significant performance improvement. However, the existing predicate transfer technique has several limitations. First, the current algorithm works only on a single-threaded system while real analytics databases for large workloads are typically distributed across multiple nodes. Second, some predicate transfer steps may not filter out any rows in the destination table thus introduces performance overhead with no speedup. This issue is exacerbated in a distributed environment, where unnecessary predicate transfers lead to extra network latency and traffic. In this paper, we aim to address both limitations. First, we explore the design space of distributed predicate transfer and propose cost-based adaptive execution to maximize the performance for each individual transfer step. Second, we develop a pruning algorithm to effectively remove unnecessary transfers that do not have positive contribution to performance. We implement both techniques and evaluate on a distributed analytics query engine. Results on standard OLAP benchmarks including TPC-H and DSB with a scale factor up to 400 show that distributed predicate transfer can improve the query performance by over 3×, and reduce the amount of data exchange by over 2.7×.
+
+论文链接　https://doi.org/10.1145/3725259
+录用依据　会议官网录用名单、论文集或正式日程
+核对链接　https://2025.sigmod.org/sigmod_papers.shtml
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W4411403185
+备注　Poster 依据为大会逐篇海报分配表。 https://2025.sigmod.org/program_full_detail.shtml

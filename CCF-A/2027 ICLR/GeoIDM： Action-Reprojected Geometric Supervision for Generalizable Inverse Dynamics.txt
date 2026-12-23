@@ -1,0 +1,16 @@
+﻿题目　GeoIDM: Action-Reprojected Geometric Supervision for Generalizable Inverse Dynamics
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Inverse Dynamics Models；Geometric Supervision；Robotic Manipulation
+
+摘要
+Video-based robot policies can decouple visual planning from control by translating predicted future observations into actions with an inverse dynamics model (IDM). However, IDMs supervised solely by absolute end-effector poses and gripper states can overfit appearance cues and generalize poorly to unseen trajectories and tasks. We present GeoIDM, a Geometry-supervised IDM that grounds action prediction in temporally aligned visual correspondences. A frozen VGGT encoder extracts visual tokens with geometric information from current and future observations, and a lightweight query compressor conditions an action DiT. During training, GeoIDM applies action-reprojected geometric supervision by accumulating predicted translations to estimate the future end-effector position, reprojecting it into the future view using camera calibration, and aligning the sampled feature with the corresponding feature in the current frame through a local contrastive objective. A gate suppresses static or invalid projections. The geometric branch is removed at inference, so the model still maps visual observations to actions without an additional geometry module. We evaluate GeoIDM through offline action prediction on AgiBot, replay of reference videos in LIBERO and RoboTwin 2.0, and replay of opening, clicking, and grasping tasks on a physical Franka robot. Under a unified endpoint-error protocol, GeoIDM reduces position error relative to the DreamGen baseline by 63.8% and 28.1% on the in-domain and out-of-domain AgiBot splits, respectively. It further improves out-of-domain replay success by 20.5 and 18.0 percentage points on LIBERO and RoboTwin 2.0, respectively. These results show that geometric supervision during training improves IDM generalization while preserving the standard interface at inference.
+
+论文链接　https://openreview.net/forum?id=OrpIljWXjS
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=OrpIljWXjS&noteId=WfZ6quyDSI
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

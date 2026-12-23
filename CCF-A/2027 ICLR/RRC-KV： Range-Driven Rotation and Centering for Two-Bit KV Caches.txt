@@ -1,0 +1,16 @@
+﻿题目　RRC-KV: Range-Driven Rotation and Centering for Two-Bit KV Caches
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　KV cache quantization；low-bit quantization；efficient LLM inference；long-context inference
+
+摘要
+Scalar INT2 KV caches have only four reconstruction levels per group, making accuracy sensitive to quantization coordinates. We present RRC-KV, which learns per-head key and per-layer value rotations through range-based objectives. A query-based auxiliary regularizer limits coordinate sensitivity concentration, while static key centering shifts the encoding origin with its contribution restored in attention logits. The method requires neither downstream labels nor quantizer backpropagation and supports mixed-precision attention with fused Triton kernels. Across four models and five reasoning and coding benchmarks, RRC-KV achieves a macro-average score of 79.54 versus 80.04 for BF16. Under the same KV storage layout, it outperforms the spectral-rotation baseline OSCAR in every tested RULER setting across two models and 8K–64K contexts (87.19 versus 81.61 on average), while a long-context gap to BF16 remains. Across three Qwen models, scores on two coding tasks vary by at most 3.05 points between two calibration configurations, compared with up to 34.69 points for OSCAR on Qwen3-32B. At 64K tokens, the KV representation provides 6.91× compression relative to BF16, including metadata and retained BF16 windows.
+
+论文链接　https://openreview.net/forum?id=cbMVbu0jAP
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=cbMVbu0jAP&noteId=OhHYeXIS0S
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

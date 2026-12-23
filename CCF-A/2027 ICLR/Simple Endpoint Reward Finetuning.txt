@@ -1,0 +1,16 @@
+﻿题目　Simple Endpoint Reward Finetuning
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　diffusion；flow matching；reinforcement learning
+
+摘要
+Reward fine-tuning adapts pretrained diffusion and flow models to desired objectives by optimizing a specified reward. For differentiable rewards, transporting reward gradients backwards along trajectories enables gradient computation at noisy states. However, implementing this in practice is prohibitively expensive; existing first order methods imitating this must make approximations, often estimating the trajectory through few-step samples and evaluating reward gradients off-policy. This motivates the development of a method using only reward gradients at clean samples, while still approximating the true gradient direction. To this end, we introduce Simple Endpoint Reward Finetuning (SERF), a remarkably simple fine-tuning objective that avoids gradient transport by directly using the reward gradient at the endpoint. Specifically, at renoised states the trained velocity is regressed against the reference velocity shifted by the clean image's reward gradient. We motivate this simple objective through stochastic optimal control, replacing costly gradient transport with a principled approximation to the true reward gradient direction. When used to post-train Stable Diffusion 3.5 on PickScore and HPSv2.1, SERF achieves favorable trade-offs among reward improvement, image quality, and output diversity compared with existing methods. SERF is shown to be highly efficient, substantially improving training efficiency relative to other first order finetuning methods while remaining effective with as few as five sampling steps per training rollout.
+
+论文链接　https://openreview.net/forum?id=U3lkSsdT33
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=U3lkSsdT33&noteId=Alz3D8wOLn
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

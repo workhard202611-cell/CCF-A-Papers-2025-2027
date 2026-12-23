@@ -1,0 +1,16 @@
+﻿题目　A Tropical Geometry View of Forgetting: A Per-Unit Projector for Knowledge-Preserving Fine-Tuning
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　LLM Compression；Tropical Geometry；Layer-wise Repair；Network Pruning
+
+摘要
+Fine-tuning a language model on new text degrades capabilities it previously acquired. Null-space projection methods such as Adam-NSCL and GPM limit this forgetting by removing the same dominant directions of the old tokens from every neuron's update. In a ReLU layer, however, each neuron is active on its own subset of the old tokens and outputs zero on the rest. In OPT-1.3b, $96\%$ of (token, neuron) pairs are inactive, and on these pairs the shared constraint protects outputs that are already zero. Here we propose a per-unit projector that, for each neuron, removes only the directions of the old tokens on which that neuron is active. We show that, under any finite update, the squared change in a neuron's output splits exactly into three terms, one each for the old tokens that stay active, those that switch off, and those that switch on. The first two terms involve only tokens on which the neuron is active, so constraining the update on these tokens removes both. The third term involves only inactive tokens within reach of the update, so the projector leaves all inactive tokens free. A shared constraint that protects every neuron exactly must instead remove the directions of all active tokens combined from every neuron's update. On OPT-1.3b, we therefore compare the projector with Adam-NSCL at six matched budgets of removed directions. The projector reduces forgetting at every budget, by a factor of up to $4.3$ and in $24$ of $27$ paired runs, while learning the new task as well. It also forgets less than a shared projector built from the same activation pattern, so most of the gain comes from constraining each neuron separately. At matched new-task learning, the projector forgets less than output distillation. Replay needs more than $16$ times as much old text to match the projector. Pruning poses the same problem with a large update that deleting weights forces. There, the same decomposition shows that repair objectives built from derivatives at the dense weights ignore tokens that switch on. Inside SparseGPT, refitting with a convex one-sided penalty on these tokens lowers the perplexity of OPT-1.3b at $60\%$, $70\%$, and $80\%$ sparsity.
+
+论文链接　https://openreview.net/forum?id=BmVmnQXR1A
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=BmVmnQXR1A&noteId=9kTkalzeTP
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

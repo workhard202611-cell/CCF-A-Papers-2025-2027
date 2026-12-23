@@ -1,0 +1,16 @@
+﻿题目　ThinkTwice: Jointly Optimizing Large Language Models for Reasoning and Self-Refinement
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Large Language Models；Reinforcement Learning；Reasoning；Self-Refinement；Chain-of-Thought
+
+摘要
+Reinforcement learning with verifiable rewards (RLVR) has advanced the reasoning capabilities of large language models (LLMs) to the point where frontier models match or exceed human experts on many tasks. Self-refinement, where a model reviews and revises its own solutions, can recover problems that its first attempt narrowly misses. However, prompt-only refinement remains brittle even for frontier models, and existing training-based methods rely on external guidance such as critique annotations or explicit signals indicating whether the initial answer is correct. In this work, we introduce ThinkTwice, a simple two-phase RLVR framework that jointly optimizes an LLM to solve reasoning problems and refine its own answers, without any external signals. Concretely, ThinkTwice replaces every even GRPO step with a refinement step, which optimizes the model to revise its own solutions from the preceding step under the same binary correctness reward, so training takes only 3% longer than GRPO. Across five mathematical reasoning benchmarks and two model families including Qwen3-4B and Olmo3-7B, ThinkTwice matches or exceeds competitive online policy optimization baselines in reasoning and exceeds them in self-refinement. Specifically, on Qwen3-4B, ThinkTwice outperforms GRPO on AIME by 5 percentage points before refinement and by 11.5 points after one self-refinement step. Ablations that train on each problem twice or reward improvement over the first attempt do not reproduce the gains of ThinkTwice. Analysis of the training dynamics of ThinkTwice reveals an implicit rectify-then-fortify curriculum: refinement predominantly corrects errors early in training and naturally shifts toward preserving already-correct solutions as the model improves, yielding a more rectified reward signal. Our work establishes joint training of reasoning and self-refinement as a principled and effective methodology for RLVR. The codebase is available at https://anonymous.4open.science/r/ThinkTwice-2253.
+
+论文链接　https://openreview.net/forum?id=lETRcTnrUb
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=lETRcTnrUb&noteId=ejp2vOPqr0
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

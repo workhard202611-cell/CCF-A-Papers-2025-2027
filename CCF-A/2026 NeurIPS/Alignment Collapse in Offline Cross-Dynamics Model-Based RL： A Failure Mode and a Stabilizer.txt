@@ -1,0 +1,15 @@
+﻿题目　Alignment Collapse in Offline Cross-Dynamics Model-Based RL: A Failure Mode and a Stabilizer
+会议　2026 NeurIPS
+展示形式　【Poster】
+录用类别　Accept (poster)
+论文类别　主会研究论文
+
+关键词（自动提取自题目和摘要）　Alignment Collapse；Failure Mode；TR；Offline Cross-Dynamics Model-Based RL；VGDF
+
+摘要
+Explicit inter-domain alignment objectives in cross-dynamics model-based RL can silently destroy the representation they are meant to organize. In the offline fixed-buffer setting we study, alignment causes the features it acts on to degenerate: within a few epochs the per-domain feature covariances contract to a common point, effective rank falls from ${\approx}9$ (of $p=16$) to ${\approx}1$, and the alignment loss reaches zero while transfer regret stays large, so the covariance distance used in transfer bounds stops tracking dynamics discrepancy. The collapse appears in our implementation of the published method VGDF and in CORAL-style pipelines, and matched anchor interventions show that the full-covariance anchors we tested prevent it while a diagonal variance floor does not. We study a minimal stabilizer, the per-domain Prototype Trust Region (TR): an EMA-anchored $\mathcal{W}_2^{\,2}$ penalty with no learnable parameters that plugs into BW-based methods (VGDF$\,\to\,$VGDFTR). Within the training budget used throughout, TR keeps the features from collapsing in every setting we evaluate, and TR-containing pipelines improve worst-domain return in specific comparisons that reproduce on untouched seeds (VGDFTR over VGDF: $+112$ IQM under hard shifts). The gains depend on the regime (they are largest with limited data and severe shift) and on the training horizon: in a longer run, TR delayed rather than prevented the collapse.
+
+论文链接　https://openreview.net/forum?id=RpLLznYpDC
+录用依据　NeurIPS 正式会议日程
+核对链接　https://neurips.cc/virtual/2026/poster/152611
+摘要来源　NeurIPS 官网

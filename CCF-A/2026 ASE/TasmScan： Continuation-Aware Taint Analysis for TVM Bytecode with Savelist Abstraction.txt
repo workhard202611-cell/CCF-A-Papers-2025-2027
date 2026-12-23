@@ -1,0 +1,14 @@
+﻿题目　TasmScan: Continuation-Aware Taint Analysis for TVM Bytecode with Savelist Abstraction
+会议　2026 ASE
+展示形式　【Oral】
+论文类别　Research Papers
+
+关键词（自动提取自题目和摘要）　Continuation-Aware Taint Analysis；TVM Bytecode；Savelist Abstraction；full corpus；TasmScan
+
+摘要
+The Open Network (TON), with a peak market capitalization exceeding $20 billion and over 175 million activated on-chain addresses, relies on the TVM (TON Virtual Machine) to execute smart contracts. TVM uses first-class continuations with savelists to manage control flow and register state across continuation invocations. Since savelist-captured registers allow data to flow across continuation boundaries without passing through the operand stack, bytecode-level analyses cannot construct complete data flow tracking without explicitly modeling savelist semantics. We present TasmScan, the first bytecode-level static analysis framework for TVM that enables cross-continuation data flow reasoning without requiring source code. TasmScan models savelist semantics via forward register analysis with a formal over-approximation guarantee for exact-resolved save sites and locally tracked register definitions, then lifts bytecode into TASIR, a typed intermediate representation, and performs path-sensitive taint analysis with context-aware sources to detect defects. We evaluate TasmScan on 2,921 contracts from the TON verifier registry and a labeled benchmark of 208 contracts with human-confirmed ground truth. On the full corpus, TasmScan resolves 294,546 dynamic continuation targets with 100% precision; ablation confirms that savelist propagation is essential for resolving indirect register calls that depend on cross-continuation register passing. On the benchmark, TasmScan detects 95.3% of defects across five classes with 96.8% precision. A 366-pair stratified sample from the full corpus estimates 85.8% overall precision. TasmScan offers a 17× median speedup over the state-of-the-art symbolic-execution baseline, and in the path-analysis comparison completes 100% of analyses with zero crashes or timeouts.
+
+论文链接　https://doi.org/10.1145/3832783.3834346
+录用依据　Crossref 出版登记 · Proceedings of the 41st IEEE/ACM International Conference on Automated Software Engineering · 197-208
+核对链接　https://conf.researchr.org/track/ase-2026/ase-2026-research-track
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W7213431567

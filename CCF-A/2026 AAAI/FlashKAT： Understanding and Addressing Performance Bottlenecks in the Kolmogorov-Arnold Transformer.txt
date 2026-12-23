@@ -1,0 +1,15 @@
+﻿题目　FlashKAT: Understanding and Addressing Performance Bottlenecks in the Kolmogorov-Arnold Transformer
+会议　2026 AAAI
+展示形式　【Poster】
+论文类别　Technical Track
+
+关键词（自动提取自题目和摘要）　Kolmogorov-Arnold Transformer；KAT；Addressing Performance Bottlenecks；GR-KAN；FLOPs
+
+摘要
+The Kolmogorov-Arnold Network (KAN) has been gaining popularity as an alternative to the multilayer perceptron (MLP) due to its greater expressiveness and interpretability. Even so, KAN suffers from training instability and being orders of magnitude slower due to its increased computational cost, limiting its applicability to large-scale tasks. Recently, the Kolmogorov-Arnold Transformer (KAT) has been proposed, achieving FLOPs comparable to traditional Transformer models with MLPs by leveraging Group-Rational KAN (GR-KAN). Unfortunately, despite the comparable FLOPs, our testing shows that KAT remains 123x slower during training, indicating that there are other performance bottlenecks beyond FLOPs. In this paper, we conduct a series of experiments to understand the root cause of the slowdown in KAT. We uncover that the slowdown can be isolated to memory stalls, linked more specifically to inefficient gradient accumulations in the backward pass of GR-KAN. To address this memory bottleneck, we propose FlashKAT, which minimizes accesses to slow memory and the usage of atomic adds through a restructured kernel. Evaluations show that FlashKAT achieves up to an 86.5x training speedup over state-of-the-art KAT while reducing rounding errors in gradient computation.
+
+论文链接　https://doi.org/10.1609/aaai.v40i11.37822
+录用依据　Proceedings of the AAAI Conference on Artificial Intelligence, Vol. 40 No. 11
+核对链接　https://ojs.aaai.org/index.php/AAAI/article/view/37822
+摘要来源　AAAI 在 Crossref 登记的摘要
+备注　Poster 日程　https://aaai.org/wp-content/uploads/2026/01/Main-track-poster-presentations-1.pdf#page=151

@@ -1,0 +1,15 @@
+﻿题目　Uproot: Black-Box Discovery of Re-Derivation Routes for Fact Forgetting in LLM Agent Memory
+会议　2027 AAAI
+展示形式　未核实具体展示形式
+录用类别　作者明确声明已录用，未计入主目录统计
+论文类别　Main Track
+
+关键词（自动提取自题目和摘要）　Black-Box Discovery；Re-Derivation Routes；Fact Forgetting；LLM Agent Memory；native deletion
+
+摘要
+Long-term memory is now standard for LLM agents, but current systems cannot reliably erase requested facts. Deleting records that explicitly state a target fact fails because memory stores redundant, inferentially connected information: removed values can still be deduced from leftover related memories. We frame forgetting a fact as cutting every derivation route that reconstructs it, so the smallest deletion cutting them all is a minimum hitting set over those routes. We introduce Uproot, a black-box forgetting framework that discovers hidden inference pathways without pre-defined dependency schemas: it masks memory subsets, uses an adversarial LLM to test fact recoverability, isolates minimal derivation routes, deletes the smallest set blocking all routes, and re-probes until the tested adversary can no longer recover the target, flagging the requests it cannot resolve. We build a benchmark labelling every fact with all its derivation routes and optimal deletion set, evaluate Uproot on a retrieval-faithful vector-store simulation, replicate it on a live agent archival server, and audit native deletion on two knowledge-graph backends. First, the tradeoff between deletion completeness and minimal collateral damage is an artefact of using retrieval relevance as a proxy for logical entailment: greedy deletion by retrieval rank achieves comparable erasure rates but destroys a protected record on nearly one request in four, while Uproot matches completeness and destroys only one protected record. Second, native deletion on the two graph backends we tested left the data in graph storage, so retrieval audits falsely report success while target facts remain accessible via raw database queries. We conclude that redundant inferential links, not retrieval limits, break standard memory deletion, and that erasure should be validated by reconstructability testing rather than retrieval audits.
+
+论文链接　https://arxiv.org/abs/2612.21492
+录用依据　arXiv 作者提交的公开说明，记录更新于 2026-12-15
+摘要来源　作者预印本，可能与会议最终版本不同
+备注　录用说明原文或节选　Accepted at AAAI-27 (Main Technical Track). 8 pages. Code and data: https://github.com/SalmanAlfarisi5/uproot-aaai27

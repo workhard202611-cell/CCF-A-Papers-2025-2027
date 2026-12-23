@@ -1,0 +1,16 @@
+﻿题目　Mind the Evidence: LLM-Aligned Visual Token Compression for VLMs
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Token Compression
+
+摘要
+Vision-language models increasingly rely on large numbers of visual tokens, making visual token compression essential for efficient inference. However, existing token pruning methods typically estimate token importance from the vision encoder or from attention/relevance patterns, without explicitly considering how visual information is transformed before reaching the language model. This creates a fundamental mismatch: a token that appears important in the visual representation may contribute little to the representation actually processed by the LLM. We introduce LAVIC, a training-free framework for compressing visual tokens from the perspective of the LLM-facing representation. LAVIC measures how distinguishable local visual variations remain in the LLM-facing representation, using this distinguishability as a signal of the visual evidence exposed to the downstream language model. Based on this evidence, LAVIC preserves informative tokens, groups redundant evidence around query-relevant anchors, and adaptively allocates the limited token budget according to the concentration of the evidence. Across multiple vision-language models and benchmarks, LAVIC consistently preserves model performance under aggressive token compression while substantially reducing visual tokens and inference cost. On LLaVA-v1.5, LAVIC retains 96.0\% of the full-token performance while reducing visual tokens by 89.6\% and prefill latency from 58.70 ms to 28.95 ms. Across visual-token budgets, LAVIC maintains strong performance, with its advantages over competing methods becoming more pronounced under aggressive compression. These results suggest that visual token compression can be better understood as preserving LLM-facing visual evidence rather than simply selecting visually salient tokens.
+
+论文链接　https://openreview.net/forum?id=kPZaBiizAj
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=kPZaBiizAj&noteId=xXhYcuOCK8
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

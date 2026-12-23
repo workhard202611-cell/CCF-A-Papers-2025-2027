@@ -1,0 +1,16 @@
+﻿题目　When Does Learned Move Selection Help Local Search? The Role of Descent
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　learned local search；iterated local search；combinatorial optimization；evaluation methodology；fine-tuning；commit depth
+
+摘要
+At each step, learned local-search policies for combinatorial optimization select and apply a move, a small change to the current solution such as a 2-opt exchange. Iterated local search (ILS) instead applies a perturbation, usually a random move, and then descent, which applies the best improving move until none improves. Descent turns even random perturbations into an effective search. We find that it helps random move selection far more than learned policies, so that in five of the six methods we study the learned policy loses most or all of its advantage over random selection once descent is added. We call the number of descent steps run after each applied move the commit depth (cd). In a controlled job-shop study, a random-forest model that scores candidate moves beats random selection by 220 makespan units at cd=1 but trails it by 126 with descent to a local optimum, because the model, trained on the outcome after one descent step, prefers moves that change the solution least. In six published methods, with learned and random selection each at its best commit depth, the learned advantage shrinks by a factor of 34 to 69 in ECO-DQN and 42 in NeuOpt, and disappears or reverses in DACT, L2S, and a learned SAT heuristic that we trained. Where the published policy is still ahead of random selection with descent, fine-tuning it with descent in the training loop helps: the fine-tuned ECO-DQN and NeuOpt policies beat four baselines at equal wall-clock time on the instance sizes used for fine-tuning, and in ECO-DQN they close 45 to 87% of the published policy's remaining gap to the best known cut by selecting flips from which descent finds larger improvements. Where the published policy is not ahead (DACT, MIStar, L2S), the fine-tuned policy does not beat random selection with descent. Whether the published policy is ahead can be checked with evaluation runs alone. We recommend reporting learned-versus-random comparisons with and without descent, with the same number of evaluated candidates per step.
+
+论文链接　https://openreview.net/forum?id=FkyrrVjfMT
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=FkyrrVjfMT&noteId=WwP534MgpD
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

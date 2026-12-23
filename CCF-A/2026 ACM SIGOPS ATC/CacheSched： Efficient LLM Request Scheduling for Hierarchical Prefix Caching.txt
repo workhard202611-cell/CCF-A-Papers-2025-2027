@@ -1,0 +1,14 @@
+﻿题目　CacheSched: Efficient LLM Request Scheduling for Hierarchical Prefix Caching
+会议　2026 ACM SIGOPS ATC
+展示形式　【Oral】
+论文类别　主会正式论文集
+
+关键词（自动提取自题目和摘要）　Hierarchical Prefix Caching；Efficient LLM Request Scheduling；CacheSched
+
+摘要
+Stateful Large Language Model (LLM) applications heavily rely on prefix caching to eliminate redundant prefill computations. To support massive concurrency, modern serving engines deploy hierarchical, multi-tier caches that offload less-active prefixes from limited GPU memory to spacious host DRAM. However, existing multi-worker request schedulers typically route traffic based solely on the longest prefix match, ignoring the highly heterogeneous data transfer costs between cache tiers. This oversight causes severe cluster-level load imbalance and triggers frequent GPU pipeline stalls as workers wait for slow host-to-device data transfers. To resolve these inefficiencies, we propose CacheSched, a scheduling system tailored for multi-worker LLM serving with hierarchical prefix caching. CacheSched is driven by a lightweight analytic performance model that estimates batch execution and data transfer times. Building on this model, CacheSched introduces two key mechanisms: (1) a heterogeneity-adaptive routing algorithm that dispatches requests based on predicted prefill costs, successfully balancing cache tier locality with cluster-wide worker load, and (2) a dynamic batch-matching algorithm at the worker level, which restricts host-memory prefix loads to the predicted compute window of the active batch, reducing GPU pipeline stalls. Evaluations demonstrate that CacheSched increases overall serving throughput by up to 2.58 × compared to state-of-the-art systems while satisfying strict Time-to-First-Token (TTFT) Service-Level Objectives (SLOs).
+
+论文链接　https://doi.org/10.1145/3828523.3857048
+录用依据　Crossref 出版登记 · Proceedings of the 2026 ACM SIGOPS Annual Technical Conference · 16-31
+核对链接　https://atc.sigops.org/2026/schedule.html
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W7227128652

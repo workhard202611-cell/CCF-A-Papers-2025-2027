@@ -1,0 +1,15 @@
+﻿题目　Implementation Bugs as Attacks: Adversarial Neuron Fuzzing and Supply-Chain Backdoors
+会议　2026 CCS
+展示形式　【Oral】
+论文类别　主会正式论文集
+
+关键词（自动提取自题目和摘要）　Adversarial Neuron Fuzzing；Implementation Bugs；Supply-Chain Backdoors；NeuGo；implementation precision bugs
+
+摘要
+Deep learning systems depend on a complex tool chain of software libraries and hardware backends. This complexity improves performance but also creates an under-explored attack surface: implementation precision bugs whose numerical instability can be exploited adversarially rather than treated as benign noise. We formalize this threat as Code Adversarial Attacks (CAAs), in which operator implementations exhibit divergent numerical behavior across execution environments, enabling supply-chain Trojan operators that behave correctly under standard environment but induce targeted failures in specific deployment environment. To detect this type of threats, we introduce NeuGo, a directed fuzzing framework for Adversarial Neuron Fuzzing that targets operator-level execution semantics. NeuGo focuses on internal operator-level states rather than model outputs: it (i) identifies numerically unstable operator states via constraint-aware sampling and sensitivity analysis, and (ii) applies gradient-based optimization to synthesize model inputs that guide execution into these latent defects, further confirmed with differential testing across multiple software-hardware configurations. We evaluated NeuGo on over 100 production models across sixteen execution environments, including PyTorch, TensorFlow, and ONNX Runtime on CPU, GPU, and XPU platforms. NeuGo identifies more than 30 reproducible implementation bugs in these widely-used frameworks and runtimes. We further demonstrate the security implications of these bugs by realizing supply-chain backdoors in the form of Trojan operators that evade conventional validation yet cause misclassifications on targeted deployment hardware. Our results show that implementation precision bugs constitute a concrete security threat for deployed deep learning systems, necessitating rigorous integrity checks.
+
+论文链接　https://doi.org/10.1145/3830454.3832573
+录用依据　Crossref 出版登记 · Proceedings of the 2026 ACM SIGSAC Conference on Computer and Communications Security · 5582-5596
+核对链接　https://sigsac.org/ccs/CCS2026/program/accepted-papers.html
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W7225870455
+备注　Oral 依据为会议官网的论文报告场次或报告时间表。 https://www.sigsac.org/ccs/CCS2026/program/schedule.html

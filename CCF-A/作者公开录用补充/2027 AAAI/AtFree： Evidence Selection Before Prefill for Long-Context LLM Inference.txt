@@ -1,0 +1,15 @@
+﻿题目　AtFree: Evidence Selection Before Prefill for Long-Context LLM Inference
+会议　2027 AAAI
+展示形式　未核实具体展示形式
+录用类别　作者明确声明已录用，未计入主目录统计
+论文类别　作者说明未细分或未核实轨道
+
+关键词（自动提取自题目和摘要）　AtFree；Prefill；Evidence Selection；Long-Context LLM Inference；full prompt
+
+摘要
+Long-context large language models (LLMs) are increasingly used to interact with large document collections, including reports, research papers, and retrieved documents. Yet before generating the first token, a decoder-only LLM must process the full prompt during prefill, making long inputs slow and costly. Existing input-side selectors often score long-context chunks independently despite sparse and dispersed evidence, while key--value (KV) cache pruning operates on target-model states that become available only after the corresponding tokens have been processed. We introduce AtFree, an attention-free input-side selector: it removes low-utility context before prefill without using target-model attention signals, hidden states, or KV-cache contents. The unmodified LLM then processes the retained context with native attention. AtFree first forms a high-recall chunk pool and then composes complementary spans under the remaining budget using a state-dependent ranker trained on evidence-derived oracle preferences. Its offline-trained rankers can be deployed efficiently on CPU servers and reused across model families. Under the shared quality-constrained sweep and a fixed target-model context limit, AtFree is empirically feasible under a 95\% score-retention criterion relative to Full Prompt in all 17 backbone--dataset pairs and records the largest observed end-to-end time-to-first-token (TTFT) speedup in 15. A disjoint Qwen3-8B calibration/evaluation split reproduces the same task-level pattern, and controlled ablations favor the complete composition policy over Stage 1-only and maximal marginal relevance (MMR)-based selection. Cross-task results suggest that achievable compression depends on evidence locality as well as context length, motivating policies that adapt to each input's evidence structure.
+
+论文链接　https://arxiv.org/abs/2612.14279
+录用依据　arXiv 作者提交的公开说明，记录更新于 2026-12-10
+摘要来源　作者预印本，可能与会议最终版本不同
+备注　录用说明原文或节选　24 pages. Accepted at AAAI 2027. Extended version with additional technical details and experiments. Code: https://github.com/GGnhbd/AtFree

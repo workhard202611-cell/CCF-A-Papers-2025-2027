@@ -1,0 +1,14 @@
+﻿题目　Fast Atomicity Monitoring
+会议　2026 PLDI
+展示形式　【Oral】
+论文类别　主会论文
+
+关键词（自动提取自题目和摘要）　AtomSanitizer；Atomicity Monitoring；time complexity O；conflict-serializability
+
+摘要
+Atomicity is a fundamental abstraction in concurrency, specifying that program behavior can be understood by considering specific code blocks executing atomically. However, atomicity invariants are tricky to maintain while also optimizing for code efficiency, and atomicity violations are a common root cause of many concurrency bugs. To address this problem, several dynamic techniques have been developed for testing whether a program execution adheres to an atomicity specification, most often instantiated as conflict-serializability. The efficiency of the analysis has been targeted in various papers, with the state-of-the-art algorithms RegionTrack and Aerodrome achieving a time complexity O (n k 3) and O (n k (k + v + ℓ)), respectively, for a trace σ of n events, k threads, v locations, and ℓ locks. In this paper we introduce AtomSanitizer, a new algorithm for testing conflict-serializability, with time complexity O (n k 2). AtomSanitizer operates in an efficient streaming style, is theoretically faster than all existing algorithms, and also has a smaller memory footprint. Moreover, it is the first algorithm designed to use little locking when deployed in a concurrent monitoring setting. Experiments on standard benchmarks indicate that AtomSanitizer is always faster in practice than all existing conflict-serializability testers. Finally, we also implement AtomSanitizer inside the TSAN framework, for monitoring atomicity in real time. Our experiments reveal that AtomSanitizer incurs only a marginal time and space overhead over the data-race detection engine of TSAN, and thus is the first algorithm for conflict-serializability demonstrated to be suitable for a runtime monitoring setting.
+
+论文链接　https://doi.org/10.1145/3808248
+录用依据　DBLP 所列正式论文集 Proc. ACM Program. Lang. · 10-PLDI · 29-52
+核对链接　https://conf.researchr.org/track/pldi-2026/pldi-2026-papers
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W7163917301

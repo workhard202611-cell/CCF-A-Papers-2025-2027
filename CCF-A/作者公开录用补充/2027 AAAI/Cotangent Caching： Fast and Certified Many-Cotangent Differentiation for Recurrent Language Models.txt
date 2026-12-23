@@ -1,0 +1,15 @@
+﻿题目　Cotangent Caching: Fast and Certified Many-Cotangent Differentiation for Recurrent Language Models
+会议　2027 AAAI
+展示形式　未核实具体展示形式
+录用类别　作者明确声明已录用，未计入主目录统计
+论文类别　作者说明未细分或未核实轨道
+
+关键词（自动提取自题目和摘要）　Cotangent Caching；Many-Cotangent Differentiation；Recurrent Language Models；CotCache；H200 GPU
+
+摘要
+Many model-analysis workloads require evaluating thousands of vector-Jacobian products (VJPs) on a single forward execution. Standard reverse-mode automatic differentiation scales poorly in this regime; for instance, fitting the Jacobian lens on a 27B recurrent language model takes 336 seconds per prompt due to the redundant reconstruction of recurrent backward states. To resolve this bottleneck, we propose CotCache, an execution engine that explicitly materializes and reuses the fixed-primal pullbacks of low-rank-update recurrent layers. By compiling each recurrent core into a structured operator applied via batched GEMMs, CotCache employs a graph-free, layer-major sweep to propagate 512 cotangents simultaneously, keeping only one block boundary live. Empirically, CotCache completes a 5,120-cotangent extraction in 83.6 seconds per prompt on an H200 GPU, achieving a 4.0x speedup over the reference implementation and outperforming the strongest estimator-preserving replay by 1.25x. Our cost model confirms that these gains scale favorably with recurrent state size and memory pressure, and identifies the regime where caching does not pay. Finally, through a multi-tiered validation protocol - spanning bitwise equality to downstream readout integrity - we demonstrate that CotCache preserves the published estimator, in stark contrast to heavily fused training kernels that inadvertently distort layer-wise rankings.
+
+论文链接　https://arxiv.org/abs/2612.15311
+录用依据　arXiv 作者提交的公开说明，记录更新于 2026-12-10
+摘要来源　作者预印本，可能与会议最终版本不同
+备注　录用说明原文或节选　16 pages, 7 figures, 7 tables. Accepted at AAAI 2027. Extended version with technical appendices. Code: https://github.com/songhe1998/cotcache

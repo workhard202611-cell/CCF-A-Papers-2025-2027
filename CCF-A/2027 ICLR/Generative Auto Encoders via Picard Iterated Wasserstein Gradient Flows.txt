@@ -1,0 +1,16 @@
+﻿题目　Generative Auto Encoders via Picard Iterated Wasserstein Gradient Flows
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Variational Autoencoders；Picard's Iteration；Generative Modeling
+
+摘要
+Variational Auto-Encoders are trained with the goal of reconstructing the inputs from the latents accurately, and they also attempt to match the latent distribution to a desired prior (typically standard Gaussian). Due to the tradeoff between reconstruction and prior regularization in ELBO-based training, the latent distribution is far from the desired prior, which results in poor quality of VAEs when used as generative models. Motivated by the problem of shaping a latent distribution to the Gaussian, we introduce the smoothed KL divergence, a geodesically non-convex functional on the space of probability distributions and consider its Wasserstein Gradient Flow (WGF). This WGF requires only the score function of the smoothed distribution and is easily learned via the popular denoising score matching. We establish theoretically that it converges to the target distribution (Gaussian) via a Lyapunov decay argument, bypassing Polyak-Lojaciewicz type conditions usually used in this context. We apply the smoothed KL WGF to derive a novel generative modeling algorithm, based on autoencoders. Our algorithm introduces a time-parameterized neural network in the latent space to represent trajectories, and during training we iteratively update the entire family of trajectories using Picard's iteration, with the goal of eventually aligning the trajectories to the WGF. Simultaneously, we adapt the decoder to reconstruct from the end-points of the trajectories using autoencoder reconstruction losses. We establish theoretical guarantees for convergence of the Picard iterates to the chosen WGF, as well as convergence of the WGF to Gaussian, under mild assumptions on the initial latent distribution. We empirically establish the efficacy of our method on the unconditional datasets CelebA-HQ, LSUN Church and LSUN Bedroom.
+
+论文链接　https://openreview.net/forum?id=CHozW2lwD8
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=CHozW2lwD8&noteId=nDybgNlGCO
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

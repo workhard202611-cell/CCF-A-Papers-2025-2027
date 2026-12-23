@@ -1,0 +1,15 @@
+﻿题目　To Run or Not to Run: Analyzing the Cost-Effectiveness of Code Execution in LLM-Based Program Repair
+会议　2026 ISSTA
+展示形式　【未排期】
+论文类别　Research Papers
+
+关键词（自动提取自题目和摘要）　LLM-Based Program Repair；agents；Code Execution；execution behavior；Claude Code
+
+摘要
+LLM-based agents for program repair are increasingly built on a “generate-run-revise” paradigm, iteratively executing tests to evaluate and refine patches. This execution-based approach has become standard practice in state-of-the-art systems. However, executions can be time-consuming and expensive, yet their impact on these agents remains underexplored. In this paper, we conduct a two-stage empirical study of execution behavior in LLM-based program repair. To characterize execution behavior at scale, we first analyze 7,745 agent traces from SWE-bench leaderboard submissions. Second, we evaluate 3,000 end-to-end repair attempts across 200 SWE-bench instances and three agents (Claude Code, Codex, and the open-source OpenCode) under four execution paradigms, which allows for a fine-grained comparison of performance and cost. Our analysis reveals three key observations: ❶ Code execution is used across all agents and models analyzed, with an average of 8.8 test runs per task. Execution behavior varies substantially across agents and models, with frequency ranging from 2 to 19 per task, and late-stage executions (66–100% of conversation) consistently achieve higher success rates than early-stage ones (57.9% average). ❷ Execution restrictions have little effect on repair success: On commercial agents with SOTA models the resolve-rate gap between P rohibited and U nrestricted is only 1.25pp (not statistically significant, p > 0.05). The corresponding value for open-source OpenCode with Qwen2.5-Coder-32B is ≈ 0pp, with equivalence holding under both prompt-level and tool-level enforcement of the restriction. P rohibited saves 56–62% tokens and 48–54% wall-clock on Claude Code, and removes the need to maintain per-repository test environments. ❸ Execution benefit is concentrated rather than uniform. For commercial agents, 54–66% of cases complete in a single edit, localization accuracy below Prohibited is over 95%, and 81–100% of failed cases pass agent-executed validation but fail the official evaluation. OpenCode with Qwen2.5-Coder-32B shows another failure mode: it retries more frequently and only 11% of its failed cases pass self-validation. These patterns suggest that current agents apply execution indiscriminately, paying their cost on instances where it provides little benefit. Execution, therefore, should be treated as a resource with an explicit cost-benefit tradeoff, not a default capability.
+
+论文链接　https://doi.org/10.1145/3832113
+录用依据　Crossref 出版登记 · Proceedings of the ACM on Software Engineering · 503-525
+核对链接　https://conf.researchr.org/track/issta-2026/issta-2026-research-papers
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W7166031596
+备注　会议记录列为 Talk，时间栏为 Not scheduled，未计为已安排的口头报告。

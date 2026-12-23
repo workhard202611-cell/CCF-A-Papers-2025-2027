@@ -1,0 +1,15 @@
+﻿题目　PercepCap: Video Captioner with Structured Spatio-Temporal Perception
+会议　2026 NeurIPS
+展示形式　【Poster】
+录用类别　Accept (poster)
+论文类别　主会研究论文
+
+关键词（自动提取自题目和摘要）　final caption；PercepCap；Video Captioner；Structured Spatio-Temporal Perception；events
+
+摘要
+Video captioning requires fine-grained spatio-temporal understanding of videos, including spatial perception of where objects are located and temporal perception of when events occur. Existing Multi-modal Large Language Models (MLLMs) usually generate captions directly from video inputs without exposing the perceptual evidence behind their descriptions. As a result, mistakes in spatiotemporal perception are only observed in the final caption, making it difficult to identify and supervise the underlying perceptual errors directly. To address these issues, we present PercepCap, a perception-aware video captioning framework that makes perceptual evidence explicit before producing the final caption. Specifically, PercepCap follows a perceive-describe generation chain, where the model first produces a spatio-temporal perception trace comprising object trajectories and temporal events according to the video, and then generates the final caption conditioned on the perceived evidence. To support this new generation paradigm, we design a two-stage training strategy for PercepCap. Perceive-then-Describe Supervised Fine-tuning (PD-SFT) adapts the model from caption-only generation to the proposed perceive-describe chain, while Perception-Grounded Reinforcement Learning (PG-RL) further optimizes perception trace and caption quality with joint rewards over object tracking, temporal event, and object/action description coverage. To support our two-stage training, we introduce Caption-Anchored Perception Data Construction. This pipeline builds the SFT and RL training data by first generating a caption-only description, extracting the objects and events it mentions, and grounding them back in the video with boxes and timestamps. This yields caption-aligned perception data that provides solid training ground truth, ensuring that the explicit perception trace and final caption refer to the same objects and events. Across direct caption evaluation on DREAM-1K, CaReBench, and VidCapBench-AE, and caption-to-QA evaluation on ShortVidBench and MotionBench, PercepCap improves over its Qwen3-VL-8B starting point on every benchmark. Its captions become both more complete and more accurate, with precision and recall rising together (e.g., from 24.3/36.3 to 28.7/41.4 on DREAM-1K), and it achieves the best average F1 (37.9) among open-source models.
+
+论文链接　https://openreview.net/forum?id=kU5dBalt2j
+录用依据　NeurIPS 正式会议日程
+核对链接　https://neurips.cc/virtual/2026/poster/150126
+摘要来源　NeurIPS 官网

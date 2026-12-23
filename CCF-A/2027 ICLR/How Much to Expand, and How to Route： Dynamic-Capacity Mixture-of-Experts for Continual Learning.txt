@@ -1,0 +1,16 @@
+﻿题目　How Much to Expand, and How to Route: Dynamic-Capacity Mixture-of-Experts for Continual Learning
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Continual Learning；MoE
+
+摘要
+Continual learning (CL) adapts large pre-trained models to a stream of new tasks without revisiting earlier data. A common architecture adds a group of LoRA experts per task, freezes old experts, and routes each token through a learned Mixture-of-Experts (MoE) router. Freezing prevents weight overwriting, but forgetting persists through routing drift as old-task tokens shift toward newer experts. Two decisions govern this framework: *how much* capacity each task adds, and *how* the accumulated experts are routed at inference. Existing methods fix the first by hand on both the expert-count and rank axes, and address the second with per-token routing alone or with trained task predictors. We propose DyCapMoE, which makes both decisions data-driven. Dynamic Expert Capacity (ECap) attaches a Hard-Concrete $\ell_0$ gate to each new expert with a sign-aware coupling that keeps gate closure monotone under softmax routing, and Dynamic Rank Capacity (RCap) applies the same mechanism to each expert's rank. Gates that reach zero are pruned at task end, so each task retains only the capacity it uses. A prototype task router provides the task-level inference prior from features that the forward pass already computes, without trainable parameters. Experiments across continual learning benchmarks on LVLMs and LLMs show that DyCapMoE outperforms existing methods. The learned budget retains under a third of the allocated rank while achieving higher accuracy than fixed budgets, and the task router substantially reduces forgetting.
+
+论文链接　https://openreview.net/forum?id=tUJBA5Ukzm
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=tUJBA5Ukzm&noteId=6cupvvlfGt
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

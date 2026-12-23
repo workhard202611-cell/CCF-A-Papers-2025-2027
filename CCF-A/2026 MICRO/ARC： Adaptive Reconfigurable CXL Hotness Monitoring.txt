@@ -1,0 +1,14 @@
+﻿题目　ARC: Adaptive Reconfigurable CXL Hotness Monitoring
+会议　2026 MICRO
+展示形式　【Oral】
+论文类别　Session 2B: Memory System Power, Refresh & Predictive Prefetching
+
+关键词（自动提取自题目和摘要）　ARC；Reconfigurable CXL Hotness Monitoring；counting method；CHMU；runtime
+
+摘要
+Compute Express Link (CXL) has emerged as a promising foundation for tiered memory systems, offering high bandwidth and large capacity expansion beyond the limits of host memory. The CXL specification recently introduced the CXL Hot-range Monitoring Unit (CHMU), standardizing the interface for device-side hot-page monitoring and reporting to the host. While CHMU defines the control and reporting interface, it leaves the internal counting structure to manufacturers. Each counting method carries inherent algorithmic trade-offs: a cache-based tracker records access counts only for pages that remain resident but suffers from eviction-induced count loss under limited capacity, whereas a CountMin-Sketch-based tracker covers a much larger address space but introduces collision-induced count inflation. Prior CXL-based hotness tracking designs have relied either on custom interfaces or on a single fixed counting method, leaving their complementary strengths unexploited. We propose ARC, an Adaptive Reconfigurable CXL Hotness Monitoring architecture that selects the most suitable counting algorithm at runtime to improve hot-page identification. We first systematically characterize the structural limitations of each counting method in isolation, revealing that their relative effectiveness shifts depending on workload access patterns. Building on these insights, ARC employs a lightweight hardware-counter-based predictor to select between counting algorithms at runtime, demonstrating that adaptive algorithm selection yields performance gains over a single static design. Furthermore, ARC consolidates both counting organizations by sharing SRAM, eliminating the need for separate storage arrays and achieving area efficiency with only modest overhead over the larger static design. ARC improves performance by up to 24.9% (4.3% on geomean) over cache-based and up to 8.8% (1.5% on geomean) over CountMin-Sketch-based CHMU tracking, with its largest gains on irregular workloads where the two modes diverge most, while reducing CHMU area by 28.2% over instantiating both trackers separately.
+
+论文链接　https://www.microarch.org/micro59/program/#:~:text=ARC%3A%20Adaptive%20Reconfigurable%20CXL%20Hotness%20Monitoring
+录用依据　会议官网录用名单、论文集或正式日程
+核对链接　https://www.microarch.org/micro59/program/
+摘要来源　PaperHub 整理库所列英文摘要（按 MICRO 2026 报告场次和题名比对，可能与最终版有差异） https://xuanway.github.io/paperhub/MICRO/2026/Session-2B/arc-adaptive-reconfigurable-cxl-hotness-monitoring/

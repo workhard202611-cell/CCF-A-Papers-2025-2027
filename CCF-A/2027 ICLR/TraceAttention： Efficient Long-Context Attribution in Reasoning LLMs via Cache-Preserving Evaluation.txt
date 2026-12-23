@@ -1,0 +1,16 @@
+﻿题目　TraceAttention: Efficient Long-Context Attribution in Reasoning LLMs via Cache-Preserving Evaluation
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Efficient LLM Inference；Context Attribution；Long Context；State Reuse；Reasoning LLMs
+
+摘要
+Context attribution explains how input spans influence model responses using internal-state analysis or perturbations. Perturbation-based methods score a fixed response under block masks of the same long context, but physical deletion requires repeated, expensive suffix reconstruction even with prefix caching. We introduce TraceAttention, a training-free evaluator that prefills once and reuses the full-context state by masking only target-to-context attention. This preserves the mask-to-score interface of existing attribution estimators while replacing repeated context reconstruction with target-only replay. The intervention differs from deletion, so we evaluate its utility using held-out physical deletions. For reasoning LLMs, scoring the full reasoning and answer exposes the reasoning's context dependence but increases per-mask work. Dual TraceAttention (DualTA) addresses this cost by selecting answer-relevant reasoning segments for a compact target. Across 15 model-context settings, TraceAttention and DualTA provide geometric-mean incremental speedups of 9.6$\times$ and 14.2$\times$ over prefix-cached deletion, respectively, while retaining over 90\% of the deletion reference on average for both the linear datamodeling score (LDS) and Top-5 removal utility. On Qwen3.5-27B at a mean context length of 205K tokens, DualTA reduces incremental attribution latency from 841.0 to 13.1 s, a 64.2$\times$ speedup.
+
+论文链接　https://openreview.net/forum?id=hQ55TJSvsf
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=hQ55TJSvsf&noteId=a58LEm90sB
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

@@ -1,0 +1,16 @@
+﻿题目　LAST: Stabilizing Test-Time Adaptation via Logit Standardization
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Test-time adaptation；Distribution shift；Model prediction collapse；Logit dynamics；Confidence calibration
+
+摘要
+Test-time adaptation (TTA) improves model performance under distribution shift by leveraging unlabeled test data during inference. However, existing TTA approaches often suffer from model collapse, where predictions progressively concentrate on a limited subset of classes. Despite its prevalence, the underlying mechanism of this failure mode remains insufficiently understood. In this work, we investigate the dynamics of TTA collapse and identify logit norm instability as a key factor driving prediction degeneration. We show that adaptation-induced logit norm drift disturbs the balance of prediction confidence across classes, amplifying inherent prediction biases through a self-supervised process. Specifically, excessively increased logit norms lead to overconfident predictions that strengthen erroneous class preferences, while reduced logit norms weaken class separability and impair stable adaptation. Based on this insight, we propose **L**ogit **A**daptation via **S**tandardization at **T**est time (**LAST**), a lightweight and plug-and-play module that performs class-wise logit standardization before the $\tt{softmax}$ layer. By normalizing the distribution of logits for each class across test samples, LAST suppresses instance-dependent logit norm fluctuations and regulates prediction confidence. Extensive experiments across disserve benchmarks show that LAST consistently improves existing TTA methods and has ability to alleviate collapse, achieving up to a 36.5% improvement in Top-1 accuracy over TENT baselines.
+
+论文链接　https://openreview.net/forum?id=TLneD1jSEr
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=TLneD1jSEr&noteId=H4XZL3ksDz
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

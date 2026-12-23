@@ -1,0 +1,16 @@
+﻿题目　RLearner-LLM: Entailment-Based Direct Preference Optimization for Educational Explanation Generation
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Large Language Model Alignment；Direct Preference Optimization；Preference Learning；Logical Grounding；Verbosity Bias
+
+摘要
+Preference optimisation for educational explanations needs preference labels, and human or LLM-judge labels tend to favour longer answers. We study RLearner-LLM, a label-free alternative. For each multiple-choice question we sample several explanations from a fine-tuned model and score each with a natural-language-inference (NLI) model: the explanation is the premise, the correct option the hypothesis, and the score is the probability of entailment. We then train with DPO on the highest- versus lowest-scoring pair. Because an explanation can entail the answer simply by restating it, we also propose an answer-masking test, which removes the correct answer's words before scoring. On five PeerWise course datasets and three base models we find three things. First, on LLaMA-2-13B and Gemma-4-E4B the entailment gain survives the masking test and an NLI scorer never used in training (masked entailment rises in all 10 model–course cells; LLaMA-2: +0.08 to +0.15), with shorter outputs; Qwen3-8B shows no reliable change. Second, adding a verifier score to the NLI score does not help. Third, three LLM judges rate the reasoning of the NLI-trained policy below that of the SFT model on all three base models (31–42% of non-tied comparisons). Adding a pairwise reasoning-judge score, on length-matched pairs, removes this cost (preferred to the NLI-only policy in 52–78% of comparisons, level with SFT) while keeping part of the entailment gain where there is one; this holds in pre-specified replications with three training seeds per model. Entailment rewards are cheap and can help, but they should be reported with the masking test and output length.
+
+论文链接　https://openreview.net/forum?id=6aLYGPKkMC
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=6aLYGPKkMC&noteId=FCieklYXvB
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

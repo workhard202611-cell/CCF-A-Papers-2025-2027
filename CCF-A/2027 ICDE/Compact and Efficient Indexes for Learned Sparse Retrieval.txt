@@ -1,0 +1,15 @@
+﻿题目　Compact and Efficient Indexes for Learned Sparse Retrieval
+会议　2027 ICDE
+展示形式　未核实具体展示形式
+论文类别　Research Papers · 已公布批次
+
+关键词（自动提取自题目和摘要）　Learned Sparse Retrieval；Efficient Indexes；inverted index；forward index；Compact
+
+摘要
+This paper investigates how to substantially reduce the memory footprint of learned sparse retrieval indexes without sacrificing the efficiency of state-of-the-art retrieval data structures. Building on SEISMIC, we revisit both levels of its design: the inverted index used to select candidates and the forward index used to score them. For the inverted index, we replace costly per-block summaries with medoids, namely existing documents elected as block representatives, collapsing the per-block metadata from a sparse vector to a single document identifier. For the forward index, we compress both components and values. We reorder the vocabulary to place co-occurring components closer together and encode the resulting $\Delta$-gaps with DOTPACKING8, a SIMD-friendly bit-packing scheme that fuses decompression with dot-product evaluation; values are quantized with compact per-component 4-bit codebooks fitted to each component's distribution. We further introduce JUMPDOT, a blocked dot-product kernel tailored for queries that contain only a few non-zero entries. Our forward-index compression is independent of SEISMIC and can be plugged into any system relying on forward-index-based scoring, as we demonstrate by integrating it into KANNOLO. A comprehensive evaluation on MS MARCO with three state-of-the-art learned sparse encoders shows that our solutions markedly improve the speed-space trade-off of learned sparse retrieval: at equal accuracy, our indexes answer queries up to 5.3x faster than the best competitor while using about 3x less memory, and in the most memory-constrained regime, they remain up to 1.9x faster while using up to 3.9x less memory.
+
+论文链接　https://icde2027.github.io/accepted-papers.html#:~:text=Compact%20and%20Efficient%20Indexes%20for%20Learned%20Sparse%20Retrieval
+录用依据　会议官网录用名单、论文集或正式日程
+核对链接　https://icde2027.github.io/accepted-papers.html
+摘要来源　同题预印本，可能与最终版不同　https://arxiv.org/abs/2610.12300
+备注　ICDE 2027 官网录用页标题及链接标注 2027，列表内小标题仍作 2026。这批题目与 2026 年官网研究论文名单无重合。

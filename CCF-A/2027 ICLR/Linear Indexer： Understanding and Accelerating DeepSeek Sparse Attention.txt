@@ -1,0 +1,16 @@
+﻿题目　Linear Indexer: Understanding and Accelerating DeepSeek Sparse Attention
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　DeepSeek Sparse Attention；Compressed Sparse Attention；Lightning Indexer；long-context inference；efficient LLM inference
+
+摘要
+DeepSeek's Lightning Indexer scores every query against all visible keys, incurring quadratic prefill cost. In our DeepSeek-V4-Flash profile at 256K context, it accounts for $33.3$% of prefill GPU busy time. Surprisingly, we find that removing its head-wise ReLUs largely preserves retrieval. This observation yields **Linear Indexer**, a training-free method that folds the 64 weighted query heads exactly into one before the global scan, reducing 64 query--key dot products per key to one. The resulting linear score directly selects keys for attention; for higher retrieval recall, the original scorer can rerank an enlarged linear shortlist. Our analysis links the high recall to learned coupling between stable query--key signs and head weights, a pattern observed across domains, context lengths, checkpoints, and Indexer architectures. On V4-Flash, Linear Indexer maintains performance comparable to the original model on LongBench-v2 and RULER at context lengths up to 256K. At 256K on NVIDIA H20 GPUs, direct mode achieves a $10.4\times$ indexer speedup and a $1.39\times$ speedup in end-to-end prefill time to first token (TTFT). On DeepSeek-V3.2 at 128K, direct mode achieves a $1.73\times$ TTFT speedup while retaining comparable quality and outperforming HISA and MISA in both quality and latency.
+
+论文链接　https://openreview.net/forum?id=Dgx5g0L9qg
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=Dgx5g0L9qg&noteId=67XkJ6nYBf
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

@@ -1,0 +1,16 @@
+﻿题目　LatentWeave: Rethinking Context Compression through Residual Memory Adaptation
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　kv cache compression；Latent press；Large Language Models
+
+摘要
+Long-context inference imposes growing demands on computation, memory capacity, and data movement. Soft-token compression reduces these costs, yet preserving relevant information does not guarantee its effective use by a frozen language model. We decompose excess predictive log-loss into compression-induced information loss and predictive mismatch, showing that lossy compression can improve prediction when the reduction in mismatch outweighs the information lost. Guided by this analysis, we introduce **LatentWeave**, a residual memory adaptation framework that jointly optimizes memory construction and representation adaptation. LatentWeave couples a compressor with a shared low-rank residual adapter that applies nonlinear, content-dependent corrections to the complete history-memory prefix, including embeddings from uncompressed segments. Target-derived key-value (KV) and attention supervision initialize the adapter, after which both components are jointly refined through the frozen target. On LongMemEval, LatentWeave achieves higher mean overall accuracy than the uncompressed Qwen3-8B target across all evaluated nominal assistant compression factors from $8\times$ to $256\times$, while reducing end-to-end inference latency by 39.3--49.5\%. Across Qwen2.5-14B, Qwen3-8B, Qwen3.5-4B, and Qwen3.8-27B, LatentWeave also consistently outperforms the leading soft-token compression method LatentPress in mean overall and user-fact accuracy, with relative gains of up to 27.5\% in mean overall accuracy. Component ablations further show that joint compressor--adapter refinement achieves lower reference-answer log-loss than updating either component alone. LatentWeave brings memory construction and representation adaptation into a unified framework, allowing context compression to improve predictive quality while reducing inference cost.
+
+论文链接　https://openreview.net/forum?id=qpycp8oJns
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=qpycp8oJns&noteId=CTemf8r0fm
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

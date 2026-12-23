@@ -1,0 +1,15 @@
+﻿题目　AutoLiquid: Autonomic Data Layout Optimization for the Databricks Lakehouse
+会议　2026 VLDB
+展示形式　【Oral】 【Poster】
+论文类别　PVLDB Vol. 19 No. 12（至少 8 页）
+
+关键词（自动提取自题目和摘要）　Databricks；Autonomic Data Layout Optimization；AutoLiqid；AutoLiquid；tables
+
+摘要
+Data layout recommendation is a classic problem in database literature, yet the downstream challenge of autonomously applying these changes in live production systems is less frequently studied. In Lakehouse architectures, selecting the right clustering key is critical for data skipping performance, but remains a manual process that cannot scale to the hundreds of millions of tables managed by platforms like Databricks. We present AutoLiqid, an autonomic system that solves this by continuously selecting, verifying, and applying clustering keys for Liquid Clustering tables, requiring only a single “CLUSTER BY AUTO” declaration from the user. To navigate the tension between adapting to unpredictable workloads and maintaining strong performance guarantees against regressions, AutoLiqid leverages the decoupled storage and compute architecture of the Lakehouse. It utilizes lightweight heuristics over collected scan telemetry to identify promising candidate keys, followed by a fast shadow verification process that measures actual pruning benefits on sampled data. This “verify before commit” approach ensures that only decisions with demonstrated improvement are applied. We present the algorithm and end-to-end verification flow, providing empirical results using real customer workload data. When compared to customer-selected clustering keys, AutoLiqid achieves similar or better performance on over 95% of evaluated tables. AutoLiqid is currently deployed in production at Databricks, managing clustering keys for millions of tables.
+
+论文链接　https://www.vldb.org/pvldb/vol19/p4023-liang.pdf
+录用依据　会议官网录用名单、论文集或正式日程
+核对链接　https://www.vldb.org/pvldb/volumes/19/
+摘要来源　PVLDB 论文首页，按双栏提取　https://www.vldb.org/pvldb/vol19/p4023-liang.pdf
+备注　Oral 依据为会议官网的论文报告场次或报告时间表。 https://vldb.org/2026/program.html Poster 依据为会议公布的逐篇海报安排。

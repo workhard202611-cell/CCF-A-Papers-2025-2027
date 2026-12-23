@@ -1,0 +1,16 @@
+﻿题目　PickPack: Scaling Context Extension to Millions of Tokens with Sparse Attention
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　long-context inference；context extension；sparse attention；training-free；efficient inference；large language models；block-sparse attention；million-token context
+
+摘要
+Due to a growing range of applications, long-context processing and long-form generation with AI are becoming increasingly common, particularly with the transition to agentic workloads. Agents are long-lived, continuously produce and consume streams of tokens, and base their subsequent responses on their entire interaction history; multi-agent systems can further amplify this token volume. Models capable of processing long contexts are therefore increasingly necessary, but training with larger context windows is expensive, so most models are trained with windows of 32K to 256K tokens. Application demands can extend to millions of tokens, which creates a need for training-free context extension. Training-free context extension presents two key challenges: (1) \emph{out-of-distribution context embeddings}, where unseen context lengths can shift attention distributions away from those seen during training, and (2) \emph{computational complexity}, since attention's quadratic cost makes processing millions of tokens expensive. We propose \method{}, which addresses both challenges with two composable operators in a single FlashAttention pass: \pack{} maps every query--key pair to a relative position inside the trained window, and \pick{} uses the attention scores to dynamically decide which key blocks to skip. At 50\% sparsity, \method{} improves accuracy over dense attention under the same position map on seven of eight Qwen3 model sizes and context lengths, while being up to 1.2$\times$ faster. Against the recipes that released Qwen2.5, Qwen3.5, and Qwen3.8 models ship with, it is 3.4--11 points more accurate and up to 1.2$\times$ faster from 128K to one million tokens, and 11.6 points more accurate at four million tokens, 16$\times$ the trained window of Qwen3.5-9B.
+
+论文链接　https://openreview.net/forum?id=Mgk5lTKXSn
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=Mgk5lTKXSn&noteId=eF5mYl8dQQ
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

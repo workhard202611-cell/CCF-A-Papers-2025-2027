@@ -1,0 +1,16 @@
+﻿题目　NormSub: Normalization-Affine Subspace Adaptation for Quantization Recovery
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Model Quantization；Post-Training Quantization；Large Language Models；Low-Bit Quantization；Model Compression；Normalization-Affine Adaptation
+
+摘要
+Low-bit quantization can substantially degrade model accuracy. Beyond improving quantizers and weight reconstruction, recovery requires understanding which parameters are useful to adapt under a limited budget. We investigate normalization-affine parameters as a structured, low-dimensional update subspace. In a fixed-graph study with matched parameter counts, data, and update budgets, affine updates achieve lower perplexity and higher mean accuracy than the tested weight-coordinate controls, with a small advantage over gradient-selected coordinates. Functional diagnostics further show that task-level recovery need not reduce every local reconstruction error. These findings motivate NormSub, a two-stage affine adaptation framework around a target post-training quantization (PTQ) backend. The pre-stage adapts only normalization-affine parameters on a disposable backend-aligned quantized proxy, then discards the proxy, restores the original floating-point weights, and transfers only the backend-compatible affine state for fresh PTQ reconstruction. The post-stage refines the affine coordinates exposed by the reconstructed graph while freezing its non-affine persistent state. Across the evaluated dense language models and PTQ backends, NormSub improves perplexity and mean zero-shot accuracy. On Qwen3-8B W2A4KV4 with QuaRot+ResComp, the unweighted six-task mean accuracy increases from 49.6\% to 58.1\%.
+
+论文链接　https://openreview.net/forum?id=rwRyrGOG1L
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=rwRyrGOG1L&noteId=cPy5XYeAtw
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

@@ -1,0 +1,15 @@
+﻿题目　Exact Unlearning via Quantized Sufficient Statistics
+会议　2026 NeurIPS
+展示形式　【Poster】
+录用类别　Accept (poster)
+论文类别　主会研究论文
+
+关键词（自动提取自题目和摘要）　Quantized Sufficient Statistics；deployed predictor；deletion request；schema；label
+
+摘要
+Exact unlearning requires a deployed predictor to match one rebuilt without the information named by a deletion request. Existing general-purpose exact methods localize retraining through disjoint shards, but every request still invalidates a model, and smaller shards reduce the data available to each constituent predictor. We introduce Quantized Sufficient Statistics (QSS), which separates a small frozen schema from mutable, sum-decomposable content. The schema learns global structure; the content stores local prediction corrections as additive statistics indexed by quantized regions. Deleting content is therefore exact subtraction rather than optimization. We distinguish two guarantees: QSS-L exactly removes a label while retaining the unlabelled input, whereas QSS-E exactly removes both input and label by learning the schema without deletable examples. A deletion takes the arithmetic fast path with probability 1 − ρ and triggers a full rebuild with probability ρ; all reported expected latencies include both events. Across 15 vision, text, and tabular datasets at ρ = 0.5%, QSS-L is within 2 percentage points of SISA on 11 tasks and provides 4–483× lower expected deletion latency on the low-class-count tasks where a compact schema is effective. QSS-E quantifies the additional accuracy cost of removing every trace of an input.
+
+论文链接　https://openreview.net/forum?id=SyxiOl962F
+录用依据　NeurIPS 正式会议日程
+核对链接　https://neurips.cc/virtual/2026/poster/152457
+摘要来源　NeurIPS 官网

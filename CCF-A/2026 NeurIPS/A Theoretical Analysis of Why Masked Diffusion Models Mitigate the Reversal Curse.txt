@@ -1,0 +1,15 @@
+﻿题目　A Theoretical Analysis of Why Masked Diffusion Models Mitigate the Reversal Curse
+会议　2026 NeurIPS
+展示形式　【Poster】
+录用类别　Accept (poster)
+论文类别　主会研究论文
+
+关键词（自动提取自题目和摘要）　Reversal Curse；Theoretical Analysis；Masked Diffusion Models；forward；MDMs
+
+摘要
+Autoregressive language models (ARMs) suffer from the *reversal curse*: after learning "$A$ is $B$," they often fail on the reverse query "$B$ is $A$." Masked diffusion language models (MDMs) exhibit this failure to a much lesser extent, but the underlying reason remains unclear. This mitigation is commonly attributed to the random-masking objective, which trains MDMs to reconstruct masked tokens using bidirectional context. However, learning to recover $A$ from "[**M**] is $B$" does not by itself explain how this learning transfers to recovering $A$ from "$B$ is [**M**]." We provide a theoretical analysis showing how this transfer can arise in a one-layer MDM from a parameter-level coupling between forward and reverse positional conditionals: shared Transformer parameters store token-pair evidence, while relative positional encodings route attention through queries and keys without changing the value-side evidence being retrieved. Specifically, we prove that forward masked training strengthens evidence reusable in reverse queries, establish positive expected forward–reverse attention-score correlation under stated assumptions, and show that the shared-storage component of a gradient-descent step on the forward loss decreases the reverse loss to first order. Controlled one-layer and large-scale LLaDA/Dream experiments exhibit the predicted signatures, supporting the proposed mechanism as an explanation for improved reverse prediction.
+
+论文链接　https://openreview.net/forum?id=noEiGT8prX
+录用依据　NeurIPS 正式会议日程
+核对链接　https://neurips.cc/virtual/2026/poster/149727
+摘要来源　NeurIPS 官网

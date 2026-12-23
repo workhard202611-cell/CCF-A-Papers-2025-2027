@@ -1,0 +1,16 @@
+﻿题目　The Alignment Paradox: How Post-Training Amplifies Confident Hallucinations in Language Models
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Confident Hallucinations；Post-Training
+
+摘要
+Large language models (LLMs) can produce factually incorrect answers with high confidence, undermining their reliability and limiting the effectiveness of uncertainty-based error detection. While prior research attributes hallucinations to factors such as missing knowledge in training data, reasoning errors, or stochastic decoding, we show that post-training alignment itself multiplies these errors, a phenomenon we call the Alignment Paradox. Across five base and instruct model pairs evaluated on factual benchmarks, instruction-tuned models make 10× to 35× more confident errors ($p \ge 0.95$) than their base models. With the prompt held fixed, changing only the weights still gives 4.9× to 17.5× more. Most of these new confident errors are wrong answers the base model already gave, now raised above 0.95. Post-training raises the confidence of correct and wrong answers, with at most a weak preference for correct ones. The Logit Lens shows that it adds a step to the top-1 logit margin at the last layer for both. In controlled experiments, the training data decide which answers gain confidence. How far they rise tracks the size of the preference margin. An entropy-dependent margin bound in direct preference optimization (DPO) gives up to 35.3% fewer confident errors than standard DPO but, like IPO and early stopping, keeps them near the initial level. A bound does not tell the model which of its answers are correct. We therefore train on the model's own answers labeled correct or incorrect, with a Brier-score reward on their confidence. As a reinforcement learning stage, this ends with 36–61% fewer confident errors than standard group relative policy optimization (GRPO). Added to a fine-tuning or preference stage, it leaves 45–58% fewer errors among the most confident answers than the initial model.
+
+论文链接　https://openreview.net/forum?id=ibqmVwCN1n
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=ibqmVwCN1n&noteId=udvzmJ8UFA
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

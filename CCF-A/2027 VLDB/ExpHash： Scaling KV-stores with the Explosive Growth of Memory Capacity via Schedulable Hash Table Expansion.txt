@@ -1,0 +1,14 @@
+﻿题目　ExpHash: Scaling KV-stores with the Explosive Growth of Memory Capacity via Schedulable Hash Table Expansion
+会议　2027 VLDB
+展示形式　未核实具体展示形式
+论文类别　PVLDB Vol. 20 No. 2（至少 8 页）
+
+关键词（自动提取自题目和摘要）　Scaling KV-stores；Explosive Growth；Memory Capacity；ExpHash；Schedulable Hash Table Expansion
+
+摘要
+The rapid evolution of memory technologies enables hosts to deploy high-capacity memory or dynamically expand capacity via advanced interconnects. Leveraging this memory abundance, hashbased key-value stores facilitate high-speed, large-scale indexing without secondary storage access. However, high-volume insertions incur substantial rehash overheads due to extensive item migrations. Although asynchronous rehashing is widely adopted to decouple migration from the critical path, we identify a throughput mismatch between concurrent insertions and background migrations. This disparity leads to excessive traversal depths, ultimately triggering severe memory stalls and page faults. To address the challenges posed by explosive data growth, this work proposes a scheduling mechanism that efficiently amortizes rehash costs. We design a hybrid hash table composed of leveladjustable segments to adapt the amortization ratio, treating each segment as a scheduling entity for regional rehash tasks. Informed by potential page faults and memory stalls, a priority-based scheduler dispatches rehash tasks to heterogeneous threads, staggering asynchronous rehash execution over extended intervals to ensure index stability. By harvesting memory stall cycles, the insertionmigration throughput mismatch is bridged without compromising index efficiency. To validate our design, we implemented ExpHash, a NUMA-aware, lock-free, in-memory key-value store. ExpHash outperforms state-of-the-art systems by 1.6× in throughput under billion-scale, insert-intensive workloads, while delivering robust stability and consistently low latencies.
+
+论文链接　https://www.vldb.org/pvldb/vol20/p367-liu.pdf
+录用依据　会议官网录用名单、论文集或正式日程
+核对链接　https://www.vldb.org/pvldb/volumes/20/
+摘要来源　PVLDB 论文首页，按双栏提取　https://www.vldb.org/pvldb/vol20/p367-liu.pdf

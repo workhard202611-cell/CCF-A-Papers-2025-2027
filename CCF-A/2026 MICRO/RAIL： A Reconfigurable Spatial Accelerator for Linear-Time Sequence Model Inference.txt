@@ -1,0 +1,14 @@
+﻿题目　RAIL: A Reconfigurable Spatial Accelerator for Linear-Time Sequence Model Inference
+会议　2026 MICRO
+展示形式　【Oral】
+论文类别　Session 1D: Low-Bit LUT-Based & Sparse Inference
+
+关键词（自动提取自题目和摘要）　RAIL；Reconfigurable Spatial Accelerator；Linear-Time Sequence Model Inference；NVIDIA H200 GPU
+
+摘要
+Linear-time sequence models (LSMs)—including state space models, linear attention, and modern RNNs—are promising post-Transformer architectures for long-context modeling. However, large-scale inference is bottlenecked by the state-update layer, whose limited temporal locality of hidden states leads to excessive HBM traffic and makes it bandwidth-bound. While prefetch-driven inter-layer fusion can improve bandwidth utilization by overlapping hidden-state prefetching with linear-layer execution, existing GPUs and accelerators struggle to exploit it effectively: redundant shared-memory operations and limited tiling flexibility result in imbalanced and underfilled software pipelines. This paper presents RAIL, a software-hardware co-designed framework for efficient LSM inference. RAIL introduces a reconfigurable spatial architecture with a fused systolic dataflow that performs end-to-end state updates while minimizing redundant operand movement and maximizing on-chip reuse across diverse model shapes and algorithmic variants. It adopts a coarse-grained organization that enables flexible tiling and high pipeline utilization with low synchronization overhead. To further improve utilization, RAIL incorporates a lightweight counter-based tagging mechanism that triggers vector operations on partial array results, enabling fine-grained array-vector overlap. On the software side, RAIL employs a multi-tile interleaved pipeline to provide highly parallel processing across hardware units. We implement RAIL in synthesizable RTL and evaluate it on a range of LSM workloads, achieving an average 2.56x speedup over the NVIDIA H200 GPU and 1.83x over the state-of-the-art accelerator HLX.
+
+论文链接　https://www.microarch.org/micro59/program/#:~:text=RAIL%3A%20A%20Reconfigurable%20Spatial%20Accelerator%20for%20Linear-Time%20Sequence%20Model%20Inference
+录用依据　会议官网录用名单、论文集或正式日程
+核对链接　https://www.microarch.org/micro59/program/
+摘要来源　PaperHub 整理库所列英文摘要（按 MICRO 2026 报告场次和题名比对，可能与最终版有差异） https://xuanway.github.io/paperhub/MICRO/2026/Session-1D/rail-a-reconfigurable-spatial-accelerator-for-linear-time-sequence-model-inference/

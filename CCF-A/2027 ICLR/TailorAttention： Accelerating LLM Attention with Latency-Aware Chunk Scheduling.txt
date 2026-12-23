@@ -1,0 +1,16 @@
+﻿题目　TailorAttention: Accelerating LLM Attention with Latency-Aware Chunk Scheduling
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　GPU Kernel；Hardware Acceleration；Systems for Machine Learning
+
+摘要
+Modern LLM services handle heterogeneous workloads with sequence lengths varying across tasks and requests. Chunked attention distributes KV-cache chunks across cooperative thread arrays (CTAs), making partitioning and scheduling criti- cal to GPU utilization. Existing kernels, however, pipeline mainly within chunks, incurring boundary underutilization and phase-dependent CTA interference. Con- sequently, equal-sized chunks can have different latencies, making length-based scheduling unreliable and causing load imbalance and tail underutilization. We present TailorAttention, a kernel–scheduler co-design for chunked attention. Its Hopper- and Blackwell-optimized kernels enable inter-chunk pipelining and reduce output-layout conversion through transposed tensor-core dataflows, yielding predictable chunk latencies captured by affine models. Guided by these estimates, a millisecond-scale scheduler jointly selects potentially unequal chunk sizes and CTA assignments while accounting for reduction overhead, with a provable additive bound. Across GPUs, models, and workloads, TailorAttention improves attention- kernel performance by up to 4.96x and reduces end-to-end latency by 27.1% over FlashAttention-3/4 and FlashInfer
+
+论文链接　https://openreview.net/forum?id=mOatJUlLCe
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=mOatJUlLCe&noteId=HtfCaR3ERd
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

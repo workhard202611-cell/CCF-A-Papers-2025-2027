@@ -1,0 +1,14 @@
+﻿题目　Attention, Watch Your Progress: Balancing Warp-Specialized GPU Pipelines
+会议　2026 MICRO
+展示形式　【Oral】
+论文类别　Session 7A: Memory & Pipeline Efficiency Techniques for GPU
+
+关键词（自动提取自题目和摘要）　PAWS；Balancing Warp-Specialized GPU Pipelines；attention kernels；warp scheduler；Progress
+
+摘要
+Contemporary GPU kernels for deep learning workloads, particularly attention mechanisms in transformers, employ sophisticated parallel programming techniques to maximize hardware utilization. These techniques create software pipelines that synchronize the operation of specialized hardware units such as Tensor Cores, Tensor Memory Accelerators, and SIMT cores at the warp level. However, current warp scheduling mechanisms are not designed for these new programming paradigms, leading to suboptimal performance due to imbalance and inefficient instruction issue patterns. We propose Progress-Aware Warp Scheduling (PAWS), a lightweight scheduling mechanism that adapts to modern attention kernels by leveraging pre-existing machine code information to transmit priority information to the warp scheduler. Our approach enables the warp scheduler to identify and prioritize warps executing slower program phases, thereby improving overall pipeline throughput. We demonstrate that compilers can automatically implement this mechanism, providing significant performance improvements for attention kernels on modern GPU architectures. We perform a comprehensive parameter sweep of 1800 attention implementations that represent both current and anticipated future attention kernels. PAWS consistently performs better than state-of-the-art hardware warp schedulers, delivering 28% speedup when phases are highly skewed and 15% improvement on attention configurations found in QWen3, Llama4, and Grok 1.0. RTL synthesis results indicate low hardware overhead to implement PAWS in silicon.
+
+论文链接　https://www.microarch.org/micro59/program/#:~:text=Attention%2C%20Watch%20Your%20Progress%3A%20Balancing%20Warp-Specialized%20GPU%20Pipelines
+录用依据　会议官网录用名单、论文集或正式日程
+核对链接　https://www.microarch.org/micro59/program/
+摘要来源　PaperHub 整理库所列英文摘要（按 MICRO 2026 报告场次和题名比对，可能与最终版有差异） https://xuanway.github.io/paperhub/MICRO/2026/Session-7A/attention-watch-your-progress-balancing-warp-specialized-gpu-pipelines/

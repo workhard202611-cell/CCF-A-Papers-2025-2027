@@ -1,0 +1,16 @@
+﻿题目　Less Text, More Evidence: Static Pruning and the Coverage Paradox in Language Models
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Large Language Models；Pruning；Long-Context Efficiency
+
+摘要
+Human skim reading suggests that linguistic information is distributed non-uniformly. We ask whether Large Language Models (LLMs) exhibit an analogous, *statically identifiable* selectivity: which linguistic structures in the input are load-bearing, and which can be removed before tokenization? We apply 15 fixed interventions - 11 linguistically motivated pruning rules and four random token-deletion controls - to raw text, without LLM-based scoring or task-specific training, and evaluate them unchanged across nine LLMs and six benchmarks. Retaining only the subject-verb-object core of each sentence discards 68% of input tokens on average while retaining 63% of baseline quality; after adjusting for reduction rate, this rule retains the most quality among the linguistic rules on every evaluated model, whereas frequency-based filtering falls below the trend. The effect depends strongly on the task and the context regime. When inputs exceed the context window, pruning also changes which evidence reaches the model: on the longest LongBench-v2 documents, the pruning penalty observed on short documents disappears, and on identical items, the size of this reversal tracks how often each model must truncate the unpruned input (Spearman $\rho_s{=}0.93$ across models). A controlled sweep within one model confirms this budget dependence: on Qwen3.5-9B, with the same items and only the context pruned, the penalty of the subject-verb-object rule shrinks from 7.4 points at a 64k-token budget to 2.8-3.8 points at 8k-16k tokens. We characterize this reversal as the *coverage paradox* and show that it depends jointly on recovered coverage and retained linguistic content. Punctuation removal is nearly free: across all 54 model-benchmark combinations, it changes quality by +0.14 points on average (95% confidence interval [-0.59, 0.87]). Our results provide a controlled map of which structures are removable and how these sensitivities transfer across models, tokenizers, and languages, and they imply that input reduction must be evaluated jointly with the context budget and truncation protocol, not by token count alone.
+
+论文链接　https://openreview.net/forum?id=WaEf3RXP7M
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=WaEf3RXP7M&noteId=tDYEvESgK2
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

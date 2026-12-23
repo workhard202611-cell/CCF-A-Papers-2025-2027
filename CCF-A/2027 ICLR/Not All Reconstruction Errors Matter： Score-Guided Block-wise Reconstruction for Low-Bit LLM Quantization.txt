@@ -1,0 +1,16 @@
+﻿题目　Not All Reconstruction Errors Matter: Score-Guided Block-wise Reconstruction for Low-Bit LLM Quantization
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Large Language Models；Post-training Quantization；Block-wise Reconstruction；Predictive Sensitivity；Fisher Information
+
+摘要
+Block-wise reconstruction has been widely used for post-training quantization (PTQ) of large language models (LLMs), but conventional objectives penalize all block-output perturbation directions equally despite their different effects on the final predictive distribution. In this paper, we propose SABRE, a score-guided anisotropic reconstruction approach that accounts for these unequal predictive effects during block-wise reconstruction. To identify prediction-sensitive directions, SABRE approximates the Fisher curvature of the full-precision (FP) predictive distribution using rank-one outer products of sampled score vectors. Based on this approximation, SABRE assigns additional penalties to errors aligned with these directions while retaining isotropic reconstruction to control the overall perturbation magnitude. To ensure stable weighting across blocks and tokens, we further introduce gradient-norm normalization that bounds token-dependent directional weights, thereby reducing sensitivity to variations in score-vector scale. The FP-derived score vectors are computed once and cached, enabling efficient block-local reconstruction without repeated end-to-end evaluation. Because SABRE modifies only the reconstruction objective, it can be readily integrated into existing block-wise quantization methods without changing their optimization variables or inference-time computation. Extensive experiments across diverse quantization methods, LLM architectures, and low-bit settings demonstrate consistent perplexity improvements, substantial recovery under aggressive 2-bit quantization, and broad downstream gains.
+
+论文链接　https://openreview.net/forum?id=jYLRArW7rw
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=jYLRArW7rw&noteId=cplWXkl082
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

@@ -1,0 +1,16 @@
+﻿题目　RankFuse: Integrating single-cell representations through neighbour rankings
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　single-cell integration；rank fusion；representation learning
+
+摘要
+Single-cell encoders perform differently across datasets, and because independently trained encoders share no coordinate axes, their embeddings cannot be combined by coordinate-wise averaging. We present RankFuse, an encoder-agnostic method that combines frozen single-cell encoders through each cell's ranked nearest neighbours across batches, which can be merged without a common coordinate system. Reciprocal rank fusion merges the per-encoder rankings into a single graph, and a one-layer graph convolution learns an integrated representation for batch integration, with a variance term to prevent collapse and a batch adversary to remove batch effects. No encoder is fine-tuned; the 1,640-parameter adapter and a training-only batch discriminator are trained on the dataset being integrated, and a new encoder is added by running one neighbour search and retraining the adapter. On PBMC and an immune cell atlas, fusing scGPT and Geneformer with two encoders pretrained on a 46-study corpus (a batch-adversarial scVI and a DINO encoder) improves unscaled scIB Total over the strongest single encoder by 5.6% and 2.0% relative and gives the strongest batch correction of the four on the atlas; on pancreas, the smallest dataset, it is 0.003 below the best encoder. Against the strongest encoder given its own graph and the same adapter, the fusion advantage survives a pre-registered test on the atlas, is undetermined on PBMC and is not established on pancreas, where the two are on par. With target-trained encoders on PBMC, changing the graph encoders has a much larger effect than changing the feature encoders, supporting neighbour rankings as a coordinate-free interface for combining representation models.
+
+论文链接　https://openreview.net/forum?id=DHHb3vl8LA
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=DHHb3vl8LA&noteId=JuSLgsPzcO
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

@@ -1,0 +1,16 @@
+﻿题目　FMuon: Coordinated Momentum Orthogonalization for Federated Training of Large Models
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Federated Learning；Muon Optimizer
+
+摘要
+Existing Federated Learning (FL) methods still primarily use element-wise local optimizers (e.g. AdamW, SGD) in each client, neglecting the geometric structure of the weight matrices. This often leads to the amplification of pathological directions in the weights during local updates, leading to deterioration in the condition number and slow convergence. Therefore, we introduce the Muon optimizer in each client (named \texttt{Local Muon}), which has matrix orthogonalization to optimize matrix-structured parameters. Experimental results show that, in the IID setting, \texttt{Local Muon} significantly accelerates the convergence of FL and reduces communication rounds compared to Local SGD and Local AdamW. However, in the non-IID setting, independent matrix orthogonalization based on the local distributions of each client induces strong client drift. Applying Muon in non-IID FL poses significant challenges: (1) Local--global lmo mismatch leading to client drift; (2) Momentum reinitialization. To address these challenges, we propose a novel \underline{F}ederated \underline{Muon} optimizer (\texttt{FMuon}), which incorporates two key techniques: (1) momentum aggregation, where clients use the aggregated momentum for local initialization; (2) local-global alignment, where the local gradients are aligned with the global update direction to significantly reduce client drift. Theoretically, we establish a convergence guarantee for \texttt{FMuon}. Empirically, we validate the effectiveness of \texttt{FMuon} on language and vision models. Compared to several baselines including \texttt{Local Muon}, \texttt{FMuon} significantly reduces communication rounds and improves test accuracy. The code is available in \url{https://anonymous.4open.science/r/FedMuon-935D}.
+
+论文链接　https://openreview.net/forum?id=d5ewG4BfTt
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=d5ewG4BfTt&noteId=Uvf7hJevXf
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

@@ -1,0 +1,15 @@
+﻿题目　MICA: Activation Checkpointing for Double-Backward Training of Machine Learning Interatomic Potentials
+会议　2026 NeurIPS
+展示形式　【Poster】
+录用类别　Accept (poster)
+论文类别　主会研究论文
+
+关键词（自动提取自题目和摘要）　MICA；Machine Learning Interatomic Potentials；Activation Checkpointing；Double-Backward Training；first-backward activations
+
+摘要
+Conservative machine learning interatomic potentials (MLIPs) predict potential energy and obtain atomic forces as the negative gradient of energy with respect to atomic positions. Computing forces requires a backward pass from energy to atomic positions, and backpropagating the force loss differentiates through this pass, creating double-backward execution. This execution creates two activation classes with different lifetimes: forward activations and first-backward activations. Heterogeneous atomic graph batches make their memory footprint input dependent, while standard checkpointing mainly targets forward activations and does not directly manage first-backward activations. Therefore, we present MICA, an activation checkpointing planner for double-backward execution in conservative MLIP training. MICA combines a checkpoint primitive for double-backward phases with an input-aware dynamic programming planner that selects checkpoint modes for dynamic atomic graph batches under a specified memory budget. Across EqV3, MatRIS, PET, and UMA, MICA's full-checkpoint mode reduces average peak memory by 39\% to 71\%, compared with only 11\% to 18\% from standard PyTorch checkpointing. On an 80GB GPU, training EquiformerV3 without checkpointing peaks at 73.29GB and exceeds 50GB in 74.8\% of 1000 iterations, while MICA keeps all 1000 iterations within a 50GB memory budget with 25.38\% step time overhead. Under the same GPU memory capacity, MICA increases the maximum feasible atoms per batch by $3.6\times$ to $8.5\times$. In distributed training, the reduced peak memory allows MICA to reduce reliance on heavier memory saving techniques, such as Fully Sharded Data Parallel (FSDP) and graph parallelism (GP). On a single H100 node with NVLink, MICA trains a MatRIS-MoE model with 2B parameters, achieving a $1.88\times$ to $2.03\times$ speedup over FSDP and GP baselines.
+
+论文链接　https://openreview.net/forum?id=l01VgKyaZx
+录用依据　NeurIPS 正式会议日程
+核对链接　https://neurips.cc/virtual/2026/poster/150066
+摘要来源　NeurIPS 官网

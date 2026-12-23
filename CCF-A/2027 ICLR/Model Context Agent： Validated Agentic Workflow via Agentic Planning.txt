@@ -1,0 +1,16 @@
+﻿题目　Model Context Agent: Validated Agentic Workflow via Agentic Planning
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　LLM agents；tool use；Model Context Protocol；agentic planning；execution verification
+
+摘要
+The Model Context Protocol (MCP) has become the standard for connecting large language models to external tools, but it standardizes only how a service is accessed, leaving every client to rediscover how it should be used. That burden falls on a reactive loop that chains tool calls one at a time and judges its own success; on realistic multi-step tasks it is unreliable, costly, and offers no guarantee the goal was met. We argue that the service should ship its own expert. We introduce the Model Context Agent (MCA), an abstraction in which planning, execution, validation are provided by the server rather than delegated to a general-purpose model, and a server-agnostic engine that realizes it: a grounded planner compiles a goal into an ordered tool-call sequence, a deterministic executor replays it with no model in the loop, a verifier confirms the outcome by re-querying the live system instead of trusting a self-report, and a task generator distills verified runs into a knowledge base the planner reuses. We instantiate the same MCA on four production servers spanning 127 tools---GitHub, PostgreSQL, Playwright, and Yahoo Finance---and evaluate it on 125 multi-step tasks under twelve backbones from five providers. Matched against a ReAct loop with the same backbone, tasks, and verifier, it verifies 71% of tasks against 40%, is significantly ahead in 34 of 48 campaigns, and uses up to 12.6 times fewer tokens. On hard suites, the knowledge base an MCA distills from its own verified runs adds 7--12 verified tasks per backbone on PostgreSQL and GitHub and cuts replans by up to 62%.
+
+论文链接　https://openreview.net/forum?id=5badcBv3AZ
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=5badcBv3AZ&noteId=4e2UE6zcv0
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

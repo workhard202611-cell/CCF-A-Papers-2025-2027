@@ -1,0 +1,14 @@
+﻿题目　Skip it, don't speed it. Accelerating Graph Pattern Matching through Disjoint Intersection Bypassing
+会议　2026 ACM SIGOPS ATC
+展示形式　【Oral】
+论文类别　主会正式论文集
+
+关键词（自动提取自题目和摘要）　Disjoint Intersection Bypassing；Accelerating Graph Pattern Matching；Skip；GraphDIB；GPM
+
+摘要
+Set intersection dominates the inner loop of graph pattern matching (GPM). Practical engines repeatedly intersect sorted adjacency lists under irregular memory access and tight latency constraints, and many issued intersections produce no output. Our workload characterization shows that these disjoint intersections are common, especially under symmetry-breaking constraints. Prior work accelerates exact intersection kernels and prunes search states. Disjoint intersections nevertheless remain in the measured workload, leaving an opportunity to certify emptiness before exact execution. This paper presents GraphDIB , a D isjoint I ntersection B ypassing mechanism for GPM. GraphDIB stores a cacheline-sized 512-bit signature per vertex neighborhood and tests two signatures with a single SIMD bitwise AND , where a zero result certifies disjointness and safely skips the exact intersection kernel. To maximize bypass coverage under this fixed metadata budget, GraphDIB learns a workload-specific projection from sampled disjoint intersections. We define false positive penalty to quantify how strongly pairs of vertices should map to different signature bits, use it to refine the projection iteratively, and extend the guard to symmetry-breaking constrained intersections through projection-aligned reordering. Across 16 workload instances, GraphDIB improves end-to-end performance by 1.56 × geomean and up to 6.84 × over the fastest evaluated baseline, while reducing executed intersections by \(30.2\%\) on average and preserving the original exact intersection kernel.
+
+论文链接　https://doi.org/10.1145/3828523.3857107
+录用依据　Crossref 出版登记 · Proceedings of the 2026 ACM SIGOPS Annual Technical Conference · 827-841
+核对链接　https://atc.sigops.org/2026/schedule.html
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W7233030424

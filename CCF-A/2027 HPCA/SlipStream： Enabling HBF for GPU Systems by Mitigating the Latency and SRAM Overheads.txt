@@ -1,0 +1,14 @@
+﻿题目　SlipStream: Enabling HBF for GPU Systems by Mitigating the Latency and SRAM Overheads
+会议　2027 HPCA
+展示形式　未核实具体展示形式
+论文类别　Main Track
+
+关键词（自动提取自题目和摘要）　SlipStream；HBF；GPU Systems；SRAM Overheads；Latency
+
+摘要
+Large language model (LLM) inference demands ever more memory capacity for larger models and batch sizes. High-Bandwidth Flash (HBF) replaces the DRAM dies of HBM with NAND flash and provides up to 16x the capacity at comparable read bandwidth. However, HBF can incur a read latency of nearly 20$\mu$s, 20x that of HBM, so on-demand HBF accesses slow inference by up to 12.8x. Conventional cache-line prefetchers require 20x more in-flight tracking state to cover this latency. Tensor-streaming designs, such as H3, follow virtual-address order as opposed to kernel-demand order, and therefore need hundreds of megabytes of buffering. We propose SlipStream, a software-hardware co-designed prefetcher that turns prefetching into a demand-paced producer-consumer pipeline. In software, SlipStream profiles the repeatable weight-page demand order of data-independent LLM kernels and inserts a staging warp that replays this order with non-blocking STAGE instructions. In hardware, the staging warp acts as the producer and the work warps as consumers. Our key insight is to retire each STAGE tracking entry only when demand first accesses the page, as opposed to when the page returns from HBF. Demand thus paces staging and bounds how far staging leads consumption. SlipStream tracks 4 KB pages instead of cache lines and allocates buffer slots only when pages return, which decouples the buffer size from outstanding traffic. Across seven dense models spanning 16-800 GB, SlipStream with a 40 MB staging buffer achieves 92.4% of the performance of an ideal HBF with HBM-like latency. H3 achieves only 43.1%, even with a 320 MB buffer. The buffer sizing of SlipStream is independent of HBF latency and workload. SlipStream with 16 MB buffer, 20x smaller than that of H3, performs within 4% of SlipStream-40MB. SlipStream also supports Mixture-of-Experts models and reaches 91.2% of ideal performance (40 MB buffer).
+
+论文链接　https://conf.researchr.org/track/hpca-2027/hpca-2027-main-conference#slipstream-enabling-hbf-for-gpu-systems-by-mitigating-the-latency-and-sram-overheads
+录用依据　会议官网录用名单、论文集或正式日程
+核对链接　https://conf.researchr.org/track/hpca-2027/hpca-2027-main-conference
+摘要来源　同题预印本，可能与最终版不同　https://arxiv.org/abs/2611.14776

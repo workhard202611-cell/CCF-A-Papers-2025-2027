@@ -1,0 +1,16 @@
+﻿题目　RTPO: Reverse-Turn Policy Optimization for Stabilizing Agentic RL Training
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Multi-turn RL
+
+摘要
+Training multi-turn agentic workflows with reinforcement learning (RL) enables large language models to perform complex reasoning, use external tools, and conduct iterative search beyond single-turn settings. Yet multi-turn RL training remains highly unstable, often causing severe performance degradation as the number of turns increases. Through theoretical analysis, we identify three tightly coupled sources of instability: rollout–training context mismatch, weak turn-level credit assignment under sparse terminal rewards, and asynchronous policy drift when short and long trajectories are optimized under different policy versions. We show that these issues share a common structural origin in flattened trajectory optimization and address them through a unified reverse-turn formulation. We propose \textit{Reverse-Turn Policy Optimization (RTPO)}, which organizes multi-turn rollouts as sparse reverse trees and performs turn-level policy updates in temporal reverse order, aligning each decision with its downstream continuation. RTPO enables causally consistent turn-level credit assignment and on-policy continuation to control asynchronous drift. We provide theoretical results showing that RTPO eliminates rollout–training context mismatch under matched conditioning, reduces turn-level credit bias, and enables drift-free on-policy continuation, while further establishing convergence of reverse-order optimization to recursive optimality. Experiments on multi-turn agentic RL benchmarks show that RTPO improves upon trajectory- and turn-level baselines by 21.50\% and 10.76\%, respectively, highlighting its potential to support more stable training for tool-using agents.
+
+论文链接　https://openreview.net/forum?id=C4GSlDsBY1
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=C4GSlDsBY1&noteId=ok2s52cKoZ
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

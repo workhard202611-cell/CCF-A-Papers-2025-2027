@@ -1,0 +1,16 @@
+﻿题目　Better Policies, Worse Verifier Audits
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　verifiers；reward models；on-policy evaluation；audit collapse；distribution shift；partial identification；post-training；alignmen
+
+摘要
+Verifier stacks increasingly sit inside post-training and test-time compute loops. We study a specific control loop: a component verifier is evaluated on fresh policy outputs against the \emph{full} success label and refreshed when that aggregate score falls. For a conjunctive target $y=F\wedge M$, its on-policy AUC is $(1-q)A_{\rm own}+qA_{\rm cross}$, where $q=\Pr[F=1\mid y=0]$. As the policy masters $F$, $q$ can rise toward one, removing weight from $F$-failures and rewarding information about $M$. We call this \emph{on-policy audit collapse}. We derive a sharp identified set, a complete-erasure threshold, and the exact point at which the audit can prefer a worse component verifier; its population optimum is the full-outcome predictor, not the component oracle. An exact oracle exhibits the collapse. In a prediction-registered ECG study, the audit ranks the pure component head last in all four settings; acting on the audit can reduce off-policy $F$-AUC and increase downstream violations, with damage transferring to an unseen generator. A post-hoc selected GoEmotions pair provides an exploratory semantic control. Correct component labels can be insufficient for refresh; historical replay can help, but its benefit depends on supervision and composition. Matching label-complexity bounds and a controlled-mixture audit characterize the cost of recovering informative component comparisons.
+
+论文链接　https://openreview.net/forum?id=wScns4xdaT
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=wScns4xdaT&noteId=lmadcYVeKI
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

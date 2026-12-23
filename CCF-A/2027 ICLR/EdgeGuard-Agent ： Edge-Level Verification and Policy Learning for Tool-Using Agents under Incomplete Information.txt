@@ -1,0 +1,16 @@
+﻿题目　EdgeGuard-Agent : Edge-Level Verification and Policy Learning for Tool-Using Agents under Incomplete Information
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　tool-using agents；edge-level verification；incomplete information；state-transition edges；runtime safeguards；trajectory repair；policy learning；supervised fine-tuning；GRPO；process rewards；multi-turn agents；stateful tool use
+
+摘要
+Tool-using agents are increasingly applied to stateful tasks such as order management, flight rebooking, and customer support, where requests are often incomplete, states are partially observable, and write actions may cause real side effects. Existing methods typically handle clarification, correction, and safety separately, making unified verification difficult. We propose \textbf{EdgeGuard-Agent}, an edge-level verification and policy learning framework for tool use under incomplete information. It treats each action as a state-transition edge and checks whether it is legal, grounded, executable, task-advancing, and non-redundant. At runtime, it focuses on risky or abnormal actions, including unsupported writes, invalid tools, missing arguments, state conflicts, and repeated actions, and then either accepts the action, replaces it with a safe executable repair, or blocks it if no safe option exists. Deterministic checks further prevent ungrounded arguments, unsafe writes, invalid confirmations, and cross-turn inconsistencies. During training, the same checks identify the first invalid action, restore the environment, apply a verified repair, and regenerate a causally consistent trajectory for supervised fine-tuning and GRPO with both task-level and edge-level rewards. Experiments on CAR-Bench, STATE-Bench, and $\tau^2$-Bench-Verified-Ambiguous show improvements in task success of 29.60, 8.13, and 10.43 percentage points, respectively, with fewer premature actions and lower outcome-coupled Wrong Write rates. Under matched training budgets across three seeds, causal-replay SFT achieves 35.38\% task success versus 31.64\% for standard SFT, while edge-level GRPO achieves 40.44\% versus 37.60\% with outcome-only rewards. These results show that edge-level verification is a simple and effective way to improve both runtime reliability and policy learning in multi-turn tool-using agents.
+
+论文链接　https://openreview.net/forum?id=Gv7ihC6yUi
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=Gv7ihC6yUi&noteId=Y74hHYzeHH
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

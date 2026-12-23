@@ -1,0 +1,16 @@
+﻿题目　PhotoFinish: Adaptive Precision for Exact Language Model Sampling
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　large language models；efficient inference；exact sampling；adaptive precision；GPU kernels
+
+摘要
+Sampling a token is a race with a single winner, yet output projection reads every weight at a fixed precision. PhotoFinish makes precision follow the race. A low-bit scan bounds token scores under fixed Gumbel perturbations, and an exact evaluation raises the threshold for remaining contenders. Only rows that can still win receive additional precision. Each exclusion is certified by bounds that contain the scores of the full-scan reference, so PhotoFinish returns the same token as the full-scan reference; screening accumulates exactly in integer arithmetic, so these bounds rest on documented GPU instruction semantics. We characterize the minimum information required to determine the winner and analyze when another precision stage repays its cost. The analysis gives a tight worst-case guarantee for a reference access policy and explains why shrinking the candidate set need not reduce runtime. Across three large-vocabulary language models at small decoding batches, PhotoFinish outperforms the fastest of three evaluated full-scan samplers, including FlashSampling, with sampling-head speedups up to 2.89× and lower complete GPU decode-step latency during natural generation, on an RTX 5090 D and, with routes selected per GPU, on an H800. Matched INT8 controls isolate the benefit of selective four-bit reads. PhotoFinish opens a path to exact sampling in which precision is allocated to the decision being made. Open-source code and reproduction materials accompany the submission.
+
+论文链接　https://openreview.net/forum?id=EaBNBOUY4i
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=EaBNBOUY4i&noteId=7n9ayaS3ZK
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

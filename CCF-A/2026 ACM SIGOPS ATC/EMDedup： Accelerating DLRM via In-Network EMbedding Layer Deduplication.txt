@@ -1,0 +1,14 @@
+﻿题目　EMDedup: Accelerating DLRM via In-Network EMbedding Layer Deduplication
+会议　2026 ACM SIGOPS ATC
+展示形式　【Oral】
+论文类别　主会正式论文集
+
+关键词（自动提取自题目和摘要）　EMDedup；Accelerating DLRM；In-Network EMbedding Layer Deduplication
+
+摘要
+DLRM systems are highly dependent on the efficiency of the embedding layer, which becomes increasingly critical as it scales trillions of parameters, causing the model’s memory footprint to exceed the HBM capacity of a single GPU node. Consequently, DLRM is scaled out by sharding the embedding layer across multiple nodes for distributed inference and training, shifting the bottleneck to all-to-all communication over fast interconnects such as RDMA and CXL. Prior works addressed the challenge with fine-grained hybrid parallelism that uses DP for caching hot embeddings. However, for TB-scale DLRM with multi-hot sparse features, caching proves neither cost-effective nor efficient to address the communication bottleneck. Our insight shows that 1) deduplication achieves comparable communication volume reduction to caching under large global batch sizes, without persistent embedding replication, and 2) as DLRM s scale out across many nodes, there is a non-trivial fraction of cross-node duplicated sparse feature requests, which can be identified by in‑network deduplication. Motivated, we propose EMDedup, a host-network co-designed system accelerating distributed DLRM training and inference, which offloads request deduplication and multicast to programmable switches, while also incorporating existing in-network gradient aggregation to further improve DLRM training. Its customized end-host communication backend enables in-network functions to operate transparently with existing DLRM frameworks and embedding parallelisms. Real testbed results show that EMDedup reduces communication and embedding overhead, achieving average speedups of 1.74x and 1.94x in training and inference runtime over PyTorch DLRM systems, while our large‑scale simulations also have similar results.
+
+论文链接　https://doi.org/10.1145/3828523.3857124
+录用依据　Crossref 出版登记 · Proceedings of the 2026 ACM SIGOPS Annual Technical Conference · 842-857
+核对链接　https://atc.sigops.org/2026/schedule.html
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W7228923171

@@ -1,0 +1,15 @@
+﻿题目　DPA-Store: An Ordered Network Data Path Key-Value Store
+会议　2026 OSDI
+展示形式　【Oral】
+论文类别　主会论文
+
+关键词（自动提取自题目和摘要）　DPA-Store；Data Path Key-Value Store；DPA memory；NIC；13 MOPS
+
+摘要
+Remote in-memory key–value (KV) stores are fundamental to a wide range of applications, many of which depend on efficient range operations. However, existing designs fall short of simultaneously providing high performance, low complexity, and full range-query support. Host-based systems like Redis and Memcached are constrained by the kernel network stack and NIC–host interactions. Implementations of hash-based structures that bypass the OS kernel or serve directly from SmartNICs demonstrate upper performance limits but cannot support range queries. Distributed RDMA systems offer high throughput and range functionality when using stateful clients, but these clients increase the risk of faults and complicate scaling. Finally, SmartNICs traversing host-memory trees suffer from high numbers of DMA round-trips. This paper presents DPA-Store, which uses the on-path Data Path Accelerators (DPAs) of the BlueField-3 SmartNIC to circumvent OS overheads while supporting stateless clients and range queries. The DPAs fetch incoming requests directly from the NIC buffers and traverse a lock-free learned index tree within the DPA memory. Values are fetched from a host-side replica of the tree when reaching the leaf level. Writes are buffered in DPA memory and transferred in batches to the host. Compute-heavy structural operations are executed on the host and transactionally stitched back to the SmartNIC. Complemented with a read cache directly on the NIC, DPA-Store sustains 33 million operations per second (MOPS) for lookups and 13 MOPS for range queries. Our evaluation shows that DPA-Store is already faster than or competitive with state-of-the-art solutions, and we demonstrate how small changes to the BlueField-3 hardware could additionally increase performance.
+
+论文链接　https://www.usenix.org/conference/osdi26/presentation/schimmelpfennig
+录用依据　USENIX 主会技术日程
+核对链接　https://www.usenix.org/conference/osdi26/technical-sessions
+摘要来源　USENIX 会议官网
+备注　Oral 依据为USENIX 技术日程中该文所在的论文报告场次。

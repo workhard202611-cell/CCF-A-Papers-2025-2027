@@ -1,0 +1,16 @@
+﻿题目　LoGIK: Accelerating SVD approximation with Low-precision Gram Iterative Krylov
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Low-rank approximation；KV cache compression
+
+摘要
+Low-rank KV cache compression reduces memory by projecting each request's cache onto a compact channel subspace. Adapting this subspace to the realized cache is essential for accurate approximation, but requires online basis extraction, which can become a major bottleneck. Exact SVD provides the optimal rank-$r$ subspace but is too costly to run for every request, while faster approximations face their own trade-offs: lightweight methods converge slowly, whereas more accurate Krylov methods repeatedly access the full cache, eroding their speed advantage. We propose Low-precision Gram Iterative Krylov (LoGIK), a Gram-space reformulation of Block Krylov that performs refinement in the much smaller channel space. LoGIK forms the channel Gram matrix once, avoiding subsequent cache traversals and tall token-space orthogonalization. We further accelerate Gram construction with low-precision computation, selectively falling back to FP32 when needed to preserve the retained subspace. This design yields substantial accuracy--latency gains: on a 32k-token Llama-3.1-8B K cache at rank 16, LoGIK matches Block Krylov accuracy while reducing basis-extraction latency by $15.78\times$ over Block Krylov and $10.22\times$ over exact SVD (gesvdj). Integrated into existing KV-compression pipelines, it reduces compression latency by up to $5.1\times$ while preserving downstream quality.
+
+论文链接　https://openreview.net/forum?id=JBkYEWMCyi
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=JBkYEWMCyi&noteId=TsPMRSCdYv
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

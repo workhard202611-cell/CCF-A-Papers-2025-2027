@@ -1,0 +1,15 @@
+﻿题目　TANTRUM: Breaking the Heap Sandbox in JavaScript Engines via Protection Domain Fuzzing
+会议　2026 CCS
+展示形式　【Oral】
+论文类别　主会正式论文集
+
+关键词（自动提取自题目和摘要）　Heap Sandbox；TANTRUM；Protection Domain Fuzzing；JavaScript Engines；V8 sandbox
+
+摘要
+The V8 JavaScript (JS) and WebAssembly (Wasm) engine powers Google Chrome and other Chromium-based browsers, client- and server-side runtimes such as Node.js and Electron, as well as modern serverless cloud platforms. This ubiquity makes V8 a high-value target: Google reports that roughly 60% of in-the-wild Chrome exploits from 2021-2023 targeted V8 vulnerabilities [29]. In response, Chrome introduced the V8 sandbox to contain memory-safety bugs and reduce exploit impact. The security model assumes that an attacker can provide arbitrary JS/Wasm code, with the goal that any latent vulnerabilities exploited in the V8 runtime are contained within the sandbox. The V8 sandbox partitions the engine into two protection domains: a corruption-prone, untrusted heap sandbox region storing JS/Wasm objects and a trusted host domain. This is realized by redesigning the engine to remove raw pointer usage within the sandbox, instead using compressed pointers between sandboxed objects and adding a layer of checked indirection to refer to trusted objects outside of the sandbox. Unfortunately, there has been little attempt to rigorously define and test this security boundary. In this paper, we introduce sandbox protection domain fuzzing, a technique that exercises the sandbox boundary rather than relying on ineffective whole-input mutation. We build the first operational semantics model of the heap sandbox, scoped to the intended security boundary mechanisms, and systematically derive ten escape classes that unify prior ad-hoc escape reports into a principled taxonomy. Guided by this model, we design and implement our fuzzer Tantrum , which targets boundary-relevant memory accesses: instead of mutating entire inputs, Tantrum perturbs such accesses along a single execution under a given input to model an active adversary that precisely synthesizes the object layouts needed to trigger sandbox violations. Finally, we evaluate Tantrum on the V8 sandbox, discovering eleven previously unknown, high-priority vulnerabilities, most of which were awarded bug bounties.
+
+论文链接　https://doi.org/10.1145/3830454.3832647
+录用依据　Crossref 出版登记 · Proceedings of the 2026 ACM SIGSAC Conference on Computer and Communications Security · 1537-1551
+核对链接　https://sigsac.org/ccs/CCS2026/program/accepted-papers.html
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W7225883530
+备注　Oral 依据为会议官网的论文报告场次或报告时间表。 https://www.sigsac.org/ccs/CCS2026/program/schedule.html

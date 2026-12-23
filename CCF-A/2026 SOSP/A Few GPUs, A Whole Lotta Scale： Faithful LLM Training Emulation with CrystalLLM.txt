@@ -1,0 +1,14 @@
+﻿题目　A Few GPUs, A Whole Lotta Scale: Faithful LLM Training Emulation with CrystalLLM
+会议　2026 SOSP
+展示形式　【Oral】
+论文类别　主会论文
+
+关键词（自动提取自题目和摘要）　Few GPUs；CrystalLLM；Whole Lotta Scale；Faithful LLM Training Emulation；engineers
+
+摘要
+Large language model (LLM) training today runs on clusters spanning thousands of GPUs. While this scale enables rapid model advances, developing, debugging, and performance-tuning, the training framework inevitably becomes complex and costly. This is because engineers often need to reproduce production behaviors to diagnose failures or evaluate optimizations, thereby demanding frequent and even exclusive access to production-scale clusters—which becomes increasingly hard given that the majority of GPUs are already committed to production workloads. Simulation relies on complex performance models that are difficult to maintain, and downscaled experiments often fail to capture scale-dependent behaviors. We present CrystalLLM to decouple large-scale execution from the need to access large clusters, enabling engineers to run and observe ranks of interest under faithful large-scale behavior using only a few GPUs. CrystalLLM constructs a high-fidelity execution graph via a slicing-based approach that captures computation, communication, and dependencies of the target scale. Then, CrystalLLM performs hybrid emulation where selected ranks execute the original program while the remaining are replayed as virtual participants. Experiments on large-scale LLM training workloads show that CrystalLLM accurately reproduces performance and memory behavior, achieving only 0.58% average error in iteration time and less than 0.01% error in peak GPU memory usage. CrystalLLM can emulate clusters of up to 8192 GPUs using fewer than 1% of the physical GPUs required by the original deployment.
+
+论文链接　https://doi.org/10.1145/3830418.3843852
+录用依据　DBLP 所列正式论文集 SOSP · 898-915
+核对链接　https://sigops.org/s/conferences/sosp/2026/schedule.html
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W7214794358

@@ -1,0 +1,15 @@
+﻿题目　Ira: Efficient Transaction Replay for Distributed Systems
+会议　2026 USENIX Security
+展示形式　【Oral】
+论文类别　主会论文
+
+关键词（自动提取自题目和摘要）　Efficient Transaction Replay；Distributed Systems；Ira；47 KB；primary
+
+摘要
+In primary-backup replication, the consensus latency is bounded by the time for backup nodes to replay (re-execute) transactions proposed by the primary. Our key insight is that the primary, having already executed transactions, possesses knowledge of future access patterns which is the information needed for optimal replay by the backups. In this work, we present Ira, a framework to accelerate backup replay by transmitting compact hints alongside transaction batches. We use Ethereum for our case study and present a concrete protocol, Ira-L, within our framework to improve cache management of Ethereum block execution. The primaries implementing Ira-L provide hints that consist of the working set of keys used in an Ethereum block and one byte of metadata per key indicating the table to read from, and backups use these hints for efficient block replay. We evaluated Ira-L against the state-of-the-art Ethereum client reth over two weeks of Ethereum blocks (100,800) blocks, 24 million transactions). Our hint generation adds 10.9% overhead to primary execution time. On the backup, our hint-driven prefetching speeds up aggregate replay by 5.2× with a single prefetch thread, and by 23.6× with 16 threads. Our hints add a median of 47 KB compressed metadata per block (∼5%) of block payload).
+
+论文链接　https://www.usenix.org/conference/usenixsecurity26/presentation/bhat
+录用依据　USENIX 主会技术日程
+核对链接　https://www.usenix.org/conference/usenixsecurity26/technical-sessions
+摘要来源　USENIX 会议官网
+备注　Oral 依据为USENIX 技术日程中该文所在的论文报告场次。

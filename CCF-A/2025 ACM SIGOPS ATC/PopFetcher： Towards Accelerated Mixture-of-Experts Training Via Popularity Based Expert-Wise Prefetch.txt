@@ -1,0 +1,15 @@
+﻿题目　PopFetcher: Towards Accelerated Mixture-of-Experts Training Via Popularity Based Expert-Wise Prefetch
+会议　2025 ACM SIGOPS ATC
+展示形式　【Oral】
+论文类别　USENIX ATC 主会论文
+
+关键词（自动提取自题目和摘要）　PopFetcher；Mixture-of-Experts Training；Popularity Based Expert-Wise Prefetch；communication；MoE
+
+摘要
+Scaling laws indicate that increasing model size enhances performance. The Mixture-of-Experts (MoE) architecture enables scaling model parameters to trillions while requiring only a sub-linear increase in training computations. However, the sparse activation of experts within MoE leads to substantial All-to-All communications and imbalanced computation workloads, which in turn can severely degrade training efficiency. In this paper, we develop PopFetcher, a scalable MoE training system with popularity-aided expert-wise prefetching, to address these communication and computation bottlenecks. Specifically, PopFetcher uncovers skewed and correlated patterns in expert selection, and implements a lightweight sliding-window technique to accurately predict the popularity of experts. As a result, PopFetcher facilitates dynamic identification of high-demand experts and prefetches them in the next layer during the execution of current non-MoE computations, thereby exploiting the idle network links to reduce dispatched tokens in upcoming All-to-All communications. PopFetcher rigorously formulates the end-to-end training latency and develops a tailored pruning strategy to derive the globally optimal prefetching scheme, which can restore both communication and computation balances based on the underlying network infrastructure. By prioritizing All-to-All data stream during the backward pass, PopFetcher significantly alleviates the communication blockage. Extensive experiments conducted on GPU clusters demonstrate that PopFetcher outperforms existing state-of-the-art systems, reducing training time by 15%-94.5%.
+
+论文链接　https://www.usenix.org/conference/atc25/presentation/zhang-junyi
+录用依据　USENIX 主会技术日程
+核对链接　https://www.usenix.org/conference/atc25/technical-sessions
+摘要来源　USENIX 会议官网
+备注　Oral 依据为USENIX 技术日程中该文所在的论文报告场次。

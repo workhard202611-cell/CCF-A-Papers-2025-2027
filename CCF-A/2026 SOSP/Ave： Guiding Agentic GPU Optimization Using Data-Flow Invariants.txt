@@ -1,0 +1,14 @@
+﻿题目　Ave: Guiding Agentic GPU Optimization Using Data-Flow Invariants
+会议　2026 SOSP
+展示形式　【Oral】
+论文类别　主会论文
+
+关键词（自动提取自题目和摘要）　Data-Flow Invariants；Guiding Agentic GPU Optimization；GPT-5.6 Sol；Ave；AMD MI300X
+
+摘要
+LLM coding agents can generate correct GPU kernels, yet their performance still lags behind expert libraries. Achieving peak GPU throughput requires coordinating low-level transformations such as shared-memory staging, software pipelining, and instruction scheduling. Unit tests and performance profiles provide only sparse end-to-end feedback, leaving agents unable to localize violations of the global constraints that these transformations must preserve. We present A ve , an agentic framework that uses data-flow invariants as compile-time guardrails for kernel optimization. These invariants specify relationships among data values that must hold throughout execution. A ve ' s tile-based Pythonic DSL exposes hardware instructions and compiler policies while abstracting complex memory layout encodings as tiles. Tag functions assign symbolic labels derived from selected logical coordinates and expressions. The compiler propagates these labels through data and control flow, and tag assertions enforce required relationships among them at use sites. The compiler checks these assertions with a tractable, flow-sensitive, path-insensitive analysis backed by an SMT solver, returning concrete assignments that witness abstract violations and guide repairs with no runtime overhead. An in-context reinforcement learning (ICRL) planner proposes optimizations from a curated knowledge base. A lowering agent implements them and instantiates their invariants. We evaluate A ve on AMD MI300X across GEMM, flash attention, and MoE, which together account for up to 90% of GPU time in LLM inference. With GPT-5.6 Sol, its optimized kernels achieve 89-99% of the effective throughput of state-of-the-art hand-optimized libraries and improve geometric-mean throughput by 1.62-1176× over uncontaminated agentic baselines. On 200 KernelBench tasks, with GPT-5.6 Sol and in-context DSL examples, A ve produces valid kernels within three attempts for 100% of Level 1 and 88% of Level 2 problems. A ve is open source at https://github.com/causalflowai/avelang.
+
+论文链接　https://doi.org/10.1145/3830418.3843902
+录用依据　DBLP 所列正式论文集 SOSP · 1055-1069
+核对链接　https://sigops.org/s/conferences/sosp/2026/schedule.html
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W7214744515

@@ -1,0 +1,15 @@
+﻿题目　ARC: Warp-level Adaptive Atomic Reduction in GPUs to Accelerate Differentiable Rendering
+会议　2025 ASPLOS
+展示形式　【Oral】
+论文类别　主会论文
+
+关键词（自动提取自题目和摘要）　Differentiable Rendering；ARC；GPUs；Warp-level Adaptive Atomic Reduction；atomic operations
+
+摘要
+Differentiable rendering is widely used in emerging applications that represent any 3D scene as a model trained using gradient descent from 2D images. Recent works (e.g., 3D Gaussian Splatting) use rasterization to enable rendering photo-realistic imagery at high speeds from these learned 3D models. These rasterization-based differentiable rendering methods have been demonstrated to be very promising, providing state-of-art quality for various important tasks. However, training a model to represent a scene is still time-consuming even on powerful GPUs. In this work, we observe that the gradient computation step during model training is a significant bottleneck due to the large number of atomic operations . These atomics overwhelm the atomic units in the L2 cache of GPUs, causing long stalls. To address this, we leverage the observations that during gradient computation: (1) for most warps, all threads atomically update the same memory locations; and (2) warps generate varying amount of atomic traffic. We propose ARC, a primitive that accelerates atomic operations based on two key ideas: First, we enable warp-level reduction at the GPU cores using registers to leverage the locality in intra-warp atomic updates. Second, we distribute atomic computation between the cores and the L2 atomic units to increase the throughput of atomic computation. We propose two implementations of ARC: ARC-HW, a hardware-based approach and ARC-SW, a software-only approach. We demonstrate significant speedups with ARC of 2.6× on average (up to 5.7×) for widely used differentiable rendering workloads.
+
+论文链接　https://doi.org/10.1145/3669940.3707238
+录用依据　DBLP 所列正式论文集 ASPLOS (1) · 64-83
+核对链接　https://dblp.org/rec/conf/asplos/DurvasulaZCLSGG25
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W4407196862
+备注　Oral 依据为会议官网的论文报告场次或报告时间表。 https://www.asplos-conference.org/asplos2025/preliminary-program/

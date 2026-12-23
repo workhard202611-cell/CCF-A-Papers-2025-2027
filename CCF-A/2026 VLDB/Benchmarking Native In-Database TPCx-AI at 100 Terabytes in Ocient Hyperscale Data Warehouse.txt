@@ -1,0 +1,15 @@
+﻿题目　Benchmarking Native In-Database TPCx-AI at 100 Terabytes in Ocient Hyperscale Data Warehouse
+会议　2026 VLDB
+展示形式　【Oral】 【Poster】
+论文类别　PVLDB Vol. 19 No. 12（至少 8 页）
+
+关键词（出版方关键词）　TPCx-AI；In-Database Machine Learning；Hyperscale；SPDK；LLVM JIT；Relational Databases
+
+摘要
+The growth of enterprise data has created a scalability gap in machine learning (ML) workflows. As data volumes climb into the hundreds of terabytes, extracting raw data to external processing frameworks such as Apache Spark imposes increasing costs in serialization latency, network transfer, and data governance. Audited TPCx-AI results, the standard benchmark for end-to-end ML pipelines, have been limited to scale factor 3,000 (3 TB) to date. This paper presents the architecture and performance of the Ocient Hyperscale Data Warehouse executing eight of the ten TPCxAI use cases at scale factor 100,000, an aggregate generated dataset size of 100 Terabytes. To our knowledge, this is the largest reported TPCx-AI execution, more than an order of magnitude beyond the largest audited result. Two use cases that require deep-learning model families our engine does not yet implement natively are omitted. For the eight executed use cases, we demonstrate linear or sub-linear scalability across six scale factors (1 GB to 100 TB), meeting the TPCx-AI accuracy target at every scale on every use case except one minority-class classification case whose threshold is also missed by our algorithm-matched Spark implementation, indicating that the gap is intrinsic to the synthetic dataset rather than to either engine. Our goal is to provide an existence proof that a single relational engine can execute classical and statistical ML pipelines at scale on high-end, off-the-shelf enterprise hardware. We detail a database architecture designed to feed query operators directly from NVMe drives to CPU registers via userspace polling. We describe a memory management system using 128 KB fragments within 1 GB hugepages, and how we achieve purely relational execution of iterative algorithms utilizing native matrix data types and operators in standard SQL: no UDFs, no embedded R/Python runtime, and no separate linear-algebra DSL are needed. Furthermore, we discuss a native C++ matrix library and an LLVMbased JIT compiler that translates decision tree models directly into machine code. To position the architectural choices, we report an algorithm-matched comparison against Apache Spark across four scale factors from 100 GB to 100 TB.
+
+论文链接　https://www.vldb.org/pvldb/vol19/p4143-arnold.pdf
+录用依据　会议官网录用名单、论文集或正式日程
+核对链接　https://www.vldb.org/pvldb/volumes/19/
+摘要来源　PVLDB 论文首页，按双栏提取　https://www.vldb.org/pvldb/vol19/p4143-arnold.pdf
+备注　Oral 依据为会议官网的论文报告场次或报告时间表。 https://vldb.org/2026/program.html Poster 依据为会议公布的逐篇海报安排。

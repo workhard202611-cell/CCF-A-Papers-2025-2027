@@ -1,0 +1,15 @@
+﻿题目　When DDIO Meets Page Coloring: Revisiting DDIO Performance with Sepia
+会议　2026 OSDI
+展示形式　【Oral】
+论文类别　主会论文
+
+关键词（自动提取自题目和摘要）　DDIO；Page Coloring；Sepia；packet processing；conflict misses
+
+摘要
+In modern host network stacks, Direct Cache Access (DCA) technology, such as Intel’s Data Direct I/O (DDIO), plays a crucial role in packet processing by allowing received packet data to be accessed directly from the last-level cache (LLC) instead of host memory. However, DDIO performance is often constrained by the leaky DMA problem, where the packet data is evicted from the LLC before processing completes due to the limited capacity of the DDIO-reserved portion. In this study, we revisit this issue and reveal that conflict misses, rather than capacity limitations alone, are the primary co-contributor to LLC misses in DDIO. Our in-depth analysis indicates that introducing page coloring to DDIO can increase the effective LLC capacity by 77.8–94.4% over Linux. Motivated by this insight, we present Sepia, a color-aware page allocator that reduces LLC misses during packet processing (including copy-to-user) by leveraging a deeper understanding of LLC behavior. Under configurations that jointly avoid capacity and conflict misses, our Linux kernel prototype saturates a 200Gbps link using only 3.5 CPU cores, 2.5 fewer than the default Linux stack, while maintaining low LLC miss rates (∼0.4%). This improves total throughput per unit of core utilization by ∼1.51× across diverse setups and real-world applications.
+
+论文链接　https://www.usenix.org/conference/osdi26/presentation/song
+录用依据　USENIX 主会技术日程
+核对链接　https://www.usenix.org/conference/osdi26/technical-sessions
+摘要来源　USENIX 会议官网
+备注　Oral 依据为USENIX 技术日程中该文所在的论文报告场次。

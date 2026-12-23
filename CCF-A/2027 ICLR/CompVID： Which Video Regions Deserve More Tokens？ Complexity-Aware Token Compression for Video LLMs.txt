@@ -1,0 +1,16 @@
+﻿题目　CompVID: Which Video Regions Deserve More Tokens? Complexity-Aware Token Compression for Video LLMs
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Video Large Language Models；Visual Token Pruning；Efficient Inference.
+
+摘要
+Existing Video Large Language Model (VLLM) token pruning methods typically perform importance- or diversity-based visual token compression at the video, segment, or frame level. However, they overlook an inherent property of video data: video complexity is unevenly distributed across temporal and spatial dimensions, leading to suboptimal token allocation across spatiotemporal regions. Through empirical analysis, we find that allocating tokens to higher-complexity regions yields larger logit margin gains and contributes to improving video understanding capabilities. Inspired by this, we introduce a new perspective: regional complexity determines how much representation budget a region requires, whereas dimension-wise complexity determines how the region should be partitioned. Building on this insight, we propose CompVID, a training-free framework for complexity-aware video token allocation. Specifically, CompVID employs dimension-wise singular value decomposition (SVD) to reveal the rank structure along each dimension and quantify its intrinsic complexity through singular-value decay. Based on these complexity estimates, we introduce SVDtree, an SVD-guided adaptive partition tree that recursively refines the video feature volume along the complexity-dominant dimension and allocates token budgets to the resulting regions according to their regional complexity. Evaluations on $4$ VLLMs across $7$ video understanding benchmarks demonstrate that CompVID achieves a state-of-the-art efficiency--accuracy trade-off. By pruning $90%$ of visual tokens on LLaVA-OneVision-7B, CompVID reduces TFLOPs by $11.8\times$ and accelerates the LLM prefill stage by $3.7\times$, while preserving $99.7%$ of the full-token performance.
+
+论文链接　https://openreview.net/forum?id=ZKCxAMXbsF
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=ZKCxAMXbsF&noteId=TfpUYkjgs2
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

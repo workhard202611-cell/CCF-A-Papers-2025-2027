@@ -1,0 +1,14 @@
+﻿题目　Closing the Hole with OzoneKV: Supporting Multiple Writers in Embedded Key-Value Stores
+会议　2027 VLDB
+展示形式　未核实具体展示形式
+论文类别　PVLDB Vol. 20 No. 3（至少 8 页）
+
+关键词（自动提取自题目和摘要）　OzoneKV；Supporting Multiple Writers；Embedded Key-Value Stores；Embedded databases；32 writers
+
+摘要
+Embedded databases have become pervasive in modern systems: mobile and web applications, edge systems, and, more recently, multi-agent systems. Embedded databases are attractive as they are self-contained, lightweight, and require no separate server process. However, modern workloads increasingly require multi-writer support across local processes and networked nodes. Alas, existing embedded engines either do not support a second writer or use ineffective coordination mechanisms. This paper presents OzoneKV, the first embedded key-value store that enables performant and scalable multi-writer execution, while preserving the embedded execution model. OzoneKV adopts a Log-Structured Merge (LSM) design, but relocates the write frontier into a shared log layer and replaces process-local layout publication with log-based layout reconstruction. To coordinate shared structural changes, including tail creation for the log layer and distributed compaction, OzoneKV introduces an append-based compare-and-swap abstraction. OzoneKV also handles writer churn. We implement OzoneKV over local filesystems and a shared-log cluster. Our evaluation shows that at 16 writers on write workloads, OzoneKV is up to 12.8× faster than SQLite and up to 8.8× faster than SQLite-BCW2. Across multiple nodes, OzoneKV sustains 35.7–46.3× the throughput of CR-SQLite at 32 writers at matched consistency, keeps scaling throughput with more writers (unlike SlateDB), and comes within 1.7–3.5× the throughput of Cassandra in serial mode at 32 writers while its projected cost at 100 TB is 9.8–26.4× less.
+
+论文链接　https://www.vldb.org/pvldb/vol20/p734-zheng.pdf
+录用依据　会议官网录用名单、论文集或正式日程
+核对链接　https://www.vldb.org/pvldb/volumes/20/
+摘要来源　PVLDB 论文首页，按双栏提取　https://www.vldb.org/pvldb/vol20/p734-zheng.pdf

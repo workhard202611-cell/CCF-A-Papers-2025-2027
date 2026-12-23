@@ -1,0 +1,15 @@
+﻿题目　Anchor-Segment Consolidation for Token-Efficient Omni-Model Video Understanding
+会议　2027 AAAI
+展示形式　未核实具体展示形式
+录用类别　作者明确声明已录用，未计入主目录统计
+论文类别　作者说明未细分或未核实轨道
+
+关键词（自动提取自题目和摘要）　Anchor-Segment Consolidation；ASC；Token-Efficient Omni-Model Video Understanding
+
+摘要
+Video content is highly redundant over time, yet existing Omni models encode frames uniformly, causing visual and audio token sequences to grow linearly with video length. This burdens the language-model context window and, in long-video inference, incurs substantial ViT latency that can even exceed LLM latency, a cost that post-encoding token compression cannot reduce. Inspired by the neurobiological mechanism of event segmentation in the human brain, we propose Anchor-Segment Consolidation (ASC), a multimodal token compression framework built on anchor identification, structured segmentation, and within-segment consolidation. For video, we instantiate ASC as ASC-ViT, which moves patch-level pruning before the ViT forward pass: non-anchor frames are pruned by our proposed Integrate-and-Trigger Pruning (ITP), and their retained tokens share segment-wide bidirectional attention with fully preserved anchors to access global context. The resulting ViT is trained separately through distillation. For audio, ASC retains salient tokens as anchors and consolidates the remaining tokens within each audio segment. We further introduce Cross-Modal Anchor Binding, which injects audio saliency into visual anchor detection so that audio and visual cues jointly determine segment boundaries. The resulting acceleration pipeline is streamlined and compatible with standard inference acceleration frameworks. Experiments on five audio-visual understanding benchmarks show that ASC reduces ViT latency by 55% and accelerates GPU-only time to first token by 2.17x without degrading average performance.
+
+论文链接　https://arxiv.org/abs/2612.19628
+录用依据　arXiv 作者提交的公开说明，记录更新于 2026-12-15
+摘要来源　作者预印本，可能与会议最终版本不同
+备注　录用说明原文或节选　Accepted to AAAI 2027

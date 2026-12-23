@@ -1,0 +1,15 @@
+﻿题目　PLACE: Patch-Level Agnostic Concept Extraction
+会议　2026 NeurIPS
+展示形式　【Poster】
+录用类别　Accept (poster)
+论文类别　主会研究论文
+
+关键词（自动提取自题目和摘要）　PLACE；Patch-Level Agnostic Concept Extraction；classification tasks；ViT-MAE
+
+摘要
+While Vision Foundation Models (VFMs) are increasingly used in several computer vision tasks, their internal representations remain substantially opaque. This mostly stems from *polysemanticity*, i.e., individual neurons encode mixtures of unrelated visual patterns. In stark contrast, human reasoning is inherently *monosemantic*, i.e., it naturally relies on distinct, isolated features to process information. Therefore, monosemanticity needs to be implemented within the model's activation space to obtain *interpretable concept representations*. Existing methods mostly operate on convolutional networks, so when applied to VFMs their ``crop-and-resize'' approach distorts the model's representations by disrupting global self-attention mechanisms and discarding spatial geometry. Furthermore, prior work requires downstream classification labels and is based on KL-divergence, which requires propagating gradients back from the classifier head, ultimately incurring excessive concept extraction time and making it hardly applicable to extract task-agnostic concepts. To overcome these issues, we propose **PLACE**, a *label-free* concept extraction framework that operates directly on the native patch-token activations of a VFM. We introduce a geometric Gram-matrix alignment loss that, jointly with reconstruction, upper-bounds the downstream KL divergence of any linear classifier, providing a label-free proxy for *faithfulness*, i.e., the notion that extracted concepts, although obtained without labels, are relevant to downstream classification tasks. Evaluations on image classification tasks (ImageNet and COCO) on DINOv2, ViT-MAE and ViT-B/16 show that **PLACE** (i) extracts concepts about $20\times$ faster than KL-supervised extraction and $11\times$ faster than Sparse Autoencoders (SAEs) using our Gram alignment loss. Moreover, **PLACE** yields (ii) sparser concepts than SAEs in four of six backbone and dataset configurations (up to 0.678 vs. 0.276 Gini sparsity score), and (iii) concepts that align with those obtained under classifier supervision (maximum cosine similarity of $0.923$ on ViT-MAE). Finally, when a single concept bank is learned from unlabeled multi-class data, the Gram loss improves this alignment over reconstruction loss alone.
+
+论文链接　https://openreview.net/forum?id=8QlhKxCYSB
+录用依据　NeurIPS 正式会议日程
+核对链接　https://neurips.cc/virtual/2026/poster/155100
+摘要来源　NeurIPS 官网

@@ -1,0 +1,14 @@
+﻿题目　Project-Level C-to-Rust Translation via Pointer Knowledge Graphs
+会议　2026 FSE
+展示形式　【Oral】
+论文类别　主会论文
+
+关键词（自动提取自题目和摘要）　Project-Level C-to-Rust Translation；Pointer Knowledge Graphs；KG；PtrTrans
+
+摘要
+Translating C code into safe Rust is an effective way to ensure memory safety. Compared to rule-based approaches, which often produce largely unsafe Rust code, LLM-based methods generate more idiomatic and safer Rust by leveraging extensive training on human-written code. Despite their promise, existing LLM-based approaches still struggle with project-level C-to-Rust translation. They typically partition a C project into smaller units (e.g., functions) based on call graphs and translate them in a bottom-up manner to resolve dependencies. However, this unit-by-unit paradigm often fails to handle pointers due to the lack of a global view of their usage. To address this limitation, we propose a novel C-to-Rust Pointer Knowledge Graph (KG) that augments code dependency graphs with two types of pointer semantics: (i) pointer usage information, which captures global behaviors such as points-to flows and lifts low-level struct interactions to higher-level abstractions; and (ii) Rust-oriented annotations, which encode ownership, mutability, nullability, and lifetime. Building on this KG, we further propose PtrTrans, a project-level C-to-Rust translation approach. In PtrTrans, the KG provides LLMs with comprehensive global pointer semantics, guiding them to generate safe and idiomatic Rust code. Experimental results show that PtrTrans reduces unsafe usages in translated Rust by 99.9% compared to both rule-based and conventional LLM-based methods, while achieving 29.3% higher functional correctness than fuzzing-enhanced LLM approaches.
+
+论文链接　https://doi.org/10.1145/3808169
+录用依据　DBLP 所列正式论文集 Proc. ACM Softw. Eng. · 3-FSE · 3675-3698
+核对链接　https://conf.researchr.org/track/fse-2026/fse-2026-research-papers
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W7166670864

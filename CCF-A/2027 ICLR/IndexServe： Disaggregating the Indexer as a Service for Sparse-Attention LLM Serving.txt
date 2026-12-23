@@ -1,0 +1,16 @@
+﻿题目　IndexServe: Disaggregating the Indexer as a Service for Sparse-Attention LLM Serving
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　LLM Serving；Sparse Attention；AI Infra；Serving Engine
+
+摘要
+Sparse attention reduces attention computation by attending to only a small subset of historical tokens. However, the indexer introduced to score all historical tokens still requires HBM storage that grows linearly with sequence length. In long-context serving scenarios, we find that the index state's growing memory demand exhausts HBM at low request concurrency, limiting the batch sizes and leading to low serving throughput. We present IndexServe, an indexer-as-a-service system that disaggregates indexer's HBM storage and selection computation from its original serving engine. Our key insight is that index selection requires no model weights, allowing a separate index service to pool index memory and computation across multiple inference instances. Disaggregating the indexer is challenging: remote selection lies on the critical path of every sparse-attention layer, while the shared service must handle dynamically growing indexes of varying lengths. To tackle these challenges, IndexServe leverages direct device-to-device communication and builds graph-compatible runtime to minimize remote selection overhead, while introducing PagedIndex and length-aware dynamic batching to enable efficient index allocation and scheduling across the shared service. As a result, IndexServe removes the last context-growing state from the HBM in current inference engines, enabling larger batches and higher throughput. Evaluated on Ascend A3 with DeepSeek-V3.2 and GLM-5.1, IndexServe achieves 2.46–8.32× the output throughput of vLLM, SGLang and ECHO.
+
+论文链接　https://openreview.net/forum?id=B2dFK5coye
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=B2dFK5coye&noteId=BV5JhkNj2J
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

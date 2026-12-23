@@ -1,0 +1,14 @@
+﻿题目　AdaMX: Adaptive Heterogeneity-Aware Microscaling for Efficient Low-Bit LLM Inference
+会议　2027 HPCA
+展示形式　未核实具体展示形式
+论文类别　Main Track
+
+关键词（自动提取自题目和摘要）　AdaMX；Adaptive Heterogeneity-Aware Microscaling；Efficient Low-Bit LLM Inference；quantization heterogeneity；MXFP4
+
+摘要
+Microscaling (MX) has become the standard for low-bit large language model (LLM) inference, but its 4-bit form MXFP4 loses substantial accuracy because existing MX formats capture only limited forms of quantization heterogeneity, typically fixing either the element format or the precision-recovery scheme across blocks. We identify two levels of quantization heterogeneity: 1) across blocks, the best element format and precision-recovery scheme vary; 2) across operands, weights and activations demand different encoding. We introduce AdaMX (Adaptive Microscaling), a heterogeneity-aware format and accelerator that adapts precision recovery per block and specializes its representation for weights and activations, without increasing the equivalent bit width (EBW). The same design supports two block sizes, providing a higher-accuracy operating point and a lower-EBW operating point that reduces storage. To validate AdaMX, we implement a 22nm FD-SOI AI accelerator prototype incorporating the proposed decoder, computing unit, and quantization logic. Compared with an otherwise identical MXFP4-based accelerator using FP4-only multipliers, AdaMX adds 13.9% area per processing element, 3.2% total area including on-chip memory, and about 1% decode and 3% prefill energy. At the lower-EBW point, AdaMX is more accurate than the baseline, while reducing memory footprint and energy consumption. Across LLMs from 3B to 70B and at the same 4.5 EBW, AdaMX reduces the accuracy loss of MXFP4 by 82% on commonsense and 81% on MMLU, and of NVFP4 by 43% and 27%. AdaMX also generalizes to multimodal models: on Gemma-4 12B, it outperforms MXFP4 across all four vision-language benchmarks and retains up to 96% of BF16 accuracy.
+
+论文链接　https://conf.researchr.org/track/hpca-2027/hpca-2027-main-conference#adamx-adaptive-heterogeneity-aware-microscaling-for-efficient-low-bit-llm-inference
+录用依据　会议官网录用名单、论文集或正式日程
+核对链接　https://conf.researchr.org/track/hpca-2027/hpca-2027-main-conference
+摘要来源　同题预印本，可能与最终版不同　https://arxiv.org/abs/2608.03867

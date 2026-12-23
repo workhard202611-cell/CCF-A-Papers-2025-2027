@@ -1,0 +1,16 @@
+﻿题目　UBTree: Parallel Tree Drafting via Unigram and Bigram Models for Speculative Decoding
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Speculative Decoding
+
+摘要
+Speculative decoding accelerates language model inference by verifying multiple draft tokens predicted by lightweight draft models in a single target-model forward pass. Recent parallel drafters have achieved breakthrough performance in frontier production models, yet their gains diminish as the target distribution becomes more entropic, particularly for later positions within draft blocks and under long-context settings, where limited draft diversity increasingly constrains acceptance. To overcome this bottleneck without sacrificing parallelism, we introduce **UBTree**, a parallel drafter that couples a **U**nigram proposer with a **B**igram selector to construct drafting **Tree**s. The unigram proposer is trained with the standard cross-entropy objective to generate candidate tokens independently for each position, while a lightweight bigram selector predicts transition scores between adjacent candidate pairs. Unlike the proposer, the selector is trained with a renormalized KL objective on high-temperature data. This *tree-native* training broadens the supervision beyond the greedy path, encouraging plausible alternative branches that improve the chance of accepting additional tokens during tree verification. Across seven standardized benchmarks with Qwen3-4B and Qwen3-8B, UBTree achieves an average speedup of $5.84$--$6.94\times$ over autoregressive decoding and outperforms DARTree in all 28 comparisons. Production-scale evaluation further demonstrates UBTree's advantage over frontier baselines such as DSpark.
+
+论文链接　https://openreview.net/forum?id=fdO3ufD302
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=fdO3ufD302&noteId=D6nUAiTdzJ
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

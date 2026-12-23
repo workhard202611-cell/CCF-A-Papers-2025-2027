@@ -1,0 +1,15 @@
+﻿题目　OPPO: Bayesian Value Recursion for Token-Level Credit Assignment in LLM Reasoning
+会议　2026 NeurIPS
+展示形式　【Poster】
+录用类别　Accept (poster)
+论文类别　主会研究论文
+
+关键词（自动提取自题目和摘要）　LLM Reasoning；OPPO；Bayesian Value Recursion；Token-Level Credit Assignment；signal
+
+摘要
+Reinforcement learning with verifiable rewards has become the standard recipe for improving LLM reasoning, but the dominant algorithm GRPO assigns a single trajectory-level advantage to the tokens of a response, diluting the signal at pivotal reasoning steps and injecting noise at uninformative ones. Critic-free alternatives derived from on-policy distillation supply per-token signals through oracle-conditioned likelihood ratios, yet apply each signal in isolation from the trajectory-level evidence accumulated up to that position. We propose Oracle-Prompted Policy Optimization (OPPO), which rests on a single observation: the oracle signal used by prior distillation-style methods for local discrimination is also the Bayesian update of the model's belief about eventual success. Accumulating the signal along a trajectory yields, in closed form and at the cost of one extra forward pass, a running estimate of the success probability along the trajectory, together with a token-level advantage that dispenses with a learned value network and with additional rollouts. First-order analysis factorizes the advantage into the per-token discrimination signal used by distillation methods, modulated by a state weight that concentrates credit on pivotal tokens and yields a directional variance-reduction guarantee. The framework admits two estimators differing only in which model scores the evidence: a self-oracle that reuses the student and recovers the on-policy distillation reward as a strict special case, and a teacher-oracle that delegates scoring to a stronger frozen model. On two instruction-tuned LLMs across seven mathematics, science, and code reasoning benchmarks, OPPO outperforms GRPO, DAPO, and SDPO, with gains of up to +7.0 points on AMC'23 and +5.2 points on AIME'24 over the underlying GRPO or DAPO baseline and gains that widen monotonically with response length.
+
+论文链接　https://openreview.net/forum?id=WkadvgDPwb
+录用依据　NeurIPS 正式会议日程
+核对链接　https://neurips.cc/virtual/2026/poster/151932
+摘要来源　NeurIPS 官网

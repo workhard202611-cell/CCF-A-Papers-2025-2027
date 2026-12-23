@@ -1,0 +1,15 @@
+﻿题目　IroKnight: Ownership-Preserving Neural Acceleration for Inference Serving
+会议　2026 ISCA
+展示形式　【Oral】
+论文类别　主会论文
+
+关键词（自动提取自题目和摘要）　IroKnight；Inference Serving；Ownership-Preserving Neural Acceleration；on-chip storage；FHE
+
+摘要
+With the rise of Large Language Models (LLMs), cloud-hosted inference serving has become the norm, requiring users to relinquish data ownership to the ethereal cloud. This surrender of ownership is particularly concerning, as citizens' data is exposed to the cloud en masse and LLMs are increasingly deployed in highly regulated domains. Yet, existing approaches to preserving data ownership are either insufficient or impractical. Trusted Execution Environments (TEEs) incur modest overheads but expose plaintext in on-chip storage, thereby failing to preserve ownership and also presenting a well-exploited attack surface. Fully Homomorphic Encryption (FHE) keeps data encrypted onchip and thus theoretically provides cryptographic data ownership, but it remains impractical due to immense overheads. FHE's overheads stem from performing Arithmetic Logic Unit (ALU) operations directly on encrypted data. However, transient electrical signals within ALU wires and combinational logic gates are unobservable unless they are stored in registers or other onchip storage in plaintext. Thus, if plaintext assets never persist beyond these transient ALU signals and all stored values remain encrypted on-chip, FHE-level data ownership becomes attainable. Our work proposes this new paradigm for ownership-preserving inference, instantiated in a novel design point called the IroKnight Neural Processing Unit (NPU). IroKnight exposes plaintext only ephemerally within the wires and gates of ALUs-flashing for a literal nanosecond-while all on-chip storage (e.g., pipe-registers, buffers, etc.) remains encrypted and integrity-protected. To make this practical, IroKnight leverages two domain-specific insights: (1) the regular accesses in fine-grained tiled and vectored neural calculations enable same-cycle in-ALU encryption and decryption; (2) the mathematics of integrity checks mirrors the multiply-andaccumulate flow of neural operators, enabling mid-execution data authentication. By leveraging these LLM-specific properties, IroKnight achieves near-FHE-level data ownership with just 3.3% runtime and 15.2% energy overheads, whereas FHE NPUs increase runtime and energy by $\mathbf{1 1 1 0} \times$ and $\mathbf{2 8 7 2} \times$, respectively.
+
+论文链接　https://doi.org/10.1109/ISCA66397.2026.00087
+录用依据　DBLP 所列正式论文集 ISCA · 1-18
+核对链接　https://dblp.org/rec/conf/isca/SanthanamRE26
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W7172455031
+备注　Oral 依据为会议官网的论文报告场次或报告时间表。 https://iscaconf.org/isca2026/program/

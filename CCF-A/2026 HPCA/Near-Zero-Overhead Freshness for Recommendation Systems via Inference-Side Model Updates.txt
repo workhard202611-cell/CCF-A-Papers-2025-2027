@@ -1,0 +1,14 @@
+﻿题目　Near-Zero-Overhead Freshness for Recommendation Systems via Inference-Side Model Updates
+会议　2026 HPCA
+展示形式　【Oral】
+论文类别　主会论文
+
+关键词（自动提取自题目和摘要）　Near-Zero-Overhead Freshness；Recommendation Systems；Inference-Side Model Updates；LiveUpdate；EMTs
+
+摘要
+Deep Learning Recommendation Models (DLRMs) underpin personalized services but face a critical freshnessaccuracy tradeoff due to massive parameter synchronization overheads. Production DLRMs deploy decoupled training/inference clusters, where synchronizing petabyte-scale embedding tables (EMTs) causes multi-minute staleness, degrading recommendation quality and revenue. We observe that (1) inference nodes exhibit sustained CPU underutilization (peak$\leq 20 \%$), and (2) EMT gradients possess intrinsic low-rank structure, enabling compact update representation. We present LiveUpdate, a system that eliminates inter-cluster synchronization by colocating Low-Rank Adaptation (LoRA) trainers within inference nodes. LiveUpdate addresses two core challenges: (1) dynamic rank adaptation via singular value monitoring to constrain memory overhead ($<2 \%$of EMTs), and (2) NUMA-aware resource scheduling with hardware-enforced QoS to eliminate updateinference contention (P99 latency impact$<20 ~\text{ms}$). Evaluations show LiveUpdate reduces update costs by $2 \times$ versus delta-update baselines while achieving higher accuracy within 1-hour windows. By transforming idle inference resources into freshness engines, LiveUpdate delivers online model updates while outperforming state- of-the-art delta-update methods by$\mathbf{0. 0 4 - 0. 2 4 \%}$in accuracy.
+
+论文链接　https://doi.org/10.1109/HPCA68181.2026.11408549
+录用依据　DBLP 所列正式论文集 HPCA · 1-15
+核对链接　https://conf.researchr.org/track/hpca-2026/hpca-2026-main-conference
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W7133526061

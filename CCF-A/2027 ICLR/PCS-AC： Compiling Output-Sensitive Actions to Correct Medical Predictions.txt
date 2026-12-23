@@ -1,0 +1,16 @@
+﻿题目　PCS-AC: Compiling Output-Sensitive Actions to Correct Medical Predictions
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Activation Steering；Sparse Interventions；Medical Visual Question Answering；Vision-Language Models；Decision Preservation；Calibration；Risk-Aware Adaptation
+
+摘要
+Correcting a frozen model for medical decision-making requires interventions that fix errors without disrupting predictions that are already correct. A shared representation edit is often insufficient because the same direction may help some inputs but harm others. We introduce Predictable Corrective Subspaces via Action Compilation (\method{}), an output-sensitive framework that learns input-dependent corrective interventions in hidden representations. Specifically, a budget-weighted Jacobian identifies an output-sensitive subspace, within which source labels define bounded corrective actions. We compile these actions into an input-dependent low-rank controller via reduced-rank regression and refine it through the frozen backbone to improve predictions while preserving source margins. At inference, the controller uses only the current hidden state, without labels, gradients, or an additional backbone pass. On 2,100 retrospective radiologic questions, \method{} reaches 80.95\% and 81.62\% accuracy with Qwen2.5-VL-7B and InternVL3.5-8B, \rev{exceeding source-calibrated Native baselines by 11.95 and 11.24 percentage points (12.19 and 42.67 over the unmodified Native)}. Under matched source supervision, response subspace, and refinement budget, it outperforms a learned shared direction by 13.31 and 28.45 points. Matched-capacity comparisons further favor output-sensitive construction over random and activation-PCA pipelines. \rev{Extending to text, an independently fitted Llama-3.1-8B controller} reaches 95.03\% on 3,360 controlled synthetic assertions, \rev{5.98 points above Native}. \rev{On Mistral-7B, \method{} reaches 92.66\%, 5.04 points above budget-matched LoReFT, with more repairs and fewer new errors. In imaging environments, reassigning actions lowers accuracy by 9.94 points on Qwen2.5-VL and 13.67 on InternVL3.5. On three external visual datasets, PCS-AC exceeds readouts trained with the same preservation objective by 6.72--17.73 points. These results support input-specific correction of frozen models.}
+
+论文链接　https://openreview.net/forum?id=6k0c5tCz7Y
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=6k0c5tCz7Y&noteId=pL3PuuikIB
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

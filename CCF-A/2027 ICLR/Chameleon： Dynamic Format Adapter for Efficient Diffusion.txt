@@ -1,0 +1,16 @@
+﻿题目　Chameleon: Dynamic Format Adapter for Efficient Diffusion
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Post-training quantization；Diffusion models；adaptive number formats；Timestep aware activation quantization；Efficient Edge Inference
+
+摘要
+A very popular way to enable image generation on memory-constrained accelerators using modern spatiotemporal generative models is post-training quantization (`PTQ`). However, every existing diffusion `PTQ` scheme shares an unstated commitment: the *number format* is fixed in advance, and only the scale, zero point, or the per-layer bit-width is allowed to move. This is unfortunate, because at a fixed bit-width the best format depends on the distribution being encoded, and that distribution differs from tensor to tensor: across weight channels, across layers, and &mdash; in a denoising model &mdash; along the *diffusion timestep*, where activations slide from heavy-tailed and noise-dominated at $t\rightarrow T$ to tightly clustered and structured at $t\rightarrow 0$. One format for the whole network is therefore mispriced for most of its tensors, and re-tuning a scale cannot fully repair a format mismatch. In this work, we propose a `PTQ` framework, which we call **Chameleon**, that holds the bit-width fixed and treats the number format itself as a discrete variable, chosen per weight channel and per activation layer (optionally per timestep bucket). Chameleon draws activation formats from a palette of \{`INT8`, `FP8 E4M3`, `FP8 E5M2`, `MXFP8`, `MXINT8`\} and weight formats from \{`INT8`, `MXINT8`\} at $8$ bits or \{`INT4`, `NF4`, `FP4 E2M1`, `MXINT4`, `MXFP4`\} at $4$ bits, choosing activation formats ahead of time from two cheap statistics &mdash; empirical activation kurtosis and closed-form diffusion SNR $\bar\alpha_t/(1-\bar\alpha_t)$ &mdash; stored in a per-(layer, timestep bucket) lookup table, and weight formats offline by reconstruction error. An architectural fork adapts the same selection layer to each model family, so each model exercises the palette as far as its own statistics warrant: weights and per-(layer, bucket) activations on multi-step `SDXL`, weights alone where a single sampler step leaves no timestep axis. Most of the gain is per-layer; timestep refinement helps mainly at 6-bit activations. We evaluate Chameleon across three diffusion regimes &mdash; multi-step `SDXL`, single-step `SDXL-Turbo`, and the `PixArt`-$\mathtt{\alpha}$ Diffusion Transformer &mdash; on COCO-2014. Chameleon achieves the best `FID` for all six backbone$\times$bit-width settings, while preserving semantic alignment with the text prompts (`CLIP` within $0.24$ of the `FP16` reference in every setting, and the best of all quantized methods at $W_{4}A_{8}$). On `PixArt`-$\mathtt{\alpha}$, a real kernel is $1.09\times$ faster than `FP16`. Adapting the format, rather than only its scale, recovers distributional fidelity at 4-bit weights while holding prompt adherence at the `FP16` level.
+
+论文链接　https://openreview.net/forum?id=mRLcwDPSTy
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=mRLcwDPSTy&noteId=6vubwSc5K0
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

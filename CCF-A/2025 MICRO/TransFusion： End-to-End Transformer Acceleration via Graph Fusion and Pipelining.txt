@@ -1,0 +1,14 @@
+﻿题目　TransFusion: End-to-End Transformer Acceleration via Graph Fusion and Pipelining
+会议　2025 MICRO
+展示形式　【Oral】
+论文类别　主会论文
+
+关键词（自动提取自题目和摘要）　TransFusion；End-to-End Transformer Acceleration；Graph Fusion；Pipelining；MHA
+
+摘要
+Transformer acceleration has increasingly emphasized local fusion within isolated submodules, such as multi-head attention (MHA) and softmax. However, as Transformer models continue to scale in both depth and context length, such fragmented optimizations fail to address end-to-end inefficiencies across the full encoder/decoder stack. This paper presents TransFusion, a comprehensive framework for end-to-end Transformer layers, including QKV projections, MHA, LayerNorm, and FFN, as structured Einsum Cascades, enabling precise modelling of data dependencies and execution order. TransFusion introduces DPipe, a unified graph-based scheduler that partitions the Einsum-centric directed acyclic graph (DAG) and applies latency-aware pipelining across hardware hierarchies using dynamic programming (DP). To enable scalable execution under strict memory budgets, TransFusion integrates TileSeek, a Monte Carlo Tree Search (MCTS)-based tiling search algorithm that balances buffer reuse and system constraints. Evaluated across both cloud and edge architecture, TransFusion achieves up to an average of 1.6 × speedup on cloud and 2.2 × on edge over the prior state-of-the-art, FuseMax, by jointly optimizing inter-layer data reuse, intra-layer pipelining, and operator scheduling.
+
+论文链接　https://doi.org/10.1145/3725843.3756105
+录用依据　DBLP 所列正式论文集 MICRO · 1491-1504
+核对链接　https://www.microarch.org/micro58/program/
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W7092205149

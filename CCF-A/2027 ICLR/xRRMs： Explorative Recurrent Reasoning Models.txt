@@ -1,0 +1,16 @@
+﻿题目　xRRMs: Explorative Recurrent Reasoning Models
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　recurrent reasoning models；combinatorial reasoning problems；exploration；test-time-scaling
+
+摘要
+Recurrent Reasoning Models (RRMs), including Hierarchical Reasoning Models (HRM) and Tiny Recursive Models (TRM), achieve strong performance on combinatorial reasoning tasks such as Sudoku while remaining parameter efficient. HRM and TRM are in principle looped transformers in which a shared module is applied repeatedly to refine a neural state. Conceptually, this computation is grounded in a fixed-point equation, using deep supervision and stop-gradients between iterations. Recently, stochastic variants of RRMs, such as Equilibrium Reasoners (EqR) and Probabilistic Tiny Recursive Models (PTRM), have been proposed. Stochasticity provides a natural mechanism for improving exploration of the solution space. In particular, these variants induce stochasticity by randomizing the initial latent states and by injecting noise during recurrent iterations. However, their gains rely on exploring multiple trajectories at inference, which raises the question of how to encourage exploration more directly. We address this with xRRM, a Recurrent Reasoning Model trained with strategies from Explorative Modeling: multiple sampled neural states are refined in parallel. At each deep supervision step, the loss is evaluated for all sampled trajectories, but gradients are computed only from the trajectory whose output is closest to the correct solution. This effectively implements a winner-takes-all objective and restricts backpropagation to the best-matching trajectory. On Sudoku-Extreme, where the improvement is largest, xRRM with attention-based token mixing achieves an average fully solved rate of more than 90\% with a single evaluation candidate, improving over EqR by more than 20%. Test-time scaling with 32 evaluation candidates increases this value to more than 99\%. We extend our approach to problems with multiple valid solutions and evaluate it on the Game-of-24 benchmark, where multiple valid solutions per problem exist, investigating whether effective exploration extends beyond deterministic problem solving.
+
+论文链接　https://openreview.net/forum?id=1KpIx2ATfN
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=1KpIx2ATfN&noteId=baMJhyfkjT
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

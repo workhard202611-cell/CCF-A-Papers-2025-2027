@@ -1,0 +1,15 @@
+﻿题目　Improving DBMS Scheduling Decisions with Accurate Performance Prediction on Concurrent Queries
+会议　2025 VLDB
+展示形式　【Oral】
+论文类别　PVLDB Vol. 18 No. 11（至少 8 页）
+
+关键词（自动提取自题目和摘要）　end-to-end runtime；DBMS Scheduling Decisions；Concurrent Queries；IconqSched；system runtime
+
+摘要
+Query scheduling is a critical task that directly impacts query performance in database management systems (DBMS). Deeply integrated schedulers, which require changes to DBMS internals, are usually customized for a specific engine and can take months to implement. In contrast, non-intrusive schedulers make coarse-grained decisions, such as controlling query admission and re-ordering query execution, without requiring modifications to DBMS internals. They require much less engineering effort and can be applied across a wide range of DBMS engines, offering immediate benefits to end users. However, most existing non-intrusive scheduling systems rely on simplified cost models and heuristics that cannot accurately model query interactions under concurrency and different system states, possibly leading to suboptimal scheduling decisions. This work introduces IconqSched, a new, principled non-intrusive scheduler that optimizes the execution order and timing of queries to enhance total end-to-end runtime as experienced by the user — query queuing time plus system runtime. Unlike previous approaches, IconqSched features a novel predictor, Iconq, which treats the DBMS as a black box and accurately estimates the system runtime of concurrently executed queries under different system states. Using these predictions, IconqSched is able to capture system runtime variations across different query mixes and system loads. It then employs a greedy scheduling algorithm to effectively determine which queries to submit and when to submit them. We compare IconqSched to other schedulers in terms of end-to-end runtime using realistic workload traces. On Postgres, IconqSched reduces end-to-end runtime by up to 16.5% on average and 33.6% in the tail. Similarly, on Redshift, it reduces end-to-end runtime by up to 14.4% on average and 22.9% in the tail.
+
+论文链接　https://doi.org/10.14778/3749646.3749686
+录用依据　会议官网录用名单、论文集或正式日程
+核对链接　https://www.vldb.org/pvldb/volumes/18/
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W4413980093
+备注　Oral 依据为会议官网的论文报告场次或报告时间表。 https://vldb.org/2025/?program-schedule-2025

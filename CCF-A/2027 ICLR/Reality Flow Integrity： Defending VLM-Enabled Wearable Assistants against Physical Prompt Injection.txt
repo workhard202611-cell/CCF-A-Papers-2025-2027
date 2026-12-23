@@ -1,0 +1,16 @@
+﻿题目　Reality Flow Integrity: Defending VLM-Enabled Wearable Assistants against Physical Prompt Injection
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　prompt injection；vision-language models
+
+摘要
+VLM-enabled wearable assistants continuously observe physical environments, where task-relevant evidence and attacker-controlled text enter through the same camera frame. This shared visual channel enables physical prompt injection, in which scene text redirects the assistant away from the user’s request. Once the injected text reaches the VLM, any defense must rely on a probabilistic judgment by the VLM or a guardrail. Masking all scene text keeps the injection out but removes information required for core tasks, such as reading signs and documents. Masking only the injected text would preserve that information, but identifying injected text is itself the unsolved problem of prompt-injection classification. This paper presents Reality Flow Integrity (RFI), which masks text without classifying it and restores text utility through a dual-VLM architecture. RFI masks every detected text-bearing region regardless of its content while retaining its position and Region Crop. The trusted VLM (T-VLM) reasons over the user’s request and the redacted frame, whereas the untrusted VLM (U-VLM) answers a narrow question about one Region Crop. A non-language mediator stores U-VLM’s answer and returns only an opaque symbol to T-VLM. A renderer binds the stored value only after T-VLM completes its response. For every detected text-bearing region, this separation prevents the region’s content from changing T-VLM’s task or response structure; the region can still supply a typed value at a position T-VLM selects and one availability bit per query. Direct reading and extraction tasks are preserved. Across six VLMs and 60 held-out scenes over three trials, on composited still images, RFI keeps Strict ASR at the level of Mask-All (1.9% vs. 2.9%, not significantly different; 22.9% for Undefended) while raising Clean Utility from 73.9% to 90.9%. The protection is conditional on Visual Trust Boundary Construction detecting the region and does not guarantee that information printed in the environment is true.
+
+论文链接　https://openreview.net/forum?id=4uOOa74j7a
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=4uOOa74j7a&noteId=2uP4MM4F79
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

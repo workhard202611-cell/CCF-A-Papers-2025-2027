@@ -1,0 +1,14 @@
+﻿题目　XY-Serve: End-to-End Versatile Production Serving for Dynamic LLM Workloads
+会议　2026 ASPLOS
+展示形式　【Oral】
+论文类别　主会论文
+
+关键词（自动提取自题目和摘要）　Dynamic LLM Workloads；End-to-End Versatile Production Serving；workload variability；abstraction mechanism；XY-Serve
+
+摘要
+Meeting growing demands for low latency and cost efficiency in production-grade large language model (LLM) serving systems requires integrating advanced optimization techniques. However, dynamic and unpredictable input-output lengths of LLM, compounded by these optimizations, exacerbate the issues of workload variability, making it difficult to maintain high efficiency on AI accelerators, especially DSAs with tile-based programming models. To address this challenge, we introduce XY-Serve, a versatile, Ascend NPU native, end-to-end production LLM-serving system. The core idea is an abstraction mechanism that smooths out the workload variability by decomposing computations into unified, hardware-friendly, fine-grained meta primitives. Then, kernels can efficiently execute without concerning the irregularity of workload. After this abstraction mechanism, for Attention, we propose a meta-kernel that computes the basic pattern of GEMM-Softmax-GEMM with architectural-aware tile sizes. For Linear, we introduce a virtual padding scheme that adapts to dynamic shape changes while using highly efficient GEMM primitives with assorted fixed tile sizes. XY-Serve sits harmoniously with vLLM. Experimental results show up to 95% end-to-end throughput improvement compared with current publicly available baselines on Ascend NPUs. We also set a new performance record for Linear (average 14.6% faster) and Attention (average 21.5% faster) kernels relative to existing libraries. Lastly, we demonstrate the generality of our technologies on GPU platform.
+
+论文链接　https://doi.org/10.1145/3760250.3762228
+录用依据　DBLP 所列正式论文集 ASPLOS (1) · 314-329
+核对链接　https://www.asplos-conference.org/asplos2026/program/
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W4417243891

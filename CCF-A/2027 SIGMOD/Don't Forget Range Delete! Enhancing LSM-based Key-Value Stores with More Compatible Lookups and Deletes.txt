@@ -1,0 +1,14 @@
+﻿题目　Don't Forget Range Delete! Enhancing LSM-based Key-Value Stores with More Compatible Lookups and Deletes
+会议　2027 SIGMOD
+展示形式　未核实具体展示形式
+论文类别　SIGMOD Research Papers · Round 2
+
+关键词（自动提取自题目和摘要）　LSM-based Key-Value Stores；Compatible Lookups；N/λ；modern LSM-based systems；Forget Range Delete
+
+摘要
+LSM-trees are featured by out-of-place updates, where key deletion is handled by inserting a tombstone to mark its staleness instead of removing it in place. This defers actual removal to compactions with significantly reduced operational overhead. However, this classic strategy struggles with another fundamental operator--range delete--which removes all keys within a specified range. It requires the system to insert numerous tombstones causing severe performance issues. To address this, modern LSM-based systems introduce range tombstones to record a deleted range with its start and end keys to avoid per-key tombstones. Although this strategy achieves impressive range delete efficiency, we show that such de facto industrial range delete solution is incompatible with lookup operators. In particular, our experiments show that point lookup latency can increase by 30% even with just 1% range deletions in the workload. Further to our surprise is that this issue has not been raised before to the best of our knowledge, although the range tombstone solution has been employed for more than five years. To address this critical system performance issue, we propose GLORAN, an efficient range delete method that can be integrated into modern LSM-based systems and offers desirable range deletion performance without compromising point lookup efficiency. It introduces a global index to efficiently manage deleted ranges, which allows point lookups to quickly locate the relevant deleted ranges without retrieving many irrelevant elements, reducing the I/O complexity from O(N/λ) to O(log ^{2} N/λ), where N/λ is the number of range deletes. Furthermore, we design an entry validity estimator to further enhance expected I/O cost to O(1+? • log ^{2} =N/λ) for looking up existing keys, where ε is the FPR of entry validity estimator that is much smaller than 1. Extensive evaluations demonstrate that GLORAN consistently outperforms baseline approaches, while achieving 2.7x faster point lookups and 1.9x higher overall throughput on average compared to the prevalent LSM-based key-value store RocksDB.
+
+论文链接　https://doi.org/10.1145/3856327
+录用依据　SIGMOD 2027 研究论文录用名单与 PACMMOD 第 4 卷第 6 期出版记录
+核对链接　https://2027.sigmod.org/sigmod_papers.shtml
+摘要来源　ACM 在 Crossref 登记的正式摘要　https://api.crossref.org/works/10.1145/3856327

@@ -1,0 +1,16 @@
+﻿题目　RICH: Preserving Intra-Class Semantic Order in Binary Codes Learned from Coarse Labels
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　deep hashing；image retrieval；binary code learning；coarse-to-fine representation learning；within-class structure preservation；coarse-label supervision；hierarchical retrieval
+
+摘要
+Deep hashing compresses images into short binary codes for large-scale retrieval. Its dominant paradigm, hash-center methods, trains every sample of a class toward one binary center, so the code encodes the class label but not the ordering among same-class items: kayaks and sailboats both labeled watercraft collapse onto the same center. That ordering decides what a user sees, since with thousands of same-class items the top-100 of a correct-class query is fixed by it, and class-level mean average precision (mAP) does not measure it. We study this ordering in the coarse-label setting, where training uses only superclass labels and subclass labels are withheld for evaluation, formalize it as a retrieval-quality dimension of its own, and propose two metrics for it: Intra-class Spearman $\rho$ and Semantic Recall@$k$. Keeping the ordering in a binary code is hard because the two objectives compete for a fixed bit budget and encoding both in one bit space causes interference that more bits do not remove. Our proposed Residual-Informed Center Hashing (RICH) resolves the conflict by splitting the $N$ bits between a center head trained on the superclass label and a residual head trained on sub-clusters found by $K$-means in the pretrained embedding, with the number of sub-clusters set automatically per dataset from the per-class sample count and the codebook capacity. In two-stage retrieval, the center bits rank by superclass and the residual bits refine the order within it. On CIFAR-100, ImageNet-S20, and ImageNet-S50, RICH outperforms the second-best baseline on subclass mAP@100, scored against held-out subclass labels, at every bit width, reaching 1.7–4.5× its value and leading it in all nine settings when queries without a same-subclass hit count as zero. Its center bits alone stay within 3.3%p of the best baseline's full code when the total code length is matched and lead all nine settings at matched inter-class bit budget, where each baseline's full code is as long as RICH's center part. For the 64-bit code on CIFAR-100, we attribute part of the center bits' quality to the sub-cluster loss sharpening the shared backbone. Code is available at https://anonymous.4open.science/r/RICH-286C.
+
+论文链接　https://openreview.net/forum?id=FaTXdk2WIv
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=FaTXdk2WIv&noteId=XJDleZXJdQ
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

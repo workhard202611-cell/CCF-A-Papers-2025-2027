@@ -1,0 +1,16 @@
+﻿题目　From Fixed Keys to Readable Schemas: Small Language Models for Vehicle Agent Function Calls
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Functional Tokens；In-Vehicle Assistants；On-Device AI；Schema-in-Prompt；Small Language Models；Vehicle Function Calling
+
+摘要
+In-vehicle assistants are beginning to act on what drivers say, turning a request such as "turn on cruise control" into a call to one of the vehicle's functions. This Vehicle Function Calling must run on the vehicle's own hardware, which calls for small language models (SLMs), and must abstain when no available function fits, because a wrong call acts on hardware. Since the functions differ across vehicles and change with software updates, the key design question is how to represent them to a small model. A Functional Token (FT) model learns one token per function, whereas a Schema-in-Prompt (SIP) model reads the offered functions' schemas in its prompt. Vehicle Function Calling is a new domain: prior vehicle work uses FT on private data, and no public benchmark compares the two. We answer the question in three connected steps. A formal analysis proves that FT can never call an Unseen Function, one never used as a training target, and that FT given only the request cannot base its abstention on which functions are offered, whereas SIP can do both. Because abstention needs a guarantee, we calibrate it with split conformal risk control. We release a benchmark from the Android Automotive specification and train 10 SLMs under two billion parameters with matched training for each representation. FT scores zero on Unseen Functions, while SIP reaches 15.9 to 76.6%. When a function trained as a target is not offered, SIP abstains reliably and request-only FT rarely does. Masking FT's decoding to the offered functions' tokens closes this gap before calibration and narrows it at matched risk, at no prompt cost. Even with the mask, only SIP can call an Unseen Function, though it is much slower to its first call. Across model families, size alone does not order Unseen accuracy. The conformal bound holds on random splits, but not when the requested functions shift. How functions are represented, more than model size, decides what a small in-vehicle model can call.
+
+论文链接　https://openreview.net/forum?id=rsy4r7SUT9
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=rsy4r7SUT9&noteId=nx16fRfc4m
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

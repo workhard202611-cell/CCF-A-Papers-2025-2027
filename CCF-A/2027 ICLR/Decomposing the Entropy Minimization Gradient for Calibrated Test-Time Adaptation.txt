@@ -1,0 +1,16 @@
+﻿题目　Decomposing the Entropy Minimization Gradient for Calibrated Test-Time Adaptation
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Test-time adaptation；entropy minimization；calibration；gradient surgery
+
+摘要
+Entropy minimization (EM) is widely used for test-time adaptation (TTA), but its accuracy improvements under distribution shift often come at the cost of miscalibrated predictions. We study this behavior through the geometry of the EM gradient. After removing the softmax-invariant mean of the logits, we decompose the gradient into a radial component, which increases the centered-logit norm, and a tangential component, which changes relative class scores while preserving the norm to first order. Although these components are orthogonal in logit space, they induce conflicting parameter gradients, particularly in later network layers. Empirically, we find that the tangential component is the main driver of accuracy improvement, whereas the radial component is closely tied to confidence dynamics and becomes relatively stronger in later layers. We furthermore show that the tangential gradient is equivalent to entropy minimization with an adaptive L2 penalty on the centered-logit norm. These observations motivate two approaches to constrain the radial gradient: direct regularization of the centered logits in the loss, and Conflict-Aware Regularized Entropy Minimization (CAREM), which protects the tangential update by projecting conflicting radial gradients onto the tangential gradient's orthogonal complement, combined with freezing later layers during adaptation to improve calibration. CAREM modifies only the backward pass and introduces no additional hyperparameters or changes to the model architecture. Across multiple entropy-based TTA methods, architectures, and distribution-shift benchmarks, both approaches achieve strong improvements in classification accuracy and calibration. Our results show that limiting logit-norm growth provides a simple way to achieve accurate and calibrated entropy-based TTA.
+
+论文链接　https://openreview.net/forum?id=etPuFmogcJ
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=etPuFmogcJ&noteId=8PpRYpZqNG
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

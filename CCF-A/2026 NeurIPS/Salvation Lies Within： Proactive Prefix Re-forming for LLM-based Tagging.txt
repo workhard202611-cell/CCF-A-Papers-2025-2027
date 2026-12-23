@@ -1,0 +1,15 @@
+﻿题目　Salvation Lies Within: Proactive Prefix Re-forming for LLM-based Tagging
+会议　2026 NeurIPS
+展示形式　【Poster】
+录用类别　Accept (poster)
+论文类别　主会研究论文
+
+关键词（自动提取自题目和摘要）　Proactive Prefix Re-forming；LLM-based Tagging；Salvation；prompt
+
+摘要
+Industrial personalized recommendation adopts LLMs for offline intent tagging (e.g., user interests from the history), where each user corresponds to one prompt. While shared prefix among prompts can improve inference efficiency, the reusable part is actually dwarfed by user-specific records. We observe that even a slight $\textit{discordance}$ in preceding records actually prevents two prompts from sharing a longer prefix, revealing an opportunity to proactively re-form the common part from within, by adjusting the internal orders. Realizing this at industrial scale is challenging: 1) the data preparation and inference are performed separately; 2) re-forming must be completed within minutes for massive prompts under strict SLO; and 3) user data evolves continuously, requiring additional updates. We present $\textit{PrefixShakeup}$, a system that enables $\textit{proactive prefix re-forming}$ before actual inference, during the dataset preparation, intrinsically enlarging the common part from the source. It combines three techniques: 1\) a prefix model that tolerates a bounded number of records to be changed, instead of requiring the strict prefix matching; 2\) an alleviator that reorders the records per prompt and further reorders the prompt positions to maximize the reuse, given limited HBM, upon the kernel-based acceleration for scoring the similarity; and 3\) an adaptor that supports incremental changes over time via lightweight management and necessary caching to avoid full re-computation. We implement PrefixShakeup on Ascend NPUs and evaluate it in the mirror environment. Compared to state-of-the-art inference, PrefixShakeup improves throughput by up to 2.1$\times$, with controlled tagging accuracy.
+
+论文链接　https://openreview.net/forum?id=PoQNrAiH0j
+录用依据　NeurIPS 正式会议日程
+核对链接　https://neurips.cc/virtual/2026/poster/152865
+摘要来源　NeurIPS 官网

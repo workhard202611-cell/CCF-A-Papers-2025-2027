@@ -1,0 +1,16 @@
+﻿题目　IMLE-LLM: Latent-Conditioned Windowed Decoding for Faster Inference
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　multi-token decoding；parallel decoding；latent-variable models；efficient LLM inference
+
+摘要
+Autoregressive language models emit one token per forward pass, so generation latency grows linearly with output length. Writing several tokens per pass would cut this latency, but tokens written in the same pass cannot see one another. Most existing methods therefore recover the missing dependence outside the pass, with a draft model and a verifier or with extra passes. Yet tokens of one pass can all see the same random draw. We propose IMLE-LLM, a fine-tuning recipe that can turn any pretrained decoder-only transformer into a windowed decoder, adding only a small latent projection. All positions of a window share one Gaussian latent, so a single forward pass commits a window of mutually dependent tokens, with no draft model, verifier or extra passes. We fit this implicit model with conditional implicit maximum likelihood estimation (conditional IMLE), which needs no network that infers the latent. Built on Qwen3-8B, IMLE-LLM reaches a mean speed-up of 3.39× over one-token decoding while keeping most of the accuracy of an autoregressive fine-tune.
+
+论文链接　https://openreview.net/forum?id=cihGLJh9f4
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=cihGLJh9f4&noteId=WoCht4xetK
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

@@ -1,0 +1,16 @@
+﻿题目　Rethinking Tokenization for Discrete Diffusion Language Models
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Discrete diffusion
+
+摘要
+Discrete diffusion models offer a potential speed advantage over autoregressive models by generating multiple tokens per denoising step. However, parallel decoding samples each position independently within a denoising step. This ignores the dependence between tokens generated in the same step. This discrepancy, known as factorization error, grows as more tokens are decoded in parallel. Prior work has sought to reduce this error through sampling schedules or auxiliary models, but these approaches address which tokens are generated together without changing the tokens themselves. We instead investigate tokenization itself as a design choice that shapes this error. Discrete diffusion models commonly inherit tokenizers designed for autoregressive models, despite token boundaries determining which dependencies remain between independently predicted outputs. Lossless tokenizers sharing vocabulary size and per-example encoded lengths achieve the same oracle denoising loss, yet they can incur different factorization errors under parallel sampling. We decompose this error exactly by interaction order, separating schedule-determined weights from tokenizer-determined interactions. This decomposition clarifies when pairwise dependence suffices for comparing tokenizers and when higher-order interactions alter the ranking. We compare BPE, WordPiece, Unigram, and a weighted pointwise mutual information (WPMI) merge criterion motivated by the adjacent pairwise component in this decomposition. Experiments on LM1B and OpenWebText show that tokenizers with similar compression and prediction loss can diverge in generation quality as the number of denoising steps decreases. Our findings suggest that tokenizer selection, commonly inherited from autoregressive language-modeling pipelines, may need to be rethought for discrete diffusion language models.
+
+论文链接　https://openreview.net/forum?id=FJcQxyHcM7
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=FJcQxyHcM7&noteId=ZMcgxWMlSN
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

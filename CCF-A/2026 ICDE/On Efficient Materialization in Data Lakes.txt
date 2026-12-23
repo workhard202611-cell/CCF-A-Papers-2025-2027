@@ -1,0 +1,14 @@
+﻿题目　On Efficient Materialization in Data Lakes
+会议　2026 ICDE
+展示形式　【Oral】
+论文类别　Industry & Applications (I&A) Papers
+
+关键词（自动提取自题目和摘要）　Data Lakes；small files；Efficient Materialization；statistics；sizes
+
+摘要
+Distributed federated SQL query engines frequently materialize query results into files in data lakes. Optimizing the sizes of these files (e.g., balancing their sizes) is crucial for the efficiency of not only the materialization queries themselves, but also subsequent queries that read these files. Existing techniques to manage file size include specifying output targets (e.g., number of partitions), using cardinality estimation for materialized data volume, performing full shuffles prior to materialization to obtain accurate statistics, and/or post (background) compactions to merge small files. All of these solutions have limitations in practice; they typically do not provide any strong guarantees or can be prohibitively expensive when they do (e.g., they require background compactions to merge small files, which requires additional I/O and CPU cost). Most of the existing techniques can produce many small files during materialization and are sensitive to data skew. In this paper, we propose a novel method that streamlines materialization within the same query execution and provides guarantees on the file sizes using statistics at runtime. Our approach does not require a full shuffle before the materialization operator in order to get accurate statistics, making it attractive and robust in practice. To show the effectiveness of our approach, we present production metrics from F1 Query at Google that has been running this functionality for the majority of its production workload over many quarters. Our approach reduces the number of files produced by a factor of 100 or more, and as a result, it avoids creating tens of billions of files per day, saving storage and computation cost.
+
+论文链接　https://doi.org/10.1109/ICDE65706.2026.00299
+录用依据　DBLP 所列正式论文集 ICDE · 4006-4019
+核对链接　https://icde2026.github.io/program_details.html
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W7202282820

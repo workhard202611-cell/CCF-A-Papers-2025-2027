@@ -1,0 +1,15 @@
+﻿题目　TideCache: Training-free KV Caching for Insertion-Deletion Editing in Diffusion Language Models
+会议　2027 AAAI
+展示形式　未核实具体展示形式
+录用类别　作者明确声明已录用，未计入主目录统计
+论文类别　作者说明未细分或未核实轨道
+
+关键词（自动提取自题目和摘要）　Insertion-Deletion Editing；Diffusion Language Models；TideCache；Training-free KV Caching；variable-length DLMs
+
+摘要
+Diffusion language models (DLMs) offer a competitive non-autoregressive approach to text generation, but their iterative denoising process is computationally expensive, prompting recent studies to accelerate inference by reusing key-value states across denoising steps. While standard KV caching works well for static sequences, it fails for a growing class of variable-length DLMs that dynamically insert and delete tokens during generation. We observe that because any mid-sequence edit shifts the absolute positions of previously cached tokens, the resulting invalidation of their rotary phase significantly disrupts downstream predictions and severely degrades accuracy. To address this limitation, we propose TideCache, the first training-free KV caching architecture specifically designed for insertion-deletion editing in variable-length DLMs. TideCache eliminates the two primary sources of cache staleness introduced by length modifications by applying an exact position correction that re-rotates the phase of each cached token to its updated index, alongside a content correction mechanism to refresh representations drifting from bidirectional context edits. Evaluated on two distinct regimes of variable-length generation, TideCache cuts generation FLOPs by up to 8.5$\times$ while staying within 1.2 points of full recomputation on code infilling, and reduces edit-phase FLOPs by 3.5-4.2$\times$ at a cost of at most 1.1 points on iterative editing.
+
+论文链接　https://arxiv.org/abs/2612.26137
+录用依据　arXiv 作者提交的公开说明，记录更新于 2026-12-17
+摘要来源　作者预印本，可能与会议最终版本不同
+备注　录用说明原文或节选　Accepted at AAAI 2027. Extended version with appendices. 16 pages, 10 figures

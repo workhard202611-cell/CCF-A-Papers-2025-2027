@@ -1,0 +1,16 @@
+﻿题目　Kernelized Linear Attention: Breaking the Capacity Wall with Symmetric Cones
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　linear attention；transformers；kernel methods；LLM；pretraining
+
+摘要
+Linear attention promises constant-time recurrent inference but degrades sharply on associative recall as the interference between key-value associations accumulates in the fixed-size state. Under the assumption of bounded keys, we introduce Kernelized Linear Attention Activations (KATA), a framework whose feature maps are derived from first principles to certify nonnegative attention weights through a self-dual homogeneous cone. KATA formulates attention recall as a spherical-packing problem, recovers a parameter-free convex output gate, and characterizes associative capacity through the Welch interference floor. We show that rank-one positive semi-definite (PSD) features offer a favorable capacity-interference trade-off at a fixed attention parameter count. We implement KATA as fused Triton kernels at two operating points: a FlashAttention-style forward and an exact $\mathcal{O}(T)$ chunked-state form, achieving 1.6$\times$ to 11$\times$ forward speedups over FlashAttention-2. On long-range MQAR and repeated-key overwrite, several KATA variants outperform Gated DeltaNet, with PSD feature maps retaining 0.985 MQAR at a 16× out-of-distribution length. Experiments on 340M-parameter LLMs reveal a feature-dependent fluency trade-off, while our ablations isolate how RoPE, delta rules, and decay gates interact with feature geometry.
+
+论文链接　https://openreview.net/forum?id=qlxXKCYX7w
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=qlxXKCYX7w&noteId=SQ7frlZjsm
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

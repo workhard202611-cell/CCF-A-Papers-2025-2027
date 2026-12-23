@@ -1,0 +1,16 @@
+﻿题目　Prefix-Point: An Adaptive Non-Uniform Format for Diffusion Model Quantization
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Quantization；Diffusion Model；DiTs；Non-Uniform Formats
+
+摘要
+Post-training quantization of diffusion models is challenging because activation distributions vary substantially across layers and denoising steps. Prior work mitigates this with step-aware scaling for INT quantization, but scaling adjusts only the range of a distribution and not its shape, so it cannot follow activations that shift between heavy-tailed shapes, with most values near zero, and light-tailed shapes spread evenly across the range. Non-uniform formats represent such shapes better, yet existing ones fix a single codebook at design time from an assumed distribution and reuse it throughout the network and therefore degrade generation quality sharply at low precision ($\le 6$ bits). We propose \underline{P}refi\underline{x}-\underline{P}oint (PXP), a format that divides the value range into exponent levels and sets the resolution of each level independently, allocating bit-width where it reduces quantization error most, and fitting this allocation separately to the distribution of each layer and denoising step. Since the resulting design space grows exponentially with bit-width, we cast level allocation as a multiple-choice knapsack problem and solve it exactly by dynamic programming. Its floating-point-like structure keeps decoding and the multiplier cheaper than in existing non-uniform formats. Across class-conditional, text-to-image and video diffusion, PXP lowers FID by up to $4.5\times$ over the strongest existing non-uniform format while being up to $6\times$ faster.
+
+论文链接　https://openreview.net/forum?id=QJTmwyJziM
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=QJTmwyJziM&noteId=EpA1LJsDaF
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

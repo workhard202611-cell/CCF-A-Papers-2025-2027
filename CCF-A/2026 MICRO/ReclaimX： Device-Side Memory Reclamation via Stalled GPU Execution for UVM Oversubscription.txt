@@ -1,0 +1,14 @@
+﻿题目　ReclaimX: Device-Side Memory Reclamation via Stalled GPU Execution for UVM Oversubscription
+会议　2026 MICRO
+展示形式　【Oral】
+论文类别　Session 6D: CXL-Based Tiered Memory & Storage
+
+关键词（自动提取自题目和摘要）　UVM Oversubscription；ReclaimX；Device-Side Memory Reclamation；Stalled GPU Execution；Baseline UVM
+
+摘要
+Unified Virtual Memory (UVM) enables GPUs to execute workloads whose memory footprints exceed device capacity, yet oversubscribed execution remains bottlenecked by far-page-fault recovery. Our characterization shows that, at 150% oversubscription, fault handling can consume up to 45% of total kernel execution time. Under capacity pressure, a far-page fault simultaneously signals the need to free HBM capacity and stalls the faulting texture processing cluster (TPC) until recovery completes. Baseline UVM leaves this fault-stalled execution capacity idle while a host-driven recovery path, guided by coarse 2 MB region history despite 64 KB demand granularity, selects victims and initiates reclamation. We present ReclaimX, a GPU-resident memory-management architecture that uses fault-stalled TPCs to perform device-side reclamation during recovery. ReclaimX runs reclamation only on fault-stalled TPCs, drawing service capacity from execution contexts whose foreground progress has already stopped, and therefore requires neither static resource reservation nor proactive throttling. To make this loop effective, ReclaimX combines 64 KB victim ordering with selective compressed-resident retention and device-side local restore, converting selected host-mediated migrations into on-device restores while shortening subsequent recovery paths. Across 12 oversubscribed workloads, ReclaimX delivers a geometric-mean performance improvement of 2.33× over baseline UVM. Among the prefetch-integrated configurations we evaluate, ReclaimX reduces far-page faults by 90.6% and achieves a geometric-mean speedup of up to 3.61×. These results show that far-page faults can expose both the need for capacity relief and the stalled compute needed to perform it, enabling fine-grained device-side memory management under UVM oversubscription.
+
+论文链接　https://www.microarch.org/micro59/program/#:~:text=ReclaimX%3A%20Device-Side%20Memory%20Reclamation%20via%20Stalled%20GPU%20Execution%20for%20UVM%20Oversubscription
+录用依据　会议官网录用名单、论文集或正式日程
+核对链接　https://www.microarch.org/micro59/program/
+摘要来源　PaperHub 整理库所列英文摘要（按 MICRO 2026 报告场次和题名比对，可能与最终版有差异） https://xuanway.github.io/paperhub/MICRO/2026/Session-6D/reclaimx-device-side-memory-reclamation-via-stalled-gpu-execution-for-uvm-oversubscription/

@@ -1,0 +1,15 @@
+﻿题目　LoTRS: Practical Post-Quantum Structured Threshold Ring Signatures from Lattices
+会议　2026 CCS
+展示形式　【Oral】
+论文类别　主会正式论文集
+
+关键词（自动提取自题目和摘要）　Threshold Ring Signatures；LoTRS；N proof；aggregated signing layer；Post-Quantum
+
+摘要
+Threshold ring signatures (TRS) enable a quorum of T users to jointly sign a message while hiding which T of the N ring members participated, supporting privacy-preserving endorsement in adhoc settings. That said, many deployments do not need anonymity over every T -subset of a ring: when the approval pattern is already public, a structured ring can be sufficient. In this work, we first formalize this setting as a structured threshold ring signature (sTRS) and introduce LoTRS 1 , a lattice-based sTRS that avoids a dedicated leader and keeps interaction to the optimal number of two rounds by separating the threshold signing relation from the anonymity mechanism. To the best of our knowledge, LoTRS is the first construction in which a TRS variant is obtained by combining: (i) an aggregated signing layer: a two-round lattice-based multisignature protocol producing an aggregated signature relation, with (ii) a selection-hiding layer: a 1-out-of- N proof that hides the chosen ring element supporting that relation. While it is natural to use a T -out-of- N proof to build a TRS, our LoTRS exploits a 1-out-of- N proof to significantly improve efficiency. LoTRS concretely instantiates the aggregated signing layer using DualMS (Crypto'23) and the selection-hiding layer arising from Esgin et al.'s lattice-based one-out-of-many proof (IEEE S&P'22). Our ( T , N · T )-LoTRS construction achieves polylog( N , T ) signature size and outperforms ( T , N )-TRS schemes significantly. For example, for N = 100 and T = 50, our analytic signature size is 52.66 KiB, which is ≈ 2.3× smaller than the previously best performing lattice-based scheme LastRings by Jeon et al (ISC'25). Our Rust reference implementation further supports practicality: for T = 16 and N = 32, i.e., structured ring size T · N = 512, it produces 42.72 KiB signatures, with mean signing time 151.4 ms and verification time 54.56 ms in a release build on a Ryzen AI 9 HX 370 laptop.
+
+论文链接　https://doi.org/10.1145/3830454.3846671
+录用依据　Crossref 出版登记 · Proceedings of the 2026 ACM SIGSAC Conference on Computer and Communications Security · 3430-3444
+核对链接　https://sigsac.org/ccs/CCS2026/program/accepted-papers.html
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W7225914641
+备注　Oral 依据为会议官网的论文报告场次或报告时间表。 https://www.sigsac.org/ccs/CCS2026/program/schedule.html

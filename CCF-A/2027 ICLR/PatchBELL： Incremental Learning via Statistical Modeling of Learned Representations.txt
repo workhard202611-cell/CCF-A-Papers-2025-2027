@@ -1,0 +1,16 @@
+﻿题目　PatchBELL: Incremental Learning via Statistical Modeling of Learned Representations
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　class-incremental learning；continual learning；representation learning；foundation models；probabilistic modeling；patch representations
+
+摘要
+Class-incremental learning (CIL) aims to continuously incorporate new classes while preserving previously learned knowledge. However, updating model parameters on new-class examples often causes catastrophic forgetting on previously learned classes and incurs repeated optimization costs. Recent approaches increasingly leverage pretrained foundation models, but many require repeated parameter adaptation or depend on vision-language encoders, limiting their efficiency and generality. We introduce a probabilistic approach to CIL directly in the frozen representation space, based on class-conditional distributions of patch-level embeddings. We show that these patch populations exhibit an approximately Gaussian structure and formalize a class-conditional likelihood model. Patch-level modeling provides orders of magnitude more samples, enabling reliable class estimation from limited data. However, class-conditional patch modeling also introduces two challenges: independently modeled class likelihoods are not directly comparable, and many patches capture non-discriminative content. To address these challenges, we propose PatchBELL (Patch-Based Entropy-weighted Log-Likelihood), which represents each class with fixed-size statistics and classifies images using Jacobian-corrected likelihood scores and confidence-weighted patch evidence. The same confidence scores naturally provide spatial importance maps. New classes are incorporated in a single pass, without replay or modification of stored class models, avoiding parameter-induced forgetting and remaining robust to incremental task composition. Because PatchBELL requires neither parameter adaptation nor language supervision, it operates directly on frozen representations from both vision-language and vision-only encoders. Experiments across standard CIL benchmarks and matched backbones demonstrate strong accuracy with substantially lower incremental update computation and memory consumption, while enabling the use of powerful and large vision-only foundation models.
+
+论文链接　https://openreview.net/forum?id=02mas0JKeN
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=02mas0JKeN&noteId=HgmsndgKYF
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

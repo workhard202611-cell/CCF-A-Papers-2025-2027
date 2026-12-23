@@ -1,0 +1,16 @@
+﻿题目　Layer-propagation Equivalence Compression for Gradient-Based Data Selection in LLM Fine-Tuning
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Large Language Model；Data Selection
+
+摘要
+Gradient-based data selection identifies useful training examples by comparing their gradients with those of a target validation set, which is crucial to large language model (LLM) supervised fine-tuning (SFT). Computing these gradients with an LLM scales poorly, making it impractical for multi-billion-parameter models, motivating the construction of smaller proxy models through compression for gradient-influence equivalence to preserve the gradient information used for data selection. However, existing compression objectives evaluate each weight matrix separately, without accounting for how the resulting errors propagate across layers; we find that these errors can persist and become amplified, potentially altering the gradient alignment scores used for data selection. To address this issue, we introduce Layer-propagation Equivalence Compression (LPEC), a method that accounts for error propagation when constructing a low-rank compressed proxy. Specifically, we perform propagation-aware direction ranking by considering both singular values and how removal errors propagate to other layers. We then perform joint rank allocation across weight matrices under a shared parameter budget, giving more rank to matrices where retaining additional components is expected to reduce compression error more effectively. Experimental results across different LLM families and evaluation tasks demonstrate that LPEC improves downstream SFT performance over existing influence-preserving compression methods. Anonymous code is available at \url{https://anonymous.4open.science/r/LEPC-119E/}.
+
+论文链接　https://openreview.net/forum?id=yOQsePuglD
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=yOQsePuglD&noteId=FFO9wrFZrh
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

@@ -1,0 +1,15 @@
+﻿题目　PackCNN: Adaptive Data Packing for BSGS-Based Privacy-Preserving Convolutional Neural Network Inference
+会议　2026 CCS
+展示形式　【Oral】
+论文类别　主会正式论文集
+
+关键词（自动提取自题目和摘要）　PackCNN；slot utilization；Adaptive Data Packing；BSGS；Convolutional Neural Network Inference
+
+摘要
+Convolutional neural networks (CNNs) are widely deployed in sensitive domains such as medical imaging, creating strong demand for privacy-preserving inference. Fully homomorphic encryption (FHE), which protects both inputs and model parameters, is a promising solution. Modern FHE schemes pack thousands of slots into each ciphertext, enabling SIMD-style parallelism. Yet computations require slot alignment; otherwise, costly homomorphic rotations are needed. Existing packing methods thus balance rotation overhead against slot utilization. Rotation overhead also motivates baby-step giant-step (BSGS), which reduces rotations in rotation-and-sum operations by a square-root factor and is well suited to convolution. However, existing packing schemes do not fully exploit BSGS, leaving substantial performance untapped. We introduce PackCNN, an adaptive packing scheme explicitly optimized for BSGS-based convolution. As BSGS is most effective when rotations follow regular patterns, e.g., multiples of a constant N, PackCNN uses BSGS-oriented packing: it co-packs channels from multiple images and aligns rotation offsets to consistent multiples. This enables BSGS across the entire channel dimension, the most rotation-intensive part of convolution. Since CNN inference typically increases channel counts while reducing spatial dimensions, optimal packing strategies vary by layer: some layers prioritize slot utilization, whereas others prioritize rotation reduction. PackCNN therefore combines two complementary strategies: block-first co-packing to minimize rotations and channel-first co-packing to improve slot utilization, with adaptive per-layer switching and efficient FHE conversion. PackCNN further optimizes stride-based downsampling and employs a rotation-placement strategy that minimizes ciphertext participation in rotations. Experiments show that PackCNN performs ResNet-20 inference in only 200.5 ms per image on GPU, achieving end-to-end speedups of 10.37×–22.19× over the baselines.
+
+论文链接　https://doi.org/10.1145/3830454.3846737
+录用依据　Crossref 出版登记 · Proceedings of the 2026 ACM SIGSAC Conference on Computer and Communications Security · 2491-2505
+核对链接　https://sigsac.org/ccs/CCS2026/program/accepted-papers.html
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W7225900810
+备注　Oral 依据为会议官网的论文报告场次或报告时间表。 https://www.sigsac.org/ccs/CCS2026/program/schedule.html

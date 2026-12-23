@@ -1,0 +1,14 @@
+﻿题目　Argus: An Efficient Accelerator Design for Sparse Nonlinear Solver
+会议　2026 MICRO
+展示形式　【Oral】
+论文类别　Session 9A: FPGA / CGRA Accelerators
+
+关键词（自动提取自题目和摘要）　Newton-Raphson method；Efficient Accelerator Design；Sparse Nonlinear Solver；Argus；Schur complement
+
+摘要
+Nonlinear equations are a fundamental computational primitive in many scientific and engineering applications. The Newton-Raphson method is widely used for solving nonlinear equations due to its strong convergence behavior and broad applicability. However, nonlinear solvers require repeated evaluation of the first-order partial derivatives of the nonlinear equations (i.e., the Jacobian matrix), leading to dynamic and irregular sparsity patterns across iterations. The evolving sparsity patterns require the Jacobian to be reloaded and recomputed at each iteration, reducing the effectiveness of existing accelerator designs for linear solvers and sparse-dense matrix multiplication (SpMM). In this paper, we posit that decoupling the static components from the dynamic Jacobian matrix, rather than recomputing the entire matrix at every iteration, can effectively exploit both data reuse and parallelism. Based on this insight, we propose Argus, a specialized accelerator architecture built on a Schur complement-based reformulation of the Newton-Raphson method. Specifically, we reformulate Jacobian computation through the Schur complement to decouple static and dynamic sparsity patterns from the Newton-Raphson method, reducing the reload and recomputation of the Jacobian matrix over iterations. In addition, the reformulation also converts sparse matrix-vector multiplication (SpMV) of nonlinear computations to general matrix-vector multiplication (GEMV). We further propose a modified weighted k-core decomposition method and construct a new Coupled Dependency Graph to avoid communication bottlenecks while improving the data locality for Schur complement computations. Lastly, we design a novel accelerator architecture and dataflow mapping that can support both Schur complement and GEMV computations. Our evaluation shows that Argus delivers performance speedups of 1.86 times, 5.32 times, and 5.68 times over state-of-the-art iterative solver designs Azul, LevelST, and Telos, respectively.
+
+论文链接　https://www.microarch.org/micro59/program/#:~:text=Argus%3A%20An%20Efficient%20Accelerator%20Design%20for%20Sparse%20Nonlinear%20Solver
+录用依据　会议官网录用名单、论文集或正式日程
+核对链接　https://www.microarch.org/micro59/program/
+摘要来源　PaperHub 整理库所列英文摘要（按 MICRO 2026 报告场次和题名比对，可能与最终版有差异） https://xuanway.github.io/paperhub/MICRO/2026/Session-9A/argus-an-efficient-accelerator-design-for-sparse-nonlinear-solver/

@@ -1,0 +1,16 @@
+﻿题目　Taurus: Accelerating Private LLM Inference via Homomorphic Speculative Decoding
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　homomorphic encryption；private-preserving machine learning；speculative decoding
+
+摘要
+Cloud-hosted large language model (LLM) inference raises privacy concerns, since sensitive user inputs are exposed to the service provider. Fully homomorphic encryption (FHE) offers a promising solution by enabling inference directly over encrypted inputs. However, its substantial computational overhead remains a major obstacle to practical deployment. This overhead is particularly severe in autoregressive decoding, which generates only one token at a time, while FHE is more efficient when many values are packed and processed together. Speculative decoding instead processes multiple tokens in one target forward, creating an opportunity to better utilize FHE's packing ability. However, its speculation-specific operations, including sampling, verification, and commit, are expensive to realize under FHE. In this paper, we propose Taurus, the first framework for fully homomorphic speculative decoding. Taurus packs many speculative candidate tokens together to share expensive FHE computation across multiple token states. To be more efficient and accurate, Taurus develops a homomorphic sampling protocol that avoids scanning the entire vocabulary with encrypted comparisons. Taurus also proposes a private speculative verification protocol that avoids encrypted division and data-dependent branching, together with FixedTraceCommit, which writes accepted tokens and KV states without revealing the accepted path. Together, these protocols enable efficient speculative decoding entirely under FHE, reducing decoder latency per committed token while preserving privacy for both the client and the server. We implement Taurus and conduct experiments on six open-weight models with 1.7B to 8B parameters. On eight NVIDIA RTX 4090 GPUs, Taurus achieves a 1.80-3.02× speedup over CacheMir in end-to-end decoder latency per committed token. Our implementation is publicly available as open source.
+
+论文链接　https://openreview.net/forum?id=2Ql5mfYaVv
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=2Ql5mfYaVv&noteId=YfJMVHD8cD
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

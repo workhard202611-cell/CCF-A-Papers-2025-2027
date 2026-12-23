@@ -1,0 +1,16 @@
+﻿题目　SAMLens: Canonical Quality Can Hide Negative-Point Reversal in Specialized Segment Anything Models
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Segment Anything Model；promptable segmentation；negative prompts；behavioral auditing；model specialization；interactive segmentation
+
+摘要
+Specialized versions of the Segment Anything Model (SAM) keep their point-prompt interface, while release checks usually validate the single positive prompt used in training. Among the prompts that remain available, a negative point has the least ambiguous meaning: the object it marks should stay out of the mask. We introduce SAMLens, a paired audit that gives reference and specialized endpoints identical images and prompts and reports each prompt relation both as an absolute response and as a change. On dense cell images, full mask-decoder tuning reverses this instruction: a negative point inside a neighboring object raises the predicted overlap with that object from 0.03 to 0.53. Endpoints of other SAM-family adaptations with canonical Dice within 0.03 of the fully tuned endpoint keep the object excluded or add a small part of it. The reversal recurs in two further training seeds on cell images and in three on histopathology nuclei, while the other adaptations in the main audit add at most 0.07 of the object. In dense scenes, same-target stability and target switching change alike after every adaptation, so the negative-point relation alone singles out the reversal. A candidate decomposition places the reversal in the masks SAM returns, with score-based selection contributing little, and shows that the relative decline seen after partial tuning is mostly response-range compression. In the standard correction loop with previous-mask input, the reversed decoder ends below its starting Dice. Negative-point obedience and multi-round correction are distinct capabilities: negative-click training yields the first alone, and interactive training with positive and negative corrective clicks yields both. Canonical Dice misses the reversal and change-only summaries conflate it with compression; a release check that requires obedience should therefore pair the negative-point probe with one correction step.
+
+论文链接　https://openreview.net/forum?id=MpUPrJw5aI
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=MpUPrJw5aI&noteId=WeJEuzGF7j
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

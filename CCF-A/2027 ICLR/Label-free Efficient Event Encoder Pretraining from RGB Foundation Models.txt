@@ -1,0 +1,16 @@
+﻿题目　Label-free Efficient Event Encoder Pretraining from RGB Foundation Models
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Event-Based Vision；Self-Supervised Learning；Representation Learning；Cross-Modal Learning
+
+摘要
+Event cameras offer microsecond latency, high dynamic range, and freedom from motion blur, but labeled event data are scarce and costly to annotate, so event vision has not benefited from foundation-model-scale pretraining. Existing event pretraining methods either learn from events alone at substantial cost (up to hundreds of GPU-hours on large event corpora), or transfer semantics from RGB foundation models by converting events into frames for an image transformer with an appended temporal stage, leaving the recurrent, event-native backbones that are standard in event-based detection without pretraining. We propose a single-stage, label-free cross-modal pretraining method that keeps the event-native recurrent backbone intact. A frozen DINOv3 teacher processes synchronized RGB frames, while an event encoder, a Recurrent Vision Transformer (RVT) followed by DINOv3 transformer blocks, processes the event stream and is trained to match the teacher’s global and patch-level features through cosine alignment and an auxiliary patch-level InfoNCE objective. No labels are used, and the RGB branch is discarded after pretraining, so inference is event-only. Pretraining requires 7k steps, 9 A6000 GPU-hours, and 1.2 EFLOPs on DSEC alone, i.e., 2.7× and 26× fewer FLOPs than GEP and TESPEC. On DSEC-Detection, our model reaches 46.3 mAP, improving over RVT trained from scratch (38.4) by +7.9 mAP and over the same architecture trained from scratch (36.6) by +9.7 mAP. Transferring only the pretrained RVT backbone across sensors raises GEN1 from 47.2 to 50.2 mAP, and on DSEC semantic segmentation we obtain 65.68 mIoU, on par with GEP (65.22) and above ScaleEvent (64.93) and TESPEC (62.77), all pretrained on substantially larger corpora; on monocular depth estimation, we achieve state-of-the-art results on 5 out of 6 evaluation metrics, with Abs Rel of 0.093 on DSEC-Depth and 0.277 on MVSEC-Depth. These results suggest that dense semantic supervision from an RGB foundation model, applied directly to an event-native backbone, is a compute-efficient alternative to large-scale event pretraining.
+
+论文链接　https://openreview.net/forum?id=GGbI4BLTNN
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=GGbI4BLTNN&noteId=zTuLUTi0zO
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

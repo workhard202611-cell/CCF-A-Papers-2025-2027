@@ -1,0 +1,16 @@
+﻿题目　TideGS: Scalable Training of Over One Billion 3D Gaussian Splatting Primitives via Out-of-Core Optimization
+会议　2026 ICML
+展示形式　【Spotlight】 【Poster】
+录用类别　Accept (spotlight)
+论文类别　主会研究论文
+
+关键词（作者关键词，OpenReview）　3D Gaussian Splatting；Machine Learning Systems
+
+摘要
+Training 3D Gaussian Splatting (3DGS) at billion-primitive scale is fundamentally memory-bound: each Gaussian carries a large attribute vector, and the aggregate parameter table quickly exceeds GPU capacity, limiting prior systems to tens of millions of Gaussians on consumer hardware. We observe that 3DGS training is inherently sparse and trajectory-conditioned: each iteration activates only the Gaussians visible from the current camera batch, so GPU memory can serve as a working-set cache rather than a persistent parameter store. Building on this insight, we introduce \textbf{TideGS}, an out-of-core training framework that manages parameters across an SSD--CPU--GPU hierarchy via three synergistic techniques: block-virtualized geometry for SSD-aligned spatial locality, a hierarchical asynchronous pipeline to overlap I/O with computation, and trajectory-adaptive differential streaming that transfers only incremental working-set deltas between iterations. Experiments show that TideGS enables training with \textbf{over one billion Gaussians} on a single consumer GPU while achieving state-of-the-art reconstruction quality on large-scale scenes, exceeding prior out-of-core baselines (e.g., $\sim$100M Gaussians) and standard in-memory training (e.g., $\sim$11M Gaussians).
+
+论文链接　https://openreview.net/forum?id=K8UWWJUNYf
+录用依据　ICML 正式会议日程
+核对链接　https://icml.cc/virtual/2026/poster/64763
+摘要来源　ICML 官网
+备注　此处采用论文集题名。原日程题名为“Scalable Training of 3D Gaussian Splatting via Out-of-Core Optimization”。 https://proceedings.mlr.press/v306/zhong26o.html

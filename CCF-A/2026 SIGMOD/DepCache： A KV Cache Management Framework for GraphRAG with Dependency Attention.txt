@@ -1,0 +1,15 @@
+﻿题目　DepCache: A KV Cache Management Framework for GraphRAG with Dependency Attention
+会议　2026 SIGMOD
+展示形式　【Oral】 【Poster】
+论文类别　SIGMOD Research Papers · Round 2
+
+关键词（自动提取自题目和摘要）　Dependency Attention；KV Cache Management Framework；DepCache；GraphRAG
+
+摘要
+Graph-based Retrieval-Augmented Generation (GraphRAG) has emerged as a promising paradigm for enhancing LLM reliability by enabling multi-hop reasoning over graph-structured knowledge. However, existing LLMs struggle to efficiently process graph-structured inputs, as traditional attention mechanisms are sequence-based and introduce significant redundancy when serializing graphs into prompt sequences, leading to excessive computation and memory overhead. To address this, we introduce dependency attention, a novel graph-aware attention mechanism that restricts attention computation to token pairs with structural dependencies in the retrieved subgraph. Unlike standard self-attention that computes fully connected interactions, dependency attention prunes irrelevant token pairs and reuses computations along shared relational paths, substantially reducing inference overhead. Building on this idea, we develop DepCache, a KV cache management framework tailored for dependency attention. DepCache enables efficient KV cache reuse through (i) a graph-based KV cache reuse strategy that aligns KV caches across varying prompt contexts, enabling efficient cross-request reuse in GraphRAG, and (ii) a locality-aware replacement policy that leverages spatial and temporal access patterns to improve KV cache hit rate. Evaluations across diverse models and datasets show that DepCache improves LLM inference throughput by 1.5×-5.0× and reduces time-to-first-token latency by up to 3.2×, without compromising generation accuracy.
+
+论文链接　https://doi.org/10.1145/3769778
+录用依据　会议官网录用名单、论文集或正式日程
+核对链接　https://2026.sigmod.org/sigmod_papers.shtml
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W7108957961
+备注　Oral 依据为SIGMOD Research 报告时段，按出版 DOI 核对。 https://2026.sigmod.org/sigmod_program_detailed.shtml Poster 依据为大会逐篇海报分配表，改题项按作者名单核对。 https://2026.sigmod.org/sigmod-pods_poster_session.shtml

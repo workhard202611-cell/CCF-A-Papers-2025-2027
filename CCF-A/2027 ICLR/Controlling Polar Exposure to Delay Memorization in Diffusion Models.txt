@@ -1,0 +1,16 @@
+﻿题目　Controlling Polar Exposure to Delay Memorization in Diffusion Models
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Diffusion Models；Memorization；Generalization；Training Dynamics
+
+摘要
+Diffusion models can reach useful sample quality before reproducing training examples, creating a generalization window that fast optimizers may compress. We study how update geometry controls this interval, focusing on Muon, an existing optimizer that replaces each momentum matrix by its orthogonal factor. In a random-feature denoising model we distinguish three memorization clocks: gradient flow preserves covariance-dependent delay, exact curvature preconditioning removes it, and aligned polar updates introduce a shorter amplitude- and rank-dependent clock. We propose Quality-Gated De-whitening (QGD), which retains Muon until a predefined quality target is confirmed, then fades its polar direction into fixed-gain momentum SGD. Causal copying feedback shortens the fade within a deterministic exposure envelope. In the aligned model, we prove that bounding cumulative post-gate polar exposure below the remaining fluctuation margin restores a delay proportional to dataset size. Immediate switching is the conservative zero-exposure limit; gradual exposure trades some delay for continued quality improvement. We pair QGD with Copy-Budgeted Selection (CBS), which applies simultaneous binomial bounds to a frozen checkpoint archive and selects by development quality among certified candidates. An independent final audit evaluates the selected checkpoint without changing the release decision. On 2,000-image CIFAR-10 subsets, QGD preserves Muon's quality-arrival time, widens its window by 8.32x, and reduces common-checkpoint copying by 75.9%. Under identical CBS, final-audit FID is 75.56 for QGD versus 79.37 for SGD. Matched-exposure controls, independent detector audits, tuned switching baselines, and transfer to flow matching and dance generation examine the quality--copying tradeoff.
+
+论文链接　https://openreview.net/forum?id=4YTHDw0aTP
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=4YTHDw0aTP&noteId=Fgqwp2hH6y
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

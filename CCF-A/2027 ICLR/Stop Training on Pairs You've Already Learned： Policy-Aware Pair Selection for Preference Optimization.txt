@@ -1,0 +1,16 @@
+﻿题目　Stop Training on Pairs You've Already Learned: Policy-Aware Pair Selection for Preference Optimization
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　preference optimization；DPO；RLHF；alignment；data selection；active learning；large language models
+
+摘要
+Reinforcement learning from human feedback (RLHF) is the standard approach to aligning language models with human preferences, and in practice it is most often performed offline with direct methods such as DPO that learn from preference pairs alone. What such methods learn depends heavily on which pairs they see. Following the Delta Learning Hypothesis, which pairs responses from a large and a small model from the same model class, a strong recent rule (MaxMin) selects the best and worst responses from a candidate pool for each prompt. We show that DPO with MaxMin data selection saturates the training signal quickly. In particular, the policy quickly separates the best from the worst responses, its implicit reward margins grow, and the objective's sigmoid flattens, resulting in a small gradient norm and weight updates. We propose ActiveDelta, an adaptive selection rule that follows the policy being trained: for each prompt, it picks the largest-quality-gap pair according to an external oracle feedback which the current policy has not yet confidently separated, keeping gaps large while avoiding saturation. ActiveDelta consistently outperforms tuned MaxMin selection on downstream benchmarks and reward-model scores on a held-out set of prompts. Crucially, ActiveDelta keeps improving where MaxMin plateaus; on the benchmark suite it matches MaxMin with one-sixth of the prompts. A practical variant that ranks candidates with a learned reward model instead of an oracle and queries the reward oracle only for the selected pair retains these gains, which makes ActiveDelta applicable when scoring every response is too costly.
+
+论文链接　https://openreview.net/forum?id=EgAXKq7I0O
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=EgAXKq7I0O&noteId=2j9NTOtq2M
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

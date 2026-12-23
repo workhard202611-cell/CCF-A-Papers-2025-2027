@@ -1,0 +1,16 @@
+﻿题目　JORA: JOINT EXPERT-OUTPUT REWEIGHTING FOR TRAINING-FREE MOE ACCELERATION
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Mixture-of-Experts；Large Language Models；Efficient Inference；Expert Skipping；Joint Reweighting
+
+摘要
+Skipping experts lowers the cost of mixture-of-experts (MoE) inference, but can substantially degrade model quality. The resulting approximation depends on the retained experts and the coefficients used to combine their outputs. We intro- duce JORA, a training-free method that jointly estimates these coefficients after expert selection to approximate the original routed mixture. Offline calibration records expert-output inner products. At inference, these statistics and the cur- rent routing weights define a small regularized system, avoiding evaluation of omitted experts. Model parameters remain unchanged. JORA supports per-token prefill retention and shared-pool decoding; our analysis establishes optimality for the fixed-set calibration objective and characterizes sensitivity to calibration mis- match. Across text and vision-language benchmarks, JORA outperforms the eval- uated expert-skipping and re-routing baselines in most task–budget comparisons, with improvements under prefill-only, decode-only, and joint reduction. With native prefill and Pool32 decode, Qwen3-30B-A3B achieves 1.52×whole-batch end-to-end speedup over Native on one GPU for 128 input and 257 output tokens at fixed batch size 64. Across seven repeated single- and multi-GPU serving con- figurations, the optimized implementation adds at most 3.52% to matched Drop’s mean request latency.
+
+论文链接　https://openreview.net/forum?id=9OnV0BR8Ie
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=9OnV0BR8Ie&noteId=GWdrGmzd1d
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

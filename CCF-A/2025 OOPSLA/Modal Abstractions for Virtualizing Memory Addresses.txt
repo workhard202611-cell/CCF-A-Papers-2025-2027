@@ -1,0 +1,14 @@
+﻿题目　Modal Abstractions for Virtualizing Memory Addresses
+会议　2025 OOPSLA
+展示形式　【Oral】
+论文类别　主会论文
+
+关键词（自动提取自题目和摘要）　Modal Abstractions；Virtualizing Memory Addresses；VMM code；space；assertions
+
+摘要
+Virtual memory management (VMM) code is a critical piece of general-purpose OS kernels, but verification of this functionality is challenging due to the complexity of the hardware interface (the page tables are updated via writes to those memory locations, using addresses which are themselves virtualized). Prior work on verification of VMM code has either only handled a single address space, or trusted significant pieces of assembly code. In this paper, we introduce a modal abstraction to describe the truth of assertions relative to a specific virtual address space: [r]P indicating that P holds in the virtual address space rooted at r. Such modal assertions allow different address spaces to refer to each other, enabling complete verification of instruction sequences manipulating multiple address spaces. Using them effectively requires working with other assertions, such as points-to assertions about memory contents — which implicitly depend on the address space they are used in. We therefore define virtual points-to assertions to definitionally mimic hardware address translation, relative to a page table root. We demonstrate our approach with challenging fragments of VMM code showing that our approach handles examples beyond what prior work can address, including reasoning about a sequence of instructions as it changes address spaces. Our results are formalized for a RISC-like fragment of x86-64 assembly in Rocq.
+
+论文链接　https://doi.org/10.1145/3763134
+录用依据　DBLP 所列正式论文集 Proc. ACM Program. Lang. · 9-OOPSLA2 · 2338-2366
+核对链接　https://2025.splashcon.org/track/OOPSLA
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W4414978454

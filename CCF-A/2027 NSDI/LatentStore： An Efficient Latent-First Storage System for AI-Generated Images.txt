@@ -1,0 +1,14 @@
+﻿题目　LatentStore: An Efficient Latent-First Storage System for AI-Generated Images
+会议　2027 NSDI
+展示形式　未核实具体展示形式
+论文类别　Spring Accepted Papers
+
+关键词（自动提取自题目和摘要）　AI-Generated Images；LatentStore；Efficient Latent-First Storage System
+
+摘要
+The explosive growth of AI-generated images has created a sustainability challenge for storage infrastructure. Platforms like Midjourney and Adobe Firefly already host billions of generative images, yet conventional object stores persist them as blobs with full-resolution pixels, consuming huge amounts of storage capacity and bandwidth. Unlike natural photos, however, AI-generated images can be deterministically reconstructed from compact, model-native latent tensors, making persistent image storage fundamentally redundant. This paper presents LatentStore, a latent-first storage system for AI-generated images. LatentStore treats compressed latents as durable storage objects and uses on-demand GPU reconstruction on the read path to trade inexpensive compute for large persistent storage savings. Our design is guided by the first large-scale analysis of AI-generated image access we are aware of, based on a 35-month, 2-billion-request production trace from a major generative-content platform. Motivated by the trace analysis, LatentStore keeps frequently accessed images in decoded pixel format for fast hits, stores less-active objects as compressed latents to expand effective cache capacity, and continuously adjusts the splits between the image and latent cache to optimize user-perceived access latency. We build a LatentStore prototype and evaluate it with the production trace. LatentStore reduces persistent storage by 78.7% with competitive or even lower mean and tail latency over a pure image-based storage.
+
+论文链接　https://www.usenix.org/conference/nsdi27/presentation/wang-zirui
+录用依据　USENIX 公开录用名单
+核对链接　https://www.usenix.org/conference/nsdi27/spring_accepted_papers
+摘要来源　同题预印本，可能与最终版不同　https://arxiv.org/abs/2605.19385

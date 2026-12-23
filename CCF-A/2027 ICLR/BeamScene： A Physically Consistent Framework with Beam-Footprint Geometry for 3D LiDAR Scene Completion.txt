@@ -1,0 +1,16 @@
+﻿题目　BeamScene: A Physically Consistent Framework with Beam-Footprint Geometry for 3D LiDAR Scene Completion
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　LiDAR Scene Completion；Beam-Footprint Geometry；Efficient Single-Pass 3D Completion；Visibility-Aware Supervision
+
+摘要
+Autonomous vehicles depend on LiDAR for metrically accurate 3D perception, yet a single scan is sparse, and occluded regions are left almost empty. LiDAR scene completion recovers the missing geometry, but diffusion-based completion requires many network evaluations per scan, and recent single-pass methods place candidate points, choose feature scales, and supervise visibility with hand-set rules that are unrelated to how the sensor samples the scene. We present \textbf{BeamScene}, a single-pass framework that derives each of these decisions from one quantity, the beam footprint of every return, obtained from its range and the angular resolution of the sensor. The Beam-Footprint-Aware Candidate Constructor (BFCC) allocates an exact, bounded candidate budget in proportion to the footprint, spreads candidates in the ray-orthogonal tangent plane, and keeps every measured return as an immutable anchor. The Footprint-Aligned Shared-Scale Encoder (FASSE) shares sparse kernels across eight voxel resolutions and both input branches, and weights the resolutions with a parameter-free footprint-to-grid gate. The Frustum-Ray Visibility Objective (FRVO) adds frustum-local entropic transport and differentiable first-return and free-space terms during training only. On SemanticKITTI, BeamScene raises voxel IoU at $0.2\,\mathrm{m}$ and $0.1\,\mathrm{m}$ from $19.45$ and $6.30$ (LiNeXt) to $24.91$ and $8.74$, in a regime where Chamfer distance has largely saturated; its refined variant is the best of all compared methods on all six metrics of both SemanticKITTI and KITTI-360. The coarse model has $1.12$M parameters, $43.7\%$ fewer than LiNeXt, and runs in $0.234\,\mathrm{s}$ per scan, $17$--$99\times$ faster than diffusion-based completion.
+
+论文链接　https://openreview.net/forum?id=hDLLRkfOGI
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=hDLLRkfOGI&noteId=hW9umLUY0M
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

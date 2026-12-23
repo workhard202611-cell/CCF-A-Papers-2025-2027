@@ -1,0 +1,14 @@
+﻿题目　VAXEN: A Versatile AVX Extension for Zero-Knowledge Proof and Post-Quantum Cryptography
+会议　2026 MICRO
+展示形式　【Oral】
+论文类别　Session 9D: Secure Memory Sharing & Cryptographic Acceleration
+
+关键词（自动提取自题目和摘要）　Versatile AVX Extension；Zero-Knowledge Proof；Post-Quantum Cryptography；VAXEN；Montgomery multiplication
+
+摘要
+The Intel Advanced Vector eXtension (AVX) family provides multiply-high instructions (e.g., vpmulhw) for 16-bit lanes, but no corresponding support exists for 32-bit lanes in either AVX2 or AVX-512. This gap inflates the cost of 32-bit integer arithmetic in both zero-knowledge proof (ZKP) and post-quantum cryptography (PQC), and it also impacts the efficiency of Philox pseudorandom number generation (PRNG). To address this, we present VAXEN, a Versatile AVX Extension, which introduces signed and unsigned 32-bit multiply-high instructions, vpmulhd and vpmulhud, while preserving the existing AVX2/AVX-512 programming model. VAXEN targets per-lane arithmetic and therefore does not require carry-propagation support. We evaluate VAXEN using proxy ISA (PISA): proxy binaries are measured on Intel Rocket Lake, Intel Core Ultra 5 228V P/E cores, and AMD Zen 5, then interpreted under explicit implementation mappings. Under a balanced 32-bit multiply mapping, projected results show up to 1.86 times (resp. 2.14 times) speedup for BabyBear (resp. ML-DSA) Montgomery multiplication, 1.84 times for ML-DSA NTT, 1.51 times for Rust-level Plonky3 Poseidon2, and 2.83 times for Philox PRNG. We also report a complete Intel PISA matrix that separates the benefit of the proposed high-half instructions from improvements to existing vpmulld. To strengthen trustworthiness, we use CryptoLine to formally verify the projected implementations of Montgomery multiplication and Philox PRNG. We also develop an ASIC evaluation library and show low marginal cost: a 4.50 percent increase of the modeled vector-integer cluster post-synthesis, 0.017 percent of an AMD Zen 5 core area including private L2, and a post-route core-normalized upper bound below 0.1 percent. These results suggest that a minimal fix to AVX2 and AVX-512 can deliver meaningful cross-domain speedups at low hardware cost.
+
+论文链接　https://www.microarch.org/micro59/program/#:~:text=VAXEN%3A%20A%20Versatile%20AVX%20Extension%20for%20Zero-Knowledge%20Proof%20and%20Post-Quantum%20Cryptography
+录用依据　会议官网录用名单、论文集或正式日程
+核对链接　https://www.microarch.org/micro59/program/
+摘要来源　PaperHub 整理库所列英文摘要（按 MICRO 2026 报告场次和题名比对，可能与最终版有差异） https://xuanway.github.io/paperhub/MICRO/2026/Session-9D/vaxen-a-versatile-avx-extension-for-zero-knowledge-proof-and-post-quantum-cryptography/

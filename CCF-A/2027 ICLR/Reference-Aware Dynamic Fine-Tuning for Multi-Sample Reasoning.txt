@@ -1,0 +1,16 @@
+﻿题目　Reference-Aware Dynamic Fine-Tuning for Multi-Sample Reasoning
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Supervised Fine-Tuning；Large Language Model
+
+摘要
+Dynamic Fine-Tuning (DFT) has recently shown that a simple detached reweighting of supervised fine-tuning can substantially improve average sampled accuracy on reasoning tasks. We identify a complementary limitation: the same DFT checkpoints that improve average-sample performance can degrade high-k pass rates, sometimes falling below the base model under multi-sample decoding. We trace this tension to a local distributional effect of the DFT update. By increasing the demonstrated-token probability, DFT also contracts high-probability non-reference alternatives through the softmax; this sharpening is beneficial when alternatives are local noise, but can reduce pass@k when alternatives correspond to viable reasoning continuations. Motivated by this mechanism, we propose Reference-Aware Dynamic Fine-Tuning (RA-DFT), an objective that uses the frozen base model's teacher-forced probability as a local confidence signal. RA-DFT attenuates DFT-style sharpening at low-reference-probability positions, where alternatives are more likely to support multi-sample coverage, while retaining strong sharpening at high-reference-probability positions. The method preserves the standard supervised fine-tuning pipeline and only changes the token-level loss weight. Across five models and six mathematical reasoning benchmarks, RA-DFT consistently improves over DFT across the evaluated pass@k range and improves majority voting, while preserving the average-sample gains that make DFT a strong baseline. Compared with a DFT+KL anchoring baseline, RA-DFT yields a better overall low-k/high-k balance, suggesting an advantage of reference-conditioned selective sharpening over global base anchoring.
+
+论文链接　https://openreview.net/forum?id=OKJbYF4UTg
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=OKJbYF4UTg&noteId=Kw9Jwu4hp6
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

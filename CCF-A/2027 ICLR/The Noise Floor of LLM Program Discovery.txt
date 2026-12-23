@@ -1,0 +1,16 @@
+﻿题目　The Noise Floor of LLM Program Discovery
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　LLM program search；evolutionary search；best-of-N sampling；FunSearch；test-time compute；noise floor；statistical reliability；random seeds；pre-registration；combinatorial constructions
+
+摘要
+Systems such as FunSearch, AlphaEvolve and ShinkaEvolve put a language model inside a search loop and report gains over plain sampling, usually from one or a few runs. Using the released FunSearch logic and a lighter island model, we ask how much of such a gain can be told apart from seed noise at the budget most practitioners have, a few hundred LLM calls per problem. Holding the model, the tasks, the call budget and the final selection rule fixed, we compare best-of-N sampling with two island-evolution methods, reflect-then-sample and an EXP3 router on fifteen verified construction and solver tasks, with 10 to 20 independent seeds per method and task. The result is a noise floor. At 100 calls no method beats sampling by more than 1.03 seed standard deviations on any task, or 1.15 on the five tasks rerun with FunSearch's island resets disabled, and neither reflection nor the EXP3 router ever wins; only FunSearch-style evolution has an edge. At 300 calls that edge grows large on some instances and turns negative on others, and a pre-registered ladder of covering designs shows that distance from the published record does not predict which. At 1000 calls the noise has fallen and evolution beats sampling by about two seed standard deviations on two of the four tasks tested. What does move the floor is the model: with a weak 7B model whose first-shot programs are often broken, evolution repairs them and beats sampling clearly, and still ties where the model plateaus. The seed count matters as much as the method. With three seeds per method, the norm in this literature, our own data would have missed four of five effects the full analysis detects and, in one method pair in nine, named a winner it does not support. We therefore report every tie with its minimum detectable effect, every win with its split-half replication rate, and every prediction as written before the data came in, including the ones that failed.
+
+论文链接　https://openreview.net/forum?id=6uL7mSo94t
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=6uL7mSo94t&noteId=XtNhrEpUpQ
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

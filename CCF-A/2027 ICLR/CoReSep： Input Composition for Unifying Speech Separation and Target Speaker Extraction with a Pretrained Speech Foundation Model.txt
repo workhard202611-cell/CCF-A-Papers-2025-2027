@@ -1,0 +1,16 @@
+﻿题目　CoReSep: Input Composition for Unifying Speech Separation and Target Speaker Extraction with a Pretrained Speech Foundation Model
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　speech separation；target speaker extraction；speech foundation models；unified model；flow matching
+
+摘要
+Speech separation (SS) and target speaker extraction (TSE) share the same underlying goal of disentangling overlapping speakers, providing a natural basis for unified modeling. However, existing unified systems either extend acoustically driven separation backbones with speaker-selection mechanisms, tying source attribution primarily to acoustic evidence, or adopt single-stream language-model generation that requires repeated inference for multi-speaker SS without explicit cross-stream coordination. To address these limitations, we introduce CoReSep, a unified SS and TSE system built around two key ideas. First, separation is performed by a pretrained speech foundation model (SFM) itself, whose contextual prior provides high-level constraints on source attribution beyond acoustic evidence alone. Second, a novel input composition mechanism enables joint multi-stream modeling by specifying each task entirely through the input: replicating the mixture representation instantiates multiple jointly decoded streams for SS, whereas prefixing an enrollment representation anchors the single output stream to the target speaker for TSE. In this way, a standard single-stream SFM serves as the unified separator without architectural modification. A conditional flow-matching module then restores acoustic detail by conditioning on both the separated representation and the mixture Mel spectrogram, after which a vocoder reconstructs the waveform. Experimental results demonstrate that CoReSep outperforms previous task-specific and unified systems in linguistic integrity on both SS and TSE, while maintaining competitive perceptual quality. On Libri2Mix, it achieves differential word error rates (dWERs) of 0.85\%/3.65\% for SS and 1.22\%/3.93\% for TSE on the Mix-Clean/Mix-Both subsets, respectively. It also maintains its advantage over a strong discriminative SS baseline on three- and four-speaker mixtures and outperforms it on all metrics on EchoSet, whose reverberation and random overlap ratios are closer to real-world conditions. Audio samples are available online.\footnote{\urlstyle{same}\url{https://anonymous.4open.science/w/CoReSep-Demo-4E0B/}}
+
+论文链接　https://openreview.net/forum?id=GLcsDJkibh
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=GLcsDJkibh&noteId=yky1w6BqNW
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

@@ -1,0 +1,14 @@
+﻿题目　DAG-KV: DAG-Guided KV Propagation for Structure-Aware Knowledge Reuse
+会议　2026 ACM SIGOPS ATC
+展示形式　【Oral】
+论文类别　主会正式论文集
+
+关键词（自动提取自题目和摘要）　DAG-Guided KV Propagation；Structure-Aware Knowledge Reuse；knowledge unit
+
+摘要
+Knowledge-augmented LLM serving systems often repeatedly encode retrieved external knowledge, increasing time-to-first-token (TTFT) and wasting computation across requests. Existing reuse-oriented systems reduce this overhead by caching context-derived states, but adapting these states to new queries requires additional recomputation or latent-state routing. Recent knowledge-unit-level reuse methods store fine-grained knowledge units as independently reusable KV tokens, but treat related units as isolated memory items, weakening the dependencies needed for multi-hop reasoning. DAG-KV addresses this limitation by decoupling reusable knowledge content from query-specific knowledge structure. It stores each knowledge unit as an independently reusable KV token, while recovering a compact query-specific DAG over selected tokens at serving time. This DAG guides lightweight attention propagation among KV tokens, allowing related knowledge units to interact along structured reasoning paths without being serialized into the prompt or re-encoded as a joint context. We implement DAG-KV as an end-to-end prototype by adding a localized attention-level propagation step over selected KV tokens in decoder-only LLMs. Across six knowledge-intensive QA datasets, DAG-KV improves the average LLM-Judge score of independent KV-token reuse from 0.36 to 0.55 under Qwen3-4B-Instruct, and approaches the evaluated graph-retrieval RAG baseline with Qwen3-14B-Instruct, while achieving a 9.6 × average TTFT speedup over evaluated latent-memory reuse baseline under our single-request evaluation.
+
+论文链接　https://doi.org/10.1145/3828523.3857074
+录用依据　Crossref 出版登记 · Proceedings of the 2026 ACM SIGOPS Annual Technical Conference · 1974-1989
+核对链接　https://atc.sigops.org/2026/schedule.html
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W7229457499

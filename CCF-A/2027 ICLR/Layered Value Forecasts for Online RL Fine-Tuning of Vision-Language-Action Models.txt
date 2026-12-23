@@ -1,0 +1,16 @@
+﻿题目　Layered Value Forecasts for Online RL Fine-Tuning of Vision-Language-Action Models
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　reinforcement learning；VLA；embodied-AI；general value functions
+
+摘要
+Vision-language-action (VLA) models provide strong priors for robot manipulation, but adapting them to a new task with online reinforcement learning (RL) is costly, since every episode has to be run on a real robot. Part of this cost comes from the reward, which is sparse and arrives only when the task succeeds. While success is rare, most episodes fail, and a failed episode gives the critic no signal about the decisions that moved the task forward. Intermediate events, such as a grasp or a collision, occur in failed episodes as well as successful ones. To exploit this, we propose Layered Value Forecasts (LVF), which augments the critic of an off-policy actor-critic with event-based general value functions (GVFs). Each GVF predicts the discounted probability that one event occurs and is learned from binary event labels. Their prediction at the chosen action enters the critic's TD target as a cumulant alongside the terminal reward, so the critic receives credit at the steps leading to each event. On seven LIBERO tasks where the initial policy rarely succeeds, LVF reaches 65.1% success, against 48.7% for the same actor-critic without forecasts. The gain requires the forecast horizon, and using the same forecasts as a shaping potential recovers only part of it. In simulation, labeling can stop once the GVFs are learned, and the frozen forecasts keep the gain. Across four real-robot manipulation tasks, LVF improves most where success is rare, reaching 95.0%, 70.0% and 92.5% on the three tasks where the initial policy succeeds in a third of trials or fewer.
+
+论文链接　https://openreview.net/forum?id=ZO6Ny4Kbvk
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=ZO6Ny4Kbvk&noteId=eSP3jjrNuF
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

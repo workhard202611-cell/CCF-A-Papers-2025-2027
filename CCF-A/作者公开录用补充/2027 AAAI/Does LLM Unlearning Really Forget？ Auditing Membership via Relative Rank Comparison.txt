@@ -1,0 +1,15 @@
+﻿题目　Does LLM Unlearning Really Forget? Auditing Membership via Relative Rank Comparison
+会议　2027 AAAI
+展示形式　未核实具体展示形式
+录用类别　作者明确声明已录用，未计入主目录统计
+论文类别　Main Track
+
+关键词（自动提取自题目和摘要）　SoftRBC；Relative Rank Comparison；LLM Unlearning；Auditing Membership；held-out examples
+
+摘要
+Large language model (LLM) unlearning aims to make models behave as if selected training examples had not been used, reducing privacy and safety risks while preserving model utility. Membership inference attacks (MIAs) audit unlearning by testing whether forget examples remain distinguishable from held-out examples. The reliability of an unlearning audit therefore depends directly on the strength of the MIA used for evaluation. A weak MIA may fail to separate forget and held-out examples and make incomplete forgetting appear successful. Most existing MIAs against LLMs can underestimate residual membership risk because they score the same token likelihoods that likelihood-based unlearning explicitly suppresses. To fill this gap, we introduce Soft Reference Boundary Crossing (SoftRBC), which compares the unlearned model against a separate reference model that has not undergone unlearning. At each position, the reference model ranks the possible next tokens, and SoftRBC selects the $K$ alternatives immediately above the ground-truth token. For each selected alternative, SoftRBC compares how strongly the two models prefer the ground-truth token over that alternative and records any increase in the unlearned model. Our evaluation covers eight unlearning methods on TOFU 1B and MUSE-News 7B models. SoftRBC achieves an AUC above 0.92 in every setting, revealing that all eight evaluated unlearning methods remain strongly detectable, whereas every baseline falls below 0.70 in at least one setting. On MUSE-News 7B, SoftRBC reaches a mean AUC of 97.5% and a mean TPR of 92.2% at 1% FPR, compared with baseline averages of 77.0% and 37.7%, respectively. The consistently high SoftRBC AUCs show that conventional MIAs can substantially underestimate residual membership risk and that reference-relative rank comparison provides a more reliable basis for unlearning audits.
+
+论文链接　https://arxiv.org/abs/2612.10811
+录用依据　arXiv 作者提交的公开说明，记录更新于 2026-12-08
+摘要来源　作者预印本，可能与会议最终版本不同
+备注　录用说明原文或节选　Accepted to AAAI 2027 (Main Technical Track). Extended version with supplementary material. Code: https://github.com/hanyiyou/SoftRBC

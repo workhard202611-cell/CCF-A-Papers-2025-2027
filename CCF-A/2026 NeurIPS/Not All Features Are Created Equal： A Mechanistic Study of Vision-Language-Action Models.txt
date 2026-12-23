@@ -1,0 +1,15 @@
+﻿题目　Not All Features Are Created Equal: A Mechanistic Study of Vision-Language-Action Models
+会议　2026 NeurIPS
+展示形式　【Poster】
+录用类别　Accept (poster)
+论文类别　主会研究论文
+
+关键词（自动提取自题目和摘要）　Mechanistic Study；Vision-Language-Action Models；Features；policy；SmolVLA
+
+摘要
+A fine-tuned VLA policy places the alphabet soup into the basket on command, if given one, just as was demonstrated during fine-tuning. However, when we move the basket five centimeters to the left, it places the soup on the floor off the table. To understand what the policy is thinking, we developed an interpretability pipeline. Guiding the policy with task A's activations by injecting them into the action expert as the policy observes scene B causes $\pi_{0.5}$ to reproduce task A's motor trajectory during 99.6\% of episodes $(n{=}1{,}968)$. However, this override effect is not universal and it diminishes to 52.1\% on SmolVLA where the interleaved fusion attenuates it, and to 57.0\% on GR00TN1.5. An injected episode lacks understanding and awareness of the visible scene and instead, it is bound directly to absolute workspace coordinates. This provides the mechanistic evidence explaining the brittleness of VLAs to perturbations that concurrent benchmarks observe. Binding scene to action also holds when deploying to a physical UR10e arm: directed replay caused the arm to replan to the commanded task instead of the prompted one during 26/26 rollouts in one orientation and 18/26 rollouts in another, compared to failing every time in the no-injection and random-direction baselines. Once we physically move the source object used during recording 10-15 cm away from its expected position, the arm grasps once, then releases at that recorded position in 50/50 of rollouts, picking up the wrong block if another happens to be there or closing its hand at empty air if none does. Systematically applying these interventions to five VLAs ($\pi_{0.5}$, OpenVLA-OFT, X-VLA, SmolVLA, GR00TN1.5) and ACT as a language-free baseline, across LIBERO, MetaWorld, SimplerEnv, and ALOHA environments and over $420{,}000+$ rollouts yields three results: all architectures encode the provided instruction, and four of the five architectures weight it subordinately to vision whenever the goal can be discerned from the scene alone; given standard replacement write-back the specific SAE pooling operation that allows for preserved behavior is specific to architecture ($\pi_{0.5}$ uses a per-token pooling while SmolVLA uses one that is indifferent); and finally goal selection and motor generation decomposes into VLM and expert streams wherever the two are made available. We have developed a platform to allow for reproducibility and analysis of our results across all of our trained SAEs, concepts, and rollouts: [Action Atlas](https://action-atlas.com). The [code](https://github.com/CWRU-AISM/action-atlas) and [data](https://huggingface.co/collections/bag100/action-atlas) has been made available on our [project website](https://cwru-aism.github.io/vla-interp-page/).
+
+论文链接　https://openreview.net/forum?id=uTd0fqHftX
+录用依据　NeurIPS 正式会议日程
+核对链接　https://neurips.cc/virtual/2026/poster/148883
+摘要来源　NeurIPS 官网

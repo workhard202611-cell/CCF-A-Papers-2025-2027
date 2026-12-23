@@ -1,0 +1,13 @@
+﻿题目　Read Without Fault: DPU-Mediated Memory Disaggregation over PCIe
+会议　2027 ASPLOS
+展示形式　未核实具体展示形式
+论文类别　Volume 1
+
+关键词（自动提取自题目和摘要）　DPU-Mediated Memory Disaggregation；Read；Fault；PCIe；Fastswap
+
+摘要
+Data-intensive workloads can exceed local DRAM, making memory disaggregation attractive. Swap-based remote-memory systems reduce fault-handler overhead, but a demand read to a page absent from host memory still incurs a kernel fault and a full-page transfer before completing. We present Bytex, a transparent Linux remote-memory system built around a Data Processing Unit (DPU). Bytex maps evicted pages into the DPU's PCIe Base Address Register (BAR) using present, read-only page-table entries. CPU loads reach the DPU without a page fault; its programmable engines fetch remote pages into a local buffer and return the requested cache line. The demand read avoids a synchronous full-page transfer into host DRAM. Writes take a protection fault that restores a writable host copy. Device-resident pages remain immutable, allowing clean host-cache copies without additional coherence-tracking hardware. Background threads flush evicted pages and promote frequently read pages, while every host can both borrow and donate DRAM. We validate functionality with a QEMU/virtio bridge to a Hi1823E DPU and evaluate performance through simulation combining measured engine latencies with modeled PCIe costs. At 50% host DRAM relative to the working set, KV throughput reaches 1.16–1.37× Fastswap's and 1.08–1.18× Hermit's. Across the graph study, five of six GAPBS kernels reach up to 2.39× over Fastswap and 1.84× over Hermit. Trace analysis reports up to 1.56× less data movement.
+
+论文链接　https://doi.org/10.1145/3845814.3850074
+录用依据　Crossref 出版登记 · Proceedings of the 32nd ACM International Conference on Architectural Support for Programming Languages and Operating Systems, Volume 1 · 742-756
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W7225273620

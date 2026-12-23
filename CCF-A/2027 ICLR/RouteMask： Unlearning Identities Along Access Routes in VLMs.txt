@@ -1,0 +1,16 @@
+﻿题目　RouteMask: Unlearning Identities Along Access Routes in VLMs
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　multimodal unlearning；machine unlearning；vision-language models
+
+摘要
+Vision–language models (VLMs) learn from large collections of web images and text and are now widely used in assistants and search. Some of what they learn concerns real people: a single photograph can be enough for a model to reveal a person's birthplace, occupation, or education. Machine unlearning aims to remove such information after training. Existing methods for VLMs fine-tune the model with gradient ascent, preference optimization, or refusal targets, but they mostly change what the model says, not what it knows. After refusal training, the model still picks the true answer in multiple choice, and forgetting trained with names does not carry over to photographs. We address this in two steps. First, we locate where identity is accessed: injecting name states into frozen models while blocking attention to the image reveals an entity state that faces and names share in middle layers, and a visual bypass through which late layers read the image again. Second, we propose RouteMask, which updates only the MLP gate rows in these layers. At each step, a row mask compares the attribution of the current forget answers with fixed retain and perception profiles and scales the parameter update, and every forget term is paired with a retain term under both name and image cues. Experiments on MLLMU-Bench and S-MLLMUn with LLaVA-1.5 and Qwen2.5-VL show that both cues must be supervised and that forget and retain accuracy can only be separated when updates are restricted in this way.
+
+论文链接　https://openreview.net/forum?id=3xUklblyVO
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=3xUklblyVO&noteId=G7Uq8uO5df
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

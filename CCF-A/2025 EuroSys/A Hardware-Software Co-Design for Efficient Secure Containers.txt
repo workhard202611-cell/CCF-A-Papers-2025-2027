@@ -1,0 +1,15 @@
+﻿题目　A Hardware-Software Co-Design for Efficient Secure Containers
+会议　2025 EuroSys
+展示形式　【Oral】
+论文类别　主会论文
+
+关键词（自动提取自题目和摘要）　Hardware-Software Co-Design；Efficient Secure Containers；CKI；virtualization hardware；new privilege level
+
+摘要
+VM-level containers provide strong isolation by running each container with its own kernel in a VM. However, they rely on virtualization hardware designed for general-purpose VMs, causing non-negligible performance overhead compared to OS-level containers. This performance gap widens dramatically in nested virtualization scenarios, where secure containers run inside a VM. This paper proposes CKI (Container Kernel Isolation), a hardware-software co-design for efficient secure containers, based on two insights. First, Protection Keys for Supervisor (PKS) facilitates constructing a new privilege level for securely collocating multiple container kernels within the host kernel, without involving non-root ring-0. Second, the general-purpose virtualization mechanisms used by secure containers provide unnecessary features that exceed the actual isolation requirements of containers, especially the two-stage address translation, which is not required for container isolation, introducing avoidable performance overhead. Thus, CKI avoids using the virtualization hardware for running container kernels and removes the unnecessary virtualization mechanism like two-stage address translation. Instead, it uses PKS to construct a new privilege level for isolating multiple container kernels, which allows more efficient cross-privilege interaction; it also uses single-stage address translation for each container while monitoring the page table updates in a lightweight way to ensure cross-container memory isolation. Our experiments on real-world applications demonstrate the efficiency of CKI, reducing the latency of memory-intensive applications by up to 72% and 47% compared with state-of-the-art hardware-assisted virtualization (HVM) and software-based virtualization (PVM), respectively.
+
+论文链接　https://doi.org/10.1145/3689031.3717473
+录用依据　DBLP 所列正式论文集 EuroSys · 1229-1245
+核对链接　https://dblp.org/rec/conf/eurosys/ShiY0X25
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W4408848662
+备注　Oral 依据为会议官网的论文报告场次或报告时间表。 https://2025.eurosys.org/preliminary-program.html

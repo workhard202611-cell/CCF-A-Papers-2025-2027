@@ -1,0 +1,15 @@
+﻿题目　RECIPE: Procedural Planning via Grounding in Instructional Video
+会议　2026 NeurIPS
+展示形式　【Poster】
+录用类别　Accept (poster)
+论文类别　主会研究论文
+
+关键词（自动提取自题目和摘要）　noisy corpus；RECIPE；Instructional Video；Procedural Planning；Grounding
+
+摘要
+Visual planning asks a model to generate the remaining steps of a procedure in natural language given a partial video context and a goal. Progress on this task is bottlenecked by annotation: clean labeled datasets are small, domain-narrow, and encode a single execution trajectory per example, even though many valid orderings often exist. Large-scale instructional video corpora such as HowTo100M offer orders of magnitude more procedural content, but supervised fine-tuning on pseudo-labels extracted from their noisy ASR narrations fails: segmentation and alignment errors propagate into training, and the resulting supervision is still single-trajectory. We identify a key asymmetry. Extracting clean step labels from noisy video is hard, but verifying whether a generated step sequence is temporally grounded in ASR transcripts is comparatively cheap and scales to millions of videos via precomputed text embeddings. We exploit this asymmetry in RECIPE, which uses grounding quality as a reward signal for Group Relative Policy Optimization (GRPO), turning the noisy corpus into a verification signal rather than a labeling source. The framework applies uniformly to two input configurations of the planner: a Socratic pipeline in which a frozen vision-language model rewrites the video into a textual history fed to the planner, and a Video configuration in which the planner consumes video tokens directly. It applies to annotated supervision, weak supervision, and fully unsupervised training, where histories are sampled directly from the noisy corpus. We evaluate on seven procedural benchmarks using a reference-based LLM-as-judge protocol that scores generated plans across six procedural-quality criteria. RECIPE-RL improves over the base checkpoint at every scale we test (0.5B, 3B, 7B) and on every benchmark, with macro rubric score gains of +7 to +8 points in-domain at every scale and up to +16 points zero-shot. It substantially outperforms supervised fine-tuning on both annotated and pseudo-labeled continuations and improves over the base checkpoints at all three scales even when trained entirely on the noisy corpus, without curated procedural datasets. Human evaluation indicates agreement between the LLM judge and human preferences, with a system-level Spearman correlation of ρ = 0.900. A diversity analysis on COIN further shows that RECIPE-RL preserves the generation variety that supervised fine-tuning collapses.
+
+论文链接　https://openreview.net/forum?id=lpkQB5Oy5S
+录用依据　NeurIPS 正式会议日程
+核对链接　https://neurips.cc/virtual/2026/poster/149970
+摘要来源　NeurIPS 官网

@@ -1,0 +1,15 @@
+﻿题目　Fast Training, Faster Inference: Mask-Driven Multi-Token Prediction for Speech LLMs
+会议　2027 AAAI
+展示形式　未核实具体展示形式
+录用类别　作者明确声明已录用，未计入主目录统计
+论文类别　作者说明未细分或未核实轨道
+
+关键词（自动提取自题目和摘要）　Faster Inference；Mask-Driven Multi-Token Prediction；Speech LLMs；MSMTP；forward pass
+
+摘要
+Speech language models encode a few seconds of audio as hundreds of acoustic tokens. Predicting several tokens in one forward pass can shorten synthesis, but inserting extra prediction positions during training leaves less room for real speech in each sequence. We introduce Mask-Driven Speech Multi-Token Prediction (MSMTP), which replaces contiguous spans of speech tokens with masks at their original positions. The decoder learns to predict the next real token even where part of its acoustic history is missing. At inference, its native output head predicts up to K+1 tokens from the final real position and K appended masks. The decoder commits those predictions directly and removes the masks from its cache. On VocalNet-8B, four epochs took 116 GPU-hours for MSMTP, 161 for the TiDAR speech adaptation and 467 for the YLKF adaptation (seed 2026). On SEED-TTS English and Chinese, generating up to three speech tokens per forward pass (K=2) accelerated waveform synthesis by 1.34-1.77x over matched autoregressive baselines on an NVIDIA H800. English word and Chinese character error rates rose by 0.25 and 0.10 percentage points on CosyVoice 2, respectively, and by 1.23 and 1.38 points on CosyVoice 3. Mean naturalness scores from five listeners ranged from 4.40 to 4.95 out of five at this setting. MSMTP thus combines lower training cost with faster speech generation in a single model, without a separate draft model or verification stage.
+
+论文链接　https://arxiv.org/abs/2612.06192
+录用依据　arXiv 作者提交的公开说明，记录更新于 2026-12-04
+摘要来源　作者预印本，可能与会议最终版本不同
+备注　录用说明原文或节选　Accepted at AAAI 2027. Extended version including the technical appendix. 16 pages, 6 figures

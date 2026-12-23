@@ -1,0 +1,16 @@
+﻿题目　SKIVE: Sparse-KV Importance-scheduled Verification by Expected true positives
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　speculative decoding；sparse attention；KV cache compression；long-context inference；efficient LLM inference；layer-wise sparsity；test-time adaptation；dynamic programming
+
+摘要
+Speculative decoding (SD) drafts candidate tokens and verifies them in one target forward pass; sparse key–value (KV) cache selection reads only a budgeted subset of the cached context. Verifying the drafted sequence under a sparse cache is lossy in a way the standard acceptance count hides: sparse verification can accept tokens dense verification would reject. We score sparse verification by its true positives: the accept decisions it shares with the dense verifier. We approximate it by a surrogate, in which a node's chance of a true positive rises linearly in the importance mass (the selector's scores) the retained blocks keep, test the surrogate against measured true positives, and use it for the two decisions a sparse verifier makes: which layers re-select the cache, and how sparse to go. Sparse-KV Importance-scheduled Verification by Expected true positives (SKIVE) applies it to the first, which prior work settles offline by calibrated search. Reusing one selection across all layers costs 15–27 true-positive points; the objective scores a stale selection by the mass it retains, so the best set of re-selecting layers maximizes retained mass, solved exactly by dynamic programming over a table the model builds from its own selections during decoding, and the same solve fixes the anchor count. The schedule needs no calibration data and its only model input is the layer count; on LLaMA-3.1-8B placement matters more than count: the six to eight anchors it chooses reproduce per-layer true positives, whereas six uniformly spaced layers lose 5–8 true-positive points. Against measured costs the objective becomes a throughput function Φ(sparsity, anchor count) that bounds the sparsity and says when sparse verification should, and should not, be used. End to end on LLaMA-3.1-8B with an Arctic-LSTM tree drafter at 64K, the online schedule reaches 5.5× autoregressive (AR) decoding at 4.8% lower ROUGE-L (about 5% on held-out documents too), against 3.4× for per-layer selection and 1.15× for dense SD, and within 3% ROUGE-L of AR with the same sparse cache. On nine models from three families, given only the layer count, it stays within 1.9 true-positive points of per-layer selection, and in a fused-kernel SGLang port six anchors go from level with dense SD at batch 1 to 53% ahead at batch 8, and the online controller to 38%.
+
+论文链接　https://openreview.net/forum?id=CiGvIrGXUa
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=CiGvIrGXUa&noteId=bbJN9ArAL0
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

@@ -1,0 +1,16 @@
+﻿题目　What Does a Discrete Diffusion Model Learn? One Reverse Process in Three Coordinates
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　discrete diffusion；ELBO；continuous-time Markov chain (CTMC)；denoiser；concrete score；path KL divergence；masked diffusion；uniform diffusion
+
+摘要
+What does a discrete diffusion model actually learn? The literature trains denoisers, bridge plug-ins, and concrete scores, each deriving its own ELBO objective under different conventions. This fragmentation makes the object being learned unclear and ELBO values difficult to interpret and compare. At the optimum, all three methods learn the same object in different coordinates: the exact time-reversal of the noising process. We start from a path-KL formulation of the ELBO, the Oracle Distance identity: for any noising process, the negative ELBO equals the data entropy plus the path KL divergence from the reversed noising process to the learned one. Next, for any token-factorizing noise, we show with a single Bregman projection argument that denoiser, bridge plug-in, and concrete score are three coordinates of this reverse process, derive exact conversions between them, and identify the probability distribution learned by each. In particular, contrary to its standard interpretation, the bridge plug-in learns not a denoiser but the cavity distribution: the clean token given the noisy sequence excluding its own position. We confirm the theory by training all three coordinates with masked, uniform, and GIDD kernels on OpenWebText under a shared recipe, and by training uniform-diffusion solvers on four logic tasks. After conversion, the trained coordinates agree as closely as different-seed runs of the same coordinate, while confusing the cavity with the denoiser can severely degrade sampling quality. Together with exact boundary-term formulas, closed-form NELBO calibrations at initialization, and a clock interpretation of time schedules, these results provide a conceptual framework and a mechanical recipe for deriving, implementing, and comparing discrete diffusion processes.
+
+论文链接　https://openreview.net/forum?id=j3AzgscTtz
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=j3AzgscTtz&noteId=DukA7ENZpf
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

@@ -1,0 +1,15 @@
+﻿题目　Medusa: Accelerating Serverless LLM Inference with Materialization
+会议　2025 ASPLOS
+展示形式　【Oral】
+论文类别　主会论文
+
+关键词（自动提取自题目和摘要）　CUDA graphs；Medusa；Accelerating Serverless LLM Inference；Materialization
+
+摘要
+Serverless is a promising paradigm to provide scalable, cost-efficient, and easy-to-use model inference services. However, the cold start of model inference functions requires loading models to the devices, which incurs high latencies and undermines the benefits of serverless computing. In LLMs, things get even worse since two extra stages are introduced: a KV cache initialization stage that profiles and anticipates memory reservation for KV cache, and a capturing stage which dynamically constructs CUDA graphs for different batch sizes. Both stages are paramount to the inference performance, but become the main culprit of cold start latency. This paper proposes Medusa to mitigate the long cold start latency through state materialization. Instead of dynamic profiling and construction in the runtime, Medusa materializes the CUDA graphs as well as the information needed by the KV cache initialization in the offline phase, and restores them efficiently in the online phase. Medusa further introduces two novel techniques -- offline-online cooperated parameters restoration and triggering-kernels enhanced kernel address restoration -- to tackle non-deterministic issues in CUDA graphs. Medusa successfully materializes and restores CUDA graphs across 10 models (with a total of 139364 CUDA graph nodes), and reduces the latency of model loading by 42.5%. Under real-world LLM inference workloads, Medusa reduces the tail latency of the time to first token (TTFT) by 53.0%.
+
+论文链接　https://doi.org/10.1145/3669940.3707285
+录用依据　DBLP 所列正式论文集 ASPLOS (1) · 653-668
+核对链接　https://dblp.org/rec/conf/asplos/ZengXGCL25
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W4407218922
+备注　Oral 依据为会议官网的论文报告场次或报告时间表。 https://www.asplos-conference.org/asplos2025/preliminary-program/

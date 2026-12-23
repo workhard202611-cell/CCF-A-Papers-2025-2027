@@ -1,0 +1,16 @@
+﻿题目　NetMoE: Orchestrating Fine-Grained Overlap for Efficient Distributed MoE Inference
+会议　2027 EuroSys
+展示形式　未核实具体展示形式
+录用类别　作者或所属机构公开说明已录用，未计入主目录统计
+论文类别　录用公告未细分或未核实轨道
+
+关键词（论文首页关键词）　Decode；GEMM；Communication；Overlap
+
+摘要
+Mixture-of-Experts (MoE) architectures have emerged as a dominant paradigm for scaling large language models (LLMs). However, meeting strict service level objectives (SLOs) during MoE inference is challenging because generating each token typically triggers substantial all-to-all communication across the GPU cluster. Overlapping communication with computation is a promising approach to reduce MoE inference latency. Yet we find that, even though existing overlap designs have been pushed towards extreme optimization and are theoretically efficient, mapping them onto real GPU and network hardware still exposes multilevel inefficiencies spanning computation padding, comp-comm handoff latency, and coarse-grained communication injection. In this paper, we propose NetMoE, an optimization framework that orchestrates computation, comp-comm handoff, and communication injection under a shared granularity-alignment principle for fine-grained overlap in MoE inference. NetMoE integrates three mechanisms: (1) hardware-fitted transposed general matrix multiplication (GEMM), which achieves low-padding computation via near-zero overhead transposition; (2) lightweight comp-comm handoff, which trades available network-bandwidth headroom for lower preparation latency through quantization bypass and direct buffer aliasing; and (3) high-concurrency communication injection, which improves per-SM work queue element (WQE) injection efficiency so that communication preparation remains within the computation window. We integrate NetMoE into the high-performance SGLang framework. Evaluations on DeepSeek-V3 and Qwen3 demonstrate that NetMoE effectively translates overlap potential into real-world speedups, reducing end-to-end latency to 0.79× ∼ 0.84× (avg. 0.81×) relative to the sequential baseline. Furthermore, microbenchmarks confirm the efficacy of our components: the hardware-fitted GEMM achieves matrix transposition with negligible overhead, while our lightweight stack reduces communication signaling duration to 0.19× ∼ 0.43× of native DeepEP.
+
+论文链接　https://wzbxpy.github.io/paper/EuroSys27-Zibo-NetMoE.pdf
+录用依据　作者、实验室或所在高校公开的录用说明
+核对链接　https://cs.nju.edu.cn/lm/research/system-optim/index.html
+摘要来源　作者公开的论文 PDF 首页　https://wzbxpy.github.io/paper/EuroSys27-Zibo-NetMoE.pdf
+备注　作者公开稿印有 EuroSys 2027 卷标及 DOI 10.1145/3842654.3848575，未核实正式出版状态。

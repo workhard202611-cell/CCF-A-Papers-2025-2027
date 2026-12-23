@@ -1,0 +1,14 @@
+﻿题目　C2P-Cache: Scalable GPU L1 Cache Sharing via Concurrent Candidate Pruning
+会议　2026 MICRO
+展示形式　【Oral】
+论文类别　Session 7A: Memory & Pipeline Efficiency Techniques for GPU
+
+关键词（自动提取自题目和摘要）　C2P-Cache；Concurrent Candidate Pruning；GPU L1 Cache Sharing；cross-SM reuse；high concurrency
+
+摘要
+Modern GPUs rely on private per-SM L1 caches and a shared L2 cache, but this organization obscures cross-SM reuse: an L1 miss is typically forwarded to L2 even when the requested line already resides in a peer L1 cache, leading to redundant L2 access. Prior GPU L1-sharing designs attempt to recover such reuse through exact or broad remote-hit searches, which become increasingly difficult to scale and can interfere with the critical L1 miss path under high concurrency. We observe that eliminating redundant L2 accesses does not require exact, chip-wide knowledge of private L1 contents. Instead, it requires only sufficient visibility to sharply narrow down a small set of candidate caches, leaving exact confirmation to a much smaller number of L1s. Based on this insight, we propose C2P-Cache, a scalable GPU L1-sharing mechanism that transforms remote-hit discovery from a chip-wide exact search problem into a lightweight filtering-and-confirmation process. C2P-Cache maintains compact Bloom-filter-based snapshots of private L1 tags, performs parallel chip-wide candidate filtering, and selectively probes only a small number of likely peer caches. To sustain high concurrency, C2P-Cache organizes filtering as bit-sliced matching over a banked and replicated snapshot matrix, enabling efficient, parallel processing of many concurrent misses without interfering with normal L1 accesses. Across a wide range of GPU workloads, C2P-Cache improves instructions per cycle (IPC) by up to 49.7% and by 23.5% on average for applications with high remote-L1 reuse and strong sensitivity to L2 latency, demonstrating that lightweight, scalable filtering can effectively unlock cross-SM reuse with modest overhead.
+
+论文链接　https://www.microarch.org/micro59/program/#:~:text=C2P-Cache%3A%20Scalable%20GPU%20L1%20Cache%20Sharing%20via%20Concurrent%20Candidate%20Pruning
+录用依据　会议官网录用名单、论文集或正式日程
+核对链接　https://www.microarch.org/micro59/program/
+摘要来源　PaperHub 整理库所列英文摘要（按 MICRO 2026 报告场次和题名比对，可能与最终版有差异） https://xuanway.github.io/paperhub/MICRO/2026/Session-7A/c2p-cache-scalable-gpu-l1-cache-sharing-via-concurrent-candidate-pruning/

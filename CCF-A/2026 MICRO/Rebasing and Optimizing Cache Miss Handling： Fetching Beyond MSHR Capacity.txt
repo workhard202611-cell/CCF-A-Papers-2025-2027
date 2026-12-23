@@ -1,0 +1,14 @@
+﻿题目　Rebasing and Optimizing Cache Miss Handling: Fetching Beyond MSHR Capacity
+会议　2026 MICRO
+展示形式　【Oral】
+论文类别　Session 2C: Distinguished Papers I -- Memory Systems & Microarchitecture
+
+关键词（自动提取自题目和摘要）　MSHR Capacity；Optimizing Cache Miss Handling；MSHR entries；Nomad；higher cache levels
+
+摘要
+Miss Status Handling Registers (MSHRs) track cache miss information while cache lines are being fetched from higher cache levels or memory. In traditional implementations, when all MSHR entries are occupied, the cache cannot process new misses, stalling demand requests and dropping or delaying prefetches, and in the end, limiting memory-level parallelism. Scaling the number of MSHR entries is not straightforward, as they must support associative lookups for high performance. In addition, hardware prefetching further increases MSHR pressure. This paper first observes that academic work has largely over- looked industrial implementations of MSHRs, with important implications for performance. Then, it details the implementation of industry-like MSHR designs, namely Homeless, in which prefetch requests can still be issued when MSHRs are full but are degraded to fill higher cache levels, and its demand- to-prefetch (D2P) variant, where a demand miss that cannot allocate an MSHR entry is instead issued as a prefetch-style request. Finally, we analyze the need for the first-level data cache (L1D) MSHR information for both demand and prefetch misses, and propose Nomad, a microarchitectural technique that (i) enables prefetching to L1D even when the MSHR is full and (ii) allows incoming demand misses to reclaim L1D MSHR entries occupied by prefetch requests. Across six benchmark suites, Nomad delivers the strongest improvements on AI/ML and GAP, where L1D MSHR pressure is highest, and performs similarly to Homeless-D2P on the remaining suites. For AI/ML workloads and in the absence of an L1D prefetcher, Nomad reaches 11.3% speedup, while Homeless-D2P achieves 8.3%. With an L1D Berti prefetcher, Nomad reaches 14.4% speedup compared to the 9.4% achieved by Homeless-D2P. These improvements come with no storage cost.
+
+论文链接　https://www.microarch.org/micro59/program/#:~:text=Rebasing%20and%20Optimizing%20Cache%20Miss%20Handling%3A%20Fetching%20Beyond%20MSHR%20Capacity
+录用依据　会议官网录用名单、论文集或正式日程
+核对链接　https://www.microarch.org/micro59/program/
+摘要来源　PaperHub 整理库所列英文摘要（按 MICRO 2026 报告场次和题名比对，可能与最终版有差异） https://xuanway.github.io/paperhub/MICRO/2026/Session-2C/rebasing-and-optimizing-cache-miss-handling-fetching-beyond-mshr-capacity/

@@ -1,0 +1,14 @@
+﻿题目　Twig: Parallel and Memory-Efficient Tree Speculative Decoding for Hybrid-Attention LLMs
+会议　2027 HPCA
+展示形式　未核实具体展示形式
+论文类别　Main Track
+
+关键词（自动提取自题目和摘要）　Twig；Hybrid-Attention LLMs；Memory-Efficient Tree Speculative Decoding；strongest tree-speculative baseline
+
+摘要
+Emerging LLMs increasingly interleave full attention with recurrent linear attention to reduce long-context serving costs. Tree speculative decoding could further accelerate these hybrid models, but recurrent linear-attention layers carry parent-dependent states. Existing engines therefore verify proposal trees sequentially and snapshot the full state per node, causing latency and memory to grow with tree and batch sizes. We present Twig, a kernel--runtime co-design for tree speculative decoding of hybrid LLMs. Twig derives a tree-structured factorization of the linear-attention recurrence and realizes it with a resource-efficient GPU kernel that verifies all nodes in parallel, accelerating linear-attention tree verification by 3.4--7.7$\times$. It losslessly represents speculative state updates as token-level factors and reconstructs only the accepted state, reducing transient state memory by 82--99$\times$ and freeing GPU memory for KV caches. We integrate Twig into SGLang, a widely deployed production LLM serving engine, and further optimize its runtime through batch-wide verification budgeting. Across four models, two GPU platforms, and diverse datasets, Twig achieves up to $4.72\times$ the offline decode throughput of autoregressive decoding and up to $2.03\times$ that of the strongest tree-speculative baseline. Under online agent workloads, Twig reduces TTFT and TPOT by up to $67.6\%$ and $49.9\%$, respectively, over the strongest tree-speculative baseline.
+
+论文链接　https://conf.researchr.org/track/hpca-2027/hpca-2027-main-conference#twig-parallel-and-memory-efficient-tree-speculative-decoding-for-hybrid-attention-llms
+录用依据　会议官网录用名单、论文集或正式日程
+核对链接　https://conf.researchr.org/track/hpca-2027/hpca-2027-main-conference
+摘要来源　同题预印本，可能与最终版不同　https://arxiv.org/abs/2608.01651

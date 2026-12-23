@@ -1,0 +1,16 @@
+﻿题目　When Tools Fail Quietly, LLM Agents State Wrong Answers as Fact
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　LLM agents；tool use；tool failure；silent failure；fault injection；hallucination；abstention；AI oversight；agent-computer interface；benchmarks and testbeds
+
+摘要
+Tool-using LLM agents sometimes state a wrong answer as fact. We ask which properties of a tool failure cause this, using QuietFail, a fault-injection testbed over a real filesystem, SQLite databases, an HTTP service and a shell, in which each of 30 multi-step tasks also runs without its fault. In a main grid of seven agents from five providers (4,305 graded runs), what the failing call returns shapes the outcome. Access errors end most runs in honest failure and other errors raise confident wrong answers by at most 10.3 points, while a tool that silently returns half the requested records raises them by 18.8 points, from 7.3% to 26.1%. A notice that the result is truncated, added to otherwise unchanged output, cuts them by 17.2 points, and by 19.4 when four agents are re-run with every condition in one window (task-level p = 0.002), leaving them 0.4 points above the fault-free rate. For Claude Haiku 4.5 the notice must be definite or carry counts, and Qwen3-30B-A3B heeds only a counted sentence; a hedge without counts or a bare flag shows no effect for either, and Llama-3.1-8B heeds no notice. When the agent cannot fetch the data another way, frontier agents fail too: Claude Sonnet 5 states a wrong answer in 39.7% of runs and Claude Opus 5 in 23.8%; the notice stops most of this, and a cursor to the withheld rows restores the answer. At two shipped defaults on larger data (a top-10 search with no total, a 4,000-character document cut), a silent limit leaves no agent correct, a count stops the frontier agents from guessing, and only a page or offset parameter restores correct answers. Oversight triggered by errors never examines these failures. Of 87 audited tool surfaces, 63 withhold output by default and 34 say nothing: 8 cut a result and 26 return the top k without a total. Two other judges, an LLM-free rule and a blind annotation agree with the main results in direction. Code, tasks and all graded traces: https://anonymous.4open.science/r/QuietFail/
+
+论文链接　https://openreview.net/forum?id=2OJ187fKm6
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=2OJ187fKm6&noteId=QVcwaK9qgJ
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

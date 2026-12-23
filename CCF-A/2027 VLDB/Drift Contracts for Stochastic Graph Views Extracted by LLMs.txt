@@ -1,0 +1,14 @@
+﻿题目　Drift Contracts for Stochastic Graph Views Extracted by LLMs
+会议　2027 VLDB
+展示形式　未核实具体展示形式
+论文类别　PVLDB Vol. 20 No. 3（至少 8 页）
+
+关键词（出版方关键词）　graph data quality；graph databases；data contracts；materialized views；provenance；uncertain data；LLM-based information extraction
+
+摘要
+LLMs increasingly populate graph databases with typed entities and relations extracted from text. Once materialized, these graphs are persistent artifacts stored, indexed, and queried by downstream workloads. We study them as materialized graph views derived from a corpus and an extraction configuration. Unlike deterministic database views, LLM-extracted views are stochastic: controlled decoding resamples and changes to prompt, schema presentation, evidence order, or entity aliases can produce different graphs even when the corpus and intended schema are fixed. Standard extraction accuracy therefore misses whether graph views and query answers remain stable under benign configuration changes. We introduce drift contracts, declarative specifications of expected graph-view behavior under controlled extraction-configuration perturbations. Each contract combines a perturbation family, a graph- or querylevel drift metric, and an invariance or bounded-drift expectation. We implement them in GraphGuard, a lineage-aware checker that materializes and reuses counterfactual graph views and reports violations by perturbation family. Across four graph-extraction benchmarks and four LLM extractors, stability violations remain common under ostensibly view-preserving changes, including controlled decoding resamples and order-only presentation changes. Graph-level drift is also an incomplete proxy for downstream impact: queries amplify or absorb drift depending on workload and schema structure. In our Kuzu-backed release-gating evaluation, combining graph and answer-set drift reduces harmful publications from 20%–30% to 0%–13% at the selected operating point (0%–8% on held-out documents), with paired-view 𝐹1 fidelity at least 0.96.
+
+论文链接　https://www.vldb.org/pvldb/vol20/p594-wang.pdf
+录用依据　会议官网录用名单、论文集或正式日程
+核对链接　https://www.vldb.org/pvldb/volumes/20/
+摘要来源　PVLDB 论文首页，按双栏提取　https://www.vldb.org/pvldb/vol20/p594-wang.pdf

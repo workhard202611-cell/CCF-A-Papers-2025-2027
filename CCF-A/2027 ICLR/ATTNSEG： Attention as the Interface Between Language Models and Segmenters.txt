@@ -1,0 +1,16 @@
+﻿题目　ATTNSEG: Attention as the Interface Between Language Models and Segmenters
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Vision Language Models；Image segmentation；Referring；Grounding；LLMs
+
+摘要
+Vision-language models for segmentation must communicate where a referred object lies to a pixel decoder. Existing approaches do so by either serializing the mask into the token stream or compressing spatial information into the hidden state of a single [SEG] token. We argue that both overlook a spatial representation the model has already computed: the [SEG] token's attention over image tokens, which is natively defined on the image patch grid and can directly encode the referred region. Probing a frozen segmentation VLM shows that attention contains substantially more directly readable localization information than the [SEG] hidden state at matched capacity. This signal captures object shape rather than merely pointing to the referent and is concentrated in a small subset of late attention heads, while standard uniform aggregation obscures much of this spatial structure. Motivated by these findings, we introduce ATTNSEG, an attention-based interface that makes the VLM the primary localizer and leaves the segmentation decoder to refine its prediction. ATTNSEG learns to aggregate the [SEG] token's attention maps into a dense spatial prompt and directly supervises it with an attention-guidance objective. A two-stage training strategy further enforces this division of labor by first learning localization in the VLM and then training the decoder for mask refinement. Applied to Sa2VA, ATTNSEG improves ReasonSeg by $+6.4$ gIoU and GS-Eval by $+10.2$ at 4B, and by $+8.8$ and $+11.3$ at 14B, respectively. Gains reach $+18$ on object parts, multiple objects, and stuff regions, where identifying where to segment rather than refining boundaries is the primary challenge.
+
+论文链接　https://openreview.net/forum?id=6IOA68c6RM
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=6IOA68c6RM&noteId=mKUMkbpNMT
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

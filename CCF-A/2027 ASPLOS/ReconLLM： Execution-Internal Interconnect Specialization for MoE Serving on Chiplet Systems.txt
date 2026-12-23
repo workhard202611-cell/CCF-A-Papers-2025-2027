@@ -1,0 +1,13 @@
+﻿题目　ReconLLM: Execution-Internal Interconnect Specialization for MoE Serving on Chiplet Systems
+会议　2027 ASPLOS
+展示形式　未核实具体展示形式
+论文类别　Volume 1
+
+关键词（自动提取自题目和摘要）　Execution-Internal Interconnect Specialization；MoE Serving；ReconLLM；Chiplet Systems；ARIC
+
+摘要
+Chiplet technology and active interposers enable dynamic reconfiguration of physical routing topologies. However, Mixture-of-Experts (MoE) serving introduces pronounced phase heterogeneity in communication demands, creating a structural mismatch with fixed interconnects. We propose ReconLLM, a hardware/software co-designed framework for execution-internal interconnect specialization in MoE serving on chiplet-based active interposers. ReconLLM shifts interconnect adaptation to offline compilation: for deterministic phases (prefill and decode), it analytically extracts phase-specific communication requirements from model structure and execution order; for input-dependent MoE routing phases, it pre-generates a bounded family of routing templates based on serving parameters such as batch size and expert-load skew, with lightweight binding performed at runtime. The framework then synthesizes an offline library of phase-optimal topologies and triggers one-shot synchronous switching at runtime-visible phase/window boundaries. To support this model, we design ARIC, a lightweight reconfigurable active interposer that enables asynchronous preloading, double-buffered configuration state, one-shot synchronous commit, and direction-safe switching. Fabricated in 28 nm technology, ARIC operates at 500 MHz, delivers 400 GB/s bandwidth, and supports sub-microsecond one-shot reconfiguration. Evaluations on ASTRA-Sim 2.0 using a normalized 4×4 chiplet platform show that ReconLLM reduces communication cycles by 45.4%--52.2% compared with the fixed sparse interposer baseline (ARIC-fixed) and achieves up to 3.05× communication speedup over fixed mesh-class interposers. On the same workloads, ReconLLM improves serving metrics by reducing time-to-first-token (TTFT) by 1.4%--9.1%, time-per-output-token (TPOT) by 27.4%--44.2%, and end-to-end critical-path wall cycles by 23.9%--39.5%, while increasing steady-state throughput by 37.8%--79.3%. These results demonstrate that phase-level interconnect specialization is a powerful optimization dimension for MoE systems on physically constrained chiplet substrates.
+
+论文链接　https://doi.org/10.1145/3845814.3850049
+录用依据　Crossref 出版登记 · Proceedings of the 32nd ACM International Conference on Architectural Support for Programming Languages and Operating Systems, Volume 1 · 757-772
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W7225236814

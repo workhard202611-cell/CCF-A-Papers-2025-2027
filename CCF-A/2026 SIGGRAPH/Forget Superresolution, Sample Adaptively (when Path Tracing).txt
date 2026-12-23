@@ -1,0 +1,15 @@
+﻿题目　Forget Superresolution, Sample Adaptively (when Path Tracing)
+会议　2026 SIGGRAPH
+展示形式　【Oral】
+论文类别　Technical Papers · ACM TOG
+
+关键词（自动提取自题目和摘要）　Path Tracing；Forget Superresolution；Sample；Adaptive sampling；low sampling budgets
+
+摘要
+Real-time path tracing increasingly operates under extremely low sampling budgets, often below one sample per pixel, as rendering complexity, resolution, and frame-rate requirements continue to rise. Superresolution is widely used in production because it reduces path-tracing cost by tracing rays on a coarser image grid and reconstructing missing details. This creates a uniform tradeoff between cost and spatial detail: every image region receives the same reduced ray budget, although path-tracing noise, reconstruction difficulty, and perceptual importance vary strongly across the image. Adaptive sampling offers a compelling alternative, but existing end-to-end approaches rely on approximations that break down in sparse regimes. We introduce an end-to-end adaptive sampling and denoising pipeline explicitly designed for the sub-1-spp regime. Our method uses a stochastic formulation of sample placement that enables gradient estimation despite discrete sampling decisions, allowing stable training of a neural sampler at low sampling budgets. To better align optimization with human perception, we propose a tone-mapping-aware training pipeline that integrates differentiable filmic operators and a state-of-the-art perceptual loss, preventing oversampling of regions with low visual impact. In addition, we introduce a gather-based pyramidal denoising filter and a learnable generalization of albedo demodulation tailored to sparse sampling. Our results show consistent improvements over uniform sparse sampling, with notably better reconstruction of perceptually critical details such as specular highlights and shadow boundaries, and demonstrate that adaptive sampling remains effective in the sub-1-spp regime.
+
+论文链接　https://doi.org/10.1145/3811377
+录用依据　DBLP 所列正式论文集 ACM Trans. Graph. · 45-4 · 90:1-90:19
+核对链接　https://dblp.org/rec/journals/tog/BalintSSM26
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W7167226419
+备注　Oral 依据为会议日程的逐篇报告时间。 https://s2026.conference-schedule.org/?post_type=page&p=15&id=papers_1351&sess=sess141

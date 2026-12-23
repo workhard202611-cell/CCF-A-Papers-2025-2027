@@ -1,0 +1,14 @@
+﻿题目　VDHA: Vector-Driven Hash Aggregation for Sparse Matrix-Sparse Vector Multiplication on GPUs
+会议　2026 PPoPP
+展示形式　【Oral】
+论文类别　Main Conference Papers
+
+关键词（自动提取自题目和摘要）　Sparse Matrix-Sparse Vector Multiplication；VDHA；GPUs；Vector-Driven Hash Aggregation；SuiteSparse
+
+摘要
+Sparse matrix-sparse vector multiplication (SpMSpV) is a core primitive in graph analytics and scientific computing, also arising in spiking neural networks for event-driven spike propagation. On GPUs, the performance of the prevalent and efficient SpMSpV paradigm is often bottlenecked by the write-back phase of accumulating non-zero multiply–accumulate results; its many-to-one index scatter pattern causes severe conflicts and poor bandwidth utilization on GPUs. We present VDHA, a GPU-based weighted SpMSpV kernel that leverages block-private hash tables for local aggregation, substantially reducing write conflicts and improving memory coalescing. To further amplify this benefit, we incorporate column splitting with lightweight reordering to expose more locality, and employ a fetch–compute–writeback pipeline to overlap hash computation with memory accesses. Extensive evaluation on over 300 matrices with more than 5 million nonzeros, including web-scale graphs (Konect/LAW) and scientific workloads (SuiteSparse), shows that VDHA consistently outperforms state-of-the-art baselines. On web graphs, it achieves a 1.41× geometric-mean speedup (up to 3.42×), while on SuiteSparse it delivers 1.13× (up to 2.55×). We also provide a lightweight predictive model that identifies matrices favorable to VDHA with 91.3% accuracy.
+
+论文链接　https://doi.org/10.1145/3774934.3786447
+录用依据　DBLP 所列正式论文集 PPoPP · 259-272
+核对链接　https://conf.researchr.org/track/ppopp-2026/ppopp-2026-papers
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W7125958458

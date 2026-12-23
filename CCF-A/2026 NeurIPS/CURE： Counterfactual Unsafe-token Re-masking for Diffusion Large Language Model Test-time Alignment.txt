@@ -1,0 +1,15 @@
+﻿题目　CURE: Counterfactual Unsafe-token Re-masking for Diffusion Large Language Model Test-time Alignment
+会议　2026 NeurIPS
+展示形式　【Oral】 【Poster】
+录用类别　Accept (oral)
+论文类别　主会研究论文
+
+关键词（自动提取自题目和摘要）　CURE；Counterfactual Unsafe-token Re-masking；Language Model Test-time Alignment；risk-inducing tokens；unsafe final response
+
+摘要
+Diffusion language models (DLMs) generate text through iterative denoising, enabling parallel decoding, bidirectional conditioning, and editable intermediate states. Under harmful prompts, however, intermediate denoising states can contain risk-inducing tokens that are seemingly benign but increase the probability of an unsafe final response by shaping how the remaining masked positions are completed. Since committed tokens in DLMs can still be re-masked and rewritten, safety control can be applied during denoising by removing a small set of risk-inducing tokens before they drive subsequent generation toward unsafe responses. Existing DLM defenses mainly rely on model-level alignment, trajectory-level detection, or block-level repair, often requiring training cost, extra inference passes, or coarse regeneration. We propose CURE, a counterfactual value-driven test-time alignment method that keeps the base DLM fixed and selectively re-masks risk-inducing tokens. CURE trains a time-conditioned safety value model to estimate whether a partially denoised state will lead to an unsafe final response. During inference, CURE constructs counterfactual readout views that remove or isolate targeted tokens, estimates their contribution to future unsafe response, and re-masks only high-risk tokens for later rewriting. Across three DLMs and five jailbreak benchmarks, \tta reduces macro-average ASR from 47.20\% to 1.36\%, preserves utility on MMLU and GSM8K, and incurs only a 0.7\% increase in computational cost, achieving a strong safety–utility–efficiency trade-off. Code is available at \url{https://github.com/wlc2424762917/CURE}.
+
+论文链接　https://openreview.net/forum?id=XF2UgJwAIj
+录用依据　NeurIPS 正式会议日程
+核对链接　https://neurips.cc/virtual/2026/poster/151876
+摘要来源　NeurIPS 官网

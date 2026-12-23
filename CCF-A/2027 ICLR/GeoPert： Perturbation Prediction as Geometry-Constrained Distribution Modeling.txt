@@ -1,0 +1,16 @@
+﻿题目　GeoPert: Perturbation Prediction as Geometry-Constrained Distribution Modeling
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Single-Cell Perturbation Prediction；Functional Diffusion；Information Geometry
+
+摘要
+Predicting transcriptomic responses to genetic perturbations is a fundamental objective of virtual cell modeling. However, because single-cell sequencing is inherently destructive, cellular states cannot be tracked longitudinally within the same physical cell. Instead, assays such as Perturb-seq yield snapshot measurements across cell populations, framing perturbation prediction as a conditional distribution generative modeling problem. Under this formulation, $\textit{in silico}$ generation follows a two-level hierarchical generative process:$\textbf{1) Population-level sampling}$: A condition-specific cell distribution $P_c$ is drawn from a meta-distribution $\mathscr{P}_c$ ($P_c \sim \mathscr{P}_c$) that governs biological and technical variability across replicates, including incubation fluctuations and sequencing batch effects. $\textbf{2) Cell-level sampling}$: Individual cellular profiles are subsequently sampled from this realized population distribution ($x \sim P_c$). Because $\mathscr{P}_c$ defines an abstract distribution over probability measures, typically characterized via kernel mean embeddings in a latent RKHS, most existing frameworks collapse this hierarchy. By approaching in silico generation as a single-step marginal sampling task, they fail to account for replicate-level distributional shifts and are inherently incompatible with large-scale data augmentation schemes. To address these limitations, we propose GeoPert, a hierarchical virtual cell generative framework. GeoPert indirectly characterizes a cell population distribution in the latent RKHS by its energy distances, defined by the mean geodesic $\textit{Fisher-Rao}$ distances over a statistical manifold, against a small set of prototypical anchor populations. For a specific condition, GeoPert first generate its post-perturbation population distribution signature through conditional diffusion, supported by a foundational diffusion model via Classifier-Free Guidance (CFG). Virtual cells of a post-perturbation population are then generated through a variational inference framework conditioned on the energy distance vector signature of the population. By decoupling the virtual cell generation into a two-stage hierarchical generative process, GeoPert naturally support large-scale data augmentation, by harnessing large scale synthetic cell populations in the transcriptomic space with matching energy distance vectors, which improves cell generation authenticity. Benchmarks on public Perturb-seq datasets show that GeoPert achieves state-of-the-art performance in single-cell perturbation response prediction and is capable of generalizing to unseen gene perturbations.
+
+论文链接　https://openreview.net/forum?id=tnkjdjwyGt
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=tnkjdjwyGt&noteId=AJnexT7XMh
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

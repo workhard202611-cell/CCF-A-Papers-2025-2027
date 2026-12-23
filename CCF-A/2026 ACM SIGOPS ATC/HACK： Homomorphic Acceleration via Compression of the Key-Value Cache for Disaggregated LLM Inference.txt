@@ -1,0 +1,14 @@
+﻿题目　HACK: Homomorphic Acceleration via Compression of the Key-Value Cache for Disaggregated LLM Inference
+会议　2026 ACM SIGOPS ATC
+展示形式　【Oral】
+论文类别　主会正式论文集
+
+关键词（自动提取自题目和摘要）　Disaggregated LLM Inference；HACK；Homomorphic Acceleration；Key-Value Cache；long prompts
+
+摘要
+Disaggregated Large Language Model (LLM) inference has gained popularity by decoupling the compute-intensive prefill stage from the memory-intensive decode stage, enabling the use of low-end, compute-focused GPUs for prefill and high-end, memory-rich GPUs for decode. This separation reduces cost while maintaining high throughput. However, transmitting Key-Value (KV) data between the two stages can induce high overhead, especially for long prompts. Additionally, the computation time overhead for prefill and decode is key for optimizing Job Completion Time (JCT), and KV data size can become prohibitive for long prompts and sequences. Existing KV quantization methods alleviate transmission and memory overhead by storing KV in low-bit formats, but attention still runs on dequantized BF16 KV in every iteration, incurring substantial recurring dequantization overhead and offering no reduction in attention compute. We propose H omomorphic A cceleration via C ompression of the K ey-Value cache (HACK) for disaggregated LLM inference. HACK keeps KV in a highly compressed INT2 form for transmission and caching, and it computes attention directly on the quantized KV. A lightweight approximation in the epilogue replaces per-iteration dequantization. HACK thereby reduces KV transmission, decode-time memory access, and attention computation together. Extensive trace-driven experiments show that HACK reduces average JCT by up to 70.9% compared to the disaggregated LLM inference baseline and by up to 53.5% compared to state-of-the-art KV quantization methods.
+
+论文链接　https://doi.org/10.1145/3828523.3857108
+录用依据　Crossref 出版登记 · Proceedings of the 2026 ACM SIGOPS Annual Technical Conference · 754-770
+核对链接　https://atc.sigops.org/2026/schedule.html
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W7230943408

@@ -1,0 +1,15 @@
+﻿题目　Preventing Error Cascades in Long-Horizon Multimodal Agents with Edge-Reliability Graph Memory
+会议　2026 NeurIPS
+展示形式　【Poster】
+录用类别　Accept (poster)
+论文类别　主会研究论文
+
+关键词（自动提取自题目和摘要）　Preventing Error Cascades；Long-Horizon Multimodal Agents；Edge-Reliability Graph Memory；EPOCH
+
+摘要
+Long-horizon tool-augmented agents suffer sharp degradation as trajectories grow: small tool errors are stored, repeatedly reused, and amplified into cascading failures. Existing approaches rely on post-hoc verification, item-level memory scoring, or executive context management, but do not directly control how unreliable evidence propagates through reuse. We propose \textbf{EPOCH} (Edge-Pathway Outcome-supervised Cascade-Halting memory), which mitigates cascades by learning an outcome-correlated, \emph{policy-conditioned} utility on reuse pathways connecting observations over time, instantiated as a sparse memory graph with quality-weighted edges, a Temporal Graph Transformer over edge utilities, and a learned mid-context correction. \textbf{We show that quality-weighted and uniform retrieval are asymptotically separated in horizon length} whenever a single suppression constant is positive: the ratio of cumulative cascade error then diverges unboundedly as $T \to \infty$. We treat this as a conditional result and motivation, not a complete explanation of the gains, and verify the condition empirically rather than assume it. We validate this prediction at trajectory lengths up to $T=500$ and additionally establish a quantitative edge-vs-node separation in terms of an empirically measurable cross-context error variance. Because outcome supervision is correlational by construction, we do not claim the learned scores recover causal pathway reliability; we validate them on two complementary axes (held-out edge-ablation sensitivity under a fixed trajectory: $\rho=0.71$, $n=21{,}743$; human annotation: ROC-AUC~$=0.94$, ECE~$=0.041$, $n=6{,}000$). Across 11 multi-modal benchmarks spanning native long-horizon search, wrapped knowledge-seeking tasks, and clean perception controls, EPOCH consistently outperforms the strongest reliability-aware and memory-augmented baselines in noisy long-horizon regimes while remaining on par on clean perception controls---quality-aware filtering does not collapse on clean data without claiming it helps there. The implementation of our method is publicly available at \href{https://github.com/S-Forouzandeh/EPOCH_NeurIPS-2026} {\textcolor{blue}{\underline{EPOCH}}}.
+
+论文链接　https://openreview.net/forum?id=oSvwY9Jnn1
+录用依据　NeurIPS 正式会议日程
+核对链接　https://neurips.cc/virtual/2026/poster/149654
+摘要来源　NeurIPS 官网

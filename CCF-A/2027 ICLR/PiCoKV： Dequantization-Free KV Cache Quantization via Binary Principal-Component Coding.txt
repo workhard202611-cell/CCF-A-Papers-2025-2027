@@ -1,0 +1,16 @@
+﻿题目　PiCoKV: Dequantization-Free KV Cache Quantization via Binary Principal-Component Coding
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Quantization；KV Cache；LLM Inference
+
+摘要
+The growing key--value (KV) cache limits long-context large language model (LLM) inference through its memory footprint and bandwidth demand. Quantization reduces these costs, but attention typically still requires dequantizing or unpacking the stored KV states into wider numerical operands for computation, introducing conversion overhead and limiting the computational benefits of low-bit storage. To bridge this gap between compact storage and computation, we present \textbf{PiCoKV}, a training-free, data-aware KV-cache quantization method for dequantization-free attention on packed binary codes. PiCoKV factorizes keys and values into binary codes and compact decoding matrices. By folding these matrices into attention's query and output paths, PiCoKV performs both query--key scoring and value aggregation directly on packed codes through word-level bitwise operations, processing multiple binary entries in parallel without unpacking them into wider numerical operands. Evaluations on long-context benchmarks for Llama-3.1-8B-Instruct and Qwen3-8B show that PiCoKV achieves accuracy comparable to full attention and outperforms low-bit quantization baselines. The combination of compact storage and direct computation yields practical efficiency gains: PiCoKV achieves higher end-to-end decoding throughput than the baselines, reaching $3.45\times$ that of FlashAttention-2 at a 256K context while compressing the KV cache by up to $6.3\times$. Our code is available at https://anonymous.4open.science/r/PiCoKV-BFC1/.
+
+论文链接　https://openreview.net/forum?id=9anJkPeyEc
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=9anJkPeyEc&noteId=oWdNYjkJQN
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

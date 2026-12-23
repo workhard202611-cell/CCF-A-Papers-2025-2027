@@ -1,0 +1,16 @@
+﻿题目　AgentReroute: Training LLMs to Correct Agent Trajectories with Reinforcement Learning
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Large Language Model Agents；Sequential Decision Making；Error Recovery
+
+摘要
+Once a large language model agent makes an erroneous decision early in a task, the resulting error can accumulate along its autoregressive trajectory and ultimately lead to task failure. Dominant self-correction methods rely on reflection and feedback to improve outputs, but the model's self-evaluation is often influenced by its original erroneous judgments, making it difficult to correct accumulated errors. To this end, external assistance methods introduce dedicated modules for diagnosis and feedback to correct accumulated errors. However, these methods often rely on heuristic rules or prompt-based judgments, making it difficult to achieve both accurate rollback and effective correction. To address this issue, we propose AgentReroute, an externally assisted reinforcement learning framework that uses task outcomes as reward signals to jointly optimize rollback control and corrective feedback. Specifically, AgentReroute freezes the action generator, Generator, and trains only an independent recovery controller, Rerouter. Given the task instruction, the active trajectory, and the recovery record, Rerouter decides whether to continue execution or select a rollback point and generate corrective feedback, thereby guiding Generator to regenerate subsequent actions. Extensive experiments on four question-answering tasks, WebShop, and the Game24 interactive environment show that AgentReroute significantly improves task success rates while keeping Generator frozen, and that it can be combined with Reflexion for further gains. Further analysis shows that the learned recovery policy reduces repetitive behavior after rollback and maintains stable gains when reused across question-answering datasets and across Generators, demonstrating strong generalization and cross-model transferability. Our code and dataset are anonymously available at https://anonymous.4open.science/r/AgentReroute-DCCA/.
+
+论文链接　https://openreview.net/forum?id=JDZIxdJ9Dh
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=JDZIxdJ9Dh&noteId=cqo17b8m5m
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

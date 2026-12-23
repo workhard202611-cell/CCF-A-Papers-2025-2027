@@ -1,0 +1,16 @@
+﻿题目　Links Are Tokens as Nodes Are: Incidence-Graph Transformers with Editable Walk Encodings for Link Prediction
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　graph representation learning；link prediction；graph transformers；positional encodings；random-walk positional encodings；structural encodings；incidence graph；edge tokens；low-rank updates；data leakage
+
+摘要
+Random-walk positional encodings (RWPE) are widely used in graph transformers for vertex and graph tasks, but not yet for link prediction. Two gaps have kept them out. First, a link predictor scores a candidate edge, so it needs a positional encoding for that edge. But RWPE are defined on the vertices, so they do not directly provide encodings for edges. Second, the walk probabilities around a pair of vertices depend on whether or not the pair itself is an edge of the graph. Thus, encodings on the given graph reveal whether the query edge is present. A model trained on them can learn this shortcut and therefore fail to generalize to candidate edges absent from the training graph. Yet recomputing the encodings for every query becomes prohibitively expensive on large graphs. We close both gaps with incidence RWPE and editable RWPE, respectively. On the directed incidence graph, we define RWPE for vertex and edge tokens, which coincide with the original RWPE at the vertices and extend them to the edges. Furthermore, the RWPE of all tokens can be computed from the original graph's walk matrix alone. In addition, we prove that the degree-weighted common-neighbor heuristics are closed-form functions of incidence RWPE. To close the second gap, we observe that adding the query edge changes the walk matrix only by a rank-two term. We derive a closed-form correction that turns encodings computed once per graph into exact encodings on the graph with the query edge added, so per-query recomputation is not needed. This editable RWPE costs each token time quadratic in the walk depth and independent of the graph's size. With both, edges become tokens alongside vertices, and a standard transformer, with no message passing or vertex identifiers, scores the query edge's token. With fewer than five million parameters, the resulting model, Vephormer, exceeds every published result on ogbl-ppa. Among graph transformers, it comes first on five of six benchmarks and matches the best otherwise. Ablations show that both contributions matter. Edge tokens improve on vertex tokens alone, and walk encodings read on the whole graph improve on encodings read on each query's subgraph. And interleaving message passing with self-attention adds little over attention alone.
+
+论文链接　https://openreview.net/forum?id=OX2wC9Lvrr
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=OX2wC9Lvrr&noteId=g2Cx3GO9sE
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

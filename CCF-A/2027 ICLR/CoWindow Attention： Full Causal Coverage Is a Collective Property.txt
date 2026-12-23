@@ -1,0 +1,16 @@
+﻿题目　CoWindow Attention: Full Causal Coverage Is a Collective Property
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Long-Context Transformers；Structured Sparse Attention；Efficient Attention；Systems for Large Language Models；Tensor Parallelism；Training and Inference
+
+摘要
+Long-context full attention (FullAttn) repeatedly exposes the complete causal history to every attention head, creating substantial redundant computation and memory traffic even with IO-efficient dense kernels. We introduce CoWindow Attention (CoWA), a structured attention architecture that distributes access to the causal history across KV heads. All heads share near-diagonal and prefix-sink windows, while complementary long-range windows partition the remaining history. Their union provides full causal coverage although each head attends sparsely to distant tokens. This position-defined attention pattern requires no learned router or indexer, is used consistently during training and inference, and aligns with KV-head tensor parallelism. A window-matched ablation at 8K isolates the effect of complementary long-range allocation: CoWA with 100\% collective coverage reaches 89.73\% accuracy, compared with 89.97\% for FullAttn, while duplicated long-range windows perform substantially worse. Across a broader controlled associative-recall comparison with matched token budgets, CoWA closely tracks FullAttn as the context grows, whereas other sparse patterns lose a substantial fraction of the associations. In an attention-operator benchmark at 128K tokens on 8 GPUs with tensor parallelism, CoWA reduces forward and backward latency during training by $7.4\times$ and $8.6\times$ and decoding latency during inference by $3.0\times$ over FullAttn. Its per-rank peak operator memory matches FullAttn during training and is $7.6\times$ lower during decoding. Across scaling-law training from 0.6B to 14B parameters on 128 H100 GPUs, CoWA closely tracks FullAttn in perplexity while reducing total training FLOPs, with a 28.5\% reduction at 14B during 32K-context training. The resulting 14B models and 32B models from separate continued training achieve comparable knowledge, reasoning, and long-context retrieval scores to FullAttn. These results show that full causal coverage can be a collective property of the head ensemble rather than a duplicated property of every head.
+
+论文链接　https://openreview.net/forum?id=NwY6n95NIv
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=NwY6n95NIv&noteId=PacGNdVlSa
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

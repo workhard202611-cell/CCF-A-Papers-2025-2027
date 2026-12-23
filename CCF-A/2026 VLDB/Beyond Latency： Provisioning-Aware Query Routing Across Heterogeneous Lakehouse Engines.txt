@@ -1,0 +1,14 @@
+﻿题目　Beyond Latency: Provisioning-Aware Query Routing Across Heterogeneous Lakehouse Engines
+会议　2026 VLDB
+展示形式　未核实具体展示形式
+论文类别　PVLDB Vol. 19 No. 13（至少 8 页）
+
+关键词（自动提取自题目和摘要）　Latency；Provisioning-Aware Query Routing；Heterogeneous Lakehouse Engines
+
+摘要
+Modern lakehouse deployments use heterogeneous, elastic query engines with widely varying performance–cost tradeoffs. However, most routers optimize for latency alone and ignore memory provisioning, a primary cost driver under usage-based billing. This mismatch is structural: query-level memory consumption is opaque to OS telemetry, making accurate per-query cost attribution unreliable under black-box monitoring. We present GxR, a provisioning-aware framework for multiobjective query routing across heterogeneous engines. We (i) formalize routing under tiered billing, (ii) introduce the spill-free memory threshold—a cross-engine abstraction that defines the minimum per-worker memory required for spill-free execution—and (iii) derive closed-form adapters for Spark and PrestoDB that recover this threshold directly from engine telemetry, without empirical tuning. Using these signals, we train a multi-task model over logical SQL plans to jointly predict latency and peak memory, enabling routing under time-, cost-, or SLO-driven objectives. Across four engine configurations, learned routing outperforms the best fixed-engine baseline by 22–70%, captures up to 94% of oracle gain, and surpasses both a strengthened XGBoost learned cost model and a classical cross-engine cost optimizer on every comparable task; errors concentrate in low-margin cases. The model adapts to new workloads with as few as 50 labeled queries and supports prediction-aware dispatch, cutting completion time by 65% under queuing contention without retraining.
+
+论文链接　https://www.vldb.org/pvldb/vol19/p5216-giurgiu.pdf
+录用依据　会议官网录用名单、论文集或正式日程
+核对链接　https://www.vldb.org/pvldb/volumes/19/
+摘要来源　PVLDB 论文首页，按双栏提取　https://www.vldb.org/pvldb/vol19/p5216-giurgiu.pdf

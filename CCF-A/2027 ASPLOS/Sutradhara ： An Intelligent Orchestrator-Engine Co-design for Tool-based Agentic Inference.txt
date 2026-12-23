@@ -1,0 +1,13 @@
+﻿题目　Sutradhara : An Intelligent Orchestrator-Engine Co-design for Tool-based Agentic Inference
+会议　2027 ASPLOS
+展示形式　未核实具体展示形式
+论文类别　Volume 1
+
+关键词（自动提取自题目和摘要）　Sutradhara；Intelligent Orchestrator-Engine Co-design；Tool-based Agentic Inference
+
+摘要
+Agentic applications are LLMs that iteratively invoke external tools to accomplish complex tasks. Such tool-based agents are rapidly becoming the dominant paradigm for deploying language models in production. Unlike traditional single-turn inference, agentic workloads chain together multiple LLM calls and tool executions before producing a final response, creating a new performance bottleneck that manifests as increased latency in First Token Rendered (FTR) of the final answer. Through analysis of requests at production scale, we reveal three critical challenges: tool calls account for 30-85% of FTR latency, KV cache hit rates collapse despite substantial context reuse across iterations, and sequential orchestration wastes potential intra-request parallelism. These bottlenecks stem from a design gap in which orchestrators and LLM engines operate as decoupled black boxes, preventing cross-layer optimizations. We present Sutradhara, a co-designed agentic inference system that integrates orchestration with LLM serving through a thin API enabling three optimizations: overlap tool execution with subsequent LLM prefill using tool-aware prompt splitting, streaming tool execution to dispatch tools incrementally during decode rather than waiting for complete output, and orchestrator-aware cache management that uses semantic hints to improve hit rates and reduce thrashing. Implemented on vLLM, Sutradhara improves the throughput–latency trade-off in agentic systems, sustains up to 77% higher load at the same median FTR latency, or reduces median FTR latency by up to 15% at the same load while reducing end-to-end latency by up to 11% on A100 GPUs.
+
+论文链接　https://doi.org/10.1145/3845814.3850086
+录用依据　Crossref 出版登记 · Proceedings of the 32nd ACM International Conference on Architectural Support for Programming Languages and Operating Systems, Volume 1 · 939-954
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W7125191802

@@ -1,0 +1,15 @@
+﻿题目　Transistor: a TFHE-Friendly Stream Cipher
+会议　2025 CRYPTO
+展示形式　【Oral】
+论文类别　主会论文
+
+关键词（会议官网所列关键词）　Symmetric cryptography design
+
+摘要
+Fully Homomorphic Encryption (FHE) allows computations on encrypted data without requiring decryption, ensuring data privacy during processing. However, FHE introduces a significant expansion of ciphertext sizes compared to plaintexts, which results in higher communication. A practical solution to mitigate this issue is transciphering, where only the master key is homomorphically encrypted, while the actual data is encrypted using a symmetric cipher, usually a stream cipher. The server then homomorphically evaluates the stream cipher to convert the encrypted data into a homomorphically encrypted form. We introduce Transistor, a stream cipher specifically designed for efficient homomorphic evaluation within the TFHE scheme, a widely-used FHE framework known for its fast bootstrapping and ability to handle low-precision data. Transistor operates on F_{17} which is chosen to optimize TFHE performances. Its components are carefully engineered to both control noise growth and provide strong security guarantees. First, a simple TFHE-friendly implementation technique for LFSRs allows us to use such components to cheaply increase the state size. At the same time, a small Finite State Machine is the only part of the state updated non-linearly, each non-linear operation corresponding in TFHE to a rather expensive Programmable Bootstrapping. This update is done using an AES-round-like transformation. But, in contrast to other stream ciphers like SNOW or LEX, our construction comes with information-theoretic security arguments proving that an attacker cannot obtain any information about the secret key from three or fewer consecutive keystream outputs. These information-theoretic arguments are then combined with a thorough analysis of potential correlations to bound the minimal keystream length required for recovering the secret key. Our implementation of Transistor significantly outperforms the state of the art of TFHE transciphering, achieving a throughput of over 60 bits/s on a standard CPU, all while avoiding the need for an expensive initialization process.
+
+论文链接　https://doi.org/10.1007/978-3-032-01901-1_17
+录用依据　DBLP 所列正式论文集 CRYPTO (5) · 530-565
+核对链接　https://dblp.org/rec/conf/crypto/BaudrinBBBCLPPRRT25
+摘要来源　IACR 会议官网　https://crypto.iacr.org/2025/json/papers.json
+备注　Oral 依据为会议主日程的逐篇报告安排。 https://crypto.iacr.org/2025/json/program.json

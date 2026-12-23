@@ -1,0 +1,14 @@
+﻿题目　Leveraging Chiplet-Locality for Efficient Memory Mapping in Multi-Chip Module GPUs
+会议　2025 MICRO
+展示形式　【Oral】
+论文类别　主会论文
+
+关键词（自动提取自题目和摘要）　CLAP；Large pages；Chiplet-Locality；Efficient Memory Mapping；Multi-Chip Module GPUs
+
+摘要
+While the multi-chip module (MCM) design allows GPUs to scale compute and memory capabilities through multi-chip integration, it introduces memory system non-uniformity, particularly when a thread accesses resources in remote chiplets. In this work, we investigate how page size in memory mapping affects this non-uniformity. Large pages reduce address translation overhead by covering larger memory regions per TLB entry; however, they enforce coarse-grained data placement, which can lead to data misallocation across chiplets. In contrast, small pages allow for finer-grained placement, increasing the likelihood of mapping data to the chiplet most likely to access it. We observe that application performance is sensitive to page size, with the appropriate configuration depending on workload characteristics. This paper introduces CLAP which determines the suitable page size—specifically, how much data should be co-located within a single chiplet-for each application. We observe that GPU applications exhibit a distinct memory mapping pattern, in which specific groups of virtually adjacent pages are primarily accessed by the same chiplet with the group size tending to remain consistent a property referred to as chiplet-locality. Leveraging this insight, CLAP predicts groups of pages exhibit chiplet-locality and preorganizes them to contiguous physical frames within the chiplet most likely to access them. This organization forms regions that behave like large pages, as CLAP enables these page groups to be covered by a single merged TLB entry through deliberate virtualto-physical contiguity. As a result, CLAP delivers the benefits of large pages without compromising chiplet-level memory locality. Our evaluation shows that CLAP improves performance by up to 19.2% compared to previous paging schemes.
+
+论文链接　https://doi.org/10.1145/3725843.3756090
+录用依据　DBLP 所列正式论文集 MICRO · 1040-1057
+核对链接　https://www.microarch.org/micro58/program/
+摘要来源　PaperHub 所列英文摘要（按题名或完整首段与论文核对，可能与出版版有差异）　https://xuanway.github.io/paperhub/MICRO/2025/Session-6A/leveraging-chiplet-locality-for-efficient-memory-mapping-in-multi-chip-module-gpus/

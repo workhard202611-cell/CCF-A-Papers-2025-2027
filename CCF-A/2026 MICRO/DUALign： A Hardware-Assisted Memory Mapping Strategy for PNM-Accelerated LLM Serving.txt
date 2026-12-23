@@ -1,0 +1,14 @@
+﻿题目　DUALign: A Hardware-Assisted Memory Mapping Strategy for PNM-Accelerated LLM Serving
+会议　2026 MICRO
+展示形式　【Oral】
+论文类别　Session 5C: CXL, Caching & GPU Bandwidth Management
+
+关键词（自动提取自题目和摘要）　Hardware-Assisted Memory Mapping Strategy；DUALign；PNM-Accelerated LLM Serving；GPUs
+
+摘要
+Large language model (LLM) inference is limited by memory capacity and bandwidth. To improve throughput, LLM serving frameworks reduce per-user memory footprint by allocating key-value (KV) cache space on demand as they grow, enabling higher user concurrency within limited device memory. In parallel, recent architectures integrate processing-near-memory (PNM) capability into GPUs to accelerate bandwidth-intensive attention layers. Placed on the logic die of high-bandwidth memory (HBM), PNM units can exploit high internal bandwidth when their operands reside within a local HBM stack. However, these approaches are difficult to combine: PNM uses physical addressing to place data within a target HBM stack, whereas LLM serving frameworks on GPUs rely on memory virtualization and cannot directly control physical memory placement. To reconcile this incompatibility, we propose DUALign, a hardware-assisted memory mapping strategy that enables HBM-stack-aware data placement under virtualized memory. DUALign introduces subpages as a fine-grained unit for stack-aware data placement and aligns physical-to-DRAM mapping such that each subpage fits entirely within an HBM stack. This allows the driver to control subpage-to-stack placement simply through physical frame number (PFN) assignment, so that subpages from the same virtual page can be distributed across stacks for GPU execution or gathered within a single stack for PNM locality, while preserving the address translation mechanism of GPUs. By combining PNM acceleration with virtualized on-demand KV cache allocation, DUALign improves throughput by up to 2.29x over physical addressing PNM designs with a 5.97x increase in user concurrency.
+
+论文链接　https://www.microarch.org/micro59/program/#:~:text=DUALign%3A%20A%20Hardware-Assisted%20Memory%20Mapping%20Strategy%20for%20PNM-Accelerated%20LLM%20Serving
+录用依据　会议官网录用名单、论文集或正式日程
+核对链接　https://www.microarch.org/micro59/program/
+摘要来源　PaperHub 整理库所列英文摘要（按 MICRO 2026 报告场次和题名比对，可能与最终版有差异） https://xuanway.github.io/paperhub/MICRO/2026/Session-5C/dualign-a-hardware-assisted-memory-mapping-strategy-for-pnm-accelerated-llm-serving/

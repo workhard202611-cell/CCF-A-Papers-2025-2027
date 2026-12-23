@@ -1,0 +1,16 @@
+﻿题目　Faithful Rules Are Not Enough: Boolean Surrogates for Deep RL and an Audit of Their Concepts
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　explainable reinforcement learning；post-hoc surrogate；rule extraction；disjunctive normal form；sparse autoencoder；concept discovery；neuro-symbolic；faithfulness evaluation；causal intervention；vision-language models
+
+摘要
+Rule surrogates are among the most readable explanations of deep reinforcement learning (DRL) policies, and their quality is almost always judged by a single number: how often the rules reproduce the policy's actions. We ask whether that number says anything about the concepts the rules are written in. We first build a strong surrogate for vision-based policies. LUCID jointly trains a sparse autoencoder on the frozen policy's features, a learnable binarization bottleneck and a product t-norm logic layer, and extracts Disjunctive Normal Form (DNF) rules; once the selectors polarize, the extracted rules are invariant over a wide range of extraction thresholds, and a state-level certificate bounds the disagreement between the rules and the continuous surrogate. Across five discrete-action, vision-based tasks, from MiniGrid to Pong and Boxing, the rules agree with the PPO teacher on 96.8–100% of states (on DoorKey about half of these states are decided by a default action, with rules covering the rest) and need about 2× fewer feature tests than a decision tree of matched fidelity on gridworlds and 28–46× fewer on Atari; controls show that joint training is what keeps them faithful after extraction. We then audit the concepts along two axes: alignment with simulator ground-truth factors, and causal effect under intervention on the frozen teacher. Under our criteria the two did not hold together in any of the five environments we tested, and on Dynamic-Obstacles rules with near-perfect fidelity rest on concepts whose manipulation moves the teacher away from the predicted action. VLM-generated concept labels, tested blind, predict their concepts above chance but well below certainty. Behavioural fidelity, factor alignment and causal efficacy are distinct properties, and rule-extraction work should report all three.
+
+论文链接　https://openreview.net/forum?id=3NMGV5gAEg
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=3NMGV5gAEg&noteId=8ihI7mAYkN
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

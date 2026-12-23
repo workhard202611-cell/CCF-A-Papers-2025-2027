@@ -1,0 +1,15 @@
+﻿题目　Spectral clustering in birthday paradox time
+会议　2026 SODA
+展示形式　【Oral】
+论文类别　主会论文
+
+关键词（自动提取自题目和摘要）　random walk samples；Spectral clustering；birthday paradox time；clusterable graph
+
+摘要
+Given a vertex in a \((k,\varphi,\epsilon)\) -clusterable graph, i.e. a graph whose vertex set can be partitioned into a disjoint union of \(\varphi\) -expanders of size \(\approx n/k\) with outer conductance bounded by \(\epsilon\) , can one quickly tell which cluster it belongs to? This is a classical question going back to the expansion testing problem of Goldreich and Ron’11 (the case of \(k=2\) ) that has received a lot of attention in the literature. For \(k=2\) a sample of \(\approx n^{1/2+O(\epsilon/\varphi^{2})}\) logarithmic length walks from a given vertex approximately determines its cluster membership by the birthday paradox: two vertices whose random walk samples are ’close’ are likely in the same cluster, and otherwise in different clusters. The study of the general case \(k>2\) was initiated by Czumaj, Peng and Sohler [STOC’15], and the works of Chiplunkar et al. [FOCS’18], Gluch et al. [SODA’21] showed that \(\approx \mathrm{poly}(k)\cdot n^{1/2+O(\epsilon/\varphi^{2})}\) random walk samples, and the same query time, suffices for general \(k\) . This matches the \(k=2\) result up to polynomial factors in \(k\) , but one notices a conceptual inconsistency: if the birthday paradox is indeed the phenomenon guiding the query complexity here, then the query complexity should decrease , as opposed to increase, with the number of clusters \(k\) ! Since clusters have size \(\approx n/k\) , we expect to need \(\approx (n/k)^{1/2+O(\epsilon/\varphi^{2})}\) random walk samples, which gets smaller when \(k\) gets larger, and reduces to constant when \(k\approx n\) . The currently best known query time (of Gluch et al. [SODA’21]), however, increases with \(k\) due to computationally heavy linear-algebraic post-processing of random walk samples. In this paper we design a novel representation of vertices in a \((k,\varphi,\epsilon)\) -clusterable graph by a mixture of samples of logarithmic length walks. This representation not only uses the optimal \(\approx (n/k)^{1/2+O(\epsilon/\varphi^{2})}\) number of walks per vertex, but also allows for fast nearest neighbor search: given a collection of \(k\) vertices representing the clusters, and a query vertex \(x\) , we can find the cluster of \(x\) , using nearly linear time in the representation size of \(x\) . This gives a spectral clustering oracle with query time \(\approx (n/k)^{1/2+O(\epsilon/\varphi^{2})}\) and space complexity \(\approx k\cdot(n/k)^{1/2+O(\epsilon/\varphi^{2})}\) , matching the birthday paradox bound.
+
+论文链接　https://doi.org/10.1137/1.9781611978971.113
+录用依据　DBLP 所列正式论文集 SODA · 3057-3071
+核对链接　https://dblp.org/rec/conf/soda/KapralovKW26
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W7118431897
+备注　Oral 依据为SIAM 会议官网逐篇报告时间表。 https://meetings.siam.org/sess/dsp_programsess.cfm?SESSIONCODE=88111

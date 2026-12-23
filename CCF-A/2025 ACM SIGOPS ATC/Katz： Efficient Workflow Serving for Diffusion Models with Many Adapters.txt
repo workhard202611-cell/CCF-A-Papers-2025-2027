@@ -1,0 +1,15 @@
+﻿题目　Katz: Efficient Workflow Serving for Diffusion Models with Many Adapters
+会议　2025 ACM SIGOPS ATC
+展示形式　【Oral】
+论文类别　USENIX ATC 主会论文
+
+关键词（自动提取自题目和摘要）　Diffusion Models；Katz；Adapters；Serving；ControlNet
+
+摘要
+Text-to-image (T2I) generation using diffusion models has become a blockbuster service in today's AI cloud. A production T2I service typically involves a serving workflow where a base diffusion model is augmented with many ControlNet and LoRA adapters to control the details of output images, such as shapes, outlines, poses, and styles. In this paper, we present Katz, a system that efficiently serves a T2I workflow with many adapters. Katz differentiates compute-heavy ControlNets from compute-light LoRAs, where the former introduces significant computational overheads while the latter is bottlenecked by loading. Katz proposes to take ControlNet off the critical path with a ControlNet-as-a-Service design, in which ControlNets are decoupled from the base model and deployed as a separate, independently scalable service on dedicated GPUs, thus enabling ControlNet caching, parallelization, and sharing. To hide the high LoRA loading overhead, Katz employs bounded asynchronous loading that overlaps LoRA loading with initial base model execution by a maximum of K steps, while maintaining the same image quality. Katz further accelerates base model execution across multiple GPUs with latent parallelism. Collectively, these designs enable Katz to outperform the state-of-the-art T2I serving systems, achieving up to 7.8× latency reduction and 1.7× throughput improvement in serving SDXL models on H800 GPUs, without compromising image quality.
+
+论文链接　https://www.usenix.org/conference/atc25/presentation/li-suyi-katz
+录用依据　USENIX 主会技术日程
+核对链接　https://www.usenix.org/conference/atc25/technical-sessions
+摘要来源　USENIX 会议官网
+备注　Oral 依据为USENIX 技术日程中该文所在的论文报告场次。

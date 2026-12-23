@@ -1,0 +1,15 @@
+﻿题目　Jumpin' Jack Flash: Enabling Long-context Decoding at Scale with ASU
+会议　2027 FAST
+展示形式　【Oral】
+论文类别　主会论文
+
+关键词（自动提取自题目和摘要）　ASU；Jack Flash；Long-context Decoding；Scale；Jumpin
+
+摘要
+Long-context LLM serving requires substantial KV-cache capacity, making SSDs an attractive storage tier beyond HBM and DRAM. Sparse attention reduces decode-time KV-read bandwidth demand by accessing only a small subset of historical KV entries at each step, making SSD offloading feasible while storing the full attention KV cache. However, existing work falls short at datacenter scale because of insufficient SSD IOPS, high tail latency, and limited scale-out efficiency. In this paper, we present ASU (AI Storage Unit) and its companion runtime, co-designed for datacenter-scale sparse KV serving. On the hardware side, we build a storage unit that combines a high-throughput controller with a flash backend that uses intra-device replication and contention-aware routing to sustain multi-million-IOPS KV accesses while mitigating tail latency. On the software side, ASU Runtime includes a connector that directly submits batched KV requests to the device and a scheduler that uses dual micro-batch pipelining to overlap KV retrieval with decode-time computation. We build ASU as a custom storage device and integrate its runtime with vLLM. Microbenchmarks show that ASU sustains up to 8~MIOPS while keeping P99.99 read latency below 289~$\mu$s. On end-to-end evaluation, ASU achieves up to $6.25\times$ higher throughput than HBM-only serving under long-context workloads
+
+论文链接　https://www.usenix.org/conference/fast27/presentation/yao-chenxuan
+录用依据　USENIX 公开录用名单
+核对链接　https://www.usenix.org/conference/fast27/technical-sessions
+摘要来源　同题预印本，可能与最终版不同　https://arxiv.org/abs/2612.14543
+备注　Oral 依据为USENIX 技术日程中该文所在的论文报告场次。

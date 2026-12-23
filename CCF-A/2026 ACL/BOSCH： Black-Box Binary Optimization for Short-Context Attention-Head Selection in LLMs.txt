@@ -1,0 +1,14 @@
+﻿题目　BOSCH: Black-Box Binary Optimization for Short-Context Attention-Head Selection in LLMs
+会议　2026 ACL
+展示形式　【Poster】
+论文类别　Long Papers
+
+关键词（自动提取自题目和摘要）　Black-Box Binary Optimization；BOSCH；Short-Context Attention-Head Selection；LLMs
+
+摘要
+Post-training hybridization of large language models (LLMs) often replaces quadratic self-attention with sliding-window attention (SWA) to reduce KV cache usage and improve latency. Existing hybridization schemes are typically defined either at the layer level (e.g., interleaving) or at the head level via static rankings from local to global. Layer-level schemes ignore that local and global dependencies are routed through heads within the same layer, while static head-level rankings suffer from entanglement: a head’s local/global behavior can change after hybridization. We propose BOSCH, Black-box Binary Optimization for Short-context Head Selection, a training-free method that formulates the problem as a Large Neighborhood Search and decomposes it into three subproblems: (i) layer-importance detection via small-budget black-box probes, (ii) adaptive per-layer SWA-ratio assignment based on these sensitivities, and (iii) grouped head-level optimization within ratio buckets. Extensive experiments on 4 LLMs ranging from 1.7B to 30B parameters, across 4 SWA ratios, show that BOSCH consistently outperforms layer-level heuristics and 6 strong static head-level methods, with larger gains at higher SWA ratios. Under continual pretraining, BOSCH recover original long-context performance faster and to a higher level. Analysis of the selected heads reveals substantial turnover for BOSCH across different SWA ratios, underscoring the importance of performing head-level selection for each target ratio rather than relying on fixed locality rankings.
+
+论文链接　https://aclanthology.org/2026.acl-long.1877/
+录用依据　ACL Anthology 主会长文卷
+核对链接　https://2026.aclweb.org/program/
+摘要来源　ACL Anthology

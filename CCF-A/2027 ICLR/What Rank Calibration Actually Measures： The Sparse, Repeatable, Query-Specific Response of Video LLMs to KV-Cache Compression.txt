@@ -1,0 +1,16 @@
+﻿题目　What Rank Calibration Actually Measures: The Sparse, Repeatable, Query-Specific Response of Video LLMs to KV-Cache Compression
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　KV cache compression；video language models；tensor decomposition；high-resolution video；memory-efficient inference
+
+摘要
+Low-rank compression of a video language model’s key cache is usually tuned by reading a rank budget off the cache’s spectrum and reporting the change in average accuracy. We treat compression as a controlled intervention instead and ask where it acts. Holding the input and the query fixed and moving only the rank, the set D of inputs whose answer changes has three properties, measured on MVBench with Qwen2-VL-7B under rules frozen before the data. It is sparse: a task’s accuracy-versus-rank knee is carried by 5–14% of its inputs, which is why a per-task allocator gains little over the best uniform rank (+1.3pp, CI [−0.3, +3.0]). Its allocation-relevant part is unreadable from the signals we test: whether a cheap rank breaks an input is predictable (AUC 0.755), but whether more rank fixes it is at chance (AUC 0.47, [0.38, 0.57]). And it repeats: across option order, frame sampling, a second rank pair, real video, a second compressor and a second architecture, an input that changed its answer once changes it again with probability 56% against a base rate of 12% (n=2,392, κ=0.50). That repeatability belongs to the video–question pair: profiling a video on some questions does not inform its others (+0.19pp against a video-level oracle of +8.3). Together these identify what a rank calibration has to measure—the pair, not the task, the spectrum or the video—and imply a measure-then-reuse pattern that labels only the inputs where two ranks disagree (25–49% of the pool, an exact bound) and returns +2.4pp (CI [+1.25, +3.72]) on held-out realizations at a matched key-cache budget, in workloads whose outputs must be recomputed rather than looked up.
+
+论文链接　https://openreview.net/forum?id=P0gQg03evi
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=P0gQg03evi&noteId=8VCZ3WCpC7
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

@@ -1,0 +1,15 @@
+﻿题目　Cheetah: Metadata Aggregation for Fast Object Storage without Distributed Ordering
+会议　2025 EuroSys
+展示形式　【Oral】
+论文类别　主会论文
+
+关键词（自动提取自题目和摘要）　Object Storage；Cheetah；Distributed Ordering；Metadata Aggregation；data servers
+
+摘要
+Object stores usually maintain the mapping of objects to data servers' disk volumes (referred to as volume metadata) in a central directory, while storing the object data's in-volume offsets (referred to as offset metadata) together with the data on data servers. Unfortunately, the separation between volume/offset metadata complicates the processing of an object put: to ensure consistency, the multiple writes of the object's volume/offset metadata and object data have to be orchestrated in a particular order, which severely lowers object I/O performance. We propose a write-optimal structure called MetaX that aggregates all metadata of a put, including both volume and offset metadata as well as other meta information such as data checksum and temporary meta-log. Based on MetaX, we design the Cheetah object store, which organizes object storage into rich metadata storage (on meta servers) and raw data storage (on data servers). Cheetah removes the distributed ordering constraint on the multiple metadata/data writes by enforcing local atomicity of writing MetaX, while still ensuring consistency. Evaluation shows that Cheetah significantly outperforms existing object stores.
+
+论文链接　https://doi.org/10.1145/3689031.3696080
+录用依据　DBLP 所列正式论文集 EuroSys · 1126-1141
+核对链接　https://dblp.org/rec/conf/eurosys/ZhangWLGWYWCLS25
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W4408846860
+备注　Oral 依据为会议官网的论文报告场次或报告时间表。 https://2025.eurosys.org/preliminary-program.html

@@ -1,0 +1,15 @@
+﻿题目　PaLoRA: Paced Low-Rank Adaptation for Continual Learning
+会议　2026 NeurIPS
+展示形式　【Poster】
+录用类别　Accept (poster)
+论文类别　主会研究论文
+
+关键词（自动提取自题目和摘要）　Continual Learning；Paced Low-Rank Adaptation；PaLoRA；small learning rates
+
+摘要
+LoRA-based continual learning methods mitigate catastrophic forgetting through various mechanisms, yet nearly all complement these with **small learning rates as a heuristic to restrict gradient scaling magnitude**. Such fixed heuristics lack theoretical guidance on how the strength of this restriction should evolve as tasks accumulate. We reveal that even under directional constraints such as nullspace projection, finite-precision updates inevitably leak into the subspace of accumulated prior knowledge along multiple directions. While small learning rates attenuate such leakage, they cannot prevent the accumulated forgetting from intensifying as the effective rank of historical knowledge grows. We show that the optimal magnitude restriction should adaptively increase with this effective rank to balance **stability and plasticity**, *i.e.*, preservation of previous knowledge and acquisition of new task information. Under an anisotropic leakage model, we derive a pacing law $s^*=\sqrt{R/c}$ that characterizes the optimal **scaling of gradient steps,** *i.e.*, the magnitude restriction itself, where $R$ is the effective rank of past updates. Based on this insight, we propose PaLoRA, which compresses historical knowledge via adaptive SVD truncation, projects gradients onto the nullspace of prior tasks, and applies rank-aware adaptive pacing. Experiments demonstrate consistent improvements over prior methods, with particularly strong performance in long-horizon settings, achieving substantial gains of 4% accuracy on challenging 50-task ImageNet-A and ImageNet-R benchmarks. The code is available at: https://github.com/liyuxuan-github/PaLoRA
+
+论文链接　https://openreview.net/forum?id=fU1XY23snF
+录用依据　NeurIPS 正式会议日程
+核对链接　https://neurips.cc/virtual/2026/poster/150774
+摘要来源　NeurIPS 官网

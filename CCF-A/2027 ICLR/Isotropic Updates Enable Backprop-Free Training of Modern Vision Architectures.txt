@@ -1,0 +1,16 @@
+﻿题目　Isotropic Updates Enable Backprop-Free Training of Modern Vision Architectures
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　backpropagation-free learning；direct feedback alignment
+
+摘要
+Forward Direct Feedback Alignment (FDFA) trains networks without backpropagation (BP) by delivering the output error directly to each layer through feedback matrices learned with forward-mode automatic differentiation. On modern vision architectures, namely deep non-convolutional models with normalization and residual connections such as ViT, MLP-Mixer, and Swin, however, FDFA and existing backpropagation-free methods fail to train well. We hypothesize that a key contributing factor is that skewed updates and the degradation of feedback estimation reinforce each other. When the estimation error of the feedback is large, the same update, skewed toward a few singular directions, continues and inflates the activations, which further degrades single-pass feedback estimation. We show this theoretically in simplified models. We then introduce norm-preserving update orthogonalization (NPO), which makes the update of any optimizer isotropic while preserving its Frobenius norm, and apply it to FDFA to obtain IsoFDFA. Because NPO keeps the size of the update set by the optimizer, a learning rate chosen for BP can in most cases be reused. Training diagnostics are consistent with the hypothesis, and NPO suppresses each stage. IsoFDFA trains MLP-Mixer, ViT, and Swin on CIFAR and comes close to a BP baseline trained with the same learning rate. As a larger-scale example, we also train DeiT-S on ImageNet and confirm that IsoFDFA trains, whereas FDFA makes no progress at all. To our knowledge, this is the first time a vision Transformer has been trained on ImageNet to non-trivial accuracy with learned feedback and one forward-mode pass per step, without local losses or backpropagation across blocks.
+
+论文链接　https://openreview.net/forum?id=jvGWlQfQLJ
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=jvGWlQfQLJ&noteId=i1Makc8meu
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

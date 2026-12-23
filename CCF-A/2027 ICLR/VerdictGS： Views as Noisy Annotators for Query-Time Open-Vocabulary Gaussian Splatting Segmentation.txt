@@ -1,0 +1,16 @@
+﻿题目　VerdictGS: Views as Noisy Annotators for Query-Time Open-Vocabulary Gaussian Splatting Segmentation
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　open-vocabulary 3D segmentation；Gaussian splatting；training-free；query-time inference；label aggregation；expectation-maximization
+
+摘要
+Existing methods for open-vocabulary segmentation with 3D Gaussian Splatting integrate multi-view language features into 3D representations before any query. This adds aggregation, registration, and often grouping costs. Moreover, query- independent aggregation mixes observations before their relevance to the query is known, predefined groups constrain the target’s extent, and thresholds are tuned before the query yet still ignore query-specific score distributions. We propose VerdictGS, a query-time inference framework that builds a 3D relevance field directly from individual observations’ responses to a text query. Treating each view as a noisy annotator, VerdictGS aggregates per-view text–mask responses onto Gaussians and fits a per-query two-population binomial mixture to them with EM and without labels, yielding membership evidence whose decision boundary adapts to the query and can return an empty prediction when the queried object is absent. This evidence is then fused across mask granularities. Because every deci- sion is made at query time, VerdictGS builds no language representation before the query, weighs the original observations for each query rather than their mixture, determines the target extent per Gaussian rather than within predefined groups, and selects no threshold for any benchmark or query. Reducing this inference to sparse matrix operations and low-dimensional model fits on cached observa- tions, VerdictGS prepares scenes faster than training-free baselines and answers queries in comparable time, while achieving strong segmentation accuracy under the evaluation protocol of each benchmark.
+
+论文链接　https://openreview.net/forum?id=6fhgvV3yZA
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=6fhgvV3yZA&noteId=ybudvqr2dZ
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

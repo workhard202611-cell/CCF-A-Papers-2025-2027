@@ -1,0 +1,14 @@
+﻿题目　Near-Optimal Per-Key Streaming Quantile Estimation
+会议　2027 SIGMOD
+展示形式　未核实具体展示形式
+论文类别　SIGMOD Research Papers · Round 1
+
+关键词（自动提取自题目和摘要）　KLL-Polymer；Per-Key Streaming Quantile Estimation；KLL sketch；per-key quantile estimation；data stream
+
+摘要
+Quantile estimation plays a pivotal role in the streaming computational model. In 2016, Karnin, Lang, and Liberty proposed the KLL sketch, which is widely recognized as the optimal algorithm for randomized streaming quantile estimation. Recently, per-key quantile estimation has attracted considerable attention from researchers. In such scenarios, every item in the data stream represents a key-value pair ( k, v ), and the goal is to estimate quantiles for all heavy hitters - keys with a proportion exceeding a certain threshold ? in the data stream. Per-key quantile estimation has wide applications in network measurement, data management, and anomaly detection, and several solutions have been proposed to address this problem. However, while these approaches have demonstrated empirical effectiveness, they either lack rigorous error guarantees or incur suboptimal space complexity, leaving a gap between theory and practice. In this paper, we propose KLL-Polymer, the first per-key quantile sketch to achieve near-optimal space complexity. KLL-Polymer inherits the idea of hierarchical sampling from the KLL sketch, but aggregates items by key during the sampling process, thus enabling a single sketch to efficiently handle multiple keys, rather than maintaining separate KLL sketches for each key. Consequently, KLL-Polymer achieves a space complexity of O(1/?? log ^{2} log 1/?) while ensuring that the probability of the error exceeding ? is at most ?, which is very close to the theoretical lower bound of O(1/?? loglog 1/?). We further introduce a deterministic-compaction variant of KLL-Polymer, which optimizes its performance by more effectively filtering infrequent keys at the top levels. The experimental results demonstrate that, with minimal additional overhead, KLL-Polymer significantly reduces estimation error compared to existing methods. Furthermore, we integrate KLL-Polymer into the RocksDB database, where it successfully accelerates distribution monitoring and reduces tail latency for per-key quantile queries.
+
+论文链接　https://doi.org/10.1145/3837118
+录用依据　SIGMOD 2027 研究论文录用名单与 PACMMOD 第 4 卷第 4 期出版记录
+核对链接　https://2027.sigmod.org/sigmod_papers.shtml
+摘要来源　ACM 在 Crossref 登记的正式摘要　https://api.crossref.org/works/10.1145/3837118

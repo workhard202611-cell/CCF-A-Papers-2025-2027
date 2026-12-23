@@ -1,0 +1,16 @@
+﻿题目　MechLeash-FL: Mechanistic Leashing of Latent Features for Federated Learning under Feature Skew
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　federated learning；feature skew；superposition；sparse autoencoders；mechanistic interpretability；model aggregation
+
+摘要
+Federated Averaging (FedAvg) aggregates client models by averaging their parameters directly, so its performance implicitly depends on clients representing matching features along the same directions in the model's hidden space. We analyze what happens to this match under feature skew and representational superposition. This analysis reveals two ways that parameter averaging can degrade features: reducing feature strength and causing feature interference between clients. To mitigate these issues, we introduce MechLeash-FL, a two-phase federated training procedure that leashes clients' latent feature directions to a shared mechanistic reference during local training. MechLeash-FL uses a sparse autoencoder (SAE), shared across clients, to penalize changes in the clients' latent representations. After each aggregation, the SAE is refit to the merged model's activations and shared with the clients, providing a common reference for latent feature directions without changing the deployed model's architecture. We evaluate MechLeash-FL in two main settings: a controlled toy model of superposition, where we directly measure feature shrinkage and interference, and real-data reconstruction on Office-Caltech10, a naturally feature-skewed benchmark. In a synthetic setting, MechLeash-FL reduces endpoint reconstruction error by $14.82$%, preserves more feature strength after aggregation, and reduces interference between clients. On Office-Caltech10, adding MechLeash-FL to FedAvg, FedProx, MOON, and Ditto reduces validation mean squared error in uncorrupted reconstruction by $15.29$%-$33.08$%. On Office-Home, it improves the classification accuracy of FedAvg, FedProx, and MOON by $10.18$%-$48.58$% over the respective baseline.
+
+论文链接　https://openreview.net/forum?id=y5DliUgRf2
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=y5DliUgRf2&noteId=h5GOHJ0cE0
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

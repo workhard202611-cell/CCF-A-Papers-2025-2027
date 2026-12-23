@@ -1,0 +1,14 @@
+﻿题目　TNT: A Unified LUT-Centric Architecture for Ultra-Low-Bit LLM Inference via Native KV Computation
+会议　2026 MICRO
+展示形式　【Oral】
+论文类别　Session 1B: 3D-Stacked & PIM Architectures for LLM/MoE Serving
+
+关键词（自动提取自题目和摘要）　TNT；Ultra-Low-Bit LLM Inference；Unified LUT-Centric Architecture；Native KV Computation；insight
+
+摘要
+Quantizing both LLM weights and KV caches to ultra-low precision offers a promising path to improving compute efficiency and reducing memory footprint. Yet most efforts focus primarily on memory compression, overlooking the compute-efficiency potential of ultra-low-bit KV caches. The root cause is that ultra-low-bit KV quantization introduces a scaling direction orthogonal to the accumulation path of conventional tensor cores, necessitating expensive runtime dequantization and thereby capping compute efficiency. To enable end-to-end ultra-low-bit LLM inference, our key insight is a Prescale-then-LUT (lookup table) compute paradigm that exploits the outer-dimension sharing property of LUT-based computation to eliminate runtime dequantization. Based on this insight, we propose TNT, a LUT-centric algorithm-hardware co-design framework which centers on a Ternary LUT Core (TLC) that natively realizes low-bit attention computation via a Fused-Precomputing pipeline. To further improve TLC efficiency, we introduce an Orthogonal Two-Level Quantization (OTQ) that eliminates expensive floating-point arithmetic from the LUT pipeline. For high accuracy, we further propose Query-Aware Saliency Prediction (QSP), a dynamic mixed-precision KV quantization mechanism that enables structured block-wise attention computation as well as efficient memory compression. Built upon these techniques, the proposed TNT accelerator integrates a lightweight tile-based mixed-precision pipeline to orchestrate QSP execution and maximize TLC utilization. Extensive evaluations show that TNT achieves up to 6.2× KV cache compression versus the FP16 baseline while preserving accuracy. Hardware results demonstrate up to 3.3× speedup and 2.8× energy-efficiency improvement over three state-of-the-art accelerators, and up to 6.25× end-to-end speedup compared to FP16 tensor cores on Nvidia A100 GPU.
+
+论文链接　https://www.microarch.org/micro59/program/#:~:text=TNT%3A%20A%20Unified%20LUT-Centric%20Architecture%20for%20Ultra-Low-Bit%20LLM%20Inference%20via%20Native%20KV%20Computation
+录用依据　会议官网录用名单、论文集或正式日程
+核对链接　https://www.microarch.org/micro59/program/
+摘要来源　PaperHub 整理库所列英文摘要（按 MICRO 2026 报告场次和题名比对，可能与最终版有差异） https://xuanway.github.io/paperhub/MICRO/2026/Session-1B/tnt-a-unified-lut-centric-architecture-for-ultra-low-bit-llm-inference-via-native-kv-computation/

@@ -1,0 +1,15 @@
+﻿题目　PQ-Free HD: Priority-Queue-Free Hausdorff Distance for Triangle Meshes on GPU
+会议　2026 SIGGRAPH
+展示形式　【Oral】
+论文类别　Technical Papers · ACM TOG
+
+关键词（自动提取自题目和摘要）　PQ-Free HD；Triangle Meshes；GPU；Priority-Queue-Free Hausdorff Distance；high-throughput
+
+摘要
+Computing the Hausdorff distance between triangle meshes with guaranteed accuracy is a computationally intensive task. Conventional Branch-and-Bound (B&B) approaches are fundamentally ill-suited for massive parallelism. Their reliance on a global priority queue (PQ) for both best-first scheduling and global termination checks creates a serial bottleneck that prevents scalable performance. We introduce PQ-Free HD, a parallel B&B framework that eliminates this dependency by decoupling the algorithm's termination logic from its scheduling order. This is achieved by relaxing the culling criterion, thereby replacing the priority queue with a contention-free ring buffer, which transforms the execution model from a state-dependent serial search into a high-throughput, asynchronous batch-processing paradigm. The framework consists of four key components: (1) a parallel priority-queue-free B&B paradigm; (2) a hierarchical GPU execution architecture combining batched depth-first scheduling with fused collaborative kernels; (3) a geometrically robust seven-stage culling pipeline featuring novel tests for challenging geometries; and (4) a compact 29-byte procedural task descriptor that achieves an 83.9% memory reduction. Evaluations demonstrate substantial speedups: a median of 71.7× over the state-of-the-art CPU algorithm on general benchmarks, and exceeding 10,000× on challenging CAD models with dense planar structures. The throughput advantage scales super-linearly with problem complexity. We showcase practical value by building a strictly Hausdorff-distance-bounded mesh simplification tool entirely on the GPU. Our work provides a new method for high-throughput, tolerance-controllable B&B-based geometric queries on GPUs. Code and data are available at https://github.com/huzhihao2001/pqfree-hd.
+
+论文链接　https://doi.org/10.1145/3811324
+录用依据　DBLP 所列正式论文集 ACM Trans. Graph. · 45-4 · 48:1-48:14
+核对链接　https://dblp.org/rec/journals/tog/HuC26
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W7167271569
+备注　Oral 依据为会议日程的逐篇报告时间。 https://s2026.conference-schedule.org/?post_type=page&p=15&id=papers_586&sess=sess120

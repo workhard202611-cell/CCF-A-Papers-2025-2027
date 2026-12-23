@@ -1,0 +1,14 @@
+﻿题目　Tracezip: Efficient Distributed Tracing via Trace Compression
+会议　2025 ISSTA
+展示形式　【Oral】
+论文类别　主会论文
+
+关键词（自动提取自题目和摘要）　Trace Compression；Tracing；SRT；Tracezip；backend
+
+摘要
+Distributed tracing serves as a fundamental building block in the monitoring and testing of cloud service systems. To reduce computational and storage overheads, the de facto practice is to capture fewer traces via sampling. However, existing work faces a trade-off between the completeness of tracing and system overhead. On one hand, head-based sampling indiscriminately selects requests to trace when they enter the system, which may miss critical events. On the other hand, tail-based sampling first captures all requests and then selectively persists the edge-case traces, which entails the overheads related to trace collection and ingestion. Taking a different path, we propose Tracezip in this paper to enhance the efficiency of distributed tracing via trace compression. Our key insight is that there exists significant redundancy among traces, which results in repetitive transmission of identical data between services and the backend. We design a new data structure named Span Retrieval Tree (SRT) that continuously encapsulates such redundancy at the service side and transforms trace spans into a lightweight form. At the backend, the complete traces can be seamlessly reconstructed by retrieving the common data that are already delivered by previous spans. T ra c e z i p includes a series of strategies to optimize the structure of SRT and a differential update mechanism to efficiently synchronize SRT between services and the backend. Our evaluation on microservices benchmarks, popular cloud service systems, and production trace data demonstrates that T ra c e z i p can achieve substantial performance gains in trace collection with negligible overhead. We have implemented T ra c e z i p inside the OpenTelemetry Collector, making it compatible with existing tracing APIs.
+
+论文链接　https://doi.org/10.1145/3728888
+录用依据　DBLP 所列正式论文集 Proc. ACM Softw. Eng. · 2-ISSTA · 411-433
+核对链接　https://conf.researchr.org/track/issta-2025/issta-2025-papers
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W4411523119

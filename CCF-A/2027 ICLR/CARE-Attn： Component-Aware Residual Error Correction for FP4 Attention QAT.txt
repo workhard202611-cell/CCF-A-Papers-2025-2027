@@ -1,0 +1,16 @@
+﻿题目　CARE-Attn: Component-Aware Residual Error Correction for FP4 Attention QAT
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　QAT；attention quantization；quantization-aware training
+
+摘要
+Recent advances in attention quantization-aware training (QAT), notably Attn-QAT, have substantially narrowed the quality gap of FP4 attention. Nevertheless, a measurable gap to higher-precision attention remains, and end-to-end recovery alone does not reveal what QAT actually adapts to inside the attention operator. We revisit FP4 attention from a component-wise perspective and find that Attn-QAT adapts highly unevenly: it substantially reduces the error from quantized queries and keys ($QK$), while errors from attention probabilities ($P$) and values ($V$) barely change and a non-negligible $QK$ residual remains. These residuals also have distinct structures: the $QK$ residual is sparse and heterogeneous across layers and heads, the $P$ error is limited by the quantizer, and the $V$ error is associated with channel-wise offsets. We therefore propose CARE-Attn (Component-Aware Residual Error Correction for Attention), which corrects each residual separately: it recomputes predicted high-error $QK$ tiles in higher precision under adaptive budgets, decouples training and inference precision through $P$-exact QAT, and removes channel offsets from $V$ with exactly compensated mean-centering. On video diffusion transformers, CARE-Attn improves generation quality over Attn-QAT, produces outputs closer to those of the BF16 fine-tuned model, and reduces QAT overhead; on language models, it consistently lowers perplexity and substantially improves long-context retrieval. These results show that attention QAT alone is not enough: explicitly correcting the residuals it leaves is key to accurate FP4 attention. Code is available at https://anonymous.4open.science/r/CARE-Attn.
+
+论文链接　https://openreview.net/forum?id=ORg442EApD
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=ORg442EApD&noteId=hSVFW4yvAf
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

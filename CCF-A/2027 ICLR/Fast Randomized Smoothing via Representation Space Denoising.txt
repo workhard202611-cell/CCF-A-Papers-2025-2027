@@ -1,0 +1,16 @@
+﻿题目　Fast Randomized Smoothing via Representation Space Denoising
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　certified robustness；randomized smoothing；denoised smoothing；adversarial robustness；representation learning；efficient inference
+
+摘要
+Diffusion Denoised Smoothing (DDS) is currently a prominent approach for obtaining certified robustness, but its prohibitively high inference cost remains a major barrier to practical deployment. Specifically, each Monte Carlo draw in the smoothing process requires a large diffusion denoiser to reconstruct an image in pixel space, and a separate pretrained model to classify the denoised image. In this paper, we propose Representation-space Denoised Smoothing (**RepDS**), a framework that replaces pixel reconstruction with denoising in the feature space of a pretrained vision encoder. Given a Gaussian-corrupted image, RepDS adapts the encoder to recover representations aligned with those of the corresponding clean image, directly supervising the features used for prediction instead of relying on pixel-space fidelity as an indirect proxy. At inference, RepDS predicts from the recovered features in a single non-generative forward pass per smoothing draw, eliminating the need for both pixel-space reconstruction and an additional encoder pass over the reconstructed image. Extensive experiments show that RepDS achieves state-of-the-art certified accuracy across all reported ImageNet radii while substantially reducing inference cost. At radius 1.5, RepDS-H+ reaches 64.2% certified accuracy compared with 54.6% for our backbone-matched DDS rerun, while running approximately $4\times$ faster under the same timing protocol. Compared with DensePure, RepDS-H+ reduces per-draw inference time by over three orders of magnitude.
+
+论文链接　https://openreview.net/forum?id=l69cFqdnt6
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=l69cFqdnt6&noteId=ds0qG1QOj3
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

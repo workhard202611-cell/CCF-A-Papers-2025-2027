@@ -1,0 +1,14 @@
+﻿题目　LATPC: Accelerating GPU Address Translation Using Locality-Aware TLB Prefetching and MSHR Compression
+会议　2025 MICRO
+展示形式　【Oral】
+论文类别　主会论文
+
+关键词（自动提取自题目和摘要）　MSHR Compression；LATPC；Locality-Aware TLB Prefetching；Accelerating GPU Address Translation；misses
+
+摘要
+Modern Graphics Processing Units (GPUs) support virtual memory to ease programmability and concurrency, but still suffer from significant address translation overhead due to frequent Translation Lookaside Buffer (TLB) misses and limited TLB Miss-Status Holding Register (MSHR) capacity. These misses trigger long-latency page table walks and stall memory accesses, degrading overall performance. In this paper, we present LATPC , a novel mechanism that combines TLB prefetching with MSHR compression to accelerate GPU address translation. LATPC leverages the regularity of Virtual Page Numbers (VPNs) across threads within a warp to coalesce TLB misses at the warp instruction level. LATPC then compresses multiple TLB miss requests into a small number of MSHR entries, reducing contention and enabling more efficient resource use. LATPC further improves translation efficiency by batching page table walks based on the identified VPN patterns, which not only reduces the number of page table walk invocations but also increases off-chip DRAM row buffer locality, lowering the latency of memory accesses during translation. Our evaluation using 24 GPU workloads shows that LATPC effectively exploits regularities and localities in address translation requests within a warp, achieving a 1.47× geometric mean speedup over the baseline without TLB prefetching.
+
+论文链接　https://doi.org/10.1145/3725843.3756069
+录用依据　DBLP 所列正式论文集 MICRO · 418-431
+核对链接　https://www.microarch.org/micro58/program/
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W7092177558

@@ -1,0 +1,14 @@
+﻿题目　HeapBuffers: Why Not Just Using a Binary Serialization Format for Your Managed Memory?
+会议　2025 OOPSLA
+展示形式　【Oral】
+论文类别　主会论文
+
+关键词（自动提取自题目和摘要）　Managed Memory；HeapBuffers；Binary Serialization Format；DSD；Java
+
+摘要
+In modern cloud applications, data serialization and deserialization (DSD) are common yet expensive operations. Languages such as Java incur significant overhead from DSD operations because of their managed memory, which uses an IO-incompatible, sparse, platform-dependent data layout for storing objects. Can language VMs bypass costly DSD operations by directly operating on an IO-ready binary format? In this paper, we address this question by presenting a new DSD library for Java called HeapBuffers. HeapBuffers maintains a Java-friendly programming model through managed memory, yet it operates on data stored using a dense, platform-independent, memory format. In this way, HeapBuffers data can be used to perform IO operations without the need to convert objects from/to a VM-internal memory representation, thus eliminating the need for expensive DSD operations. Compiler optimizations combined with specialized garbage collection ensure that accessing HeapBuffers data is nearly as efficient as handling regular Java objects. The answer to our question is largely positive: our experiments show that HeapBuffers data can be accessed at high performance and can be used as is to perform IO, making the cost of DSD effectively negligible. IO performance of applications using HeapBuffers is often orders of magnitude faster than that obtained using the prevailing DSD libraries.
+
+论文链接　https://doi.org/10.1145/3763175
+录用依据　DBLP 所列正式论文集 Proc. ACM Program. Lang. · 9-OOPSLA2 · 3483-3507
+核对链接　https://2025.splashcon.org/track/OOPSLA
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W4414977233

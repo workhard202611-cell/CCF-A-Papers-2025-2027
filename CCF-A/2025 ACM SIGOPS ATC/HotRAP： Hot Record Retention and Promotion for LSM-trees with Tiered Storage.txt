@@ -1,0 +1,15 @@
+﻿题目　HotRAP: Hot Record Retention and Promotion for LSM-trees with Tiered Storage
+会议　2025 ACM SIGOPS ATC
+展示形式　【Oral】
+论文类别　USENIX ATC 主会论文
+
+关键词（自动提取自题目和摘要）　Tiered Storage；HotRAP；LSM-trees；Hot Record Retention；slow storage
+
+摘要
+Tiered storage architectures are promising to improve cost efficiency by combining small and fast storage with slower but cheaper mediums. However, existing designs of Log-Structured Merge-trees (LSM-trees) on tiered storage cannot simultaneously support efficient read and write accesses. Keeping the upper and lower LSM-tree levels in the fast and slow storage respectively (i.e., tiering) allows efficient writes to the fast disks, but read-hot data may be stuck in the slow disks. Putting all the levels in the slow storage and using the fast disks as a cache (i.e., caching) can handle frequently read data efficiently, but LSM-tree compactions now need to happen in the slow disks. We present HotRAP, a key-value store based on RocksDB that follows the tiering approach above, but enhances it to timely promote hot records individually from slow to fast storage and keep them in fast storage while they are hot. HotRAP uses an on-disk data structure (a specially-made LSM-tree) to track the hotness of keys in a fine-grained manner, and leverages two pathways to ensure that hot records reach fast storage with short delays. Our experiments show that HotRAP outperforms state-of-the-art LSM-trees on tiered storage by up to 1.6× compared to the second best under read-write-balanced YCSB workloads with common access skew patterns, and up to 1.5× under Twitter production workloads.
+
+论文链接　https://www.usenix.org/conference/atc25/presentation/qiu
+录用依据　USENIX 主会技术日程
+核对链接　https://www.usenix.org/conference/atc25/technical-sessions
+摘要来源　USENIX 会议官网
+备注　Oral 依据为USENIX 技术日程中该文所在的论文报告场次。

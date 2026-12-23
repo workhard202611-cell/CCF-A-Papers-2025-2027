@@ -1,0 +1,14 @@
+﻿题目　MTServe: Efficient Serving for Generative Recommendation Models with Hierarchical Caches
+会议　2027 VLDB
+展示形式　未核实具体展示形式
+论文类别　PVLDB Vol. 20 No. 3（至少 8 页）
+
+关键词（自动提取自题目和摘要）　MTServe；Efficient Serving；Generative Recommendation Models；Hierarchical Caches
+
+摘要
+Generative recommendation (GR) offers superior modeling capabilities but suffers from prohibitive inference costs due to the repeated encoding of long user histories. While cross-request Key–Value (KV) cache reuse presents a significant optimization opportunity, the massive scale of individual user states causes a storage explosion that far exceeds physical GPU limits. Unlike standard LLM workloads that benefit from highly shared prefixes, GR serving demands massive, individualized state restorations. This unique access pattern exposes existing engines to severe cache churn and prohibitive I/O stalls. To address this, we propose MTServe, a hierarchical cache management system that virtualizes GPU memory using host RAM as a scalable backup. To bridge the I/O gap between tiers, MTServe introduces a suite of system-level optimizations, including a dual-granularity (Page–Chunk) storage layout, a proactive cache offloading mechanism, and an asynchronous multi-stream pipeline for layer-wise compute-transfer overlap. On both public and production datasets, MTServe delivers a speedup of over 3.5× relative to the recomputation baseline while maintaining near-perfect total hit ratios (> 98%).
+
+论文链接　https://www.vldb.org/pvldb/vol20/p761-cheng.pdf
+录用依据　会议官网录用名单、论文集或正式日程
+核对链接　https://www.vldb.org/pvldb/volumes/20/
+摘要来源　PVLDB 论文首页，按双栏提取　https://www.vldb.org/pvldb/vol20/p761-cheng.pdf

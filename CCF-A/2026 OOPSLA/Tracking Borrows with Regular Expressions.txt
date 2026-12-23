@@ -1,0 +1,14 @@
+﻿题目　Tracking Borrows with Regular Expressions
+会议　2026 OOPSLA
+展示形式　【Oral】
+论文类别　主会正式论文集
+
+关键词（自动提取自题目和摘要）　type system；Regular Expressions；Tracking Borrows；Move；references
+
+摘要
+Safe systems languages such as Rust enforce an ownership discipline through types: every value has a unique owner, and the type system tracks borrows —references that provide temporary access to values without transferring their ownership. Borrow checking is a static analysis ensuring that no borrow outlives its owner and that no two mutable borrows are aliases, preventing dangling references and data races at compile time. Move, a smart contract language deployed on Sui and Aptos blockchains, adopts this model but restricts references to structured access paths rooted in local variables, eliminating the need for complex lifetime tracking mechanisms such as lifetime annotations. We present a novel type system for Move ’s borrow checker in which access paths are tracked by regular expressions. In this model, Brzozowski derivatives make it possible to express the reachability consequences of borrowing operations, Kleene star summarises borrow chains from function calls and loops, and the aliasing check reduces to the decidable regex emptiness. The design of the type system with regular expression-based borrow tracking extends naturally to vectors and enumeration types. The proposed design of a borrow checker has been implemented in the Move bytecode verifier for Sui blockchain, where it superseded the original borrow analyser while maintaining full backwards compatibility. We mechanised the type system in Lean with a machine-checked soundness proof and an executable algorithmic type checker tested against the production Move compiler. Notably, this 39,000-line metatheory was developed with an AI proof assistant in roughly one month, and we report on our experience of conducting this proof effort, which is among the largest AI-assisted PL metatheory mechanisations to date.
+
+论文链接　https://doi.org/10.1145/3839521
+录用依据　Crossref 出版登记 · Proceedings of the ACM on Programming Languages · 2077-2103
+核对链接　https://conf.researchr.org/track/splash-2026/oopsla-2026
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W7215085940

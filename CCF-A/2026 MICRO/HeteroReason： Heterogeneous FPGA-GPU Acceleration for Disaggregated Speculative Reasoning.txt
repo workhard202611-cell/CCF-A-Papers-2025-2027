@@ -1,0 +1,14 @@
+﻿题目　HeteroReason: Heterogeneous FPGA-GPU Acceleration for Disaggregated Speculative Reasoning
+会议　2026 MICRO
+展示形式　【Oral】
+论文类别　Session 9A: FPGA / CGRA Accelerators
+
+关键词（自动提取自题目和摘要）　HeteroReason；Heterogeneous FPGA-GPU Acceleration；Disaggregated Speculative Reasoning；AMD U280
+
+摘要
+Models (LRMs) have achieved state-of-the-art performance in reasoning tasks by utilizing Chain-of-Thought (CoT) reasoning. To achieve fast execution speed, speculative reasoning techniques have been introduced in prior work, which adopt a lightweight draft model for candidate token generation followed by process reward models (PRMs) for verification and a strong target model for refinements. This paper identifies that the existing speculative reasoning paradigm follows a strictly forward-only reasoning trajectory, which lacks robustness and can lead to severe error propagation if early reasoning steps are suboptimal. Furthermore, executing these disparate inference schemes, including sequential drafting and parallel verification on homogeneous GPU platforms, can lead to severe resource underutilization. To address this, we propose HeteroReason, an algorithm-hardware co-designed heterogeneous FPGA-GPU inference paradigm specifically tailored for LRM speculative reasoning. At the algorithmic level, we introduce a backtracking-enhanced workflow that enables the system to recover from low-quality states and explore alternative reasoning trajectories, significantly improving reasoning robustness. At the system level, the draft model is offloaded to the FPGA while deploying the PRM and target models on GPUs. A specialized workflow is optimized to achieve prefill-decode disaggregation, which exploits shadow synchronization to overlap GPU-side refinements with FPGA-side token updates to effectively hide synchronization latency. To mitigate inherent sequential constraints, we propose a step-ahead speculation and refinement scheduling scheme, transitioning the system from a sequential execution scheme to a parallel pipeline. Experimental evaluations demonstrate that the backtracking mechanism achieves an average reasoning accuracy improvement of up to 4.2% across diverse reasoning benchmarks. Moreover, built on the heterogeneous platforms consisting of AMD U280 or V80 FPGAs, with NVIDIA GeForce RTX 3090 GPU platforms, HeteroReason achieves 1.01x-1.42x latency speedups and 1.25x-1.57x improvements in energy efficiency under different model configurations, compared to homogeneous GPU baselines.
+
+论文链接　https://www.microarch.org/micro59/program/#:~:text=HeteroReason%3A%20Heterogeneous%20FPGA-GPU%20Acceleration%20for%20Disaggregated%20Speculative%20Reasoning
+录用依据　会议官网录用名单、论文集或正式日程
+核对链接　https://www.microarch.org/micro59/program/
+摘要来源　PaperHub 整理库所列英文摘要（按 MICRO 2026 报告场次和题名比对，可能与最终版有差异） https://xuanway.github.io/paperhub/MICRO/2026/Session-9A/heteroreason-heterogeneous-fpga-gpu-acceleration-for-disaggregated-speculative-reasoning/

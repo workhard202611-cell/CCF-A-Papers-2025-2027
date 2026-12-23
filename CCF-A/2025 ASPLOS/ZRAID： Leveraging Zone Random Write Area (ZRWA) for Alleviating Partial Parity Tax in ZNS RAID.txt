@@ -1,0 +1,15 @@
+﻿题目　ZRAID: Leveraging Zone Random Write Area (ZRWA) for Alleviating Partial Parity Tax in ZNS RAID
+会议　2025 ASPLOS
+展示形式　【Oral】
+论文类别　主会论文
+
+关键词（自动提取自题目和摘要）　ZRWA；ZNS RAID；Zone Random Write Area；ZRAID；Alleviating Partial Parity Tax
+
+摘要
+The Zoned Namespace (ZNS) SSD is an innovative technology that aims to mitigate the block interface tax associated with conventional SSDs. However, constructing a RAID system using ZNS SSDs presents a significant challenge in managing partial parity for incomplete stripes. Previous research permanently logs partial parity in a limited number of reserved zones, which not only creates bottlenecks in throughput but also exacerbates write amplification, thereby reducing the device's lifetime. We refer to these inefficiencies as the partial parity tax. In this paper, we present ZRAID, a software ZNS RAID layer that leverages the newly added Zone Random Write Area (ZRWA) feature in the ZNS Command Set, to alleviate partial parity tax. ZRWA enables in-place updates within a confined area near the write pointer. ZRAID temporarily stores partial parity within the ZRWA of data zones. Thus, partial parity writes are distributed across multiple data zones, effectively eliminating throughput bottlenecks. Furthermore, any expired partial parity in the ZRWA is overwritten by subsequent data, avoiding unnecessary flash writes. With the introduction of ZRWA, ZRAID can leverage general schedulers, overcoming the queue depth limitations of ZNS-compatible schedulers. Our evaluation with actual ZNS SSDs demonstrates a significant improvement in write throughput: up to 34.7% in the fio microbenchmark, and an average of 14.5% in db_bench on RocksDB, along with up to a 1.6x reduction in flash write amplification.
+
+论文链接　https://doi.org/10.1145/3669940.3707248
+录用依据　DBLP 所列正式论文集 ASPLOS (1) · 1151-1165
+核对链接　https://dblp.org/rec/conf/asplos/KimJ025
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W4407217996
+备注　Oral 依据为会议官网的论文报告场次或报告时间表。 https://www.asplos-conference.org/asplos2025/preliminary-program/

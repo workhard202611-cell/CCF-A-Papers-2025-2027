@@ -1,0 +1,15 @@
+﻿题目　Token-Conditional Expert Dropout: Implicit Regularization for Stable MoE Pretraining
+会议　2026 NeurIPS
+展示形式　【Poster】
+录用类别　Accept (poster)
+论文类别　主会研究论文
+
+关键词（自动提取自题目和摘要）　Token-Conditional Expert Dropout；Implicit Regularization；Stable MoE Pretraining；TCED
+
+摘要
+Sparse Mixture-of-Experts (MoE) layers underpin many of the most capable open-weight large language models, including DeepSeek-V3.2, Qwen3-MoE, and the Llama~4 family, but their pretraining is prone to an early-stage pathology in which a few experts dominate the routing distribution while the remainder are starved of gradient signal. Common remedies---load-balancing auxiliary losses, sequence-level balance constraints, and router z-loss penalties---push the gating distribution toward uniformity through additional gradient signals that compete with the language-modeling objective and require coefficient tuning. We argue that the root issue is a positive-feedback loop between expert capability and expert selection, and we propose Token-Conditional Expert Dropout (TCED), a training-time perturbation that masks the chosen expert for a token with probability proportional to that expert's recent utilization and re-routes the token to the highest-scoring alternative. TCED requires no auxiliary loss and no learned parameters; it has three hyperparameters, of which we fixed two a priori and swept only the dropout rate. With the utilization-dependent probability detached, the TCED gradient is unbiased for a convex combination of the original and re-routed objectives rather than for the original objective itself, and under a stationary-router assumption we prove a steady-state bound on the variance of normalized expert utilization; the early, non-stationary collapse phase is covered only empirically. We pretrain a 1.4B-active / 8B-total MoE (64 experts, top-6 routing) on 480B tokens, with one run per recipe. Relative to a tuned auxiliary-loss + z-loss baseline, TCED lowers steady-state utilization variance by 67\% and improves MMLU-Pro and GPQA by 2.1 points each, and it performs on par with bias-based auxiliary-loss-free balancing (within 0.4 points, 13\% lower variance). These findings are limited to the tested scale, expert count, routing width, and token budget.
+
+论文链接　https://openreview.net/forum?id=XhZkbaD4Ft
+录用依据　NeurIPS 正式会议日程
+核对链接　https://neurips.cc/virtual/2026/poster/151823
+摘要来源　NeurIPS 官网

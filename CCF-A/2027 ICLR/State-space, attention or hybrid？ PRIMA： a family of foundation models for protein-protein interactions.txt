@@ -1,0 +1,16 @@
+﻿题目　State-space, attention or hybrid? PRIMA: a family of foundation models for protein-protein interactions.
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Protein Language Models；Protein-protein interactions；State-space models；mamba；attention；hybrid architectures
+
+摘要
+Protein–protein interactions (PPIs) govern essential biological processes, yet the vast majority of protein language models (PLMs) are transformers trained on single sequences. Our goal is to encode the semantics of the interaction: we ask which architectures are best suited to model PPIs, whether the sequence mixer matters, and at what scale it begins to. We present PRIMA, a family of PPI foundation models that share one training recipe and differ only in their sequence mixer: bidirectional state-space layers (PRIMA-M), full FlashAttention (PRIMA-A), and a hybrid that interleaves one attention layer every $k$ state-space layers (PRIMA-H). Each is trained at 8M and 150M parameters in two phases, pre-training on single sequences and post-training on concatenated PPI pairs; PRIMA-H is scaled up to 650M. We evaluate against the ESM2 family, LC-PLM 740M and MINT, a PPI specialist at 813M parameters, and we rebuild SKEMPI into SKEMPI-R to expose homology leakage and models that resort to recall. At 8M the benchmarks barely separate the mixers. At 150M they separate, and PRIMA-H matches or outperforms models several times larger. On SKEMPI-R it reaches Pearson $0.451$, level with LC-PLM ($0.453$) and ahead of ESM2 650M ($0.382$) and MINT ($0.401$), with a partition-to-partition spread $4.6\times$ tighter than LC-PLM's. On Gold Standard PPI, the classification benchmark built to remove protein-identity shortcuts, it matches MINT and PRIMA-M and is ahead of LC-PLM and ESM2, surpassed only by PRIMA-H 650M. However, scaling PRIMA-H to 650M with the same recipe and token budget buys a better language model but yields diminishing returns as an interaction model: performance improves only on some benchmarks, and our analysis points to the extra capacity going mostly into representing each chain rather than the relationship between them. We believe a different approach is necessary. We find that PRIMA-H needs no positional encoding at all: permutation-equivariant attention layers can use the position encoded by state-space layers, previously demonstrated only for causal models. At 16,384 tokens PRIMA-H 150M encodes a complex in 74ms and 0.8GB against 10.5s and 78GB for MINT, and runs 65,536-token inputs on which MINT runs out of memory on an 80GB GPU; below $\sim$2,000 tokens the state-space stacks are launch-bound and hold no speed advantage. PRIMA shows that a mixed state-space/attention stack produces specialist-level PPI representations at a fraction of the size and training budget.
+
+论文链接　https://openreview.net/forum?id=rI61sjzg4A
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=rI61sjzg4A&noteId=u39EJSSaH4
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

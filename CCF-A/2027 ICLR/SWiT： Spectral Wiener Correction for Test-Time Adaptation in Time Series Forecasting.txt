@@ -1,0 +1,16 @@
+﻿题目　SWiT: Spectral Wiener Correction for Test-Time Adaptation in Time Series Forecasting
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Test-Time Adaptation；Time-Series Forecasting；Non-stationarity
+
+摘要
+A frozen forecasting backbone makes errors after deployment that its training and validation data do not reveal; part of this error persists over the test stream and part of it changes as the stream evolves. Test-time adaptation (TTA) keeps the deployed backbone frozen and updates a small adapter from the ground truth that arrives after each forecast. Because that ground truth arrives one step at a time, the freshest windows are only partially observed when adaptation runs, so an adapter must learn from incomplete labels without admitting any unobserved value. Existing methods answer this with modules updated by stochastic gradient descent, so incomplete labels can be used only through a gradient step; the correction depends on the learning rate and the number of steps taken, and the cost grows quadratically with the horizon. We propose Spectral Wiener correction for Test-time adaptation (simply, SWiT), which corrects a frozen backbone's forecast in the frequency domain and obtains that correction in closed form rather than by gradient descent. The prediction and its input history are transformed by the Fast Fourier Transform; every bin receives an affine correction (i.e., a scale, an input term, and a rotational bias phase-locked to absolute time), and the result is transformed back. By Parseval's theorem, the time-domain mean squared error (MSE) separates into independent per-bin quadratics, so the per-batch optimum is a closed-form Wiener-type solution over running sums, with no optimizer state or learning rate, at $\mathcal{O}(H\log H)$ cost in the forecasting horizon $H$. A causal protocol splices only observed steps, the prefix of each in-progress window, into those same running sums, so the freshest evidence enters the closed-form solve itself, and an evidence gate scales each bin's correction by the benefit it has delivered on past windows. Across 216 settings spanning six backbones, nine benchmarks, and four horizons, SWiT attains the lowest average MSE, $10.3\%$ below the frozen backbone and $5.3\sim7.9\%$ below the state-of-the-art TTA methods, with $10\sim257\times$ fewer parameters and the shortest adaptation time. The code is available at https://anonymous.4open.science/r/SWiT-808C.
+
+论文链接　https://openreview.net/forum?id=oYzTg98H9k
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=oYzTg98H9k&noteId=GReGF6hHJG
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

@@ -1,0 +1,14 @@
+﻿题目　RunaSan: A Rust-Native Sanitizer for Precise and Context-Sensitive Sanitization
+会议　2026 ACM SIGOPS ATC
+展示形式　【Oral】
+论文类别　主会正式论文集
+
+关键词（自动提取自题目和摘要）　RunaSan；Rust-Native Sanitizer；Context-Sensitive Sanitization；static analysis；redundant checks
+
+摘要
+Rust guarantees memory safety by design and is increasingly used in systems software, yet the use of unsafe Rust can still introduce memory bugs. For this reason, prior works have leveraged sanitizers to detect memory errors stemming from unsafe Rust code. The shared objective is to instrument Rust programs selectively such that only the unsafe portions of code and their propagation are validated. However, previous approaches that retrofit the existing static analysis and sanitizer implementations are limited. They propagate unsafety over LLVM IR, where precision loss occurs due to the erased Rust semantics, and employ a context-insensitive pointer analysis since a context-sensitive one incurs high computational complexity. Moreover, the unsafety propagation is performed solely using static analysis, and thus cannot eliminate redundant checks in safe runtime contexts. We present RunaSan , a Rust-native analysis and instrumentation framework for sanitization of Rust: a context-sensitive sanitizer that keeps its entire analysis on Rust MIR to take advantage of Rust language semantics and evade redundant checks at runtime in safe contexts. RunaSan ’s MIR-native unsafety analysis uses Rust semantics for improved precision. A context-sensitive MIR pointer analysis is made feasible through summarization of the Rust standard library. Also, its tagged-pointer scheme allows a pointer’s safety to be recognized by sanitizer checks such that unnecessary checks can be evaded at runtime. RunaSan runs 3.25 × faster than AddressSanitizer (ASan) while detecting the same memory safety bugs on a corpus of reproduced bugs.
+
+论文链接　https://doi.org/10.1145/3828523.3857072
+录用依据　Crossref 出版登记 · Proceedings of the 2026 ACM SIGOPS Annual Technical Conference · 193-207
+核对链接　https://atc.sigops.org/2026/schedule.html
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W7227662008

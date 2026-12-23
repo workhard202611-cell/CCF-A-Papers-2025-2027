@@ -1,0 +1,16 @@
+﻿题目　Generative Multi-modal Gradient Matching
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　synthetic data generation；multimodal large language models；data-efficient fine-tuning；gradient matching；dataset distillation
+
+摘要
+Multi-modal Large Language Models (MLLMs) rely on massive web-scraped corpora that are noisy, redundant, and weakly aligned with downstream objectives, leading to persistent failure modes such as object hallucination and brittle compositional generalization. Conventional text-to-image (T2I) synthesis offers a scalable alternative but remains *passive*: prompts drive sampling without feedback on training utility, producing images that are visually plausible yet redundant for fine-tuning. We present **Generative Multi-modal Gradient Matching (GMGM)**, an active synthesis framework that, given a frozen T2I generator and a small real reference batch, optimizes per-prompt latent codes so that each generated image is simultaneously: (i) prompt-faithful, (ii) feature-aligned with real data via Sparse Autoencoder (SAE) distribution matching, and (iii) gradient-informative for downstream MLLM fine-tuning. Our key insight is that synthetic data should be optimized not merely for perceptual realism, but for alignment with the downstream model's learning dynamics. We formalize how each objective governs synthetic data quality by linking per-prompt SAE regularization to set-level reference discrepancy, isolating the real-pair modality gap in semantic alignment, and separating update direction from magnitude in proxy-gradient matching. Across five-seed runs on LLaVA-1.6-7B, SDXL-GMGM outperforms TreeSynth by +6.5 Winoground, +5.4 POPE F1, and +6.5 MMBench points, and Feat-Steering by +2.1, +1.7, and +4.0 points. Moreover, GMGM matches full-data TreeSynth means at 10% data (overlapping intervals), surpasses it at 20% data with 41% less end-to-end compute, and gains +4.1/+5.6 POPE F1/MMBench points at 50% data with separated 95% confidence intervals. Further experiments demonstrate GMGM's strong cross-architecture generalization.
+
+论文链接　https://openreview.net/forum?id=pLoTkiULgd
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=pLoTkiULgd&noteId=2h81TK1r6k
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

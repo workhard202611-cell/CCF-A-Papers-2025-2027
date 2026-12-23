@@ -1,0 +1,14 @@
+﻿题目　A Distributed Matrix-Block-Vector Multiplication in Presence of System Performance Variability
+会议　2026 PPoPP
+展示形式　【Oral】
+论文类别　Main Conference Papers
+
+关键词（自动提取自题目和摘要）　Distributed Matrix-Block-Vector Multiplication；System Performance Variability；SMatVec library；system variability；Presence
+
+摘要
+Distributed matrix-block-vector multiplication (Matvec) algorithm is a critical component of many applications, but can be computationally challenging for dense matrices of dimension O(10^6–10^7) and blocks of O(10–100) vectors. We present performance analysis, implementation, and optimization of our SMatVec library for Matvec under the effect of system variability. Our modeling shows that 1D pipelining Matvec is as efficient as 2D algorithms at small to medium clusters, which are sufficient for these problem sizes. We develop a performance tracing framework and a simulator that reveal pipeline bubbles caused by modest ~5% system variability. To tolerate such variability, our SMatVec library, which combines on-the-fly kernel matrix generation and Matvec, integrates four optimizations: inter-process data preloading, unconventional static thread scheduling, cache-aware tiling, and multi-version unrolling. In our benchmarks on O(10^5) Matvec problems, SMatVec achieves up to 1.85× speedup over COSMA and 17× over ScaLAPACK. For O(10^6) problems, where COSMA and ScaLAPACK exceed memory capacity, SMatVec maintains linear strong scaling and achieves peak performance of 75% FMA Flop/s. Its static scheduling policy has a 2.27× speedup compared to the conventional work-stealing dynamic scheduler, and is predicted to withstand up to 108% performance variability under exponential distributed variability simulation.
+
+论文链接　https://doi.org/10.1145/3774934.3786453
+录用依据　DBLP 所列正式论文集 PPoPP · 674-686
+核对链接　https://conf.researchr.org/track/ppopp-2026/ppopp-2026-papers
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W7125985028

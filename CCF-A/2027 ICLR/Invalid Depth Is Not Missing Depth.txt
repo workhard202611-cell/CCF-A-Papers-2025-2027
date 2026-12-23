@@ -1,0 +1,16 @@
+﻿题目　Invalid Depth Is Not Missing Depth
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　unseen object instance segmentation；RGB-D；epth sensing；invalid depth；input representation；robustness；benchmark evaluation；sensor noise modeling；instance segmentation
+
+摘要
+A missing depth measurement is not a measurement of zero. Yet common RGB-D unseen object instance segmentation pipelines encode invalid pixels as XYZ = (0, 0, 0), placing them at the optical centre. On OCID and OSD, 11–24% of pixels lack depth, whereas the synthetic training data are complete. Controlled comparisons and within-model ablations identify invalidity encoding as a substantial confound in robustness evaluation: UCN without validity filtering drops to zero Object-F after just 0.5% additional i.i.d. pixel removal, while the tested image-depth baseline remains stable. We further show that i.i.d. removal poorly matches the spatial structure of observed sensor failures, and introduce a corruption generator calibrated to each sensor's missing-depth statistics. Our repair, ProxFill, copies the XYZ triplet of the nearest valid pixel into an invalid pixel only when their image-space distance is at most τ. With τ fixed on a disjoint development split, this training-free rule improves the official UCN+ checkpoint by 2.8 Object-F and 6.9 Boundary-F points on OSD and transfers unchanged to MSMFormer. Under calibrated degradation, corrected UCN and MSMFormer remain within one Object-F point of their clean-input scores, while the published pipelines lose 14–16 points. Replacing the depth-validity filter with ProxFill also reduces measured UCN processing latency by 25%, without retraining or additional learnable parameters. These findings show that a substantial part of the measured robustness gap between RGB-D methods can arise from how invalid depth is represented.
+
+论文链接　https://openreview.net/forum?id=VBuqRJIIHa
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=VBuqRJIIHa&noteId=OoWfyuA4Z8
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

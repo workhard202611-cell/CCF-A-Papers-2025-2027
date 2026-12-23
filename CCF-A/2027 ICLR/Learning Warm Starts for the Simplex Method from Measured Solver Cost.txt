@@ -1,0 +1,16 @@
+﻿题目　Learning Warm Starts for the Simplex Method from Measured Solver Cost
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　learning-to-optimize；simplex algorithm；initial basis prediction；linear programming
+
+摘要
+The simplex method can be warm-started using predictions of which variables are basic at optimality. We introduce CostStart, which pairs one supervised basis predictor, shared across 25 classes of linear programs (LPs), with a small policy that chooses how many predicted columns to use, which algorithm and pricing rule to run, and whether to warm-start at all. The policy is trained on measured CPU instruction counts, because iteration counts are an unreliable guide to time: the predictor alone removes two thirds of the dual simplex's iterations but only a third of its time. Two effects explain the gap: a good start tends to remove cheap iterations, and closeness to an optimal basis says little about cost. We prove that two starts with equal overlap with an optimal basis and equal pivot counts can differ in linear-algebra work by a factor that grows with the square root of the number of rows. Empirically, across the starts of one LP, the pivot count explains 71% of the variance of log solve time, while the instruction count explains 98.5%. On unseen LPs of the training classes, including LPs four times the training size, CostStart roughly halves the solve time relative to the solver's default start and is 1.4 to 2.2 times as fast as two published methods retrained on the same data. On new problem classes the learned start is slower than the solver's default start, but fine-tuning on the class's first 50 solved LPs brings it to 0.73x the default's time.
+
+论文链接　https://openreview.net/forum?id=jxSgqtkSwM
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=jxSgqtkSwM&noteId=l9TlCZrS0N
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

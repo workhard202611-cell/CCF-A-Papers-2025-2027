@@ -1,0 +1,13 @@
+﻿题目　How to Move an Immovable Page
+会议　2027 ASPLOS
+展示形式　未核实具体展示形式
+论文类别　Volume 1
+
+关键词（自动提取自题目和摘要）　virtual pinning；Immovable Page；I/O devices
+
+摘要
+I/O devices require fixed physical addresses for the memory they access, forcing the OS to pin pages in place. This locks out memory management operations that depend on page migration—NUMA rebalancing, defragmentation, memory tiering, and hardware error recovery. The problem is acute for device-assigned virtual machines, where the entire guest address space (tens to hundreds of gigabytes) remains pinned for the VM's lifetime. Existing alternatives demand I/O page-fault support that most devices lack, or add per-I/O overhead incompatible with persistently mapped buffers. We present virtual pinning, a migration protocol that keeps device mappings permanently valid while safely relocating the underlying physical page. Virtual pinning atomically redirects each virtual-to-physical translation to the new location, using hardware ordering guarantees to detect concurrent writes and ensure no update is lost. We implement virtual pinning in the Linux kernel and evaluate it on device-assigned VMs running PostgreSQL and on bare-metal RDMA. Virtual pinning can reduce query latency by 16% and RDMA latency by 29% through NUMA-aware migration of pinned pages, and restores huge page availability that pinning previously destroyed—all impossible with standard pinning on existing hardware.
+
+论文链接　https://doi.org/10.1145/3845814.3850068
+录用依据　Crossref 出版登记 · Proceedings of the 32nd ACM International Conference on Architectural Support for Programming Languages and Operating Systems, Volume 1 · 520-538
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W7225254518

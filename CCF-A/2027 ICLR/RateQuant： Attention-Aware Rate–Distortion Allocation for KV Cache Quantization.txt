@@ -1,0 +1,16 @@
+﻿题目　RateQuant: Attention-Aware Rate–Distortion Allocation for KV Cache Quantization
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　KV cache quantization；mixed-precision quantization；rate-distortion theory；large language model inference；post-training quantization；model compression；memory-efficient inference
+
+摘要
+Effective KV cache compression combines accurate quantization with precision allocation to preserve model quality within a memory budget. Allocation is coupled through existing attention error and inputs from earlier quantized layers. We introduce RateQuant, a rate--distortion framework allocating KV precision across layers and heads through measured attention responses. These responses capture how adjacent bit-width changes reinforce or cancel the existing attention error. Dynamic programming combines them into budget-preserving joint updates, and remeasurement refreshes the responses for the next round. Full-model cross-entropy on separate calibration data then selects the final allocation. Our analysis connects normalized attention distortion to task loss under bounded suffix sensitivity and establishes exact optimization of the local additive objective. Across three models and two quantizers, RateQuant achieves the lowest perplexity in all 18 settings spanning 2--3-bit budgets, with reductions of 12.6--94.5\% at 2 bits and 3.2--10.3\% at 2.5 bits versus each setting's strongest tested baseline. Frozen allocations achieve the highest three-model mean scores in all 30 LongBench evaluation settings (five tasks, two quantizers, and three budgets), without task-specific recalibration.
+
+论文链接　https://openreview.net/forum?id=iMKJmbumOJ
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=iMKJmbumOJ&noteId=JC7GaQH73N
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

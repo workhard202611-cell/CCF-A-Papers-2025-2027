@@ -1,0 +1,16 @@
+﻿题目　Learning to Echo Chain of Thought in Latent Space via Self-Distillation
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　latent reasoning；chain-of-thought；large language models；looped transformers
+
+摘要
+Chain-of-thought (CoT) reasoning has driven much of the recent progress of language models on complex problems, but generating reasoning traces autoregressively makes inference costly. Latent reasoning instead carries out intermediate computation in continuous hidden states, which can compress reasoning into far fewer steps. Supervising these states is the open problem: a text trace does not say what each state should encode, so existing methods rely on sparse answer supervision or on traces with clear reasoning-step boundaries, which most domains lack. We introduce Echo, which teaches a model to reason in latent space by "echoing" its own explicit reasoning. Our key insight is that as a model reads the CoT, its hidden states already trace the progression of its reasoning. Thus, randomly sampling and sorting them yields dense targets for latent states, without a separate teacher, a curriculum, or step annotations. Echo has two branches: an explicit branch that sees the question and CoT and a latent branch that sees only the question and learns to reason with a small set of latent slots. At each training step, the slots are supervised with freshly sampled, chronologically ordered hidden states from the explicit branch. We evaluate Echo on GPT-2, Llama-3.2-1B-Instruct, and Llama-3.2-3B-Instruct across math, commonsense reasoning, and coding. Averaged over the three domains, Echo is the strongest latent method at every scale, and at 3B it leads in all three domains. Since it refines a compact set of latent thoughts in parallel, it reduces inference latency by up to 63x relative to Explicit CoT. These results suggest that models can effectively self-distill from the CoT hidden states and reason compactly in the latent space during inference.
+
+论文链接　https://openreview.net/forum?id=OP23G1Ltef
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=OP23G1Ltef&noteId=iJ9bKi6bNs
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

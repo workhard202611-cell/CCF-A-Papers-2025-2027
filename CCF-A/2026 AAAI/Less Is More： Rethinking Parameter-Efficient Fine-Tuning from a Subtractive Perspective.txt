@@ -1,0 +1,15 @@
+﻿题目　Less Is More: Rethinking Parameter-Efficient Fine-Tuning from a Subtractive Perspective
+会议　2026 AAAI
+展示形式　【Poster】
+论文类别　Technical Track
+
+关键词（自动提取自题目和摘要）　Rethinking Parameter-Efficient Fine-Tuning；Subtractive Perspective；downstream tasks；filter block；pretrained models
+
+摘要
+Currently, pretrained models are rapidly scaling in size, which substantially increases the cost of fine-tuning them for downstream tasks. To address this challenge, parameter-efficient fine-tuning (PEFT) methods have been developed to optimize a minimal set of parameters for adaptation. While current PEFT approaches predominantly employ an "additive'' strategy, introducing learnable modules into inputs or architectures, neglect the inherent knowledge embedded within pretrained models, which may be redundant or even conflict with downstream tasks. This limitation leads to increased inference latency and suboptimal transfer performance, particularly in scenarios with significant domain gaps. In this paper, we propose a Subtractive Fine-tuning Paradigm(SFP), which converts multiple redundant operations within the original module into a linear transformation to enhance inference speed and model performance. Specifically, we introduce a compact filter block to replace specific module with interference and redundancy in the original structure to reduce model conflicts. By using a pseudo inverse matrix to construct filter block, ensuring that it can inherit the knowledge of the replacement module, and then freezing the rest of the model, only fine-tuning the filter block is performed to eliminate interference and redundant knowledge, thereby enhancing the model’s adaptability to downstream tasks. Experimental results demonstrate that our SFP outperforms existing PEFT methods in accuracy while decreasing the overall model parameters by 12%. Compared to full fine-tuning, the accuracy has increased by 8.47%(74.04% vs. 65.57%, VTAB).
+
+论文链接　https://doi.org/10.1609/aaai.v40i7.37460
+录用依据　Proceedings of the AAAI Conference on Artificial Intelligence, Vol. 40 No. 7
+核对链接　https://ojs.aaai.org/index.php/AAAI/article/view/37460
+摘要来源　AAAI 在 Crossref 登记的摘要
+备注　Poster 日程　https://aaai.org/wp-content/uploads/2026/01/Main-track-poster-presentations-1.pdf#page=18

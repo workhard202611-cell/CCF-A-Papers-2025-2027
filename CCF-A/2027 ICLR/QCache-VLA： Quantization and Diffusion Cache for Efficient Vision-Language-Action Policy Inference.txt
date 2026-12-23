@@ -1,0 +1,16 @@
+﻿题目　QCache-VLA: Quantization and Diffusion Cache for Efficient Vision-Language-Action Policy Inference
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Vision-Language-Action Models；Post-training Quantization；Diffusion Cache；Efficient Inference.
+
+摘要
+Vision-Language-Action (VLA) models have emerged as a promising paradigm for generalist robot control. But their deployment on resource-constrained robotic platforms remains challenging due to the heavy Vision-Language Model (VLM) backbone and multi-step diffusion-based action generation. Existing acceleration methods are not directly suited to VLA diffusion policies: post-training quantization can suffer from image-text distribution mismatch and action-agnostic quantization decisions, while fixed-interval diffusion caching cannot adapt to non-uniform redundancy across denoising steps. To address these issues, we propose \textbf{QCache-VLA}, a discrepancy-aware acceleration framework for efficient VLA inference. For the VLM backbone, we introduce action-aware post-training quantization with modality-aligned smoothing candidate generation, action-aware candidate selection, and modality-balanced weight reconstruction. For the action expert, we propose a residual-calibrated dynamic diffusion cache that reuses deep residuals only when adjacent denoising steps are sufficiently similar. We further integrate INT8 Triton kernels and diffusion-step precomputation to enable practical end-to-end acceleration. Experiments in simulation and real-world tasks show that QCache-VLA preserves task performance while reducing GPU memory usage by $73.6\%$ and achieving a $4\times$ end-to-end speedup.
+
+论文链接　https://openreview.net/forum?id=RIg5yH0tIs
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=RIg5yH0tIs&noteId=8xe86HYaYt
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

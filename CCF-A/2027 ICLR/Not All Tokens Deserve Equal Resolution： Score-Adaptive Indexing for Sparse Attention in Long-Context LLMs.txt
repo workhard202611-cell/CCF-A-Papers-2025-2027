@@ -1,0 +1,16 @@
+﻿题目　Not All Tokens Deserve Equal Resolution: Score-Adaptive Indexing for Sparse Attention in Long-Context LLMs
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Long-Context LLMs；Sparse Attention；Hierarchical Indexing；Adaptive Resolution；Top-K Retrieval
+
+摘要
+Indexer-based sparse attention reduces the cost of the main attention operator by retrieving only a small subset of the context, but the indexing stage itself is expensive for long sequence lengths. Hierarchical indexing reduces this cost by representing contiguous regions with compact summaries and refining only selected candidates. However, fixed-size partitions assume that every region can be represented equally well by one summary. While mean pooling is reliable when nearby keys are similar, it can obscure important token-level variation when they are not. We introduce SCALE (Score-Adaptive Indexing for Long-Context LLMs), a training-free hierarchical index that improves summary fidelity under a fixed budget by adapting which tokens are grouped together. For a fixed chunk, the mean key minimizes squared reconstruction error. For the DSA scoring function used in our evaluation, we further show that key dispersion controls an upper bound on the score approximation error induced by mean pooling. SCALE therefore splits high-dispersion regions into more chunks and merges homogeneous neighbors, while retaining the original mean representation and token-level indexer for exact refinement. Using the same number of chunks, SCALE improves Top-$2{,}048$ candidate recall over fixed-block indexing by $0.32$--$2.37$ percentage points while consistently reducing score approximation error. At a nominal average chunk length of $64$ tokens, SCALE-64 improves pooled RULER accuracy from $65.6$ to $83.5$ and LongBench-v2 accuracy from $46.4$ to $50.4$ over fixed-block HISA-64. On the 128K serving workload, the same configuration matches DSA on LongBench-v2 ($50.4$) and reduces TTFT by $37.4\%$ relative to flat DSA (DeepSeek Sparse Attention), from $20.963$ s to $13.120$ s.
+
+论文链接　https://openreview.net/forum?id=KNvYMcsBMp
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=KNvYMcsBMp&noteId=1o0uUTCe8X
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

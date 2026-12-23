@@ -1,0 +1,14 @@
+﻿题目　HierMoE: Accelerating MoE Training with Hierarchical Token Deduplication and Expert Swap
+会议　2026 INFOCOM
+展示形式　【Oral】
+论文类别　Main Technical Program
+
+关键词（自动提取自题目和摘要）　Expert Swap；HierMoE；Accelerating MoE Training；Hierarchical Token Deduplication；MoE models
+
+摘要
+The sparsely activated mixture-of-experts (MoE) transformer has become a common architecture for large language models (LLMs) due to its sparsity, which requires fewer computational demands while easily scaling the model size. In MoE models, each MoE layer requires to dynamically choose tokens to activate particular experts for computation while the activated experts may not be located in the same device or GPU as the token. However, this leads to substantial communication and load imbalances across all GPUs, which obstructs the scalability of distributed systems within a GPU cluster. To this end, we introduce HierMoE to accelerate the training of MoE models by two topology-aware techniques: 1) token deduplication to reduce the communication traffic, and 2) expert swap to balance the workloads among all GPUs. To enable the above two proposed approaches to be more general, we build theoretical models aimed at achieving the best token duplication and expert swap strategy under different model configurations and hardware environments. We implement our prototype HierMoE system atop Megatron-LM and conduct experiments on a 32-GPU cluster with DeepSeek-V3 and Qwen3-30B-A3B models. Experimental results show that our HierMoE achieves 1.55× to 3.32× faster communication and delivers 1.18× to 1.27× faster end-to-end training compared to state-of-the-art MoE training systems, Tutel-2DH, SmartMoE, and Megatron-LM.
+
+论文链接　https://doi.org/10.1109/INFOCOM59046.2026.11571570
+录用依据　DBLP 所列正式论文集 INFOCOM · 1-10
+核对链接　https://infocom2026.ieee-infocom.org/main-technical-program
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W7166517039

@@ -1,0 +1,15 @@
+﻿题目　MILLION: MasterIng Long-Context LLM Inference Via Outlier-Immunized KV Product QuaNtization
+会议　2025 DAC
+展示形式　【Oral】
+论文类别　Research Manuscript
+
+关键词（自动提取自题目和摘要）　MILLION；MasterIng Long-Context LLM Inference；Outlier-Immunized KV Product QuaNtization；inference speed
+
+摘要
+Large language models (LLMs) are increasingly utilized for complex tasks requiring longer context lengths, with some models supporting up to 128 K or 1 M tokens. This trend, however, presents significant challenges in inference speed and memory management. The primary bottleneck in long-context LLM inference is the quadratic computational complexity of attention mechanisms, causing substantial slowdowns as sequence length increases. KV cache mechanism alleviates this issue by storing pre-computed data, but introduces memory requirements that scale linearly with context length, hindering efficient LLM deployment. Quantization emerges as a promising approach to address the widening gap between LLM size and memory capacity. However, traditional quantization schemes often yield suboptimal compression results for KV caches due to two key factors: i) On-the-fly quantization and de-quantization, causing significant performance overhead; ii) Prevalence of outliers in KV values, challenging low-bitwidth uniform quantization. To this end, we propose MILLION, a novel quantization framework achieving low-bitwidth KV cache through product quantization. First, we conduct a thorough analysis of KV cache distribution, revealing the limitations of existing quantization schemes. Second, we introduce a non-uniform quantization algorithm based on product quantization, which efficiently compresses data while preserving accuracy. Third, we develop a high-performance GPU inference framework with efficient attention kernel and pipeline design for MILLION that leverages sparse computation and asynchronous quantization, significantly enhancing inference speed. Comprehensive evaluation results demonstrate that MILLION can achieve 4 bits quantization with trivial perplexity and accuracy loss, and achieve 2.09 x end-to-end performance gains at 32 K context length. Code is released at https://github.com/ZongwuWang/MILLION.
+
+论文链接　https://doi.org/10.1109/DAC63849.2025.11132862
+录用依据　DBLP 所列正式论文集 DAC · 1-7
+核对链接　https://dblp.org/rec/conf/dac/WangXLHSLLWJG25
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W4414199202
+备注　Oral 依据为会议日程的逐篇报告时间。 https://62dac.conference-program.com/?post_type=page&p=15&id=RESEARCH204&sess=sess104

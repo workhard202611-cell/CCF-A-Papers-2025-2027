@@ -1,0 +1,14 @@
+﻿题目　Eliminating the Hidden Cost of Zone Management in ZNS SSDs
+会议　2027 VLDB
+展示形式　未核实具体展示形式
+论文类别　PVLDB Vol. 20 No. 2（至少 8 页）
+
+关键词（自动提取自题目和摘要）　Zone Management；Hidden Cost；ZNS SSDs；Eliminating；SilentZNS
+
+摘要
+Zoned Namespace (ZNS) SSDs offer a new storage model that allows for high-throughput and low-latency storage by eliminating device-side garbage collection. The ZNS interface exposes storage as append-only zones, thus requiring host applications (e.g., database systems) to append, read, and garbage collect their pages. However, the ZNS storage abstraction hides the substantial differences across ZNS SSD controller designs. These differences affect both the performance and predictability of host applications. We find that existing ZNS designs exhibit (a) increased device-level write amplification (DLWA), (b) increased wear, and (c) increased interference with host I/O. We identify that (i) zone allocation granularity, (ii) zone geometry, (iii) write order, and (iv) zone mapping and management are the four main causes behind this. To provide a predictable storage device, we propose SilentZNS, a new holistic zone management approach that expands the design space of zones and allocates blocks to zones on the fly, while minimizing wear, maintaining parallelism, and avoiding superfluous writes to the device. SilentZNS is a flexible zone allocation scheme that departs from traditional logical-to-physical zone mapping and allows arbitrary collections of blocks to be assigned to a zone. SilentZNS uses wear-aware allocation and maintains competitive read latency, while substantially reducing DLWA. We implement SilentZNS using the state-of-the-art ConfZNS++ emulator and evaluate it on synthetic microbenchmarks and a key-value storage engine. We show that SilentZNS reduces DLWA by 92% at a 10% zone occupancy threshold, reduces wear by 12%, and achieves up to 3.7× faster workload execution.
+
+论文链接　https://www.vldb.org/pvldb/vol20/p270-bagashvili.pdf
+录用依据　会议官网录用名单、论文集或正式日程
+核对链接　https://www.vldb.org/pvldb/volumes/20/
+摘要来源　PVLDB 论文首页，按双栏提取　https://www.vldb.org/pvldb/vol20/p270-bagashvili.pdf

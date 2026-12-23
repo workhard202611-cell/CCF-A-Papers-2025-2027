@@ -1,0 +1,16 @@
+﻿题目　ChipMATE: Training Verilog and Reference-Model Agents for RTL Generation
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　AI4Chip；RTL；Multi-agent RL
+
+摘要
+Agentic RTL generation faces deployment constraints when a golden testbench is unavailable, external LLM APIs cannot be used, and models must support adaptation to proprietary RTL codebases. Self-trained local models address model access and adaptation, but single-turn generation provides no iterative verification workflow. To bridge these gaps, we present ChipMATE, a self-trained multi-agent framework for RTL generation. Inspired by cross-comparison between independently written RTL modules and reference models, ChipMATE pairs a Verilog agent with a separately parameterized Python reference-model agent; the two agents cross-check their outputs without a golden oracle at inference. Training uses correctness oracles. We design a backtrack-based inference workflow to limit error propagation across turns, retaining a new pair only when its measured agreement improves, and a two-stage training pipeline that first strengthens each agent individually, then trains the team jointly using X-GRPO with partner-averaged candidate credit. To support the training, we further build a hybrid data-generation framework that produces 64.4K reference-model samples checked by finite differential simulation. ChipMATE achieves 75.0% and 80.1% final-output pass@1 on VerilogEval v2 with 4B and 9B parameters per agent; each output comes from a complete iterative workflow. Across three training seeds, two benchmarks, and both model sizes, joint training with X-GRPO consistently outperforms the multi-agent RL baseline AT-GRPO. We plan to open-source our model weights, inference workflow, and training dataset to facilitate future research.
+
+论文链接　https://openreview.net/forum?id=UTcIU82eME
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=UTcIU82eME&noteId=C48QBz4Nws
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

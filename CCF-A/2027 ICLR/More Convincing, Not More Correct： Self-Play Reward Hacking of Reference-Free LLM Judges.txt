@@ -1,0 +1,16 @@
+﻿题目　More Convincing, Not More Correct: Self-Play Reward Hacking of Reference-Free LLM Judges
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　LLM-as-a-judge；reward hacking；self-play；self-reward；RLAIF；reference-free evaluation；verification asymmetry；LLM evaluation
+
+摘要
+Self-reward, self-play, and LLM-as-a-judge pipelines for label-free self-improvement train a language model against its own reference-free judgments, assuming that a model's verdict on a shown answer is a usable proxy for correctness. We show the premise fails structurally: conditioned on a candidate, a reference-free judge scores plausibility, not correctness. This verification asymmetry runs opposite to the usual one, because the verifier is itself reference-free, and it leaves false-positive basins of plausible-but-wrong answers a policy learns to exploit. We measure the failure with a hidden-anchor audit: a held-out exact-match check the judge never sees. On GSM8K with Qwen3 policies in a reasoning-suppressed regime, self-play drives the judge's pass rate from 0.72 to 0.94 while true accuracy stays at 0.20. Unlike the judge biases already documented, these errors are optimized rather than incidental, and a larger or a broader judge does not remove them: they transfer across the Qwen, Llama, and Gemma families and to larger judges; a strict three-family ensemble still accepts most of them; and training against the ensemble reward widens the basin. What does fix it is whether the judge commits its answer independently of the candidate and accepts only on a match. The commitment decides whether the judge's own solve error or only the policy's error headroom bounds the judge–truth gap, while the inference budget decides how tight the first bound is. Committing first lowers the Qwen3-4B judge's false positives at every budget we test, to 0.044 with room to think, and, at a matched budget, those of all five judges. Used as the training reward with the candidate withheld, the same independent verdict keeps false positives near zero in every setting we run; in our main setting, true accuracy rises under this reward in every seed while the 256-token plausibility reward leaves it flat.
+
+论文链接　https://openreview.net/forum?id=Lpxn7lc6Dz
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=Lpxn7lc6Dz&noteId=Vn8tfTueuo
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

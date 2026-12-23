@@ -1,0 +1,16 @@
+﻿题目　Anchor3D: Do 3D LLM Really Use 3D Positions?
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　3D Large Language Models；3D Positional Encoding；Spatial Reasoning；Probing；3D Question Answering
+
+摘要
+Recent 3D large language models (3D LLMs) inject explicit geometry into a language backbone through 3D positional embeddings, voxel-aligned features, or specialized rotary encodings, and report steady gains on 3D question answering and grounding benchmarks. We ask whether these models actually use the geometry they are given. Across five representative 3D LLMs, including a model with a dedicated 3D rotary encoding, we find that randomly permuting the 3D positions assigned to visual tokens leaves performance essentially unchanged across the benchmarks we evaluate, and so does setting them all to zero. Simple MLP probes show that, the LLM's hidden states can still carry accurate relative 3D offsets between tokens, so the geometry is encoded but not consulted: current benchmarks can be solved from appearance and language cues, and a purely autoregressive decoder is never forced to bind the entities named in a question to their 3D locations. Motivated by this, we propose to make question-conditioned localization an explicit bottleneck. Our model first detects and segments the objects named in the question, then selects one mask per named object with a name-conditioned matcher, and passes only the patch tokens covered by these masks, together with their 3D positions, to the LLM for metric reasoning. Trained on ScanQA, SQA3D, and R3D-Bench-style metric questions built on ScanNet, the resulting model, Anchor3D, becomes sensitive to positional perturbation, improves the R3D-Bench average from 32.6 to 44.5 over the same backbone and training data without the bottleneck, and improves ScanQA and SQA3D over the same pipeline.
+
+论文链接　https://openreview.net/forum?id=pSJtPKzdPa
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=pSJtPKzdPa&noteId=fBCb7dbVUK
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

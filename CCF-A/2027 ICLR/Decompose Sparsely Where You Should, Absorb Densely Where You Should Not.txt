@@ -1,0 +1,16 @@
+﻿题目　Decompose Sparsely Where You Should, Absorb Densely Where You Should Not
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Sparse Autoencoders；Mechanistic Interpretability；Low-Rank Structure；Activation Decomposition
+
+摘要
+Sparse autoencoders (SAEs) are typically trained to reconstruct the entire residual stream through a sparse dictionary, implicitly assuming that all activation content is amenable to sparse, monosemantic decomposition. We question this assumption and hypothesize that activations contain a low-rank, dense component that is computationally important to the model yet poorly suited to sparse representation, which serves as a major source of the persistent dense latents widely observed in trained SAEs. To test this, we add a small rank-$r$ linear bottleneck in parallel with standard SAEs (BatchTopK and Matryoshka), allowing dense structure to be absorbed before sparse reconstruction. On Gemma-2-2B layer 12, a rank-24 bottleneck reduces dense latent count by up to 83% while improving sparse probing and targeted probe perturbation on both architectures at matched sparsity, and the gains in explained variance and sparse probing recur across 10 further matched pairs spanning two model families, five additional sites, and both architectures. The absorbed component is (i) structurally identifiable as the top principal components and outlier dimensions; (ii) causally necessary, with mean-ablation of the subspace raising next-token cross-entropy from 1.90 to 3.75 and removal of the whole dense pathway raising it to 9.3; and (iii) redundantly encoded by sparse dictionaries, with 772 sparse features required to span it. It preferentially encodes statistical properties of the text and the predictive state of the model, such as token frequency and output entropy, and later attention layers read it mainly through their queries and keys. Together, our findings identify a compact and causally important component of residual stream activations (which we term a computational scaffold) that standard sparse dictionaries represent inefficiently, suggesting that the scope of sparsity-based interpretability methods warrants careful re-examination.
+
+论文链接　https://openreview.net/forum?id=IFNylIaMx4
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=IFNylIaMx4&noteId=T1tm9mWLBX
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

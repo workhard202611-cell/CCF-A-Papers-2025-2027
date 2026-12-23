@@ -1,0 +1,14 @@
+﻿题目　oFFN: Outlier and Neuron-aware Structured FFN for Fast yet Accurate LLM Inference
+会议　2026 ASPLOS
+展示形式　【Oral】
+论文类别　主会论文
+
+关键词（自动提取自题目和摘要）　LLM Inference；FFN；output activation sparsity；ReLU-fied LLMs；cold neurons
+
+摘要
+With the advent of large-scale language models (LLMs), various optimization techniques have been proposed to enable efficient inference. Among these, methods that aggressively exploit output activation sparsity have attracted significant attention, which leverage ReLU-fied LLMs and skip the entire memory accesses as well as the computation for the output element if it was predicted as sparse. Achieving fast and accurate prediction of output activation sparsity is crucial to enhancing inference efficiency. However, in practice, phenomena such as activation outliers and hot and cold neurons, which significantly affect the exploitation of sparsity during LLM inference, have either been addressed individually or not structurally integrated in existing work. In this paper, we reveal that these two phenomena are closely related and propose a novel FFN architecture called oFFN (Outlier-aware Structured FFN) that effectively exploits them simultaneously. The proposed method rearranges the FFN weights in both row and column dimensions to enable efficient and accurate prediction of output sparsity, considering outliers, and to enable separation of hot and cold neurons, computing them with respective optimal operations. The proposed method allows for the optimal computation path for each neuron, even when the batch size dynamically changes. Compared to existing sparsity prediction techniques, our method achieves the fastest speed with negligible accuracy loss. Experimental results show that it delivers up to 2.01× faster end-to-end inference speed compared to dense inference, and up to 5.46× acceleration in FFN layers under autoregressive decoding in ReLU-fied LLMs.
+
+论文链接　https://doi.org/10.1145/3779212.3790194
+录用依据　DBLP 所列正式论文集 ASPLOS (2) · 1301-1315
+核对链接　https://www.asplos-conference.org/asplos2026/program/
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W7134944802

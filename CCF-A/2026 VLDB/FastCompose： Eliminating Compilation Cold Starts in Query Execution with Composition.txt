@@ -1,0 +1,15 @@
+﻿题目　FastCompose: Eliminating Compilation Cold Starts in Query Execution with Composition
+会议　2026 VLDB
+展示形式　【Oral】 【Poster】
+论文类别　PVLDB Vol. 19 No. 12（至少 8 页）
+
+关键词（自动提取自题目和摘要）　Composition；FastCompose；Query Execution；Eliminating Compilation Cold；TPC-DS 100 GB
+
+摘要
+Compilation-based query execution produces optimized machine code per query but introduces a cold-start problem: when the compiled code is not cached, the query stalls during compilation, delaying data processing by up to orders of magnitude relative to the query’s execution time. This overhead dominates short-running queries and creates latency variability for both interactive analytics and ETL pipelines. We introduce composition, a complementary technique in which query-time code generation emits only lightweight glue code to arrange pre-compiled operators into a queryspecific execution plan, rather than re-emitting or compiling any operator logic, at a fraction of the cost of full compilation. Composition eliminates the cold-start stall while compilation catches up in the background and takes over for peak performance. We implement composition in Amazon Redshift through FastCompose, which enables both modes from a single code-base without relying on a separate fallback engine for cold runs. Compared to compilationonly cold starts (with caching and serverless compilation active), FastCompose achieves 7.0× speedup on TPC-DS 100 GB, 2.0× on TPC-DS 3 TB, 12.0× on TPC-H 100 GB, and 1.6× on TPC-H 3 TB. FastCompose is deployed across thousands of Redshift clusters. On production workloads, composition reduces cold-start dashboard load times by 3.5× and ETL duration by 1.9×, removing compilation as a bottleneck.
+
+论文链接　https://www.vldb.org/pvldb/vol19/p3996-govindaraju.pdf
+录用依据　会议官网录用名单、论文集或正式日程
+核对链接　https://www.vldb.org/pvldb/volumes/19/
+摘要来源　PVLDB 论文首页，按双栏提取　https://www.vldb.org/pvldb/vol19/p3996-govindaraju.pdf
+备注　Oral 依据为会议官网的论文报告场次或报告时间表。 https://vldb.org/2026/program.html Poster 依据为会议公布的逐篇海报安排。

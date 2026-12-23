@@ -1,0 +1,14 @@
+﻿题目　JANUS: Practical Load Balancing for Confidential Cloud Services
+会议　2026 ACM SIGOPS ATC
+展示形式　【Oral】
+论文类别　主会正式论文集
+
+关键词（自动提取自题目和摘要）　Confidential Cloud Services；JANUS；Load Balancing；backend servers；TEE
+
+摘要
+Confidential computing enables a cloud service to prove, by remote attestation, that it runs inside a Trusted Execution Environment (TEE). Recent work has bound this attestation to Transport Layer Security (TLS) so that a client can verify TEEs via the TLS channel, but these designs assume a client talking to a single specific attested server. Realistic cloud services, however, are not run on single servers: they are load-balanced, structured as a frontend fronting an elastic pool of backend servers. Extending current attested-TLS designs onto this pool is problematic, forcing either custom client logic, a Certificate Authority (CA) certificate issuance per backend server, or a fresh attestation on every connection. We present Janus , a practical load-balancing architecture for confidential cloud services. Specifically, a small attested frontend, running inside a TEE, holds the only client-facing TLS identity: it obtains a CA-issued X.509 certificate that carries its attestation evidence in a certificate extension. The frontend then admits backend servers, attesting each and signing its public key using a short-lived RFC-9345 Delegated Credential so that every backend serves client traffic under the frontend’s single attested identity. This also allows each backend to be attested only once at admission rather than per client connection. Janus piggybacks on what the TLS ecosystem has deployed or is developing — X.509 certificate extensions, ACME certificate issuance, and Delegated Credentials — so it complies with the current networking practices and trends, and changes nothing in the TLS protocol. It supports standard load-balancing modes (i.e., proxy and redirection). Our evaluation shows that the marginal connection-establishment cost of Janus is as low as 4 ms (in proxy mode) and 12 ms (in redirection mode), compared with vanilla TLS.
+
+论文链接　https://doi.org/10.1145/3828523.3857052
+录用依据　Crossref 出版登记 · Proceedings of the 2026 ACM SIGOPS Annual Technical Conference · 922-937
+核对链接　https://atc.sigops.org/2026/schedule.html
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W7232592993

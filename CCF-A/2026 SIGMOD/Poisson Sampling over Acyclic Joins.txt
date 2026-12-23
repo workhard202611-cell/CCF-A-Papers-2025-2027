@@ -1,0 +1,15 @@
+﻿题目　Poisson Sampling over Acyclic Joins
+会议　2026 SIGMOD
+展示形式　【Oral】 【Poster】
+论文类别　SIGMOD Research Papers · Round 4
+
+关键词（自动提取自题目和摘要）　Poisson Sampling；Acyclic Joins；random-access index；sample
+
+摘要
+We introduce the problem of Poisson sampling over joins: compute a sample of the result of a join query by conceptually performing a Bernoulli trial for each join tuple, using a non-uniform and tuple-specific probability. We propose an algorithm for Poisson sampling over acyclic joins that is nearly instance-optimal, running in time 𝑄 (|db| + k łog |db|) where |db| is the size of the input database, and k is the size of the resulting sample. Our algorithm hinges on two building blocks: (1) The construction of a random-access index that allows, given a number i, to randomly access the i -th join tuple without fully materializing the (possibly large) join result; (2) The probing of this index to construct the result sample. We study the engineering trade-offs required to make both components practical, focusing on their implementation in column stores, and identify best-performing alternatives for both. Our experiments show that this pair of alternatives significantly outperforms the repeated-Bernoulli-trial algorithm for Poisson sampling while also demonstrating that the random-access index by itself can be used to competively implement Yannakakis' acyclic join processing algorithm when no sampling is required. This shows that, as far a query engine design is concerned, it is possible to adopt a common basis for both classical acyclic join processing and Poisson sampling, both without regret compared to classical join and sampling algorithms.
+
+论文链接　https://doi.org/10.1145/3802101
+录用依据　会议官网录用名单、论文集或正式日程
+核对链接　https://2026.sigmod.org/sigmod_papers.shtml
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W7153005703
+备注　Oral 依据为SIGMOD Research 报告时段，按出版 DOI 核对。 https://2026.sigmod.org/sigmod_program_detailed.shtml Poster 依据为大会逐篇海报分配表，改题项按作者名单核对。 https://2026.sigmod.org/sigmod-pods_poster_session.shtml

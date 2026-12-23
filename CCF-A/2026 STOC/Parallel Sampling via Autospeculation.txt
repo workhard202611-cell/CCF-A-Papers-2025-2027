@@ -1,0 +1,15 @@
+﻿题目　Parallel Sampling via Autospeculation
+会议　2026 STOC
+展示形式　【Oral】
+论文类别　主会论文
+
+关键词（自动提取自题目和摘要）　Parallel Sampling；Autospeculation；any-order autoregressive models；speculative decoding；target distribution µ
+
+摘要
+We present parallel algorithms to accelerate sampling via counting in two settings: any-order autoregressive models and denoising diffusion models. An any-order autoregressive model accesses a target distribution µ on [q]n through an oracle that provides conditional marginals, while a denoising diffusion model accesses a target distribution µ on ℝn through an oracle that provides conditional means under Gaussian noise. Standard sequential sampling algorithms require Õ(n) time to produce a sample from µ in either setting. We show that, by issuing oracle calls in parallel, the expected sampling time can be reduced to Õ(n1/2). This improves the previous Õ(n2/3) bound for any-order autoregressive models and yields the first parallel speedup for diffusion models in the high-accuracy regime, under the relatively mild assumption that the support of µ is bounded. We introduce a novel technique to obtain our results: speculative rejection sampling. This technique leverages an auxiliary “speculative” distribution ν that approximates µ to accelerate sampling. Our technique is inspired by the well-studied “speculative decoding” techniques popular in large language models, but differs in key ways. Firstly, we use “autospeculation,” namely we build the speculation ν out of the same oracle that defines µ. In contrast, speculative decoding typically requires a separate, faster, but potentially less accurate “draft” model ν. Secondly, the key differentiating factor in our technique is that we make and accept speculations at a “sequence” level rather than at the level of single (or a few) steps. This last fact is key to unlocking our parallel runtime of Õ(n1/2).
+
+论文链接　https://doi.org/10.1145/3798129.3800828
+录用依据　DBLP 所列正式论文集 STOC · 1168-1179
+核对链接　https://dblp.org/rec/conf/stoc/AnariBCHKLV26
+摘要来源　STOC 正式论文集目录　https://acm-stoc.org/stoc2026/toc.html
+备注　Oral 依据为会议官网的论文报告场次或报告时间表。 https://acm-stoc.org/stoc2026/stoc26-program.html

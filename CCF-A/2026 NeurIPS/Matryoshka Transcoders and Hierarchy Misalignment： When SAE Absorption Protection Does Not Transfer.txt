@@ -1,0 +1,15 @@
+﻿题目　Matryoshka Transcoders and Hierarchy Misalignment: When SAE Absorption Protection Does Not Transfer
+会议　2026 NeurIPS
+展示形式　【Poster】
+录用类别　Accept (poster)
+论文类别　主会研究论文
+
+关键词（自动提取自题目和摘要）　Hierarchy Misalignment；Matryoshka Transcoders；SAE Absorption Protection；MLP output
+
+摘要
+Sparse autoencoders (SAEs) decompose activations into sparse, interpretable features and have become a central tool for mechanistic interpretability. Transcoders extend this approach to computation by mapping MLP inputs to MLP outputs, making them attractive for circuit-level analysis. We ask whether a prominent SAE reliability fix, Matryoshka nested-prefix training, transfers to transcoders. In SAEs, Matryoshka training reduces feature absorption by encouraging broad features to appear in early dictionary prefixes. Training Gemma-2-2B MLP transcoders at width 16k under a matched recipe, we find that Matryoshka models form genuine prefix hierarchies but do not inherit this advantage. Flat BatchTopK reconstructs the MLP output better, learns cleaner first-letter features, and has slightly lower full absorption. Our bridge controls recover the expected Matryoshka advantage once the cross-space map is removed, which shows that the failure is specific to predicting MLP outputs from MLP inputs. We identify the mechanism as hierarchy misalignment. Prefix losses reward covariance with the reconstruction target, so early transcoder groups prioritize directions that predict the MLP output rather than broad source-space semantic parents. When we add a source-space term to the loss, full absorption falls by a factor of 5 to 17 in both Matryoshka and BatchTopK transcoders at the tested layers where source and target letter geometry diverge, but Matryoshka does not regain a consistent advantage. Our results show that hierarchical sparse-dictionary objectives do not preserve interpretability properties by default. For dictionaries that map between activation spaces, the key question is not whether a hierarchy forms, but what geometry that hierarchy is trained to organize. Code is available at https://github.com/qdng0/matryoshka-transcoders.
+
+论文链接　https://openreview.net/forum?id=Kx6IJ8I6C8
+录用依据　NeurIPS 正式会议日程
+核对链接　https://neurips.cc/virtual/2026/poster/153497
+摘要来源　NeurIPS 官网

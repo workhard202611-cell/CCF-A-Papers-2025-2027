@@ -1,0 +1,16 @@
+﻿题目　Preventing LoRA Forgetting Through Target Masking
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Low-Rank Adaptation (LoRA)；Parameter-Efficient Fine-Tuning；Catastrophic Forgetting；Continual Learning；Knowledge Retention；KL Regularization；Distribution Shift；Large Language Models；Replay-Free Adaptation
+
+摘要
+Low-Rank Adaptation (LoRA) has become one of the most widely used fine-tuning mechanisms for adapting large language models to new domains, tasks, and users. Yet adaptation performance alone can obscure an important failure mode: LoRA updates may improve performance on the target distribution while degrading prior capabilities learned during pretraining and alignment. We show that this forgetting becomes especially severe when the adaptation distribution differs substantially from the model’s original training or alignment distributions. The challenge is amplified in practical settings, where the original training and alignment data are typically unavailable. Motivated by this constraint, we study how LoRA based adaptation balances new learning against forgetting in a replay-free setting, and introduce a simple output space regularizer that can be added directly to existing training pipelines. Our method, which keeps the non-target term of decoupled knowledge distillation and drops its target term, removes the ground-truth token from both the base and adapted distributions, renormalizes the remaining probabilities, and applies KL regularization only over the non-target vocabulary. This preserves the base model's relative preferences among alternative tokens without directly opposing the cross-entropy signal required for adaptation. As the regularizer acts only at the loss level, it requires no replay data, architectural changes, adapter redesign, or inference-time overhead. Across all LoRA variants tested and across various backbones, our method improves the frontier between new learning and forgetting when the adaptation distribution differs substantially from the base model’s original training or alignment distributions, suggesting a broadly applicable route toward more reliable LLM updating.
+
+论文链接　https://openreview.net/forum?id=y6qIXq6wTZ
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=y6qIXq6wTZ&noteId=gYZ4oKc0Ql
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

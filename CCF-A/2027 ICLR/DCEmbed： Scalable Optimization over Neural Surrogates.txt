@@ -1,0 +1,16 @@
+﻿题目　DCEmbed: Scalable Optimization over Neural Surrogates
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　optimization over neural networks；neural surrogates；mixed-integer optimization；constrained optimization；convex-concave procedure
+
+摘要
+Neural surrogates can accelerate large-scale optimization by replacing expensive or intractable model components with more efficient learned approximations, but solving the resulting embedded problems can remain prohibitively costly. For instance, standard exact encodings of neural networks with $\operatorname{ReLU}$ activations allow for the embedded problem to be solved by mixed-integer solvers, but add large numbers of binary variables to accommodate the nonlinearity of the activations, which can render the problem computationally prohibitive. To address this challenge, we propose DCEmbed, a local heuristic for optimization problems with embedded neural surrogates that leverages the difference-of-convex (DC) representation of the neural network and avoids introducing auxiliary activation binaries. Exploiting shared structure within the DC representation of a ReLU neural network, we derive a reduced-size, exact formulation for its convex components that can be embedded in optimization problems using just two linear inequalities and one continuous auxiliary variable per hidden neuron. Using this formulation, the resulting embedded problem can be solved via an iterative penalty convex-concave procedure, where only the concave portions of the neural terms are approximated at each stage. The original objective, constraints, and any discrete decisions are retained exactly, allowing the use of standard convex or mixed-integer optimization solvers to optimize the host and surrogate jointly at each iteration of the procedure. In experiments on synthetic quadratic programs, mixed-integer resource allocation, and neural two-stage stochastic programming, our method demonstrates substantially faster progress toward high-quality feasible solutions than approaches using exact mixed-integer embeddings. In particular, DCEmbed achieves $4\times$ lower normalized primal integral than the best exact baseline on the resource allocation problem, while in two-stage stochastic programming it reaches the global surrogate optimum $\sim 5\times$ faster than Gurobi ML.
+
+论文链接　https://openreview.net/forum?id=UYTo08D2eN
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=UYTo08D2eN&noteId=Kx8TL9gE0m
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

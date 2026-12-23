@@ -1,0 +1,14 @@
+﻿题目　Rethinking Tiling and Dataflow for SpMM Acceleration: A Graph Transformation Framework
+会议　2025 MICRO
+展示形式　【Oral】
+论文类别　主会论文
+
+关键词（自动提取自题目和摘要）　Graph Transformation Framework；Dataflow；Rethinking Tiling；SpMM Acceleration；Aquila
+
+摘要
+Sparse Matrix Dense Matrix Multiplication (SpMM) is a fundamental computation kernel across various domains, including scientific computing, machine learning, and graph processing. Despite extensive research, existing approaches optimize SpMM using loop transformations and linear algebra principles, which (1) poorly handle unstructured sparsity patterns, (2) rely on empirical methods to explore data reuse opportunities, and (3) enforce rigid coordinate alignment, compromising data locality. In this paper, we demonstrate that these limitations stem from the fundamental matrix representation and traditional dataflows of SpMM (e.g., inner-product, outer-product, and Gustavson). We propose Aquila, a graph transformation framework that reformulates SpMM computations as a graph optimization problem, leveraging graph theory to reinterpret tiling and dataflow. First, on the theoretical side, we introduce vertex decomposition and adaptive depth traversal (ADT) to enable non-contiguous tiling, where nonzero elements from discontinuous rows and columns are clustered by connectivity rather than following matrix dimensionality. This approach quantifies data reuse and improves data locality beyond traditional loop transformations while maintaining output equivalence. Second, on the algorithm side, we develop a pull-after-push (PaP) dataflow that simultaneously enhances the dense matrix data reuse while eliminating synchronization issues in output matrix accumulation. Third, building on our theoretical approach and dataflow, we present a versatile accelerator architecture that handles a variety of SpMM kernels with diverse data sizes and sparsity patterns in a unified architecture. Additionally, we introduce a bidirectional fiber tree (BFT) format to support the proposed graph-oriented dataflow in contrast to traditional column or row-major access. Evaluation across diverse sparse datasets shows Aquila achieves speedups of 4.3×, 3.4×, 3.7×, 2.9×, and 2.7× in execution time and up to 4.8× improvements in energy efficiency compared to state-of-the-art accelerators.
+
+论文链接　https://doi.org/10.1145/3725843.3756128
+录用依据　DBLP 所列正式论文集 MICRO · 1535-1548
+核对链接　https://www.microarch.org/micro58/program/
+摘要来源　PaperHub 所列英文摘要（按题名或完整首段与论文核对，可能与出版版有差异）　https://xuanway.github.io/paperhub/MICRO/2025/Session-7D/rethinking-tiling-and-dataflow-for-spmm-acceleration-a-graph-transformation-framework/

@@ -1,0 +1,15 @@
+﻿题目　RMPocalypse: How a Catch-22 Breaks AMD SEV-SNP
+会议　2025 CCS
+展示形式　【Oral】
+论文类别　Main Conference Papers
+
+关键词（自动提取自题目和摘要）　RMPocalypse；Catch-22 Breaks AMD SEV-SNP；RMP initialization；PSP；integrity
+
+摘要
+AMD SEV-SNP offers confidential computing in form of confidential VMs, such that the untrusted hypervisor cannot tamper with its confidentiality and integrity. SEV-SNP, the latest addition, ensures integrity via the Reverse Map Table (RMP) that stops the hypervisor from tampering guest page mappings. AMD uses RMP entries to protect the rest of the RMP, thus causing a Catch-22 during the RMP setup phase. To address this, SEV-SNP relies on AMD's Platform Security Processor (PSP), that resides next to the x86 cores executing SEV-SNP VMs, to perform the RMP initialization. During initialization, only PSP should be able to alter the RMP memory. All other memory accesses must be fenced, especially from the x86 cores. We present RMPocalypse, a novel attack that shows a critical gap in the security of RMP initialization, wherein the x86 cores maliciously control parts of the initial RMP state. Our analysis shows that the vulnerability arises due to the complex, but insufficient, interplay of multiple hardware components and distributed access controls. To show the impact of our finding, we exploit this gap to break confidentiality and integrity guarantees of SEV-SNP. We demonstrate RMPocalypse by enabling debug on production-mode CVMs, faking attestation, VMSA state replay, and code injection.
+
+论文链接　https://doi.org/10.1145/3719027.3765233
+录用依据　DBLP 所列正式论文集 CCS · 3840-3854
+核对链接　https://dblp.org/rec/conf/ccs/SchluterS25
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W4416549342
+备注　Oral 依据为ACM CCS 官网的分场报告时间表。 https://www.sigsac.org/ccs/CCS2025/schedule/

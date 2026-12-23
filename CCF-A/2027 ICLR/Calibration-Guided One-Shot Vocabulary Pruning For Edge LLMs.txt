@@ -1,0 +1,16 @@
+﻿题目　Calibration-Guided One-Shot Vocabulary Pruning For Edge LLMs
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Vocabulary Compression；LLMs；Efficient Inference；Sparse Computation
+
+摘要
+Modern language models often employ a large vocabulary to cover multiple languages and modalities, which makes their deployment expensive. To address this challenge, we study static vocabulary-head pruning that permanently restricts the head to a survival subset $\mathcal{S}\subseteq\mathcal{V}$ chosen once, offline, with no post-pruning fine-tuning. The de-facto criterion for this choice is token frequency, and we first establish why frequency is the wrong signal along three axes: a participation-frequency mismatch, blindness to substitutability, and the loss of rare-but-critical tokens. We introduce $\texttt{Pass}$ (Participation And Substitution Selection), a calibration-guided, training-free method built on two complementary per-token signals: participation which measures the rate at which a token enters the model's top-$K$ at decode time; and substitution cost} which is a mass-weighted logit deficit incurred by replacing a token with its nearest surviving neighbour. We then propose a two-stage selector that first uses participation to tag tokens as keep, prune or uncertain decisions, and then uses substitution cost to rank only the remaining uncertain tokens. \method{} reduces the decode-time head cost from $\mathcal{O}(Vd)$ to $\mathcal{O}(|\mathcal{S}|d)$ per token and at a $50\%$ keep fraction, retains nearly entire of full-head quality on multiple evaluation benchmarks as GSM8K, TrivaQA, MATH-500, etc.
+
+论文链接　https://openreview.net/forum?id=T29eizddcM
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=T29eizddcM&noteId=OjnQiOQtGr
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

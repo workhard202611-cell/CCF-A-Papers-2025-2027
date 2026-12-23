@@ -1,0 +1,16 @@
+﻿题目　CacheRepair: Learning to Repair Cross-Chunk Context in RAG for KV Cache Fusion
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Retrieval-Augmented Generation；KV Cache Fusion；Efficient LLM Inference
+
+摘要
+Multi-document retrieval-augmented generation (RAG) requires a language model to process multiple retrieved text chunks before answering a question. Precomputing each chunk's KV cache independently and concatenating the caches when the chunks are retrieved can accelerate this step. However, the assembled cache lacks cross-chunk attention information, reducing answer quality. Selective recomputation methods recover the missing cross-chunk context by rerunning the target LLM on selected tokens, incurring substantial online computation. We introduce CacheRepair, a lightweight network that learns the KV cache residual between independently computed caches and those produced by processing the chunks together. The network combines compressed KV features with token embeddings and uses attention that is bidirectional within each chunk and causal across chunks, adding the predicted residual to every document token's cache. Our analysis shows that this all-token repair reduces KV errors both near chunk boundaries and throughout chunk interiors. Each repairer is trained for a specific frozen target LLM on a generic retrieval corpus and reused across downstream datasets. Evaluation across three target LLMs and four downstream datasets places CacheRepair on the measured answer-quality--latency Pareto frontier in eleven of twelve model--dataset combinations. Including online cache transfer and repair in time to first token (TTFT), the largest repairer configurations achieve 1.69--4.61$\times$ speedups in median TTFT over full prefill across all twelve combinations and improve mean F1 by 2.1--26.1 percentage points over direct cache reuse. At comparable task quality, they also achieve 1.19--4.14$\times$ TTFT speedups over the fastest selective-recomputation baseline (CacheBlend, EPIC, or InfoFlow) in ten of the twelve settings.
+
+论文链接　https://openreview.net/forum?id=WRp9Klu5s7
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=WRp9Klu5s7&noteId=ndLdaxeCet
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

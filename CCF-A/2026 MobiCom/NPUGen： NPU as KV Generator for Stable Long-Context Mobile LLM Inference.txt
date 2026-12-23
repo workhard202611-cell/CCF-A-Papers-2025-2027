@@ -1,0 +1,14 @@
+﻿题目　NPUGen: NPU as KV Generator for Stable Long-Context Mobile LLM Inference
+会议　2026 MobiCom
+展示形式　【Oral】
+论文类别　主会正式论文集
+
+关键词（自动提取自题目和摘要）　NPUGen；KV Generator；Long-Context Mobile LLM Inference；storage offloading；missing KV cache
+
+摘要
+As on-device large language model (LLM) applications like mobile agents become increasingly popular, long-context inference has become a key challenge. The key-value (KV) cache is the foundation of efficient autoregressive decoding, but its memory footprint grows rapidly with context length, often exceeding the memory limits of mobile devices. Existing KV cache management methods, such as compression and storage offloading, often lead to performance degradation or unpredictable stall latency. We find that in the prevalent CPU/GPU-decoding mobile pipelines, the NPU remains largely idle during decoding and can recompute missing KV cache more efficiently than storage offloading. We therefore propose NPUGen, whose KV recomputation engine generates missing KV cache on the idle NPU via a prefill-like forward pass, avoiding unstable storage I/O, CPU intervention, and unnecessary data movement. NPUGen further introduces a hidden-state anchor mechanism that eliminates redundant prefix recomputation, and turns KV recomputation into a schedulable background service to cope with resource contention and guarantee foreground QoS. Experiments on smartphones with Qualcomm SoCs across multiple long-context tasks show that NPUGen significantly reduces decoding latency and fluctuations, providing fast and stable long-context inference on resource-constrained mobile devices.
+
+论文链接　https://doi.org/10.1145/3795866.3844480
+录用依据　Crossref 出版登记 · Proceedings of the 32nd Annual International Conference on Mobile Computing and Networking · 1207-1221
+核对链接　https://www.sigmobile.org/mobicom/2026/program.html
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W7223105561

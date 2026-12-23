@@ -1,0 +1,14 @@
+﻿题目　GHost in the Shell: A GPU-to-Host Memory Attack and its Mitigation
+会议　2026 S&P
+展示形式　【Oral】
+论文类别　主会论文
+
+关键词（自动提取自题目和摘要）　Shell；GPU-to-Host Memory Attack；HMM；GPU kernels；GHost
+
+摘要
+Modern heterogeneous computing platforms increasingly unify CPU and GPU address spaces for improved programmability and performance. To this end, recent Linux kernels and NVIDIA GPU drivers adopt Heterogeneous Memory Management (HMM), which allows GPU kernels to directly access host memory. While this simplifies development, it may introduce a critical security risk. In this paper, we expose a new attack surface introduced by HMM and present GHost-Attack, the first GPU-originated exploitation technique capable of compromising host process memory. By exploiting memory-safety bugs in GPU kernels or executing attacker-supplied kernels, GHost-Attack enables attackers to bypass Address Space Layout Randomization (ASLR) and hijack control flow in widely used applications such as PyTorch and Chrome. To counter this threat, we further propose Shell (Secure HMM Enforcement with LLVM), a practical defense that restores memory isolation between GPU and host in HMMenabled systems. Shell statically identifies shared memory regions and enforces fine-grained access control at runtime using the GPU driver's page-fault mechanism. We implement Shell by modifying Clang/LLVM and the open-source NVIDIA GPU driver. Our evaluation demonstrates that Shell effectively blocks all variants of GHOST-ATTACK with negligible performance overhead, preserving the security, compatibility, and performance benefits of HMM.
+
+论文链接　https://doi.org/10.1109/SP63933.2026.00047
+录用依据　DBLP 所列正式论文集 SP · 456-471
+核对链接　https://www.ieee-security.org/TC/SP2026/program.html
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W7166842800

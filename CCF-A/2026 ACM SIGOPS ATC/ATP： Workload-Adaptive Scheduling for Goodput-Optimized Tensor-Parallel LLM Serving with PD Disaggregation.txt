@@ -1,0 +1,14 @@
+﻿题目　ATP: Workload-Adaptive Scheduling for Goodput-Optimized Tensor-Parallel LLM Serving with PD Disaggregation
+会议　2026 ACM SIGOPS ATC
+展示形式　【Oral】
+论文类别　主会正式论文集
+
+关键词（自动提取自题目和摘要）　ATP；Workload-Adaptive Scheduling；PD Disaggregation；Goodput-Optimized Tensor-Parallel LLM Serving；decoding
+
+摘要
+Online LLM serving must satisfy two latency SLOs: time-to-first-token (TTFT) for responsiveness and time-between-tokens (TBT) for smooth generation. To improve resource utilization under these targets, serving systems optimize goodput, the request completion rate that satisfies both SLOs. However, modern interactive, agentic, and long-document workloads are highly skewed and time-varying, making static tensor-parallel (TP) configurations and fixed GPU splits between prefill and decoding (PD) inefficient. We present ATP, a scheduling-layer system for goodput-optimized, PD-disaggregated LLM serving. It organizes GPUs into serving instances with different fixed TP degrees, each able to serve either prefill or decoding. Over these instances, ATP formulates request-level TP selection and pool-level PD allocation as one scheduling problem and addresses it at two timescales. Its fast path routes each request’s prefill and decoding to the TP instances that best fit each stage. Its slow path adapts the PD split by changing instance roles when workload composition changes. Implemented atop vLLM, ATP achieves, on average, 2.27 × the sustainable goodput of LoongServe, 2.07 × that of DistServe, and 1.82 × that of an enhanced static baseline on real-world Mooncake traces, with mean scheduling latency below 310 μ s.
+
+论文链接　https://doi.org/10.1145/3828523.3857038
+录用依据　Crossref 出版登记 · Proceedings of the 2026 ACM SIGOPS Annual Technical Conference · 1-15
+核对链接　https://atc.sigops.org/2026/schedule.html
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W7227322474

@@ -1,0 +1,16 @@
+﻿题目　Quantar: Quantizing All-Reduce for Efficient Tensor-Parallel Serving
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Inference；Quantization；Tensor Parallel；Communication Collectives
+
+摘要
+Quantization has reached nearly every tensor a language model stores or computes, yet tensor-parallel all-reduce still communicates in BF16. We find that this communication accounts for a large share of prefill time across dense and mixture-of-experts models (as much as 37% on DeepSeek-V3.1), and its share grows as lower-precision computation makes the rest of inference faster. We introduce **Quantar** to quantize the reduction itself. Existing dynamic quantization, if applied to all-reduce, would require an extra communication round for scale agreement; without it, the reduced values cannot be mapped back to the correct sum. Quantar instead freezes communication scales calibrated once and shares them across ranks and requests. On eight B300 GPUs, Quantar speeds up the complete communication boundary by up to 1.81× and prefill by up to 1.28×, and on eight RTX PRO 6000 GPUs, performance measurements reach 1.92× and 1.61×. At matched settings, Quantar outperforms per-hop FP8 by up to 1.24× at the communication boundary and 1.28× in Llama-3.1-8B prefill, while avoiding its 1.54× error growth from two to eight ranks. We also show that quality remains at BF16 parity: full 12,032-question MMLU-Pro scores change by at most 0.42 percentage points across five models, and all nine benchmarks and 33 subtasks evaluated across three models remain within 2σ. Quantar also matches BF16 on LongBench-E, GSM8K-CoT, and RULER from 8k through 128k. Quantar's advantage grows as models become larger, more sharded, and more heavily quantized, extending gains during inference.
+
+论文链接　https://openreview.net/forum?id=TZJ8Z6Dl0M
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=TZJ8Z6Dl0M&noteId=JiVbYy3Uf8
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

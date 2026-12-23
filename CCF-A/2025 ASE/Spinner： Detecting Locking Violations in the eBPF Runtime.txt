@@ -1,0 +1,15 @@
+﻿题目　Spinner: Detecting Locking Violations in the eBPF Runtime
+会议　2025 ASE
+展示形式　【Poster】
+论文类别　Research Papers
+
+关键词（自动提取自题目和摘要）　Detecting Locking Violations；eBPF Runtime；Spinner；eBPF subsystem；deadlocks
+
+摘要
+The eBPF technology is widely used for many applications, including tracing, packet filtering, network usage monitoring, and so on. The versatility of eBPF allows the kernel’s capabilities to be extended without needing to modify source code or load kernel modules. However, the eBPF subsystem may introduce new bugs that could lead to crashes, data loss, and other issues that can negatively impact system stability, reliability, availability, security, and overall performance. Specifically, locking violations, which occur when locks are not used correctly, can lead to problems like deadlocks and system hangs. Since eBPF operates at the kernel level, errors here have far-reaching consequences. To tackle this issue, we present Spinner, a tool for detecting locking violations in the eBPF runtime. Spinner uses static analysis to (1) detect cases of context confusion where incorrect locking primitives are used in eBPF helper functions given their execution context, and (2) identify locks in helper functions that can be called recursively using nested eBPF programs. Both of these situations could result in deadlocks. So far, Spinner has identified 34 locking violation bugs in the eBPF subsystem in Linux, only 5 of which were previously found by Syzbot.
+
+论文链接　https://doi.org/10.1109/ASE63991.2025.00180
+录用依据　DBLP 所列正式论文集 ASE · 2171-2183
+核对链接　https://conf.researchr.org/track/ase-2025/ase-2025-papers
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W7125919849
+备注　官网将研究论文安排为短预告及海报，短预告不记作 Oral。https://conf.researchr.org/home/ase-2025

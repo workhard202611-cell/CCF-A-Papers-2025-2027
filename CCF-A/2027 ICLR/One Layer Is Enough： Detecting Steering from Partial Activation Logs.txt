@@ -1,0 +1,16 @@
+﻿题目　One Layer Is Enough: Detecting Steering from Partial Activation Logs
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　activation steering；AI auditing；interpretability；adaptive attacks；detection；AI safety
+
+摘要
+Activation steering modifies a language model's behavior without touching its weights or prompts, so inspecting weights and prompts cannot detect it. We ask whether steering can be detected given only a single logged layer's activations, without access to the steering vector, the injection site, any adjacent layer, or clean-run counterfactuals. Steered states almost surely have no prompt preimage (Mishra et al. 2026), so we create an auditor that inverts the logged layer back into tokens and compares reconstruction residuals with calibrated residuals from clean reference distributions. Across five open models from the Qwen, Gemma, and Llama families, the final layer alone flags every projected gradient descent (PGD) attack at a relative budget of 0.02 and up, and at 0.0085 on three models, with only 0 to 2% of held-out clean prompts flagged. All 46 judge-positive attack-induced jailbreaks across three Qwen models are detected, and the jailbreak rate first rises at budget 0.12, approximately six times the budget at which the alarm saturates. An attacker that differentiates through the detector to stay under the alarm at only the logged layer is left with at most 1.3% of its original budget and is unable to jailbreak the model in 270 attempts, while the same attacker unconstrained jailbreaks 91 of 210 times, all of which are flagged. Within the tested attack family, attacks that went undetected induced no jailbreaks. Activation logs can therefore extend auditing beyond weights and prompts to the computation performed during inference.
+
+论文链接　https://openreview.net/forum?id=oMgvjTBD53
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=oMgvjTBD53&noteId=o8VS2t5zuJ
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

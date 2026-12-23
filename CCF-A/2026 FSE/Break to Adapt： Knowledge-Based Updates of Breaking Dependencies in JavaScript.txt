@@ -1,0 +1,15 @@
+﻿题目　Break to Adapt: Knowledge-Based Updates of Breaking Dependencies in JavaScript
+会议　2026 FSE
+展示形式　【未排期】
+论文类别　主会论文
+
+关键词（自动提取自题目和摘要）　breaking change records；JavaScript；Knowledge-Based Updates；Breaking Dependencies；objects
+
+摘要
+Modern software libraries continually evolve to maintain activeness, improve performance, and enhance security. This evolution frequently introduces major version updates that include incompatible modifications (breaking changes), which often cause downstream projects to fail and significantly increase the effort required for maintenance. To reduce this burden on developers, recent studies propose automated approaches that leverage API characterization techniques and compilation error reports to guide LLM-based updates. However, these methods rely on static typing and compilation feedback, which are not available in dynamic languages such as JavaScript. As a result, when applied to JavaScript, they degrade to a knowledge-free setting and cannot effectively support automated dependency updates. In this paper, we propose a knowledge-based approach that mines explicit update knowledge, referred to as breaking change records, from library repositories to support automated dependency updates in the presence of breaking changes (i.e., breaking dependency updates). We first conduct an empirical investigation of how breaking change records are maintained in top-ranked JavaScript libraries. Our study reveals that 83.8% of libraries maintain such records within their repositories, often spread across multiple locations. However, the quality of these records varies considerably, with issues such as implicit references to changed objects and vague adaptation instructions. To address this issue, we systematically characterize breaking change records by identifying recurring patterns in both their locations and the types of information they convey. Building on these insights, we develop BDUpdater, an agent-based framework that aggregates repository sources and refines raw records into structured breaking change lists, thereby mitigating the absence of API differencing tools. Leveraging this mined knowledge, BDUpdater pinpoints changed objects and statically identifies the affected client code, while supplying fine-grained change information to LLMs to guide accurate client code migration in the absence of compilation error messages. Our evaluation on 13 popular JavaScript libraries and 84 clients shows that BDUpdater recovers 90.5% of the breaking dependency updates with high semantic equivalence to developer-authored adaptations, while incurring an average cost of only $0.05 per client.
+
+论文链接　https://doi.org/10.1145/3808116
+录用依据　DBLP 所列正式论文集 Proc. ACM Softw. Eng. · 3-FSE · 2442-2464
+核对链接　https://dblp.org/rec/journals/pacmse/XiaLXZLLLWJ26
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W7166675374
+备注　会议记录列为 Talk，时间栏为 Not scheduled，未计为已安排的口头报告。 https://conf.researchr.org/track/fse-2026/fse-2026-research-papers

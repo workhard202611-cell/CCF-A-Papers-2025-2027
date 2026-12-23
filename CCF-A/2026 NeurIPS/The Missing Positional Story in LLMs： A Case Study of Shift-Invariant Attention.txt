@@ -1,0 +1,15 @@
+﻿题目　The Missing Positional Story in LLMs: A Case Study of Shift-Invariant Attention
+会议　2026 NeurIPS
+展示形式　【Poster】
+录用类别　Accept (poster)
+论文类别　主会研究论文
+
+关键词（自动提取自题目和摘要）　Missing Positional Story；Shift-Invariant Attention；SI structure；LLMs；RoPE
+
+摘要
+Rotary positional embeddings (RoPE) are now the dominant positional mechanism in modern large language models. By construction, RoPE provides a channel for shift-invariant (SI) attention: head logits can depend purely on token offset rather than absolute position. We show that trained models exploit this SI structure in ways that matter for their predictions. This exploitation is load-bearing under intervention: kernel ablations produce systematic degradation that tracks group-average SI strength under converging controls, including when kernels and rankings are frozen before evaluation on another corpus. SI structure also appears in models trained with absolute positional encodings, establishing that it is not exclusive to RoPE without identifying its causal origins. SI-related structure is also functionally meaningful: removing high-SI head outputs strongly disrupts offset-structured retrieval, while kernel subtraction produces model-dependent target-probability changes in natural-text contexts, most consistently in Llama and Mistral. These natural-text results measure probability sensitivity rather than successful long-context retrieval. At the same time, our results motivate a deeper question: is the SI channel currently underutilized? Many computations are position-invariant by nature—recognizing that a pattern holds regardless of where it appears in context—yet our evidence primarily characterizes narrow positional and surface tasks, leaving richer semantic invariances open. Strikingly, mean SI scores vary 6.5-fold across the three primary models and approximately 140-fold across eleven models spanning seven architecture families under the stated scoring conventions. These descriptive differences motivate testing how training shapes SI use, while architecture, data, and preprocessing remain confounded. This suggests a practical hypothesis for future work: pretraining pressure toward semantic invariance tasks may encourage models to exploit SI channels for richer computation.
+
+论文链接　https://openreview.net/forum?id=HbJH1naglA
+录用依据　NeurIPS 正式会议日程
+核对链接　https://neurips.cc/virtual/2026/poster/153926
+摘要来源　NeurIPS 官网

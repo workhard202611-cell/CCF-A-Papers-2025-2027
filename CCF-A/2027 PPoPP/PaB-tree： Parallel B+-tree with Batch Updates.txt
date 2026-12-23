@@ -1,0 +1,14 @@
+﻿题目　PaB-tree: Parallel B+-tree with Batch Updates
+会议　2027 PPoPP
+展示形式　【Oral】
+论文类别　主会初步日程 · Talk
+
+关键词（自动提取自题目和摘要）　Batch Updates；tree；Parallel B
+
+摘要
+The B+-tree is a ubiquitous search index due to its provable I/O (cache) efficiency. Yet unlike batch-parallel binary search trees, which are both fast and widely available, no batch-parallel B+-tree offers strong empirical performance together with provable, near-optimal I/O efficiency. Prior B+-tree-based designs are either parallel but purely theoretical, with no high-performance implementation, or concurrent indexes such as the Bw-tree and Masstree, which run an order of magnitude slower on batch updates. We present PaB-tree, the first batch-parallel B+-tree with guarantees on work, span, and cache complexity alongside strong practical performance. Its core challenge -- repairing node overflows and underflows without eroding the tree's I/O advantage -- is resolved by one simple invariant: a repair never touches a sibling and is always pushed to the parent. A Promote primitive reduces batch construction and insertion to repeated node promotion, and batch deletion to reinsertion. Batch updates take O(B log_B n) work and O(log_B n) I/O per element, matching the sequential B+-tree bounds, with polylogarithmic span. Against highly-optimized parallel and concurrent baselines, PaB-tree delivers the best overall performance trade-off: up to 1.4x faster on construction and up to 3.6x faster on batch insertion than the strongest baseline, while preserving B+-tree query efficiency.
+
+论文链接　https://ppopp27.sigplan.org/info/ppopp-2027-preliminary-program#:~:text=PaB-tree%3A%20Parallel%20B%2B-tree%20with%20Batch%20Updates
+录用依据　会议官网录用名单、论文集或正式日程
+核对链接　https://ppopp27.sigplan.org/info/ppopp-2027-preliminary-program
+摘要来源　同题预印本，可能与最终版不同　https://arxiv.org/abs/2611.09172

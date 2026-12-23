@@ -1,0 +1,16 @@
+﻿题目　$PR^2$: Predictive Routing Replay for MoE-Based LLM Reinforcement Learning
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　mixture of experts；reinforcement learning；large language models；expert routing；training stability；off-policy reinforcement learning
+
+摘要
+Mixture of Experts (MoE) Large Language Models (LLMs) achieve strong performance at scale. However, reinforcement learning (RL) on MoE-based LLMs often suffers from training instability. A root cause is router drift, i.e., expert activations can change drastically across model updates and differ between disaggregated rollout and training phases, causing large rollout--training mismatch and unstable importance sampling weights in PPO-style RL algorithms. Routing replay mitigates this issue by freezing the replay route within each reasoning trajectory, but it ignores how the router evolves under off-policy updates and thus causes router staleness. We introduce Predictive Routing Replay (PR2), which augments each router with a lightweight evolution predictor that learns to anticipate short-horizon router evolution. During route recording, the predictor selects expert sets that anticipate router evolution. During training, it replays these sets with the current model. We bound recorded-route sensitivity through predictor fit and update drift, derive an exact KL threshold for top-$k$ agreement, and show how local support certificates yield matching forward computations and fixed-batch policy gradients. Across three MoE models and reuse factors $2$, $4$ and $8$, PR2 achieves the highest average accuracy in all nine comparisons, improving average math accuracy over routing replay by $8.16$ to $13.00$ percentage points on Qwen3-30B-A3B-Base.
+
+论文链接　https://openreview.net/forum?id=M9QviSmn6P
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=M9QviSmn6P&noteId=QI1Fr8Y19v
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

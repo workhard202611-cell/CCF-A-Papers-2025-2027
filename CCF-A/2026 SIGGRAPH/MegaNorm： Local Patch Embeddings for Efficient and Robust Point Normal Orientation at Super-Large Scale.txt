@@ -1,0 +1,15 @@
+﻿题目　MegaNorm: Local Patch Embeddings for Efficient and Robust Point Normal Orientation at Super-Large Scale
+会议　2026 SIGGRAPH
+展示形式　【Oral】
+论文类别　Technical Papers · Conference Track
+
+关键词（自动提取自题目和摘要）　Local Patch Embeddings；Super-Large Scale；Robust Point Normal Orientation；orienting normals；non-watertight scenes
+
+摘要
+Normal orientation has been studied extensively, yet reliably orienting normals on scene-scale point clouds remains challenging. Most existing approaches are tailored to watertight surfaces and often degrade on non-watertight scenes. The few methods that do support non-watertight geometry are typically too slow to handle very large inputs. In this paper, we propose a robust and efficient approach for orienting normals on super-large, non-watertight scenes. Our key insight is that, although global shapes vary widely, local geometric structures are often similar. Based on this observation, we adopt a divide-and-conquer strategy that decomposes the input into smaller patches. We then train a self-conditioning neural network to orient normals within each patch, enabling high efficiency and straightforward parallelization. The remaining challenge is to enforce global consistency across patches. To this end, we train a second network to predict pairwise consistency weights for adjacent patches under potential flipping. Using these weights, we cast global patch reconciliation as a 0-1 integer programming with <1000 binary variables, which can be solved efficiently with off-the-shelf solvers. Since both networks operate only on local patches, our method generalizes well across datasets. Experiments on diverse scene-level data demonstrate that our approach is robust and scales to inputs with up to 50 million points. Code and pre-trained models are publicly available at https://github.com/zd-lee/MegaNorm.
+
+论文链接　https://doi.org/10.1145/3799902.3811139
+录用依据　DBLP 所列正式论文集 SIGGRAPH (Conference Paper Track) · 113:1-113:11
+核对链接　https://dblp.org/rec/conf/siggraph/LiLHCWH26
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W7169020395
+备注　Oral 依据为会议日程的逐篇报告时间。 https://s2026.conference-schedule.org/?post_type=page&p=15&id=papers_823&sess=sess153

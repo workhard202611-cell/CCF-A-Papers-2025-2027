@@ -1,0 +1,16 @@
+﻿题目　PyroAdapt: Adapting Wildfire Prediction under Spatial Heterogeneity and Temporal Shift
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　wildfire prediction；domain adaptation；pretraining and finetuning；preference learning
+
+摘要
+Prediction of wildfire occurrence is a rare-event problem compounded by spatial heterogeneity and temporal distribution shift, as fire occurrences are vastly outnumbered by non-occurrences, and predictor–fire relationships vary across space and time. Models trained on historical fire data may perform poorly under new conditions and require adaptation to the target distribution before operational use. We propose PYROADAPT, a pretrain–retrieve–rank framework that adapts a pretrained model to target conditions by retrieving historical locations with similar conditions and fine-tuning on the retrievals through risk ranking, using target-period covariates without target labels. For spatial adaptation, we condition risk on terrain, ecoregion embeddings, and fire rates, accounting for spatial context in the retrieval, and learn risk ordering from same-day fire–nonfire cell pairs. We compare direct ranking, residual pairwise DPO (RDPO), and selective ranking through a unified score-gap formulation that characterizes their gradient allocation. We then apply budget weighting to selective ranking, shifting gradient allocation toward the same-day pairs that determine each day’s Top-B cells while preserving a bound on Top-B misses. Over California (discretized into 666 0.25º × 0.25º grid cells), budget-weighted selective ranking exceeds continued focal fine-tuning in daily average precision (26.06% vs. 22.59%) and Top5% recall (25.02% vs. 19.13%); it also outperforms unweighted ranking objectives and a spatial XGBoost classifier on the same inputs (all methods are three-seed ensembles under matched compute). During held-out validation years, retrieved examples outperform a same-size random subset and the full historical record as fine-tuning data. Under an equal daily inspection budget, ranking also captures more of the cell–days with the highest dry matter consumption. Furthermore, rolling evaluations over Yosemite show that the gains from ranking persist under temporal distribution shift. Together, these results show that PYROADAPT prioritizes the most fire-prone locations under a daily budget constraint, with higher recall of extreme fires at an equal inspection budget.
+
+论文链接　https://openreview.net/forum?id=kpIWtSj6hg
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=kpIWtSj6hg&noteId=bxiCNDCZ1C
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

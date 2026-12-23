@@ -1,0 +1,16 @@
+﻿题目　The Second Bill: Pricing Activation Steering in the Monitor's Currency
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　activation steering；linear probes；safety monitoring；intervention cost；representation engineering；false positives；model internals
+
+摘要
+Activation steering adds a vector to a model's hidden states to change its behaviour and is judged by how much it changes the outputs, not by what it does to linear activation monitors, which read the same hidden states and flag inputs whose score crosses a fixed threshold. The shift a steering vector causes in a monitor's score can be predicted to first order from one backward pass per monitor input, without running the steered model; we use this prediction to check vectors before deployment and to build a monitor-aware steering objective. Under a Gaussian mean-shift model with the threshold set at a fixed false-positive rate, we show that, at a given shift, a large class separation protects a monitor against missed detections but not against false alarms. On Qwen2.5-1.5B, Qwen2.5-7B and Llama-3.2-3B the predicted shift has rank correlation 0.972 with the measured one, and the measurements support both failure conditions, as they do on five further models from three families (1B–32B, pooled over models). A standard difference-of-means vector, at a norm that keeps output KL within 0.05 nats and accuracy loss within five points, raises a monitor's false-positive rate by at least 0.2 in 18% of cases on the main models, which output metrics and AUROC do not reveal. Monitor-aware steering cuts the monitors' score shift to a quarter of Euclidean steering's at less than half the output KL, and also reduces it in free generation at equal judged change in behaviour.
+
+论文链接　https://openreview.net/forum?id=0Ak6YfrqMe
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=0Ak6YfrqMe&noteId=efv98INDzH
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

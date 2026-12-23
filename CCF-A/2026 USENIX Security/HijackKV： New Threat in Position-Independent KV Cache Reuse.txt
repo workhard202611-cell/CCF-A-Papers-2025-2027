@@ -1,0 +1,15 @@
+﻿题目　HijackKV: New Threat in Position-Independent KV Cache Reuse
+会议　2026 USENIX Security
+展示形式　【Oral】
+论文类别　主会论文
+
+关键词（自动提取自题目和摘要）　New Threat；HijackKV；Position-Independent KV Cache Reuse；attacker-controlled prefix
+
+摘要
+Key-Value (KV) cache reduces inference latency in large language models (LLMs). Traditional prefix-based reuse has low cache hit rates across inference requests because it requires exact token and position matches. To improve efficiency, recent system optimizations introduce position-independent KV reuse, allowing KV cache to be reused whenever identical text chunks appear, regardless of their position in the sequence. We show this design introduces a new threat, KV Cache Hijacking. Since KV caches are retrieved by token match but encode the context in which they were originally computed, the KV tied to a benign-looking token chunk may encode an attacker-controlled prefix. When later reused in a victim query, this contaminated KV silently hijacks the model's behavior, even if no attacker-controlled text appears in the input. We introduce HIJACKKV, the first attack framework that systematically exploits this vulnerability, demonstrating its severity and practicality. HIJACKKV optimizes an attacker-controlled prefix, so that the KV computed for a subsequent common benign text encodes the attacker's goal, while the text remains unchanged for future cache hits. HIJACKKV achieves an average 94% success rate in a single attempt, remains effective under realistic constraints including low hit rates (10%) and frequent recomputation (50%), persists over multi-turn interactions, and transfers across models in black-box settings. We further provide design insights for building secure KV reuse systems.
+
+论文链接　https://www.usenix.org/conference/usenixsecurity26/presentation/zhang-yichi
+录用依据　USENIX 主会技术日程
+核对链接　https://www.usenix.org/conference/usenixsecurity26/technical-sessions
+摘要来源　USENIX 会议官网
+备注　Oral 依据为USENIX 技术日程中该文所在的论文报告场次。

@@ -1,0 +1,14 @@
+﻿题目　Beyond Linear Scaling for LLM Training on Wafer-Scale GPUs
+会议　2026 MICRO
+展示形式　【Oral】
+论文类别　Session 4C: Thermal-Aware 3D-Stacked LLM Accelerators
+
+关键词（自动提取自题目和摘要）　Linear Scaling；LLM Training；Wafer-Scale GPUs；distributed execution；L2 isolation
+
+摘要
+Wafer-scale GPUs integrate many dies on a single substrate to break the reticle limit for LLM training. Current systems adopt distributed execution that achieves at best linear scaling, but linear scaling is suboptimal: ideal single-GPU performance scaling, e.g., attainable FLOP per second relative to the hardware resources, is beyond linear, as proportional resource scaling creates memory-system redundancy. The root cause preventing this is L2 isolation, where distributed execution confines each die to its local L2. We propose Halo, a hardware-software co-design framework that breaks L2 isolation through architecturally managed SM-direct remote loads, enabling practical cross-die L2 sharing at wafer scale. Remote-access scheduling reduces communication overhead by confining traffic within topology-aligned regions and partitioning wafer into L2-sharing domains. Speculative pipelining hides the elevated remote-access latency by deferring shared-memory allocation until data arrives, allowing deep software pipelining beyond physical shared-memory capacity. Evaluated on a cycle-accurate simulator with diverse LLM workloads, Halo achieves 1.24x average speedup over state-of-the-art distributed execution, reaching 98% of the theoretical beyond-linear bound, at <0.02% die-area overhead.
+
+论文链接　https://www.microarch.org/micro59/program/#:~:text=Beyond%20Linear%20Scaling%20for%20LLM%20Training%20on%20Wafer-Scale%20GPUs
+录用依据　会议官网录用名单、论文集或正式日程
+核对链接　https://www.microarch.org/micro59/program/
+摘要来源　PaperHub 整理库所列英文摘要（按 MICRO 2026 报告场次和题名比对，可能与最终版有差异） https://xuanway.github.io/paperhub/MICRO/2026/Session-4C/beyond-linear-scaling-for-llm-training-on-wafer-scale-gpus/

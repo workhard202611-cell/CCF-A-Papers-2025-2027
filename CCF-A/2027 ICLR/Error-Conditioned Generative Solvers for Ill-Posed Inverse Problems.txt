@@ -1,0 +1,16 @@
+﻿题目　Error-Conditioned Generative Solvers for Ill-Posed Inverse Problems
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　inverse problems；diffusion models；posterior sampling；conditional generative models；scientific machine learning；computational imaging；partial differential equations
+
+摘要
+Supervised conditional diffusion models solve inverse problems in a single sampling run with the measurement as conditioning, but never check whether the reconstruction reproduces the measurement under the forward operator. Plug-and-play posterior samplers enforce the measurement by optimizing a data-fidelity objective, which requires differentiating the operator and often the denoiser at every step, needs per-problem tuning, and is an unreliable proxy for reconstruction error when the operator has a large null space. We introduce error-conditioned generative solvers: at every sampling step the denoiser proposes a clean field, the forward operator is applied to it, and the resulting residual, together with a physics residual when governing equations are known, is fed back to the same denoiser as an input. Trained with the standard denoising loss, the network learns how to act on its own residual, with no backpropagation through the operator, denoiser, or sampling chain. We evaluate on six severely underdetermined problems: a new benchmark of three compressible flows reconstructed from an initial state and radiographs, together with compressed-sensing MRI, sparse-view CT and inverse scattering. Against the same conditional model at an equal number of network evaluations, residual feedback reduces reconstruction error by 6–50%. Our method attains the lowest reconstruction error among standalone posterior samplers on four of the six problems, and is within the 95% confidence interval of DPS on the other two, while running 9–13× faster than plug-and-play samplers that differentiate the operator. Its samples preserve shock structure, and 85% of its residual-driven correction lies in the operator's null space, where the measurement is blind.
+
+论文链接　https://openreview.net/forum?id=xNpP2u99zY
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=xNpP2u99zY&noteId=gOhhgVW365
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

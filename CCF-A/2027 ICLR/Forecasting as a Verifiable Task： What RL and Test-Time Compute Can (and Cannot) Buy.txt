@@ -1,0 +1,16 @@
+﻿题目　Forecasting as a Verifiable Task: What RL and Test-Time Compute Can (and Cannot) Buy
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　probabilistic time-series forecasting；time-series foundation models；reinforcement learning with verifiable rewards；GRPO；policy gradient；proper scoring rules；CRPS；calibration；test-time compute；verifiers
+
+摘要
+Probabilistic forecasting is verifiable: once the future arrives, a proper scoring rule grades every sampled trajectory. Time-series foundation models are therefore natural targets for the reinforcement-learning (RL) post-training and test-time-compute recipes that transformed language models. We ask what these recipes buy when the verifier grades a distribution rather than a single answer. We decompose the excess CRPS of a sampled forecaster into Monte-Carlo, optimisation and information gaps, derive the per-sample reward under which policy gradient is unbiased for CRPS (it is necessarily pairwise), and analyse GRPO under this reward. GRPO's group-relative advantages are provably biased for pairwise rewards: the group-mean baseline lowers the effective dispersion coefficient from $\frac{1}{2}$ to $\frac{G-2}{2(G-1)}$, and, numerically, per-group standard-deviation scaling adds a larger shrinkage that persists in the $G\to\infty$ limit, which we characterise (Gaussian fixed point $\sigma^\star=0.645$ instead of $1$). The bias predicts the under-dispersion of every uncorrected run across two model families and three model sizes (coverage $0.63\to0.55$ for Chronos-T5-small); a two-line correction removes it. Corrected RL matches a supervised fine-tuning (SFT) control trained on the same data, with no significant short-term GIFT-Eval gain for either; it leaves coverage at the zero-shot level but costs more compute per step, and SFT given equal GPU time reaches a larger in-corpus gain. At test time, more samples help by a closed-form amount, whereas verifier-guided selection is limited by feedback fidelity: a self-backtest has $\rho\approx0.1$, so every intervention it drives hurts, and pooling backtests over related series makes selection neutral, not beneficial. The baseline bias and its coefficient correction extend to any symmetric kernel reward. Code is available at https://anonymous.4open.science/r/verifiable-forecasting-72ED.
+
+论文链接　https://openreview.net/forum?id=hETa2TB1RH
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=hETa2TB1RH&noteId=MlZxeHX0cI
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

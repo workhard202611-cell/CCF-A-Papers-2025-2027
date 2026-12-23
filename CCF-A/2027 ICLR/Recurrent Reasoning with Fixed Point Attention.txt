@@ -1,0 +1,16 @@
+﻿题目　Recurrent Reasoning with Fixed Point Attention
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　recurrent reasoning；fixed-point attention；implicit differentiation；adaptive computation；transformer efficiency；reasoning models
+
+摘要
+Recurrent reasoning increases computational depth without adding parameters, but standard looping repeats the entire Transformer block. Because feedforward layers consume up to twice as much compute as self-attention, coupling every attention step to a feedforward update wastes FLOPs. We ask whether a model can reason better by re-examining evidence multiple times before revising its answer. We introduce Fixed Point attention with Reasoning \methodname{}, an answer-conditioned fixed-point reasoner that makes self-attention refinement the unit of adaptive computation. At each stage, the model holds input-derived values and an answer-conditioned anchor fixed while repeatedly updating queries and keys from an evolving latent state. This process refines attention alignment until reaching an approximate equilibrium; only then does a feedforward transformation update the answer representation. The revised answer conditions the next equilibrium, creating a sequence of distinct reasoning problems rather than repeatedly solving a static input-only system. \methodname{} thus separates two forms of depth: adaptive attention refinement within a stage and successive answer revision across stages. Training these conditional equilibria with implicit differentiation and segment-level supervision yields $O(1)$ training memory and reduces per-iteration compute by 58\%--73\% and full-budget inference FLOPs by 18\% (1.00$\times$ vs.\ 1.22$\times$) compared to parameter-matched full-block loop Transformers. We also derive conditional bounds connecting numerical residuals to representation and gradient errors without equating convergence with correctness. On empirical benchmarks, a 7M-parameter \methodname{} achieves 98.5\% on Sudoku-Extreme, 95.2\% on Maze-Hard, and 50.6\% and 15.3\% on ARC-AGI-1 and ARC-AGI-2. These results demonstrate that multiple rounds of lightweight attention between feedforward transformations provide a far more efficient allocation of reasoning compute than full-block recurrence.
+
+论文链接　https://openreview.net/forum?id=24jagwDpAK
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=24jagwDpAK&noteId=N1VNQLuqG8
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

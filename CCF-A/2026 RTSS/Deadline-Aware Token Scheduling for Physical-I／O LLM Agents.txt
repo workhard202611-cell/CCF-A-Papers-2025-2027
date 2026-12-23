@@ -1,0 +1,14 @@
+﻿题目　Deadline-Aware Token Scheduling for Physical-I/O LLM Agents
+会议　2026 RTSS
+展示形式　【Oral】
+论文类别　Session 2A: LLMs & Generative Inference
+
+关键词（论文首页关键词）　Real-time scheduling；large language model serving；mandatory/optional computation；physical-I/O agents；admission control；deadline-aware scheduling；mixed criticality
+
+摘要
+Large language model (LLM) agents increasingly issue actions for robots, mobile interfaces, and sensing systems. In these physical-I/O loops, the deadline applies to the first useful action, not to the final token of a response. Existing LLM-serving systems improve batching, key-value (KV) cache use, throughput, and tail latency, but they do not admit work or reserve capacity for the prefix that makes an action usable. We present Deadline-Aware Token Scheduling (DATS), a scheduling layer that decomposes each request into prefill, a validator-backed mandatory prefix, and an optional suffix. DATS admits a critical request only when its prefill, mandatory tokens, and validation cost satisfy a deadline guard and its KV-cache reservation fits in memory. Admitted mandatory work is dispatched in EDF order, and optional tokens run only when slack remains. DATS-MF extends DATS with three certified service modes (full, compact, and safe fallback) so a critical request can degrade gracefully when its full mode is infeasible. The analysis gives a sufficient schedulability condition for the EDF-compatible mandatory mode under bounded service and blocking. Across deterministic workloads, single-mode DATS has zero admitted-critical mandatory misses, and rejected critical requests count toward residual failure. DATS-MF reduces this critical failure rate from 0.402 for full-only DATS and from 0.399 for guarded segmentation without fallback to 0.119, by converting some critical rejections into compact or fallback service that still meets the deadline. On a vLLM/ROCm stress test of 5,760 requests and 13,626 token events, DATS-MF reaches 0.238 critical failure, compared with 0.925 for full-only DATS, guarded segmentation without fallback, and FCFS. Compact and certified fallback modes convert critical rejections into degraded but timely service. DATS reports admission, memory reservation, and mode selection through one scheduling layer and reports critical failure over all critical arrivals.
+
+论文链接　https://2026.rtss.org/program/program/#:~:text=Deadline-Aware%20Token%20Scheduling%20for%20Physical-I%2FO%20LLM%20Agents
+录用依据　会议官网录用名单、论文集或正式日程
+核对链接　https://2026.rtss.org/program/program/
+摘要来源　作者或机构公开的论文首页，可能与最终版不同 https://ashikul-haque.github.io/assets/papers/rtss2026.pdf

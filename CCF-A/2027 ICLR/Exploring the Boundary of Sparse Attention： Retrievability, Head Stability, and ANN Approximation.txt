@@ -1,0 +1,16 @@
+﻿题目　Exploring the Boundary of Sparse Attention: Retrievability, Head Stability, and ANN Approximation
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　sparse attention；top-k attention；approximate nearest neighbor search；attention retrievability；long-context language models；efficient NLP；model analysis
+
+摘要
+Sparse attention is a promising way to reduce the cost of long-context inference, but it remains unclear when top-$k$ attention is accurate and whether practical approximate nearest neighbor (ANN) search can replace exact top-$k$ retrieval. We study these two questions separately---whether attention is retrievable by exact top-$k$, and whether ANN indexes can find the keys it needs---across Llama-3.1-8B and Qwen3-8B on RULER, LongBench, and LongProc. Exact top-$k$ attention often approximates full attention well: across the 13 RULER tasks, the median number of keys needed to cover 90\% of the attention mass grows far more slowly than the context, up to a model-specific length frontier. Its effectiveness nonetheless depends strongly on model, task, context length, and attention head. Retrieval-style tasks need significantly fewer keys than aggregation-style tasks, and fixed-budget top-$k$ attention degrades sharply at very long contexts, especially beyond a model's native context window. Head retrievability is structured and stable across inputs and decoding steps (held-out rank correlation $\approx 0.97$), and a head-aware budget calibrated once improves task scores by up to 7.3 points over a uniform budget of the same size. However, off-the-shelf ANN indexes such as IVF, HNSW, and PQ do not reliably recover enough attention mass under aggressive search budgets, and their set recall is not a reliable proxy for the mass they retain. These results suggest that sparse attention is useful but not universal: reliable deployment requires model- and task-aware strategies, adaptive budgets, and ANN methods tuned for attention mass rather than recall.
+
+论文链接　https://openreview.net/forum?id=jOFCJVBaVA
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=jOFCJVBaVA&noteId=zEIucYTVUK
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

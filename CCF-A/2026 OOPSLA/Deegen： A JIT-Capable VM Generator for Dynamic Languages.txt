@@ -1,0 +1,15 @@
+﻿题目　Deegen: A JIT-Capable VM Generator for Dynamic Languages
+会议　2026 OOPSLA
+展示形式　【未排期】
+论文类别　主会论文
+
+关键词（自动提取自题目和摘要）　baseline JIT；Deegen；JIT-Capable VM Generator；Dynamic Languages；high-performance JIT-capable VM
+
+摘要
+Building a high-performance JIT-capable VM for a dynamic language has traditionally required a tremendous amount of time, money, and expertise. We present Deegen, a meta-compiler that allows users to generate a high-performance JIT-capable VM for their own language at an engineering cost similar to writing a simple interpreter. Deegen takes in the execution semantics of the bytecodes implemented as C++ functions, and automatically generates a two-tier VM execution engine with a state-of-the-art interpreter, a state-of-the-art baseline JIT, and the tier-switching logic that connects them into a self-adaptive system. We are the first to show how to automatically generate a baseline JIT compiler that rivals the current state of the art, and an interpreter that outperforms the current state of the art. Our performance comes from Deegen’s ability to automatically apply many state-of-the-art optimizations that previously had to be hand-implemented. These optimizations include bytecode specialization and quickening, register pinning, tag register optimization, call inline caching, generic inline caching, JIT polymorphic IC, JIT IC inline slab, type-check removal and strength reduction, type-based slow-path extraction and outlining, JIT hot-cold code splitting, and JIT OSR-entry. As a result, the performance of the Deegen-generated interpreter and baseline JITs matches or surpasses state-of-the-art interpreters and baseline JITs. To evaluate Deegen, we use it to implement two languages: a Lua 5.1 VM called LuaJIT Remake (LJR) and a SOM VM called DSOM. Across 44 benchmarks, LJR’s interpreter is on average 2.79× faster than the official PUC Lua interpreter, and 1.31× faster than LuaJIT’s interpreter. LJR’s baseline JIT has negligible compilation cost, and its execution performance is on average 4.60× faster than PUC Lua and only 33% slower (but faster on 13/44 benchmarks) than LuaJIT’s optimizing JIT. Across 13 benchmarks, DSOM’s interpreter is 4.28×-5.82× faster than the five existing SOM interpreters, and DSOM’s baseline JIT compiles 25.84× faster than 2SOM’s baseline JIT, while also generating code that runs 15.46× faster.
+
+论文链接　https://doi.org/10.1145/3798246
+录用依据　DBLP 所列正式论文集 Proc. ACM Program. Lang. · 10-OOPSLA1 · 1266-1294
+核对链接　https://dblp.org/rec/journals/pacmpl/XuK26
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W4404570913
+备注　会议记录列为 Talk，时间栏为 Not scheduled，未计为已安排的口头报告。 https://conf.researchr.org/track/splash-2026/oopsla-2026

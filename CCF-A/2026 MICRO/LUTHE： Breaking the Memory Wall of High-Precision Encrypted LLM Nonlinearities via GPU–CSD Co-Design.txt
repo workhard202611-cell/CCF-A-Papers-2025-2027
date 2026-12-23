@@ -1,0 +1,14 @@
+﻿题目　LUTHE: Breaking the Memory Wall of High-Precision Encrypted LLM Nonlinearities via GPU–CSD Co-Design
+会议　2026 MICRO
+展示形式　【Oral】
+论文类别　Session 4A: NDP and PIM Design Exploration
+
+关键词（自动提取自题目和摘要）　LUTHE；GPU；Memory Wall；CSD Co-Design；High-Precision Encrypted LLM Nonlinearities
+
+摘要
+Cloud-based Large Language Model (LLM) inference raises severe privacy concerns, motivating end-to-end encrypted inference with Fully Homomorphic Encryption (FHE). However, practical encrypted inference is bottlenecked by high precision nonlinear operators (e.g., Softmax and GELU). TFHE’s Without-Padding Programmable Bootstrapping (WoP-PBS) enables exact high-precision nonlinear computation on encrypted data, but each invocation streams hundreds of megabytes to gigabytes of cryptographic keys. Once the key working set exceeds on-device memory capacity, execution hits a sharp capacity cliff: repeated streaming of KSK-family keys over PCIe dominates end-to-end execution time. To address this, we propose LUTHE, a heterogeneous architecture that co-designs a GPU with a Computational Storage Drive (CSD). Specifically, LUTHE partitions the WoP-PBS chain at primitive granularity: key bound primitives that consume the dominant KSK-family keys execute on the CSD near flash-resident keys, while compute bound primitives that consume the compact BSK remain on the GPU. LUTHE introduces a unified kernel that fuses all three WoP-PBS evaluation stages to eliminate cross-mode arbitration bubbles, and an FTL-bypass key-stream subsystem for jitter-free key delivery. Evaluations demonstrate that when key working sets exceed on-device memory, LUTHE reduces the latency of en crypted high-precision nonlinear computation by up to 16 × over the GPU-spill baseline for single-request nonlinear workloads.
+
+论文链接　https://www.microarch.org/micro59/program/#:~:text=LUTHE%3A%20Breaking%20the%20Memory%20Wall%20of%20High-Precision%20Encrypted%20LLM%20Nonlinearities%20via%20GPU%E2%80%93CSD%20Co-Design
+录用依据　会议官网录用名单、论文集或正式日程
+核对链接　https://www.microarch.org/micro59/program/
+摘要来源　PaperHub 整理库所列英文摘要（按 MICRO 2026 报告场次和题名比对，可能与最终版有差异） https://xuanway.github.io/paperhub/MICRO/2026/Session-4A/luthe-breaking-the-memory-wall-of-high-precision-encrypted-llm-nonlinearities-via-gpu-csd-co-design/

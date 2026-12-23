@@ -1,0 +1,14 @@
+﻿题目　Deferred Flushing for Out-of-Order Arrivals in Apache IoTDB
+会议　2026 ICDE
+展示形式　【Oral】
+论文类别　Research Papers
+
+关键词（自动提取自题目和摘要）　Out-of-Order Arrivals；Deferred Flushing；Apache IoTDB；latest data；compaction
+
+摘要
+Delays are inevitably associated with network transmission, leading to out-of-order time series arrivals. To store the data in time order, time series databases (TSDBs) choose to merge them via compaction in an LSM-tree. It incurs huge write amplification cost. We notice that the out-of-order arrivals are often delayed further for only a short while. By deferring a bit the flush of the latest data to disk, most out-of-order data arrivals can be sorted in memory. The problem is thus how to determine the size of data in memory deferred flushing, in order to reduce the disordered data for compaction. In this paper, we analyze the properties of delay distributions and determine a proper number$\kappa$of the latest data that will be deferred in flushing for lower write amplification. The proposal has been deployed in time series database Apache IoTDB. Extensive experiments on real and synthetic workloads demonstrate that the proposed method can reduce write amplification from 2.0 to almost 1.0, i.e., eliminating most disordered data. While it may slightly incur some cost of maintaining the deferred$\kappa$data points in writing, the compaction as well as query time costs are significantly reduced.
+
+论文链接　https://doi.org/10.1109/ICDE65706.2026.00067
+录用依据　DBLP 所列正式论文集 ICDE · 821-834
+核对链接　https://icde2026.github.io/program_details.html
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W7202258820

@@ -1,0 +1,15 @@
+﻿题目　Delinquent Loop Pre-execution Using Predicated Helper Threads
+会议　2025 HPCA
+展示形式　【Oral】
+论文类别　主会论文
+
+关键词（自动提取自题目和摘要）　helper thread；Delinquent Loop Pre-execution；delinquent branch；Phelps；Handling
+
+摘要
+Branch pre-execution targets delinquent branches that are not predictable by conventional branch predictors. Helper threads attempt to resolve branches ahead of the main thread. Pre-executed branch outcomes are communicated to the main thread’s fetch unit via a global branch queue or local branch queues (one per branch PC). Two key challenges are discussed in this paper. 1) Handling a delinquent branch b2 that is control-dependent on another delinquent branch b1. Prior works that include both branches resort to branch prediction of b1 in the helper thread to determine whether or not to pre-execute b2. But b1 is hard-to-predict and the misprediction bottleneck merely shifts from the main thread to the helper thread. 2) Handling a store instruction that both influences a delinquent branch and is control-dependent on it. We propose predicated helper threads (Phelps) to address these challenges. Phelps constructs a helper thread for each inner loop containing delinquent branches. All delinquent branches, even control-dependent ones (b2), are unconditionally pre-executed in each loop iteration. Per-branch queues are managed in lockstep based on loop iterations, allowing the helper thread to deposit outcomes for both b1 and b2 each iteration and the main thread to consume or ignore b2 outcomes in the correct sequence dictated by b1. The helper thread also retains influential stores for dynamic disambiguation and store-load forwarding. Any such store that is control-dependent on a delinquent branch is predicated on the branch’s outcome, which is necessary because the helper thread no longer has control-flow (except for the loop branch). Phelps also features dual decoupled helper threads for outer-inner loop pairs, for effective branch pre-execution when the inner loop has a short and unpredictable trip count.
+
+论文链接　https://doi.org/10.1109/HPCA61900.2025.00015
+录用依据　DBLP 所列正式论文集 HPCA · 44-58
+核对链接　https://dblp.org/rec/conf/hpca/SeshadriR25
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W4409248548
+备注　Oral 依据为会议官网的论文报告场次或报告时间表。 https://hpca-conf.org/2025/main-program/

@@ -1,0 +1,16 @@
+﻿题目　GAP: Generation-Aligned Paired Fidelity Evaluation for GGUF-Quantized VLMs
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　large language models；evaluation；benchmark；quantization；vision language models
+
+摘要
+Developing quantization algorithms for vision-language models (VLMs) requires fast feedback that can reliably distinguish closely matched candidates. Practitioners currently rely on either fast metrics such as Kullback–Leibler divergence (KLD) and perplexity (PPL) scored on static text corpora like WikiText-2, or full VLM benchmarks: static-corpus text evaluation omits visual inputs, while full VLM benchmarks are costly to generate and require prohibitively many items to separate closely matched candidates. We introduce **GAP** (**G**eneration-**A**ligned **P**aired fidelity evaluation), a fidelity evaluation protocol for GGUF-quantized VLMs that teacher-forces candidates on shared image-conditioned responses from their own full-precision reference model, compares them via item-level paired tests, and bounds per-response scoring cost with pre-validated token caps. Across 124 quantized checkpoints (118 4-bit and six 3-bit) of eight VLMs on six visual benchmarks, these caps retain on average over 92% of full-horizon paired signal-to-noise ratio, and in thinking mode, item-level pairing cuts sample budgets for closely matched candidates by $7.9\times$ over unpaired tests, separating most of them in minutes on one GPU at 74–98% lower wall-clock cost than free-form generation. Below a 5% WikiText-2 KLD gap, static-text KLD and GAP favor opposite candidates on roughly one-third of pairs resolved by both tests, and teacher-forcing on another model's responses can reverse close-pair rankings. By contrast, GAP is stable across random seeds on a model's own reference responses (cross-seed Kendall's $\tau_b = +0.94$ to $+1.00$), so one response per question suffices and compute can go toward covering more questions, whereas seed-to-seed decoding variance leaves three-seed task accuracy resolving only 3 of 67 close 4-bit pairs versus GAP's 50. Code and artifacts are available at https://huggingface.co/datasets/Anonymous778862/GAP-revision-2.
+
+论文链接　https://openreview.net/forum?id=juv4oFeB0T
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=juv4oFeB0T&noteId=ojRGbRGy5L
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

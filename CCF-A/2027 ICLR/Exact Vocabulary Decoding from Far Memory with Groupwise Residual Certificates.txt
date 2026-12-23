@@ -1,0 +1,16 @@
+﻿题目　Exact Vocabulary Decoding from Far Memory with Groupwise Residual Certificates
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Large Language Model Inference；Exact Decoding；Memory Offloading；Certified Pruning
+
+摘要
+An autoregressive language model scores every vocabulary row but returns one token. When the output head resides outside accelerator memory, a dense projection must read the full matrix at each step. We show how to preserve the exact decision while retrieving only rows whose upper bounds can beat one exactly evaluated row. Our decoder keeps grouped integer representations and residual error bounds on the accelerator, while the original bfloat16 (BF16) rows remain in host memory. Integer dot products and outward rounding give intervals that contain the correctly rounded BF16 scores. A tie-aware screening rule selects the rows to retrieve and preserves greedy and fixed-counter Gumbel decisions. With groups of 512 coordinates, the resident representation occupies 51.2\% of a dense BF16 output head and requires exact evaluation of only 0.005\% to 2.190\% of rows on average across four primary models, with no failure in 10,240 decisions. Six-model tests and paired generation paths also show no token mismatch. Request time falls by \RequestReductionLow{} to \RequestReductionHigh{} against the same canonical dense decoder. \rev{With native kernels on a 32B model, requests cost under 1\% more than a resident stock head; when memory binds, the decoder completes batches where that head fails and decodes 1.67 to 1.92 times faster than streaming it.
+
+论文链接　https://openreview.net/forum?id=9bHeCnjXo9
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=9bHeCnjXo9&noteId=6U6FvpUDeK
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

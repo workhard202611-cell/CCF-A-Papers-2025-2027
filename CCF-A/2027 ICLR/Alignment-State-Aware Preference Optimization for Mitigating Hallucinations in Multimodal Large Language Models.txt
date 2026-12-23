@@ -1,0 +1,16 @@
+﻿题目　Alignment-State-Aware Preference Optimization for Mitigating Hallucinations in Multimodal Large Language Models
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Hallucination；DPO；Alignment；MLLMs；Safety
+
+摘要
+Direct Preference Optimization (DPO) has emerged as a widely adopted approach to mitigating hallucinations in multimodal large language models (MLLMs), but it relies on response-level preference signals without distinguishing the importance of individual tokens. Recent studies have attempted to achieve fine-grained, token-level preference optimization by leveraging visual relevance; however, these approaches still suffer from two key limitations. First, visual relevance does not necessarily align with the model's optimization needs: initially difficult tokens may become well aligned during training, making continued emphasis less beneficial despite their high visual relevance. Second, fine-grained token weighting alters the aggregated reward scale, causing preference margins to shift uncontrollably and destabilizing the overall optimization strength. To address these issues, we propose Alignment-State-Aware Preference Optimization (AsAPO). Specifically, AsAPO constructs a perceptual boundary from rejected responses to characterize the model's predictive behavior for a given input. Relative to this boundary, it dynamically estimates each token's optimization needs within the preferred response at the current alignment state and assigns weights accordingly, directing supervision toward content that remains insufficiently aligned as training progresses. Furthermore, AsAPO introduces a preference-margin stabilization constraint to suppress excessive margin shifts induced by token weighting, enabling effective fine-grained supervision while maintaining stable preference optimization. Extensive experiments across three MLLMs and four hallucination benchmarks show that AsAPO consistently outperforms standard DPO and existing fine-grained methods, effectively improving visual faithfulness and mitigating hallucinations.
+
+论文链接　https://openreview.net/forum?id=rnnM5Pp7aE
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=rnnM5Pp7aE&noteId=c6TkW6ZY5z
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

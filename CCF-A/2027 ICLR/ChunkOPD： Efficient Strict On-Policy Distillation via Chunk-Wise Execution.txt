@@ -1,0 +1,16 @@
+﻿题目　ChunkOPD: Efficient Strict On-Policy Distillation via Chunk-Wise Execution
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　On-Policy Distillation；LLM；Efficient Training
+
+摘要
+On-policy distillation (OPD) trains student language models with teacher feedback on their own generations, aligning supervision with the states they visit. For long reasoning trajectories, however, conventional strict OPD execution incurs teacher-scoring waits and substantial computation and activation-memory costs during student training. Asynchronous execution improves utilization but introduces policy staleness that may degrade distillation quality, motivating a more efficient schedule that preserves strict on-policy property. We present ChunkOPD, which exploits prefix causality and student parameter consistency between rollout and training to reorganize both teacher scoring and student training around token chunks. Streaming Chunk Scoring scores committed prefixes before trajectories finish, overlapping teacher computation with rollout to shorten the scoring tail. Reverse Chunk Training reuses rollout key--value (KV) states to avoid an additional cache-population pass and recomputes chunks in reverse order to propagate gradients through the cached context while keeping activations local to each chunk. Across the main efficiency experiments under matched physical GPU budgets, ChunkOPD achieves 1.11--1.98$\times$ speedups over synchronous OPD. End-to-end experiments show that ChunkOPD achieves comparable distillation quality to synchronous OPD over 200 updates.
+
+论文链接　https://openreview.net/forum?id=6wyYNf5DhD
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=6wyYNf5DhD&noteId=b5k0NgV98B
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

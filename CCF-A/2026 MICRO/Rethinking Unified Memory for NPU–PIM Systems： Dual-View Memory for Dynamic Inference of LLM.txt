@@ -1,0 +1,14 @@
+﻿题目　Rethinking Unified Memory for NPU–PIM Systems: Dual-View Memory for Dynamic Inference of LLM
+会议　2026 MICRO
+展示形式　【Oral】
+论文类别　Session 8A: PIM & Near-Memory Long-Context LLM Serving
+
+关键词（自动提取自题目和摘要）　LLM；PIM Systems；Dual-View Memory；Rethinking Unified Memory；Dynamic Inference
+
+摘要
+Heterogeneous architectures that combine neural processing units (NPUs) and processing-in-memory (PIM) are increasingly adopted to accelerate LLM inference. Prior work focuses on building a unified memory that allows NPUs and PIM to share data without duplication. However, these designs implicitly assume that each tensor is bound to a fixed execution device, and therefore rely on static, device-biased data mappings. We observe that this assumption does not hold in modern LLM workloads. Due to phase changes (e.g., prefill vs. decode) and dynamic behaviors such as MoE routing, the optimal execution device for the same tensor can change at runtime. Under such dynamic execution, device-biased mappings become mismatched to access patterns, leading to substantial bandwidth underutilization and performance loss. This paper presents PFM (PIM-as-Flexible-Memory), a dual-view memory system that decouples physical data layout from accessor-visible logical views. PFM stores data in a jointly optimized physical layout and exposes different logical interpretations to NPUs and PIM, enabling efficient access across devices without data duplication or relayout. We further design accessor-aware address translation and runtime scheduling mechanisms to support dynamic execution when LLM workloads fluctuate and the optimal execution device dynamically changes. Our evaluation across LLMs shows that PFM improves end-to-end throughput by up to 2.32, demonstrating its effectiveness and broad applicability as a unified memory management solution for NPU-PIM systems.
+
+论文链接　https://www.microarch.org/micro59/program/#:~:text=Rethinking%20Unified%20Memory%20for%20NPU%E2%80%93PIM%20Systems%3A%20Dual-View%20Memory%20for%20Dynamic%20Inference%20of%20LLM
+录用依据　会议官网录用名单、论文集或正式日程
+核对链接　https://www.microarch.org/micro59/program/
+摘要来源　PaperHub 整理库所列英文摘要（按 MICRO 2026 报告场次和题名比对，可能与最终版有差异） https://xuanway.github.io/paperhub/MICRO/2026/Session-8A/rethinking-unified-memory-for-npu-pim-systems-dual-view-memory-for-dynamic-inference-of-llm/

@@ -1,0 +1,16 @@
+﻿题目　CompKV: Compensation-Aware KV Selection for Long-Context LLM Inference
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Efficient LLM Inference；Sparse Attention；KV cache
+
+摘要
+Despite their strong performance, large language models (LLMs) are bottlenecked by KV cache memory traffic during long-context inference. Sparse attention is widely used to accelerate LLM inference by computing exact attention over a selected subset of tokens. To recover the contribution of tokens excluded from exact attention, recent methods apply coarse-grained compensation to the omitted attention tail. However, existing methods typically select tokens based on attention mass and only then compensate for the unselected tokens. This decoupled design overlooks their interaction: selection should prioritize tokens that would leave the largest compensation error if omitted. To address this limitation, we introduce CompKV, the first compensation-aware sparse attention framework that divides tokens into blocks and explicitly optimizes selection for the downstream compensation mechanism. Our theoretical analysis shows that the residual left by block-level mean compensation is governed by both block attention mass and within-block logit variation. We approximate this residual using compact block-level statistics, yielding a deployable selection criterion. We implement CompKV with GPU kernels shared by GPU-resident and CPU-offload deployments, and overlap Mean compensation and its data transfer with selection and exact attention. Experiments on RULER and LongBench-Pro show that CompKV performs best among the evaluated sparse methods. It also has the lowest single-layer attention latency, with speedups over full attention of up to 3.9× per layer with GPU-resident KV caches, and 6.8× under CPU offloading.
+
+论文链接　https://openreview.net/forum?id=UQ5xEnWauq
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=UQ5xEnWauq&noteId=sndJlPBfd2
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

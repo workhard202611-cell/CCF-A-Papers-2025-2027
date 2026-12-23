@@ -1,0 +1,15 @@
+﻿题目　From Similarity Ranking to Definitive Verdict: LLM-Enhanced Source-to-Binary Function Localization
+会议　2026 OOPSLA
+展示形式　【未排期】
+论文类别　主会正式论文集
+
+关键词（自动提取自题目和摘要）　XLoc；Similarity Ranking；Definitive Verdict；LLM-Enhanced Source-to-Binary Function Localization；stripped binary
+
+摘要
+Locating a known source function in a stripped binary is a prerequisite for many security and software engineering tasks, including Software Composition Analysis (SCA) false-positive elimination, patch presence verification, malware analysis, code plagiarism detection, and license compliance auditing. We formalize this need as source-to-binary function localization: given the source code of a target function and its encompassing source package, determine whether the function is present in a stripped binary and, if so, report its address. Two fundamental challenges arise: cross-modal alignment, as source code and stripped binary reside in vastly different representation spaces; and similar function disambiguation, as compilation erases the symbolic features that distinguish functionally similar functions. We present XLoc, a recall-then-verify framework built on two insights. First, cross-modal alignment does not require costly and error-prone compilation; it only demands token-level alignment, a process that can be reliably approximated. Second, the information needed to disambiguate similar functions is already available on the source side and can be extracted ahead of time to guide verification. Building on these insights, XLoc implements a multi-stage recall module in which an LLM transforms source code into pseudo-decompiled representations aligned with binary decompilation output, bridging the cross-modal gap. For verification, XLoc identifies potentially confusing similar functions, extracts differential summaries, and uses them to guide the verification process toward the specific distinguishing evidence for each candidate, producing definitive accept/reject verdicts rather than similarity rankings. We evaluate XLoc on two complementary datasets spanning 196 CVEs, 480 vulnerable functions, and 756 binaries. XLoc achieves up to 84.4% localization accuracy (4.2× over the best baseline) and HM = 87.1% for positive/negative discrimination (vs. 35.1% for the best baseline). These results demonstrate that XLoc can locate target functions with high accuracy, reliably discriminate between positive and negative cases, and produce definitive verdicts.
+
+论文链接　https://doi.org/10.1145/3839539
+录用依据　Crossref 出版登记 · Proceedings of the ACM on Programming Languages · 2577-2604
+核对链接　https://conf.researchr.org/track/splash-2026/oopsla-2026
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W7215046071
+备注　会议记录列为 Talk，时间栏为 Not scheduled，未计为已安排的口头报告。

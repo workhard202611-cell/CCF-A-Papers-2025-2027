@@ -1,0 +1,16 @@
+﻿题目　The Denoising Estimate Is a State Variable: Joint Refinement for Few-Step Flow Language Models
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Continuous diffusion language models；fixed-point refinement；training-free sampling；post-training distillation training from scratch；self-conditioning；text generation
+
+摘要
+Flow language models (FLMs) generate text by repeatedly predicting a clean representation with a denoiser and using it to transport a noisy latent state toward the data distribution. The first-order samplers commonly used in FLMs evaluate the denoiser once at the current state and keep the resulting estimate fixed throughout the update. This approximation becomes inaccurate for large steps, because changing the estimate also changes the transported trajectory and hence the state at which subsequent predictions are evaluated. We introduce $\textbf{AIM-FLM}$, which refines the estimate jointly with the state it induces. Given a candidate estimate, AIM-FLM constructs the induced intermediate state through the closed-form affine transport of the flow, re-evaluates the denoiser at that state, and repeats this Picard iteration toward a joint fixed point. Under linear interpolation schedules this fixed point corresponds to an implicit-midpoint step, but it is solved directly in the denoising-estimate space, preserving a clean representation that can be decoded at the endpoint and retained as feedback across solver steps or distilled hops. Under a local contraction condition, the iteration converges geometrically, and under a margin condition, the decoded tokens stabilize after finitely many iterations without requiring exact convergence of the continuous estimate. The same coupling applies to pretrained deterministic and stochastic samplers without retraining, can be preserved in flow-map distillation by passing the estimate from one step to the next, and can be incorporated into joint training of the denoising field and hop model. Across several flow language model backbones, AIM-FLM improves the trade-off between generation quality and compute. Without retraining, AIM-FLM surpasses the 32-NFE ELF-B sampler in generative perplexity using 17 denoiser evaluations, with comparable entropy and lower repetition. With joint training, it surpasses the same baseline using only 12.
+
+论文链接　https://openreview.net/forum?id=sXgBvlYEjD
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=sXgBvlYEjD&noteId=Fgjf3nxXde
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

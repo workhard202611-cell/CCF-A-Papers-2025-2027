@@ -1,0 +1,16 @@
+﻿题目　Efficient Training of Linear Transformers with Block-diagonal Gates
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Linear Transformer；SSM；RNN；expressivity；block-diagonal；sequence parallelism；chunk-wise parallelism
+
+摘要
+Linear Transformers have established themselves as efficient alternatives to softmax attention for sequence modeling, to the point that modern LLMs increasingly rely on hybrid designs for large-scale deployment. Their primary advantage stems from compressing context into a fixed-size hidden state that is updated recurrently, thus disposing of an ever-growing KV cache. The widespread adoption of Linear Transformers drives the push for their improvement, which hinges on enriching the structure of the state-transition matrix (or *gate*) governing their recurrent update. This structure has progressed from scalar, to diagonal, to diagonal plus a low-rank perturbation: each step broadened the transformations the state could undergo, and was unlocked by dedicated *chunk-wise parallel* algorithms that enabled efficient training at scale. Block-diagonal transitions have recently emerged as the relevant next step, to boost expressivity via richer state mixing. However, the lack of an adequate training algorithm has so far restricted their application to either small scales or to specific block families. In this work, we develop a *generalized chunk-wise parallel* algorithm that lifts these restrictions, together with efficient hardware-aware kernels for its implementation. We use it to introduce and train a Block-diagonal Gated Linear Transformer (BGLT) at 7B scale. To keep parameter count comparable to existing methods, BGLT employs $16\times16$ transition blocks, further expressed as a Kronecker product of two $4\times4$ factors. Despite this compact representation, BGLT attains superior performance on a range of synthetic tasks, solving $S_5$ in a single layer. On language modeling tasks, it shows results competitive with baselines at 7B. Ultimately, BGLT provides a blueprint for deploying more general recurrences that remain efficiently trainable at scale.
+
+论文链接　https://openreview.net/forum?id=Dmtlofg7tK
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=Dmtlofg7tK&noteId=r6OTMFbsQp
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

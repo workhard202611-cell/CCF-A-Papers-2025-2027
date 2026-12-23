@@ -1,0 +1,15 @@
+﻿题目　NeuCall: Cross-Reference Graph Learning for Binary-Only Indirect-Call Target Refinement
+会议　2027 ICSE
+展示形式　未核实具体展示形式
+录用类别　作者明确声明已录用，未计入主目录统计
+论文类别　作者说明未细分或未核实轨道
+
+关键词（自动提取自题目和摘要）　stripped binaries；Cross-Reference Graph Learning；Binary-Only Indirect-Call Target Refinement；NeuCall
+
+摘要
+Indirect-call resolution remains a central bottleneck in static analysis of stripped binaries. Unresolved calls such as call rax or call [mem] can leave the interprocedural graph incomplete or yield overly broad target sets that weaken downstream reasoning. Recent machine-learning approaches improve over hand-crafted heuristics, but they still face two obstacles. First, high-quality supervision is difficult to obtain at the binary level. Second, most existing models represent binaries largely as token sequences, which discards address semantics and code-data cross-references (xRefs) that are often essential for reasoning about function pointers. We present NeuCall, a precision-oriented framework for resolving indirect calls in stripped binaries. The key idea is to treat addresses not as tokens to be masked, but as program relations to be reified in a graph. NeuCall constructs an xRef-augmented interprocedural control-flow graph that combines code nodes, data nodes, control-flow edges, and code/data cross-references, and encodes this representation with a relational graph neural network built on contextual instruction embeddings. To supervise learning at scale, we build a compiler-guided labeling pipeline that maps source-level type-based indirect-call targets back to stripped binaries, yielding a large dataset of labeled callsite-callee pairs. On 2,680 real-world x86-64 binaries collected from GitHub and the Arch User Repository, NeuCall achieves an average F1 of 95.5% over three runs, substantially outperforming a strong reimplementation of the prior ML-based baseline. Finally, we evaluate NeuCall in a downstream binary similarity detection setting, using the recovered indirect-call edges to refine the interprocedural graphs consumed by an existing diffing framework. Overall, our results show that richer program graphs lead to better indirect-call predictions in stripped binaries.
+
+论文链接　https://arxiv.org/abs/2507.18801
+录用依据　arXiv 作者提交的公开说明，记录更新于 2026-12-22
+摘要来源　作者预印本，可能与会议最终版本不同
+备注　录用说明原文或节选　Accepted by ICSE 2027

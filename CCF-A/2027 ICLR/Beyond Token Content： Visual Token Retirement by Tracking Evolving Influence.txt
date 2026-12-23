@@ -1,0 +1,16 @@
+﻿题目　Beyond Token Content: Visual Token Retirement by Tracking Evolving Influence
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Vision-Language Models；Visual Token Compression；Token Retirement；Computational Influence
+
+摘要
+Token compression inside the vision encoder can reduce computation in both subsequent vision blocks and the downstream language model, but a key challenge is determining when a token can be safely retired while its representation is still evolving. Existing criteria largely rank tokens by redundancy estimated from their current representations or local relations, using signals such as salience and representativeness, without directly assessing whether subsequent computation still depends on each token's continued participation. Through controlled interventions, we show that retaining an intermediate token state as frozen key--value memory does not substitute for allowing the token to continue updating and interacting across later blocks. We therefore recast encoder-internal compression as token retirement and propose Influence-Confirmed Token Retirement (ICTR), a training-free and instruction-agnostic procedure that progressively shortens the sequence to a fixed terminal budget. We estimate external influence without additional forward passes by analytically computing how removing a token from the current key--value set would alter other tokens' outputs and averaging the largest relative changes. As representations and the active set evolve, we recompute external influence and confirm candidates whose ranks remain low across consecutive blocks. Across 10 benchmarks with LLaVA-1.5-7B, the method retains over 96\% of dense-model performance on average at the 64-token budget, after retiring 88.9\% of visual tokens; at the 128-token budget, it achieves a $2.05\times$ prefill speedup and reduces the KV-cache footprint by 71.2\%.
+
+论文链接　https://openreview.net/forum?id=2VmhZG47IL
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=2VmhZG47IL&noteId=CephcweOUA
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

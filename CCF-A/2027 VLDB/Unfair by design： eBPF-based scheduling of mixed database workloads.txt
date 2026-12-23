@@ -1,0 +1,14 @@
+﻿题目　Unfair by design: eBPF-based scheduling of mixed database workloads
+会议　2027 VLDB
+展示形式　未核实具体展示形式
+论文类别　PVLDB Vol. 20 No. 3（至少 8 页）
+
+关键词（自动提取自题目和摘要）　mixed database workloads；eBPF-based scheduling；UFS；mixed workloads；high-priority tasks
+
+摘要
+Modern database systems increasingly execute mixed workloads where background tasks should use only spare CPU capacity without affecting latency-critical requests. Existing OS schedulers, despite supporting priorities, do not reliably isolate high-priority tasks and remain vulnerable to priority inversion. Recent advances in application-informed OS primitives, including the Linux eBPFbased sched_ext scheduler class, motivated us to develop UFS, a two-tier sched_ext scheduler designed for mixed database workloads. UFS confines background tasks to idle CPU capacity and immediately preempts them when time-sensitive work arrives, while supporting configurable scheduling weights within both tiers. To mitigate priority inversion, UFS incorporates application-level hints via eBPF maps, allowing background tasks holding locks needed by time-sensitive tasks to proceed when necessary. Our PostgreSQL extension-based integration shows that, under mixed workloads, UFS improves throughput for high-priority tasks by up to 2× and halves tail latency compared to existing Linux scheduling options. An initial MariaDB integration demonstrates broader applicability.
+
+论文链接　https://www.vldb.org/pvldb/vol20/p649-scherzinger.pdf
+录用依据　会议官网录用名单、论文集或正式日程
+核对链接　https://www.vldb.org/pvldb/volumes/20/
+摘要来源　PVLDB 论文首页，按双栏提取　https://www.vldb.org/pvldb/vol20/p649-scherzinger.pdf

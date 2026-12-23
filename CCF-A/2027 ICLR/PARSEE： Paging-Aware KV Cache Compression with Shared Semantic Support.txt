@@ -1,0 +1,16 @@
+﻿题目　PARSEE: Paging-Aware KV Cache Compression with Shared Semantic Support
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Large Language Models；KV Cache Compression
+
+摘要
+Long-context language-model serving requires large key-value (KV) caches, consuming GPU memory and limiting request concurrency. Although token eviction reduces logical cache size, heterogeneous per-head demands and page granularity can prevent these reductions from translating into reusable physical capacity. To address this challenge, we propose PARSEE, a paging-aware KV cache compression framework with shared semantic support. PARSEE is based on the observation that unequal retained counts among members sharing a page group inflate storage costs, and that shared semantic scores can coordinate these counts while preserving independent token identities. It selects shared semantic and head-specific question evidence through disjoint quotas, then allocates indivisible pages by marginal utility under a physical budget. Furthermore, a paged execution backend packs selected entries, transfers page ownership, and reclaims dense blocks, enabling batched attention over request--head groups with different retained lengths. Extensive experiments on five representative models from the Qwen and Llama families, covering dense, grouped-query, hybrid, and mixture-of-experts architectures, show that PARSEE retains near-lossless SCBench performance on Qwen3.8-27B while compressing 90\% of prefill-context KV. Its Qwen3-8B backend achieves up to $5.28\times$ the throughput of uncompressed vLLM inference.
+
+论文链接　https://openreview.net/forum?id=PNJDdNSYwN
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=PNJDdNSYwN&noteId=2ti1qLaGGS
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

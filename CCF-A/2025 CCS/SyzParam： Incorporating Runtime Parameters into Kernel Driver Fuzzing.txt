@@ -1,0 +1,15 @@
+﻿题目　SyzParam: Incorporating Runtime Parameters into Kernel Driver Fuzzing
+会议　2025 CCS
+展示形式　【Oral】
+论文类别　Main Conference Papers
+
+关键词（自动提取自题目和摘要）　runtime parameters；SyzParam；Kernel；device drivers；Fuzzing
+
+摘要
+Under the monolithic architecture of the Linux kernel, all its components operate within the same address space. Notably, device drivers constitute over half of the kernel codebase yet are particularly prone to bugs. Therefore, exploring vulnerabilities in drivers is critical for ensuring kernel security. Extensive research has been done to fuzz kernel drivers through system calls and hardware interrupts. Through a comprehensive study of the Linux Kernel Device Model, we identified that the execution of device drivers is also influenced by runtime parameters, including device attributes and kernel module parameters. Our analysis reveals that large portions of the uncovered code are masked by these parameters, which are exposed to the userspace through a specialized virtual file system known as sysfs. Furthermore, adjacent devices interconnected within the same device tree also impact drivers' behavior. This paper introduces a novel fuzzing framework, SyzParam, which incorporates runtime parameters into the fuzzing process. Achieving this objective requires addressing several key challenges, including valid value extraction, inter-device relation construction, and fuzz engine integration. By inspecting the data structures and functions associated with the LKDM, our tool can extract runtime parameters across various drivers through static analysis. Additionally, SyzParam collects inter-device relations and identifies associations between runtime parameters and drivers. Furthermore, SyzParam proposes a novel mutation strategy, which leverages these relations and prioritizes parameter modification during related driver execution. Our evaluation demonstrates that SyzParam outperforms existing fuzzing works in driver code coverage and bug-detection capabilities. To date, we have identified 30 unique bugs in the latest kernel upstreams, including 10 CVEs.
+
+论文链接　https://doi.org/10.1145/3719027.3744838
+录用依据　DBLP 所列正式论文集 CCS · 1484-1498
+核对链接　https://dblp.org/rec/conf/ccs/Sun00LWLHRLX025
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W4416549594
+备注　Oral 依据为ACM CCS 官网的分场报告时间表。 https://www.sigsac.org/ccs/CCS2025/schedule/

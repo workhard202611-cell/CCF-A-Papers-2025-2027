@@ -1,0 +1,16 @@
+﻿题目　DuCoMem: Efficient Long-Term Memory for LLMs through Dual Compression and Local Recovery
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　large language models；long-term memory；memory-augmented generation
+
+摘要
+External memory enables large language models (LLMs) to use long-term interaction histories, but its construction and retrieval costs grow rapidly as histories accumulate. Existing lightweight memory methods, however, compress the memory content to preserve its semantics, overlooking that the details discarded by compression, e.g., names, locations, or temporal cues, are often essential for locating the memory in response to future queries. Meanwhile, graph-based memories rely on the LLMs to construct semantic relations before any query arrives, incurring additional costs. In this paper, we propose DuCoMem, a dual compression memory framework that jointly compresses the memory content and graph structure while preserving on-demand access to the original records. Specifically, we first reveal that the content retention and content retrievability diverge under the compression. The residual addresses are then introduced to store the key details discarded by the compressor, such that the compact memories remain locatable. For graph compression, we first simplify a low-cost candidate graph by removing the redundant nodes and edges, and then use an LLM to check relations only on the smaller graph. During retrieval, DuCoMem starts from a few representative nodes on the compressed graph, reads the nearby original records, and searches further only when the evidence is not enough to answer the question. This design reduces the structure processed during construction and the search space explored during retrieval. Experimental results demonstrate that DuCoMem outperforms the strongest lightweight-memory baseline across model scales, with an average relative improvement of 23.7\% in macro F1 across seven answering models on LoCoMo while maintaining a comparable token cost.
+
+论文链接　https://openreview.net/forum?id=JErEPDsUBc
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=JErEPDsUBc&noteId=xxpqjPfTbg
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

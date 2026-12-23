@@ -1,0 +1,16 @@
+﻿题目　Disaggregated Quantization: Specializing LLM Prefill and Decode
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　llm；compression；disaggregated；quantization；inference；serving；gpu；cuda；blackwell；prefill；decode；vllm；distillation；offloading
+
+摘要
+The prefill and decode phases of LLM inference reward different approaches to quantization: low-precision arithmetic accelerates prompt processing, while compact weights reduce memory traffic during generation. We propose "disaggregated quantization" (DQ), which specializes computational formats, weights and storage placement to both of these phases. Starting with format disaggregation, removing activation quantization specifically on decode improves accuracy on decode-heavy tasks without increasing inference cost. Moving to full disaggregation, training separate compute-native prefill weights accelerates prompt processing relative to weight-only inference while exceeding weight-only accuracy on both decode-heavy and prefill-heavy tasks for 2-3-bit quantization. To accommodate the extra prefill checkpoint on a single device, offloaded disaggregated prefill (ODP) streams its weights from SSD, amortizing loading over prompt length. Using released Qwen3.8-27B GGUF decoders, training an auxiliary NVFP4 prefill model in a fully-disaggregated fashion improves 1-bit accuracy by 32.5 points on MMLU-Pro and 35.3 on MMMU-Pro, without modifying the decode checkpoint. Combined with ODP, it delivers a 1.78x prefill speedup over the weight-only baseline at 8K prompt length in llama.cpp at no device memory overhead. Additional PTQ validation includes models with up to 2.8T parameters.
+
+论文链接　https://openreview.net/forum?id=pBIUl16cPA
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=pBIUl16cPA&noteId=R1S7tfxZYp
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

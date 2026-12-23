@@ -1,0 +1,14 @@
+﻿题目　Resystance: Unleashing Hidden Performance of Compaction in LSM-Trees Via eBPF
+会议　2026 ICDE
+展示形式　【Oral】
+论文类别　Research Papers
+
+关键词（自动提取自题目和摘要）　Resystance；eBPF；Compaction；Unleashing Hidden Performance；io uring
+
+摘要
+The development of high-speed storage devices such as NVMe SSDs has shifted the primary I/O bottleneck from hardware to software. Modern database systems also rely on kernelbased I/O paths, where frequent system call invocations and kernel-user space transitions lead to relatively large overheads and performance degradation. This issue is particularly pronounced in Log-Structured Merge-tree (LSM-tree)-based NoSQL databases. We identified that, in particular, the background compaction process generates a large number of read system calls, causing significant overhead. To address this problem, we propose Resystance, which leverages eBPF and io_uring to free compaction from system calls and unlock hidden performance potential. Resystance improves disk I/O efficiency during read operations via io_uring and significantly reduces software stack overhead by handling compaction directly inside the kernel through eBPF. Moreover, Resystance minimizes user-kernel transitions by offloading key I/O routines into the kernel without modifying the LSM-tree structure or compaction algorithm. Resystance was extensively evaluated using db_bench, YCSB, and OLTP workloads. Compared to baseline RocksDB, it reduced the average number of system call invocations during compaction by 99% and shortened compaction time by 50%. Consequently, in write-intensive workloads, Resystance improved throughput by up to 75% and reduced the p99 latency by 40%.
+
+论文链接　https://doi.org/10.1109/ICDE65706.2026.00231
+录用依据　DBLP 所列正式论文集 ICDE · 3124-3137
+核对链接　https://icde2026.github.io/program_details.html
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W7134077646

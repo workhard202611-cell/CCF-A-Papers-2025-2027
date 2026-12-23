@@ -1,0 +1,14 @@
+﻿题目　Accelerating Block Low-Rank Foundation Model Inference on Memory-Constrained GPUs
+会议　2026 HPDC
+展示形式　【Oral】
+论文类别　Main Conference Papers
+
+关键词（自动提取自题目和摘要）　Memory-Constrained GPUs；Low-Rank Foundation Model Inference；compiler-level optimizations；BLR；BLAST
+
+摘要
+Recent advances in transformer-based foundation models have made them the default choice for many tasks, but their rapidly growing size makes fitting a full model on a single GPU increasingly difficult and their computational cost prohibitive. Block low-rank (BLR) compression techniques address this challenge by learning compact representations of weight matrices. While traditional low-rank (LR) methods often incur sharp accuracy drops, BLR approaches such as Monarch and BLAST can better capture the underlying structure, thus preserving accuracy while reducing computations and memory footprints. In this work, we use roofline analysis to show that, although BLR methods achieve theoretical savings and practical speedups for single-token inference, multi-token inference often becomes memory-bound in practice, increasing latency despite compiler-level optimizations in PyTorch. To address this, we introduce custom Triton kernels with partial fusion and memory layout optimizations for both Monarch and BLAST. On memory-constrained NVIDIA GPUs such as Jetson Orin Nano and A40, our kernels deliver up to 3.76 × speedups and 3 × model size compression over PyTorch dense baselines using CUDA backend and compiler-level optimizations, while supporting various models including Llama-7/1B, GPT2-S, DiT-XL/2, and ViT-B.
+
+论文链接　https://doi.org/10.1145/3806645.3807580
+录用依据　DBLP 所列正式论文集 HPDC · 139-151
+核对链接　https://hpdc.sci.utah.edu/2026/program.html
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W7168014348

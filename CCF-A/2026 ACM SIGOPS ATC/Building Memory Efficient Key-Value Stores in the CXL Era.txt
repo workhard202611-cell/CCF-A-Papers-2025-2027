@@ -1,0 +1,14 @@
+﻿题目　Building Memory Efficient Key-Value Stores in the CXL Era
+会议　2026 ACM SIGOPS ATC
+展示形式　【Oral】
+论文类别　主会正式论文集
+
+关键词（自动提取自题目和摘要）　CBC；CXL Era；Memory Efficient Key-Value Stores；redis
+
+摘要
+Key-value (KV) stores are utilized in a wide range of modern applications, with in-memory KV stores being popular for their low-latency and high throughput. In-memory KV stores, like redis and memcached , use hashtable-based indices that offer on average constant insert, lookup and delete times. However, these indices impose a high memory overhead and reduced memory and cache performance by design. While the index itself is compact in memory, accesses to data and metadata (e.g., key sizes, value sizes) lead to significant memory overhead. Moreover, traditional memory tiering mechanisms for heterogeneous memory architectures struggle to efficiently manage KV stores, leading to significant performance degradation. To solve these issues, we introduce CBC (Channel-Billed Cuckoo), a keyless, compact, memory-efficient and tiering-aware key-value index. CBC uses a 2 MiB-backed cuckoo hashing scheme that significantly extends TLB reach and improves cache locality, while also reducing the index memory overhead. Furthermore, we introduce a new KV-specific memory tiering mechanism that improves memory tiering performance by reducing profiling overhead and avoiding unnecessary page migrations. Our results show that CBC minimizes TLB and cache pollution, while it achieves up to 62% end-to-end lower memory overhead and one-to-two orders of magnitude better throughput over redis . Last, our evaluation also shows that CBC ’s tiering mechanism outperforms previous memory tiering mechanisms by up to 30%.
+
+论文链接　https://doi.org/10.1145/3828523.3857012
+录用依据　Crossref 出版登记 · Proceedings of the 2026 ACM SIGOPS Annual Technical Conference · 691-705
+核对链接　https://atc.sigops.org/2026/schedule.html
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W7229506388

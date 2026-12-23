@@ -1,0 +1,16 @@
+﻿题目　LeanPolish: Verified Supervision for Lean Proof Compression
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Lean 4；formal theorem proving；proof compression；neurosymbolic；verified supervision；proof editing；selection effects；program synthesis
+
+摘要
+Verified proof edits offer a natural source of supervision for improving language-model-generated Lean proofs. Yet verification establishes that an edit is correct, not that its training signal is free of search artifacts. We introduce LeanPolish, a symbolic Lean 4 pipeline that releases 33,402 accepted local edits and 65,596 same-state failed attempts, and use it to study what models learn from this supervision. First-success search admits a goal-independent rule with perfect ranking accuracy; teacher-selected evaluation sites also reward trivial deletions. Continuing menu evaluation beyond the first success removes the ordering shortcut: a trained ranker selects the best candidate on 70.1\% of evaluated held-out states, versus 36.9\% for the strongest frozen baseline, and in a verified search with one Lean check per state it recovers 81\% of the exhaustive savings (best frozen model: 64\%; menu order: 8\%). For compression, iterating the symbolic pass raises miniF2F savings from 19.7\% to 27.5\%, exceeding the neural hybrids we test there. Neural editing adds savings on other proof sources, and matched frozen-editor controls attribute them to generate-and-verify. Whole-proof fine-tuning on LeanPolish pairs makes a prover's rewrites reliable: with one sample per proof, DeepSeek-Prover shortens 58\% of 351 miniF2F proofs instead of 12\% and saves 8.6\% of tokens instead of 3.4\%. The gain comes from transferring the teacher's edits: it is largest when few samples can be verified, and it does not extend to the longer PutnamBench proofs or to a code model that already compresses. LeanPolish and a deletion-based simplifier (AXLE) are complementary: combined, they give our largest reductions on miniF2F and PutnamBench. Together, the released edits, complete candidate pools, and controlled evaluations separate learning to imitate a search policy from improving on that search, keeping correctness, compression, and edit policy distinct.
+
+论文链接　https://openreview.net/forum?id=yRmdNlDhJS
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=yRmdNlDhJS&noteId=rhtk8yCChc
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

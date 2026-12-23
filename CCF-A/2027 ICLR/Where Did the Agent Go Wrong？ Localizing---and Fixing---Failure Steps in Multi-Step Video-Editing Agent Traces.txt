@@ -1,0 +1,16 @@
+﻿题目　Where Did the Agent Go Wrong? Localizing---and Fixing---Failure Steps in Multi-Step Video-Editing Agent Traces
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　agent evaluation；failure localization；tool-using agents；process evaluation；benchmarks
+
+摘要
+Autonomous agents run long, tool-rich workflows, yet when a run fails, telling where it went wrong is hard: a syntactically valid trace can quietly drift off the user's goal. We study this failure-step localization problem in multi-step video editing, where one request expands into a chain of metadata probes, shot detections, clip cuts, and concatenations. We introduce AV-Fail, a benchmark that asks a judge to identify the earliest faulty step of an agent trace. AV-Fail couples a controlled track injecting one of five fault types (or none) for programmatic exact-step gold labels with a real track of $1{,}848$ genuine runs verified via multi-model human-in-the-loop review. A blind two-annotator study fixes the human ceiling at Cohen's $\kappa=0.63$ (substantial), which no automatic judge reaches: the best single model attains only $\kappa=0.48$ and different judges err in opposite directions, so automatic failure localization cannot stand in for human review. Across five judge models we find a sharp difficulty spectrum: mechanical faults are nearly solved ($1.00$), a cumulative-budget fault is a systematic blind spot ($0.20$), and clean traces trigger over-attribution (a $0.35$ false-positive rate); both effects are strongly model-dependent. Two lightweight mitigations each help but interfere when combined. We resolve this with Trace-State Prompting, which---wherever a constraint is expressible as a checkable predicate over the trace---computes that trace state deterministically and routes only the residual decision to the model, raising accuracy from $0.775$ to $0.872$ and closing the budget blind spot losslessly. On real traces it surfaces $57$ semantic failures that objective signals miss, showing off-goal drift---not crashes---is the dominant unhandled failure mode. The findings are not video-specific: ported to a data-pipeline (ETL) agent domain, the same ordering recurs and the protocol again lifts accuracy from $0.658$ to $0.883$. AV-Fail provides a reproducible lens on a capability that agentic evaluation has so far left largely unmeasured.
+
+论文链接　https://openreview.net/forum?id=tymz0c9DV6
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=tymz0c9DV6&noteId=hDyxaFMzC3
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

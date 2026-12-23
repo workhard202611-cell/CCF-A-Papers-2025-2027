@@ -1,0 +1,14 @@
+﻿题目　FlexHeap: Dynamic I/O-Aware Heap Resizing for Managed Applications
+会议　2026 PLDI
+展示形式　【Oral】
+论文类别　主会论文
+
+关键词（自动提取自题目和摘要）　I/O cache；FlexHeap；Managed Applications；GC；Dynamic I/O-Aware Heap Resizing
+
+摘要
+Popular JVM-based search and analytics systems, such as Elasticsearch and Spark, rely on the OS page cache (I/O cache) to accelerate storage access. However, dividing memory between the JVM heap and the I/O cache creates a trade-off: enlarging the heap reduces garbage collection (GC) overhead but starves the I/O cache, while shrinking it improves I/O performance but raises GC cost. Existing heap resizing mechanisms ignore I/O and thus fail to address this trade-off, resulting in inefficient memory utilization and degraded performance. In this paper, we propose FlexHeap, a heap resizing mechanism for Garbage First (G1), the default OpenJDK garbage collector, that dynamically partitions a fixed DRAM budget between the JVM heap and the I/O cache. Between GC intervals, it estimates the CPU time lost to GC and to I/O stalls and repartitions DRAM to reduce their combined cost. FlexHeap relies on three concepts: (1) It makes resizing decisions using G1 collection boundaries. (2) It uses a history-based approach to estimate the cost of GC and I/O stalls for the future intervals. (3) It uses an adaptive resizing step that scales with changes in the combined cost. We implement FlexHeap in OpenJDK 21’s G1 garbage collector and evaluate it on two widely used systems: the Elasticsearch search engine and the Spark analytic framework. Compared to the G1 heap resizing mechanism, FlexHeap improves performance by an average of 30 % in Elasticsearch and by an average of 33 % in Spark. It outperforms Vertical G1, a state-of-the-art enhancement to the default G1 heap resizing mechanism, that returns unused memory to the OS eagerly, by 50 % on average in throughput, demonstrating that JVM heap resizing needs to consider I/O overhead in search and analytics applications.
+
+论文链接　https://doi.org/10.1145/3808247
+录用依据　DBLP 所列正式论文集 Proc. ACM Program. Lang. · 10-PLDI · 5-28
+核对链接　https://conf.researchr.org/track/pldi-2026/pldi-2026-papers
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W7163924277

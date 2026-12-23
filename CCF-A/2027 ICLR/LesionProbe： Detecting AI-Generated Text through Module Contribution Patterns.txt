@@ -1,0 +1,16 @@
+﻿题目　LesionProbe: Detecting AI-Generated Text through Module Contribution Patterns
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　AI-generated text detection；Module contribution patterns；Mechanistic interpretability；Shapley attribution
+
+摘要
+The widespread adoption of large language models (LLMs) has increased the need to distinguish LLM-generated text (LGT) from human-written text (HWT). However, existing detectors often struggle under distribution shifts, limited text lengths, and paraphrasing. We investigate whether these two types of text differ in how a fixed proxy LLM's predictions depend on its internal computations, and whether such differences provide transferable detection signals. To this end, we propose LesionProbe, a framework inspired by lesion studies in neuroscience. It selectively ablates the attention and MLP branches, individually and jointly, at each layer of a frozen proxy LLM, and measures the resulting changes in next-token predictive distributions using normalized Jensen--Shannon divergence. These responses form \emph{module contribution patterns} across layers and token positions. Shapley-based analysis reveals systematic layer-wise differences between HWT and LGT, while a lightweight classifier uses the extracted patterns for detection without fine-tuning the proxy LLM. Experiments on DetectRL demonstrate strong detection performance and generalization. Across generation-source configurations, \textsc{LesionProbe} achieves an average AUROC of $98.74\%$ and a true-positive rate of $87.80\%$ at a false-positive rate of $0.1\%$. Under leave-one-domain-out evaluation, the corresponding results are $98.91\%$ and $87.66\%$. Evaluations with ten proxy LLMs yield mean AUROC values of $99.40\%$-$99.91\%$, with further experiments showing strong performance across text lengths. Under DIPPER paraphrasing, TPR@0.1\%FPR decreases from $95.95\%$ to $93.15\%$. These findings support module contribution patterns as transferable detection signals and offer insight into how a proxy model responds differently to human-written and generated text.
+
+论文链接　https://openreview.net/forum?id=xScAoz6sUF
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=xScAoz6sUF&noteId=uWys3kKZWj
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

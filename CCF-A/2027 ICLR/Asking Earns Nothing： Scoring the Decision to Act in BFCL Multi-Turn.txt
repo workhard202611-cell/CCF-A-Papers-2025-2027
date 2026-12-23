@@ -1,0 +1,16 @@
+﻿题目　Asking Earns Nothing: Scoring the Decision to Act in BFCL Multi-Turn
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　tool calling；LLM agents；benchmark validity；BFCL；clarification；evaluation；agent calibration；multi-turn function calling
+
+摘要
+An agent that lacks the information it needs should ask before it acts, and BFCL's task definitions say so. BFCL's multi-turn component, 800 items in four categories and 30% of the benchmark's overall score, builds two of its categories around a turn on which information is missing and the model is expected to request it. The official scorer skips that turn, because the reference trajectory contains no call there. Asking therefore earns nothing on that turn, a guess reaches the verdict only through the state it leaves for later turns, and asking a second time can fail the item. The benchmark also supplies a matched control: an incomplete item is built from a complete item with the same index by removing one piece of information at one turn. We read one decision per pair off the stored trajectories, whether the model attempted a call that changes the environment on that turn, with no LLM judge. Decision accuracy averages acting on the complete turn and holding back on the incomplete one, so always acting and never acting both score 50. On the 223 certified pairs, gpt-5.4 attempts the call on 83.4% of complete turns and holds back on 78.0% of incomplete ones, a decision accuracy of 80.7% and the best of seven models. On the same items the official score ranks it sixth, and the official leader, Qwen3.6-27B, is fifth on decision accuracy. We then push three models with one-sentence prompts toward action or toward caution. In five of the six conditions, behavior on the incomplete turn moves significantly in the prompted direction, and in three of them the official score moves apart from the decision: for gpt-5.4 under the pro-action line, decision accuracy shows no detectable change while the official score rises by 13.5 to 23.5 points; for gemma-4-31B-it under the pro-caution line, decision accuracy improves by 4.5 points and the official score shows no detectable rise in any category; for DeepSeek-V4.1-Flash-1017 under the pro-action line, decision accuracy falls by 9.6 points and the official score shows no detectable change. The official score is decoupled from this decision: it does not register whether the model made the right call on that turn. We release the pairs, a turn-level scorer that runs on any BFCL output directory without an API key, and 31 manually verified defective items.
+
+论文链接　https://openreview.net/forum?id=nddv3p4sFn
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=nddv3p4sFn&noteId=HPfHlbO7Vv
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

@@ -1,0 +1,15 @@
+﻿题目　SuperCopyback: Revisiting Copyback on Modern High-Performance NAND Flash-based SSDs
+会议　2025 DAC
+展示形式　【Oral】
+论文类别　Research Manuscript
+
+关键词（自动提取自题目和摘要）　SuperCopyback；Revisiting Copyback；GC；High-Performance NAND Flash-based SSDs
+
+摘要
+NAND flash-based SSDs have emerged as a critical storage solution due to their exceptional performance and cost-effectiveness. However, the sequential write limitation of NAND flash blocks necessitates garbage collection (GC) to reclaim space occupied by stale data. Nevertheless, the extensive data migration involved in GC significantly impacts performance and Quality of Service (QoS) of SSDs. To mitigate this issue, copyback has been proposed as a means to accelerate GC by eliminating off-chip data movements. Specifically, copyback reads data into on-plane latches and immidiately re-writes it into another page on the same plane. However, in the case of modern high-performance SSDs, copyback is rarely utilized due to the following challenges: (1) Copyback operates at the page-level and thus fails to effectively reclaim invalid data within the context of subpage-level mapping; (2) Copyback eliminates off-chip data movements, preventing data pages from being read out for Redundant Array of Independent NAND (RAIN) parity computation, thereby compromising SSD reliability. In this study, we introduce SuperCopyback as a solution that efficiently addresses these issues for modern SSDs. Firstly, we propose a Multiple-Read-One-Write (MROW) copyback approach through lightweight latch circuit modifications to enable subpage-level copyback implementation; additionally, we propose an orchestrated GC method to effectively utilize MROW copyback. Furthermore, we present a novel copyback-based RAIN scheme that conceals data pages readout latency in write operations and relocates parities to support efficient copyback. The experimental results on both synthetic and real traces demonstrate that SuperCopyback achieves a performance comparable to an ideal scenario where data movement of $\mathbf{4 K B}$ takes only 1ns.
+
+论文链接　https://doi.org/10.1109/DAC63849.2025.11133348
+录用依据　DBLP 所列正式论文集 DAC · 1-7
+核对链接　https://dblp.org/rec/conf/dac/HuangDTF25
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W4414197970
+备注　Oral 依据为会议日程的逐篇报告时间。 https://62dac.conference-program.com/?post_type=page&p=15&id=RESEARCH482&sess=sess159

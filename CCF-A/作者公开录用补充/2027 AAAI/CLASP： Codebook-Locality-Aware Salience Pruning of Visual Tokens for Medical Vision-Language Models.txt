@@ -1,0 +1,15 @@
+﻿题目　CLASP: Codebook-Locality-Aware Salience Pruning of Visual Tokens for Medical Vision-Language Models
+会议　2027 AAAI
+展示形式　未核实具体展示形式
+录用类别　作者明确声明已录用，未计入主目录统计
+论文类别　作者说明未细分或未核实轨道
+
+关键词（自动提取自题目和摘要）　Codebook-Locality-Aware Salience Pruning；Visual Tokens；Medical Vision-Language Models；CLASP
+
+摘要
+Medical vision-language models (VLMs) are expensive to deploy because hundreds of visual tokens dominate prefill computation, and pruning those tokens is the most direct remedy. Existing pruners, however, are validated by answer accuracy alone, which in a clinical setting is a weak guarantee: a compressed model can keep answering correctly after the region a clinician would actually read has been discarded. Encoder-side selectors that depend only on a frozen vision encoder are invariant to medical adaptation. When medical and general-domain VLMs share the same encoder, these selectors return identical selections. We propose CLASP (Codebook-Locality-Aware Salience Pruning), a training-free selector that instead reads the multimodal projector, the only visual component that medical training updates. CLASP scores each token by its readability, the cosine similarity between its projected embedding and the nearest language-model token embedding, which is low for patches the projector places far from every token the model has, and multiplies it with [CLS] attention. Tokens that the frozen encoder over-selects are thus vetoed while a strong saliency ranking is otherwise left intact. Across seven medical VQA benchmarks and three compression ratios, CLASP maintains answer performance on par with the strongest baselines and achieves the highest annotated-region retention among directly comparable baselines on SLAKE at all three budgets, with 5.6 ms selection overhead and 44% lower first-token latency.
+
+论文链接　https://arxiv.org/abs/2612.19141
+录用依据　arXiv 作者提交的公开说明，记录更新于 2026-12-15
+摘要来源　作者预印本，可能与会议最终版本不同
+备注　录用说明原文或节选　Accepted at AAAI 2027. 14 pages, including technical appendices. Code: https://github.com/Maplesflower/CLASP-AAAI27

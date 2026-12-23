@@ -1,0 +1,15 @@
+﻿题目　CaL-VCD: Candidate-Aware Localized Visual Contrastive Decoding for Hallucination Mitigation
+会议　2027 AAAI
+展示形式　未核实具体展示形式
+录用类别　作者明确声明已录用，未计入主目录统计
+论文类别　作者说明未细分或未核实轨道
+
+关键词（自动提取自题目和摘要）　Hallucination Mitigation；Localized Visual Contrastive Decoding；Large vision-language models；candidates
+
+摘要
+Large vision-language models (LVLMs) can generate fluent responses containing objects, attributes, or relations unsupported by the input image. Existing visual contrastive decoding methods typically apply a single perturbed visual input to the entire next-token distribution, overlooking that competing candidates may rely on different image regions. This creates a granularity mismatch: candidates supported by distinct visual evidence receive the same distribution-wide correction. We introduce candidate-aware localized visual contrastive decoding (CaL-VCD), a training-free, model-agnostic, candidate-aware decoding method for hallucination mitigation. At each decoding step, CaL-VCD measures candidate-level hesitation from probability variation across selected decoder layers and applies localized calibration only to hesitant candidates. For each selected candidate, it derives a candidate-conditioned visual mask, constructs a localized counterfactual image, and uses the resulting logit change to estimate localized visual sensitivity. An independent visual-null branch further suppresses high-confidence candidates whose probabilities persist under a uniform-gray visual-null input. The two selective adjustments are combined with the original logits while leaving the LVLM parameters unchanged. Across multiple LVLM backbones on CHAIR, POPE, AMBER, MME, and MMHal-Bench, CaL-VCD improves hallucination mitigation over training-free baselines while preserving response quality.
+
+论文链接　https://arxiv.org/abs/2612.16828
+录用依据　arXiv 作者提交的公开说明，记录更新于 2026-12-11
+摘要来源　作者预印本，可能与会议最终版本不同
+备注　录用说明原文或节选　14 pages, 8 figures. Accepted to AAAI-27. Extended version including supplementary material. Code: https://github.com/mm-air/CaL-VCD

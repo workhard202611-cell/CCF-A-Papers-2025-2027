@@ -1,0 +1,16 @@
+﻿题目　SPIRA: Sparse Pre-RoPE Informed Routing Attention for Diffusion Language Models
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　diffusion large language models；sparse attention
+
+摘要
+Block diffusion language models generate a block of tokens at a time by denoising masked positions in parallel. Sparse prefix attention reduces the number of prefix keys attended to during decoding, but selecting those keys is itself a full-prefix operation when each masked query scores the prefix independently. We find that the masked queries of a block share a common direction before RoPE. This structure supports shared candidate generation across the block, while final selection still depends on query-specific scores from the original position-dependent queries. SPIRA exploits this separation: one routing query per query head, constructed from the block’s pre-RoPE query mean, scans the prefix once per block to retrieve a candidate set, and the original queries rescore only those candidates to select the final keys. The selected keys are then reused throughout the block, so later denoising steps no longer read the full prefix. Across three block diffusion language models, SPIRA outperforms two sparse baselines on LongBench with 256 retained keys, exceeding the stronger baseline by up to 10.2 points. With 1024 keys, it comes within 0.06 points of exact attention on SDAR-4B-Chat-b64. On the same model, it achieves a 3.45× speedup in per-block decode latency at a 122k-token prefix.
+
+论文链接　https://openreview.net/forum?id=ysMKN82UUO
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=ysMKN82UUO&noteId=uXMY8LKEor
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

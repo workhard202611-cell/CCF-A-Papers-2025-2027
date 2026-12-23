@@ -1,0 +1,16 @@
+﻿题目　AlignLock: Align and Freeze Safety-Critical Layers for Robust LLM Fine-Tuning
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　LLM Fine-Tuning；Safety Alignment
+
+摘要
+Safety alignment in large language models (LLMs) is fragile under downstream adaptation: even benign fine-tuning can weaken refusal behaviors and increase susceptibility to jailbreaks. Such degradation arises from the interference between safety alignment and downstream task specialization when they modify shared model parameters. Existing defenses mainly focus on mitigating safety degradation during or after adaptation, which cannot prevent direct overwrite of safety-critical parameters. We propose \textbf{AlignLock}, a proactive layer-level framework for robust safety preservation under downstream adaptation. AlignLock decouples safety alignment and task specialization through a localize-align-lock paradigm: it first identifies a safety-critical layer block via layer-wise sensitivity analysis, performs targeted safety alignment by restricting safety updates to this block, and then locks the same block during downstream fine-tuning to prevent direct overwrite from task gradients. We provide an interference-based analysis showing that locking the safety-critical block eliminates direct overwrite from downstream gradients, while remaining safety drift is limited to indirect interactions through updated task parameters. Experiments across multiple open-weight LLM families and benign downstream domains show consistent safety gains over vanilla fine-tuning with competitive task utility. In the four main model comparisons, AlignLock attains the lowest malicious rates and StrongREJECT scores of the compared methods. It also mitigates malicious fine-tuning under provider-enforced layer locking.
+
+论文链接　https://openreview.net/forum?id=FsMaAZOsLq
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=FsMaAZOsLq&noteId=gXkD548mk8
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

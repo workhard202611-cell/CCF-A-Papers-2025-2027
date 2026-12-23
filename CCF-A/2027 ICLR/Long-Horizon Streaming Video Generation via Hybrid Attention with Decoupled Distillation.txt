@@ -1,0 +1,16 @@
+﻿题目　Long-Horizon Streaming Video Generation via Hybrid Attention with Decoupled Distillation
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　stream video generation；hybrid attentioin
+
+摘要
+Streaming video generation (SVG) distills a pretrained bidirectional video diffusion model into an autoregressive model equipped with sliding window attention (SWA). However, SWA inevitably loses distant history during long video generation, and its computational overhead remains a critical challenge to real-time deployment. In this work, we propose Hybrid Forcing, which combines hybrid attention with a staged distillation and stabilization pipeline to improve long-horizon quality and inference efficiency. First, we introduce lightweight linear temporal attention to preserve long-range dependencies beyond the sliding window. In particular, we maintain a compact key–value state to incrementally absorb evicted tokens, retaining temporal context with negligible memory and computational overhead. Second, we incorporate block-sparse attention into the local sliding window to reduce redundant computation within short-range modeling, reallocating computational capacity toward more critical dependencies. Finally, we introduce a decoupled distillation strategy tailored to the hybrid attention design. A few-step initial distillation is performed under dense attention, then the distillation of our proposed linear temporal and block-sparse attention is activated for streaming modeling, ensuring stable optimization. On the evaluated short-video and 30-second VBench-Long benchmarks, the complete architecture and training pipeline improve the quality--efficiency trade-off over the compared streaming baselines; the ablations identify contributions from both the attention design and the training components. On a single NVIDIA H100 GPU, our model achieves 29.5 FPS for DiT generation, without quantization or model compression. The source code and trained models will be released.
+
+论文链接　https://openreview.net/forum?id=GOPoXWnJQx
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=GOPoXWnJQx&noteId=0uGPa5m7mI
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

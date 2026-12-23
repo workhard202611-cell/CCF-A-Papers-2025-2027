@@ -1,0 +1,15 @@
+﻿题目　Hermes at Scale: Powering Distributed Queries with a Unified Memory Fabric
+会议　2026 VLDB
+展示形式　【Oral】
+论文类别　PVLDB Vol. 19 No. 12（至少 8 页）
+
+关键词（自动提取自题目和摘要）　Hermes；local data；Unified Memory Fabric；Shared Memory；New nodes
+
+摘要
+MySQL is a widely used database management system. However, it has clear deficits for analytical workloads. To improve analytical performance, we introduced Hermes as an accelerator for MySQL. Since many workloads easily fit a single node/machine, we originally developed Hermes for this case. However, Hermes on a single node has a major limitation: Storage space is limited to a singlenode, even worse, to main memory of a single node. In this paper, we address this problem by making Hermes distributed. New nodes can be added that bring additional resources, i.e. memory and compute, to the cluster. Hermes’ storage can automatically expand to the new nodes. Our design operates as logically “Shared Memory” via an abstraction layer (Memcom). We argue that modern interconnects make shared memory feasible without extreme performance penalties. To further minimize sending data over the network, we annotate larger data blocks with localities, which allows reader nodes to locate and read local data. In addition, we extended Hermes’ query execution to multiple nodes as well. This is implemented via a new Planner that splits the query plan into tasks and defines how query execution is parallelized (MPP intra-query parallelism). Each task is separated via data sharing operators (Portals) that write intermediates to a shared memory pool (Memcom). We extended scans to pick up row groups (our granularity of data storage) based on their locality. Therefore, distributed scans will preferably read local data (thanks to our predefined localities) and only when there is no more local data to be read consider remote data. We experimentally show that our approach is not only competitive in terms of performance but outperforms well-known opensource systems by more than 11×. Compared to industrial-grade cloud systems, Hermes also outperforms by 1.5×.
+
+论文链接　https://www.vldb.org/pvldb/vol19/p3969-gubner.pdf
+录用依据　会议官网录用名单、论文集或正式日程
+核对链接　https://www.vldb.org/pvldb/volumes/19/
+摘要来源　PVLDB 论文首页，按双栏提取　https://www.vldb.org/pvldb/vol19/p3969-gubner.pdf
+备注　Oral 依据为会议官网的论文报告场次或报告时间表。 https://vldb.org/2026/program.html

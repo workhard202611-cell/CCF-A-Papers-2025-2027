@@ -1,0 +1,16 @@
+﻿题目　One Patch, Three Roles: What Is Actually Coupled in Autoregressive Time-Series Forecasting?
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　time-series forecasting；autoregressive forecasting；long-horizon forecasting；trajectory distillation；inference acceleration；patch-based forecasting
+
+摘要
+Patch-based autoregressive time-series forecasting often ties input representation, learned transition span, and per-call output length to one patch length. We investigate whether these roles can be adjusted separately. For encoding, we explore building patches from short temporal atoms. We find that grouping preferences vary across data sets and model widths, but performance is more sensitive to width than to the number of atoms per patch on the evaluated grid. For decoding, we ask whether models can predict more subsequent patches per call. Lightweight parallel exits fit a parent’s recursive trajectory substantially more easily than the observed future, motivating Autoregressive Trajectory Distillation (ATD). ATD compiles the frozen parent’s rollout into selectable multi-patch execution. ATD-8 achieves a 5.54× end-to-end speedup with stable quality across widths in a paired four-data-set comparison. However, imitation can preserve the parent’s accumulated forecast error. We therefore ask whether this error can be mitigated independently of execution width. We find a correctable residual projection along a train-selected periodic history direction, motivating Spectrum Tangent. This correction adds no neural parameters or Transformer calls. At horizon 720, it reduces mean squared error (MSE) and mean absolute error (MAE) by 2.54% and 2.33% across seven data sets and two execution widths, retaining a 3.24× speedup over recursive inference. Experiments on three public autoregressive parents and four data sets demonstrate both methods’ transferability, with Tangent providing further long-horizon improvements.
+
+论文链接　https://openreview.net/forum?id=56zEVqIFMF
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=56zEVqIFMF&noteId=YE1RxAPrS1
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

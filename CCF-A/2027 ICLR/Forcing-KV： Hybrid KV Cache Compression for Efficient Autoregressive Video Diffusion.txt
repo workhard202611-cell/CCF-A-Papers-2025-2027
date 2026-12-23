@@ -1,0 +1,16 @@
+﻿题目　Forcing-KV: Hybrid KV Cache Compression for Efficient Autoregressive Video Diffusion
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Autoregressive Video Generation；KV Cache Compression
+
+摘要
+Autoregressive (AR) video diffusion models adopt a streaming generation framework, enabling long-horizon video generation with real-time responsiveness, as exemplified by the Self Forcing training paradigm. However, existing autoregressive video diffusion models still incur substantial attention and memory overhead because they retain largely redundant key–value (KV) caches for historical frames, limiting their scalability. In this paper, we tackle this challenge by introducing KV cache compression into autoregressive video diffusion. We observe that attention heads in mainstream AR diffusion models exhibit markedly distinct attention patterns and functional roles that remain stable across samples and denoising steps. Building on our empirical study of head-wise functional specialization, we divide the attention heads into two categories: static heads, which focus on transitions across autoregressive chunks and intra-frame fidelity, and dynamic heads, which govern inter-frame motion and consistency. We then propose Forcing-KV, a hybrid KV cache compression strategy that performs structured static pruning for static heads and dynamic pruning based on segment-wise similarity for dynamic heads. While maintaining output quality, Forcing-KV compresses 53%-73% of the KV cache, achieves 29 FPS on a single NVIDIA H200 GPU with 30% peak cache memory reduction, and delivers up to 1.35x and 1.50x speedups on LongLive and Self Forcing at 480P resolution. The efficiency gains further scale with resolution and sliding window size. Code and demo videos are provided in the supplementary material.
+
+论文链接　https://openreview.net/forum?id=10fWGFFHX7
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=10fWGFFHX7&noteId=yIX35sjAnT
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

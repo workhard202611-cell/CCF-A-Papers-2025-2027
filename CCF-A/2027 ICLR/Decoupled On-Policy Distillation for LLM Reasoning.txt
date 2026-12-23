@@ -1,0 +1,16 @@
+﻿题目　Decoupled On-Policy Distillation for LLM Reasoning
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　On-Policy Distillation；OPD；FKL
+
+摘要
+On-policy distillation (OPD) commonly relies on forward or reverse KL divergence (FKL/RKL) to align the student with the teacher. However, FKL has a particular limitation in OPD: its per-token loss and gradient concentrate on a small set of candidate tokens on which the teacher probability $p_T$ far exceeds the student probability $p_S$. We call this high-disparity set of candidates the Mismatched Region, where $p_T$ exceeds $p_S$ by one to two orders of magnitude, and this concentration makes OPD prone to response-length inflation, unreasonable truncation, and accuracy collapse. RKL, in contrast, avoids this domination through its $p_S$-self-weighting but can under-cover teacher modes through its mode-seeking behavior. To address these issues, we propose a simple but effective optimization objective, Decoupled-KL Distillation (DKLD), a loss that decomposes the KL into two contributors, the Matched Region and the Mismatched Region. In detail, we simply use forward KL in the Matched Region, and Reverse KL with $p_S$-self-weighting takes responsibility within the Mismatched Region. Furthermore, the student rollouts required by OPD simultaneously provide the group-relative advantages for GRPO, but their gradients can conflict. To reduce this interference, we propose an advantage-weighted distillation module that balances these two objectives and combines OPD with GRPO in a single framework. Through comprehensive experiments, across mathematical reasoning and code generation tasks, DKLD reaches state-of-the-art performance in all configurations we ran and drastically mitigates the length-inflation collapse.
+
+论文链接　https://openreview.net/forum?id=eoGzZttUQr
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=eoGzZttUQr&noteId=MF9o6usX3J
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

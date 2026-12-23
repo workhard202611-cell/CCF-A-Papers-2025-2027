@@ -1,0 +1,13 @@
+﻿题目　ATT: High-Fidelity System-Level CPU Profiling with Accurate Basic-Block Timing
+会议　2027 ASPLOS
+展示形式　未核实具体展示形式
+论文类别　Volume 1
+
+关键词（自动提取自题目和摘要）　High-Fidelity System-Level CPU Profiling；ATT；Basic-Block Timing；TACIT；overhead
+
+摘要
+Performance profiling tools inform developers where time is spent. However, as hardware and software grow more complex, accurately answering this question is increasingly challenging. Many existing profiling tools require users to make trade-offs in the fidelity space. Sampling loses temporal continuity, and instrumentation may incur high overhead. Hardware tracing offers continuous, low-overhead visibility into control flow, but many deployed trace formats attach timestamps only sparsely, requiring reconstruction tools to smear time across multiple basic blocks and thereby reducing attribution accuracy. We revisit accurate, continuous basic-block timing as an important capability for high-fidelity system-level CPU profiling. We present Accurately Timestamped Trace (ATT), a trace encoding format that treats time as a first-class payload and compresses packets to reduce overhead, together with Timestamp-Accurate Control-flow Instruction Tracing (TACIT), an open-source end-to-end hardware-software system that implements it. On the hardware side, we implement the TACIT trace encoder as an RTL generator supporting multiple different RISC-V cores. On the software side, we provide OS support for control and metadata logging, together with an offline decoder that reconstructs full-stack execution timelines and enables flexible analysis. We demonstrate TACIT through three case studies. First, we use TACIT to analyze latency variation in the Linux process launch and exit lifecycle, explaining and resolving the p99.9 tail latency caused by RCU and scheduler interactions. Second, we construct variational basic-block profiles for Lua, a bytecode interpreter, to characterize its bottleneck. We identify the context-sensitive indirect jump, apply a profile-guided operator fusion optimization, and reduce the end-to-end runtime by up to 20%. Finally, we use TACIT to characterize the overhead of inter-processor interrupt TLB shootdown. These results show that precise per-basic-block timing enables useful performance analyses.
+
+论文链接　https://doi.org/10.1145/3845814.3850029
+录用依据　Crossref 出版登记 · Proceedings of the 32nd ACM International Conference on Architectural Support for Programming Languages and Operating Systems, Volume 1 · 52-68
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W7225273034

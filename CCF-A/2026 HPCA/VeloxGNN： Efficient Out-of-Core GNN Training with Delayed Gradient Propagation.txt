@@ -1,0 +1,15 @@
+﻿题目　VeloxGNN: Efficient Out-of-Core GNN Training with Delayed Gradient Propagation
+会议　2026 HPCA
+展示形式　【Oral】
+论文类别　主会论文
+
+关键词（自动提取自题目和摘要）　VeloxGNN；Delayed Gradient Propagation；DGP；Efficient Out-of-Core GNN Training；OOC-based systems
+
+摘要
+Training Graph Neural Networks (GNNs) on large-scale data is essential in various applications, e.g., transportation, and molecular biology. As graph sizes increasingly surpass main memory capacities, the out-of-core (OOC) GNN training system (OOC-based) has been proposed, a scheme that storing graphs on external storage, such as SSD or HDD, sequentially loading and processing smaller partitions. However, existing OOC-based systems face the key challenges: excessive data migration between storage and memory, as well as reduced model accuracy. In this paper, we theoretically and empirically analyze the limitations of state-of-the-art OOC-based systems and identify opportunities for optimization. Guided by our theoretical insights, we propose VeloxGNN, a novel system to improve data migration efficiency while maintaining high model accuracy. First, we introduce a novel algorithm, named Delayed Gradient Propagation (DGP), which specifically designed for OOC-based system. DGP leverages both historical node embeddings and unbiased gradients to achieve two key objectives simultaneously: minimizing the data migration (by ensuring that dataset is read at most once) while maintaining model accuracy. To support DGP, we then propose system-level optimizations: dynamic memory management, DGP-aware loading order, and a new graph partitioning method that separates labeled and unlabeled data. Experimental results show that VeloxGNN achieves memory-based accuracy while reducing training time by 17.7% to 73.3% across various datasets and GNN models, outperforming state-of-the-art methods. This result highlights VeloxGNN's potential for efficient and scalable GNN training on large-scale graph data.
+
+论文链接　https://doi.org/10.1109/HPCA68181.2026.11408524
+录用依据　DBLP 所列正式论文集 HPCA · 1-16
+核对链接　https://dblp.org/rec/conf/hpca/LiYSYL26
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W7133533127
+备注　Oral 依据为会议日程中该文的报告时段。 https://conf.researchr.org/track/hpca-2026/hpca-2026-main-conference 根据作者名单核对日程题名“VeloxGNN: Accelerating Out-of-Core based GNN Training with Low Data Migration and High Accuracy via Delayed Gradient Propagation”。

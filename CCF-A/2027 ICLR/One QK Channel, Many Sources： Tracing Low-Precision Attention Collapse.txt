@@ -1,0 +1,16 @@
+﻿题目　One QK Channel, Many Sources: Tracing Low-Precision Attention Collapse
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　low-precision training；training stability；attention collapse；query-key channel；temporal sign-coherence；transformers
+
+摘要
+A bfloat16 (bf16) transformer can train normally for thousands of steps and then collapse. Prior work traced one such collapse to biased rounding in FlashAttention, prevented it by correcting that rounding, and posited that query–key (QK) normalization keeps such errors from compounding. To test this, we ask where these errors compound and what makes an error compound. We trace two sources in GPT-2-class models: the kernel behind that collapse, and PyTorch's fused bf16 attention under a near-constant learning rate without weight decay. Under both, the errors collapse training by compounding in the QK weights across training steps. Although the faulty kernel corrupts every gradient, restoring only the QK gradient to its fp32 value prevents collapse in four architectures. These collapses can therefore be stopped at the QK weights without repairing their source, which explains why QK normalization switched on mid-run rescues every tested run whose counterpart without the switch collapses. Across training steps, the errors compound along the QK weights' leading singular directions. Under fused attention, removing these directions from each update keeps the query weights' largest singular value bounded, while removing as much of each update elsewhere does not. An error should then compound when its sign persists from step to step, so that its pushes along these directions add up instead of cancelling. When we inject the faulty kernel's exact output error into an otherwise fp32 kernel, giving the whole error a random sign at each step delays collapse about tenfold, while regrouping the same signs into long runs restores the early collapse. The size of a kernel's per-step error alone therefore cannot tell a harmless error from one that will compound.
+
+论文链接　https://openreview.net/forum?id=2mxC8kqrzb
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=2mxC8kqrzb&noteId=1hk2POghg2
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

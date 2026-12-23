@@ -1,0 +1,15 @@
+﻿题目　WeDLM: Reconciling Diffusion Language Models with Standard Causal Attention for Fast Inference
+会议　2026 ICML
+展示形式　【Oral】 【Spotlight】 【Poster】
+录用类别　Accept (spotlight)
+论文类别　主会研究论文
+
+关键词（作者关键词，OpenReview）　Diffusion Language Models；Large Language Models；Parallel Decoding；Inference Acceleration
+
+摘要
+Autoregressive (AR) generation is the standard decoding paradigm for Large Language Models (LLMs), but its token-by-token nature limits parallelism at inference time. Diffusion Language Models (DLLMs) offer parallel decoding by recovering multiple masked tokens per step; however, in practice they often fail to translate this parallelism into speed gains over optimized AR engines (e.g., vLLM). A key reason is that many DLLMs rely on bidirectional attention, which breaks standard prefix KV caching. We propose WeDLM, a diffusion decoding framework built entirely on standard causal attention to make parallel generation prefix-cache friendly. The core idea is to let each masked position condition on all observed tokens while keeping a causal mask, achieved by Topological Reordering that moves observed tokens to the physical prefix while preserving their logical positions. Building on this, we introduce a streaming decoding procedure that continuously commits confident tokens into a growing left-to-right prefix, avoiding the stop-and-wait behavior common in block diffusion methods. Experiments show that WeDLM preserves the quality of strong AR backbones while delivering substantial speedups, approaching 3× on challenging reasoning benchmarks and up to 10× in low-entropy generation regimes; critically, our comparisons are against AR baselines served by vLLM under matched deployment settings.
+
+论文链接　https://openreview.net/forum?id=QwtmbKAOZU
+录用依据　ICML 正式会议日程
+核对链接　https://icml.cc/virtual/2026/poster/64095
+摘要来源　ICML 官网

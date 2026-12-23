@@ -1,0 +1,16 @@
+﻿题目　The Wristband Gaussian Loss: Deterministic, Composable Latents via a Sphere–Interval Decomposition
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　representation learning；Gaussianization；deterministic distribution matching；latent-space regularization；spectral methods；Gaussian autoencoders；radial–angular dependence
+
+摘要
+We introduce the Wristband Gaussian Loss, a deterministic batch regularizer for learning standard-Gaussian representations without per-step Gaussian reference sampling, KL penalties or an inner transport solve. Mapping an embedding to its direction and CDF-transformed radius turns Gaussianity into joint uniformity on a sphere–interval product. On the sphere factor our kernel is the hyperspherical uniformity kernel; the new ingredients are the radial coordinate, a reflected (Neumann) radial kernel that makes the product-uniform law the unique energy minimizer, and the resulting identity between excess energy and a squared maximum mean discrepancy (MMD) to the Gaussian. A GPU-friendly three-image pairwise approximation costs $O(N^2d)$; an optional spectral approximation costs $O(NdK)$ for $K$ radial modes, at a stated loss of angular identifiability. At $N=8192$, $d=128$, $K=16$ the spectral repulsion uses $84$ MiB instead of $2.6$ GiB of GPU memory and is $3$–$14\times$ faster than pairwise repulsion depending on the GPU; it is in the same cost class as linear-time MMD, not cheaper. In direct point-cloud tests analytic MMD has the lowest sliced error and Wristband the lowest radial error in 10D. On CIFAR-100, with every method's coefficient selected by validation probe accuracy, Wristband's held-out projector codes are closer to Gaussian than those of SIGReg and analytic MMD on all five reported diagnostics (effective rank $224$ of $256$ versus $149$ and $122$, with $226$ for iid Gaussian samples; radial Kolmogorov–Smirnov distance $0.08$ versus $0.24$ and $0.21$), and no screened coefficient of either baseline reaches Wristband's MMD$^2$. The linear-cost spectral path gives the same projector diagnostics, whereas linear-time and random-feature MMD leave the projector at effective rank $29$ and $14$. Wristband's probe accuracy is about $1.5$ points lower ($29.7\%$ versus $31.3\%$ and $31.0\%$ over two sets of runs) and well below exact assignment ($34.3\%$), which does not Gaussianize the projector. In two low-dimensional autoencoders Wristband shows no advantage: on a synthetic mixture analytic MMD and SIGReg reconstruct and generate better, and on MNIST completion they match it. The experiments therefore support one use, making a high-dimensional self-supervised projector more Gaussian at some cost in probe accuracy.
+
+论文链接　https://openreview.net/forum?id=KQjPmwzhAr
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=KQjPmwzhAr&noteId=gg1Dv10bUn
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

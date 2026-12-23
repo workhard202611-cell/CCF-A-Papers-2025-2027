@@ -1,0 +1,15 @@
+﻿题目　AgentCollabBench: Diagnosing When Good Agents Make Bad Collaborators
+会议　2026 NeurIPS
+展示形式　【Poster】
+录用类别　Accept (poster)
+论文类别　Evaluations and Datasets Track
+
+关键词（自动提取自题目和摘要）　AgentCollabBench；Bad Collaborators；tracer durability；Diagnosing；Qwen-3.5-35B-A3B
+
+摘要
+Multi-agent systems achieve state-of-the-art outcomes through peer collaboration. However, when an agent in the pipeline silently drops a constraint, the system’s final output may look correct even though the reasoning chain was quietly corrupted, and existing outcome-based evaluations are blind to such multi-hop process failures. To make these vulnerabilities measurable before deployment, we introduce AgentCollabBench, a diagnostic benchmark of 900 human-validated tasks spanning software engineering, DevOps, and data engineering. Each task isolates one of four behavioral risks: instruction decay (does a constraint survive peer pressure?), false-belief contagion (does a falsehood spread through consensus?), context leakage (does information bleed between tasks?), and tracer durability (does marked data reach the final agent?). Evaluating ten LLM backbones (four in depth: GPT 4.1 mini, Gemini 2.5 Flash Lite, Qwen-3.5-35B-A3B, and Llama 3.1 8B Instruct; plus six newer or larger same-family models), we expose model-specific vulnerability profiles invisible to outcome-only evaluation that persist across model scale; Qwen-3.5-35B-A3B, for example, leads on tracer durability and instruction stability, while GPT 4.1 mini leads on leakage containment and false-belief resistance. The metrics are associated with task success but not reducible to it: among runs that pass their task, experts escalate metric-flagged runs for human review 19.4 percentage points more often than unflagged ones. Beyond per-model differences, communication topology emerges as a primary risk factor, associated with 7-40% of the variance in multi-hop information survival. The effect traces to a synthesis bottleneck specific to converging-DAG nodes: an agent weighing competing parent inputs discards constraints carried by a minority branch, a bottleneck structurally absent from linear chains. AGENTCOLLABBENCH demonstrates that suboptimal topology can silently erase the safeguards of highly capable models, arguing that multi-agent reliability is fundamentally a structural problem and that scaling model intelligence alone is no substitute for architecture.
+
+论文链接　https://openreview.net/forum?id=P9qqypDzuC
+录用依据　NeurIPS 正式会议日程
+核对链接　https://neurips.cc/virtual/2026/poster/139450
+摘要来源　NeurIPS 官网

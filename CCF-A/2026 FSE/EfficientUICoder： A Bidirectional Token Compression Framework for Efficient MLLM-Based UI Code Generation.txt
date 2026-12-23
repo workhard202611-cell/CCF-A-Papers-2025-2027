@@ -1,0 +1,14 @@
+﻿题目　EfficientUICoder: A Bidirectional Token Compression Framework for Efficient MLLM-Based UI Code Generation
+会议　2026 FSE
+展示形式　【Oral】
+论文类别　主会论文
+
+关键词（自动提取自题目和摘要）　EfficientUICoder；Bidirectional Token Compression Framework；MLLM-Based UI Code Generation；UI2Code tasks
+
+摘要
+Multimodal Large Language Models (MLLMs) have demonstrated exceptional performance in UI2Code tasks (i.e., generating code from UI mockups), significantly enhancing website development efficiency. However, UI2Code tasks incur substantially higher computational overhead compared to traditional code generation tasks. This overhead is primarily driven by the large number of input image tokens required to represent complex visual designs and the extensive volume of output code tokens needed to describe complete webpage structures. In this paper, we conduct a comprehensive preliminary study on popular MLLMs for UI2Code tasks, identifying significant redundancies in both image and code tokens. We observe that these redundancies not only exacerbate computational complexity but also hinder the model's ability to focus on key UI elements, leading to excessively lengthy and often invalid HTML files. To address these challenges, we propose EfficientUICoder, a bidirectional compression framework designed for efficient UI code generation. First, we introduce an Element and Layout-aware Token Compression method, which preserves essential UI element and layout information by detecting element regions and constructing a UI element tree for efficient representation. Second, we design a Region-aware Token Refinement strategy that refines selected tokens by leveraging attention scores to evaluate semantic importance, discarding low-attention tokens from selected regions while integrating high-attention tokens from unselected regions. Third, we develop an Adaptive Duplicate Token Suppression mechanism, which dynamically modulates token probabilities during decoding by tracking HTML/CSS code structure frequencies and applying exponential penalty strategies to minimize repetitive generation. Extensive experiments demonstrate that EfficientUICoder achieves a 55%-60% compression ratio without compromising the quality of the generated webpages, effectively reducing output code redundancy. In terms of efficiency, EfficientUICoder achieves superior improvements, reducing computational cost by up to 44.9%, generated tokens by up to 41.4%, prefill time by up to 46.6%, and inference time by up to 48.8% on 34B-level MLLMs. Code is available at https://github.com/WebPAI/EfficientUICoder.
+
+论文链接　https://doi.org/10.1145/3808114
+录用依据　DBLP 所列正式论文集 Proc. ACM Softw. Eng. · 3-FSE · 2396-2418
+核对链接　https://conf.researchr.org/track/fse-2026/fse-2026-research-papers
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W4415089831

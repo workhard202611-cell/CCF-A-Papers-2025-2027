@@ -1,0 +1,14 @@
+﻿题目　Arcalís: Accelerating Remote Procedure Calls Using a Lightweight Near-Cache Solution
+会议　2026 MICRO
+展示形式　【Oral】
+论文类别　Session 9C: Parallel Architectures / Datacenter Systems
+
+关键词（自动提取自题目和摘要）　RPC processing；Accelerating Remote Procedure；Lightweight Near-Cache Solution；Arcalís；Arcalis
+
+摘要
+Modern microservices increasingly depend on high-performance remote procedure calls (RPCs) to coordinate fine-grained, distributed computation. As network bandwidths continue to scale, the CPU overhead associated with RPC processing, particularly serialization, deserialization, and protocol handling, has become a critical bottleneck. This challenge is exacerbated by fast user-space networking stacks such as DPDK, which expose RPC processing as the dominant performance limiter. While prior hardware accelerators have explored NIC-attached and FPGA-based offloads, these approaches remain farther from the cache hierarchy, so the frequent data accesses during RPC processing each pay an extra interconnect traversal cost that inflates RPC time. Therefore, RPC handling should occur as close as possible to the cache; however, a near-cache solution must be small, hence practical and deployable. Our key insight to enable such a solution is to take advantage of a reconfigurable accelerator that can be configured specifically for the services currently running on the CPUs. We present Arcalis, a near-cache RPC accelerator that positions a lightweight hardware engine adjacent to the last-level cache (LLC). Arcalis offloads RPC processing to dedicated microengines that operate with cache-line latency while preserving programmability. By decoupling RPC processing logic, enabling microservice-specific execution, and positioning itself near the LLC, Arcalis achieves a 1.72-4.91× end-to-end speedup compared to the CPU baseline, significantly reduces microarchitectural overhead by up to 88%, and achieves up to a 1.62× higher throughput than prior solutions. These results highlight the potential of near-cache RPC acceleration as a practical solution for high-performance microservice deployment.
+
+论文链接　https://www.microarch.org/micro59/program/#:~:text=Arcal%C3%ADs%3A%20Accelerating%20Remote%20Procedure%20Calls%20Using%20a%20Lightweight%20Near-Cache%20Solution
+录用依据　会议官网录用名单、论文集或正式日程
+核对链接　https://www.microarch.org/micro59/program/
+摘要来源　PaperHub 整理库所列英文摘要（按 MICRO 2026 报告场次和题名比对，可能与最终版有差异） https://xuanway.github.io/paperhub/MICRO/2026/Session-9C/arcal-s-accelerating-remote-procedure-calls-using-a-l-ghtweight-near-cache-solution/

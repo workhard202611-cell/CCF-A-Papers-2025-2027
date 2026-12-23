@@ -1,0 +1,16 @@
+﻿题目　TeleQuant: Temporal Noise Shaping for Post-Training Quantized Diffusion Transformers
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　diffusion transformer；post-training quantization；temporal noise shaping；trajectory drift；efficient generation
+
+摘要
+Post-training quantization lowers the cost of the repeated denoiser evaluations that diffusion Transformers use for image and video generation. Because those evaluations are chained, the rounding errors they leave behind interact across steps. Correlated rounding errors can reinforce, accumulate into structured trajectory drift, and persist in the returned sample. This drift can degrade image and video fidelity. We propose TeleQuant, a training-free temporal noise-shaping framework that feeds a discarded activation-rounding residual into the next evaluation, with a gain matched to adjacent solver responses and activation scales. We derive a first-order telescoping identity: under ideal state storage, accumulated error separates into a terminal residual and a sensitivity-variation term, motivating selective layer placement and damped feedback. INT8 residual state and a fused activation operator add the compensation on the host's path. The feedback lowers accumulated latent drift and improves paired fidelity to matched FP16 outputs. Evaluations on DiT-XL/2, PixArt-$\Sigma$, SDXL, and Open-Sora 1.2 show improved image fidelity and video consistency over frozen ViDiT-Q and SVDQuant hosts, with matched rounding ablations supporting the complete gain. The profiled image pipelines retain most of the host speedup, at $1.03\times$–$1.05\times$ latency. Code is available at https://anonymous.4open.science/r/TeleQuant-8217/.
+
+论文链接　https://openreview.net/forum?id=bYpvxDEkUD
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=bYpvxDEkUD&noteId=YASh8iC7Oi
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

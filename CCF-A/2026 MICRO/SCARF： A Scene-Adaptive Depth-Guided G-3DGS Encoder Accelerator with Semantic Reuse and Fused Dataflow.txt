@@ -1,0 +1,14 @@
+﻿题目　SCARF: A Scene-Adaptive Depth-Guided G-3DGS Encoder Accelerator with Semantic Reuse and Fused Dataflow
+会议　2026 MICRO
+展示形式　【Oral】
+论文类别　Session 7C: Vision-Language & Multimodal Model Acceleration
+
+关键词（自动提取自题目和摘要）　SCARF；Semantic Reuse；Depth-Guided G-3DGS Encoder Accelerator；Dataflow；bottleneck
+
+摘要
+Depth-guided, cost-volume-based Generalizable 3D Gaussian Splatting (G-3DGS) encoders reconstruct scenes as sets of Gaussian primitives directly from multi-view images without requiring per-scene optimization, thereby facilitating feed-forward novel-view synthesis on edge computing platforms. However, their shared encoder architecture presents two primary bottlenecks. First, the per-pixel depth search disregards semantic similarity within the 2D feature space, causing depth search operations to account for over 65% of memory traffic due to redundant exhaustive candidate scans. Second, the sequential pipeline of depth prediction followed by Gaussian generation neglects local 3D geometric continuity, resulting in more than 52% of generated Gaussians being redundant prior to instantiation. In this paper, we introduce SCARF, a dataflow-co-designed accelerator that aligns each bottleneck with a corresponding scene-level regularity. To mitigate the first bottleneck, Feature Similarity Depth Reuse reconceptualizes depth search as a problem of semantic locality: depth consistency is determined by affinity in feature space rather than physical address proximity. It transforms exhaustive per-pixel depth searches into anchor-centered local searches. To overcome the second bottleneck, Scene-Adaptive Early Sparsification disrupts the conventional serial depth-to-materialization boundary by probing each tile to infer local scene regularity. It then selectively activates only the minimally sufficient generation pathway, eliminating redundant Gaussian computations before primitive instantiation. On a 27.8 square millimeter 28 nm post-layout design, SCARF delivers a 2.94-fold geometric-mean end-to-end speedup with maximum PSNR degradation below 0.072 percent, 2.23 inferences per joule, and 34.5-fold GPU energy efficiency.
+
+论文链接　https://www.microarch.org/micro59/program/#:~:text=SCARF%3A%20A%20Scene-Adaptive%20Depth-Guided%20G-3DGS%20Encoder%20Accelerator%20with%20Semantic%20Reuse%20and%20Fused%20Datafl
+录用依据　会议官网录用名单、论文集或正式日程
+核对链接　https://www.microarch.org/micro59/program/
+摘要来源　PaperHub 整理库所列英文摘要（按 MICRO 2026 报告场次和题名比对，可能与最终版有差异） https://xuanway.github.io/paperhub/MICRO/2026/Session-7C/scarf-a-scene-adaptive-depth-guided-g-3dgs-encoder-accelerator-with-semantic-reuse-and-fused-dataflow/

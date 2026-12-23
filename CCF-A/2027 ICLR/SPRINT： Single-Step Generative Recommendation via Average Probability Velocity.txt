@@ -1,0 +1,16 @@
+﻿题目　SPRINT: Single-Step Generative Recommendation via Average Probability Velocity
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Generative Recommendation；Non-autoregressive generation
+
+摘要
+Semantic ID (SID) based generative recommendation represents each item as a sequence of multiple discrete tokens, and recommends by generating the SID of the item a user would like to interact with. Both dominant paradigms in this domain generally pay for generation token by token: autoregressive models decode the tokens left-to-right, while non-autoregressive models decode in parallel yet still need multiple rounds of refinement to stay competitive. Therefore, both generally spend multiple forward passes per item, a cost that is prohibitive in latency-sensitive recommender systems. We ask whether an item can be generated in a single forward pass, and answer it through a new perspective which we call average probability velocity. We view SID generation as a flow of token generation probabilities and characterize it by its average velocity over the whole generation process. We prove that this average velocity is fully determined by the average generation probability of each token. Therefore, we directly parameterize and learn the probabilities of all tokens in a single forward pass with a bidirectional Transformer. As these probabilities are generated independently across positions and the coherence among tokens is lost, we further design a dual-level flow contrastive objective to restore the coherence among an item's tokens. It contrasts the target SID against negative SIDs at both the token and SID levels. The token level ranks the generation probabilities of the target tokens above those of negative SIDs, while the SID level scores the tokens of each SID as a whole item for capturing token coherence of each item. Extensive experiments on 8 real-world datasets show that our model not only generates recommendations far more efficiently ($8.39-10.04\times$ speedup over the fastest accuracy-oriented GR baselines, and $1.66-2.23\times$ speedup over the fastest efficiency-oriented GR baselines) but also attains superior recommendation accuracy ($7.77$\% average improvement over the second-best).
+
+论文链接　https://openreview.net/forum?id=mhdCRhvKOV
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=mhdCRhvKOV&noteId=vyaDWFvrRi
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

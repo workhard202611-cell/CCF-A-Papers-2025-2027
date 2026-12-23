@@ -1,0 +1,16 @@
+﻿题目　Teachers Are Not Equal: Task-Flow Conditional Cross-Layer Knowledge Distillation for Efficient Flow-Based VLA Models
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　vision-language-action models；knowledge distillation；model compression；flow-based policy
+
+摘要
+Vision-Language-Action (VLA) models based on flow matching are expensive to deploy due to repeated Transformer computation at inference. One solution is to distill knowledge from a teacher VLA to a lightweight student VLA. Fixed-layer attention distillation may provide suboptimal supervision when the suitability of teacher representations for a compressed student varies across task instructions and flow stages. To address this, we introduce **T**ask-**F**low **C**onditional cross-layer **K**nowledge **D**istillation (**TFC-KD**), a framework that adaptively selects teacher layers conditioned on task instructions and flow stages. For each retained student layer, we first identify several candidate teacher layers around its initially aligned counterpart. We then use task instructions to modulate which teacher layers provide stronger supervision. Crucially, we divide the continuous flow process into three stages, allowing the preferred teacher layers to shift as action generation progresses. Task instructions and flow stages are combined to assign weights to candidate teacher layers, whose weighted attention maps over vision-language tokens serve as distillation targets. Finally, we impose an ordering constraint to keep teacher-layer selections roughly aligned with student depth while permitting local adaptation across task instructions and flow stages. On LIBERO, the 8-layer student achieves a mean success rate of 96.72% across three training seeds, outperforming the Shallow-π baseline by 1.57%. When further compressed to 6 layers, **TFC-KD** incurs only a 0.76% success drop relative to the teacher (96.28% → 95.52%), while reducing deployed parameters by 44.37% and FLOPs by 58.07%, with a 2.30× inference speedup on one A800 GPU.
+
+论文链接　https://openreview.net/forum?id=CKUYgOyb5Z
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=CKUYgOyb5Z&noteId=av5Od2d4DS
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

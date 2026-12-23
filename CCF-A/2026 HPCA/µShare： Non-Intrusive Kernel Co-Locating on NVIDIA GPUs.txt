@@ -1,0 +1,14 @@
+﻿题目　µShare: Non-Intrusive Kernel Co-Locating on NVIDIA GPUs
+会议　2026 HPCA
+展示形式　【Oral】
+论文类别　主会论文
+
+关键词（自动提取自题目和摘要）　NVIDIA GPUs；Non-Intrusive Kernel Co-Locating；hardware scheduler；µ Share
+
+摘要
+The hardware scheduler on NVIDIA GPUs is highly inefficient in utilizing micro-architectural hardware resources. It places blocks from the same kernel within the same GPU Streaming Multiprocessor (SM) core, resulting in a stacking colocating problem, where identical blocks are placed within the same SM core, saturating only a subset of intra-SM hardware resources while leaving others underutilized. The primary challenge in addressing this issue is that the NVIDIA hardware is closed-source, preventing us from directly modifying the hardware scheduler. To bridge the semantic gap between the resource demands of kernels and the scheduler, we introduce µ Share, which enables intra-SM scattered colocating of kernels through a non-intrusive half-plus blocksize shaping method. It shapes the blocksize of kernels to a halfplus blocksize (i.e., slightly more than half of the SM's thread capacity), scattering identical blocks of the same kernel across different SMs. It further adopts a time-shifted launching method to reduce intra-SM resource contention. Compared to state-of-the-art systems, µ Share does not require intrusive modifications to hardware or kernel code, yet it can still improve inference throughput by 26.90%-54.09% and increases low-level hardware utilization by 38.53%-61.15%.
+
+论文链接　https://doi.org/10.1109/HPCA68181.2026.11408561
+录用依据　DBLP 所列正式论文集 HPCA · 1-14
+核对链接　https://conf.researchr.org/track/hpca-2026/hpca-2026-main-conference
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W7133512870

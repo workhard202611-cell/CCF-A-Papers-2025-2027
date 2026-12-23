@@ -1,0 +1,16 @@
+﻿题目　FuzzyCell: Differentiable Cell Ontology Reasoning for Graded Cell Type Annotation
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　cell type annotation；Cell Ontology；description logic；differentiable fuzzy logic；single-cell foundation models
+
+摘要
+*How reliable are single-cell foundation models?* We audit scGPT, Geneformer, CellFM, and scCello on Tabula Sapiens and discover that one in every five to seven predictions violates a hard biological law encoded in the Cell Ontology (CL): neurons placed in liver, cells simultaneously assigned to mutually exclusive lineages. These errors are invisible to standard metrics, yet they follow from elementary reasoning over CL's 65,000+ logical axioms, which formalize cell type semantics in description logic. The root cause is that every existing model treats annotation as flat classification, discarding the formal knowledge base that defines what a cell type *is*. We propose a paradigm shift: annotation as ontology-constrained entity linking. FuzzyCell, our framework, retrieves candidate types with a pretrained encoder and re-ranks them with a differentiable fuzzy description logic reasoner. Its training signal uses the sigmoidal Reichenbach implication of van Krieken et al. (2020), for which we prove that the ontology loss reweights every evaluation of an axiom by a logistic function of its own truth value, damping the vacuously satisfied evaluations that cause implication bias while converging to classical logic in the limit. On Tabula Sapiens, HLCA, and AIDA v2, FuzzyCell cuts axiom violations by over 80% and lifts Macro-F1 by 4 to 8 points over the respective backbone, with the largest gains on rare and zero-shot types, as a backbone-agnostic plug-in adding less than 4 ms per cell. Beyond hard labels, FuzzyCell returns graded scores over candidate types, scored according to their consistency with the ontology, keeping several candidates in play when the expression data cannot separate them.
+
+论文链接　https://openreview.net/forum?id=zOJtjt0U3B
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=zOJtjt0U3B&noteId=HwKpVigZ0Y
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

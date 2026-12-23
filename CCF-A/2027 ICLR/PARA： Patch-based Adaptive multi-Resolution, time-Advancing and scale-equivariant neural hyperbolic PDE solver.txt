@@ -1,0 +1,16 @@
+﻿题目　PARA: Patch-based Adaptive multi-Resolution, time-Advancing and scale-equivariant neural hyperbolic PDE solver
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　neural PDE solver；multi-resolution；scientific machine learning；adaptive mesh refinement；compressible Euler equations
+
+摘要
+We present PARA, a simple yet effective unified framework for advancing multi-resolution states of hyperbolic PDEs. By representing the spatial solution as a tree of independent local patches at varying resolutions (TreeGrid), PARA shifts structural complexity out of the neural network. The future state of each patch is predicted concurrently using a lightweight network from its localized neighborhood (stencil). Restricting the network to the stencil of a patch gives it an inductive bias towards locality while errors fall and flatten once the stencil captures the physical domain of dependence, in contrast to whole-frame models which capture the entire domain yet yield higher errors. Crucially, we introduce scale normalization, which uses the scaling symmetry of the Euler equations to make the solver scale-equivariant by construction, so a single network learns the solution map in dimensionless units. By expanding the TreeGrid into a hierarchy of dense grids, one per resolution level (MultiGrid), PARA cuts every patch with its halo into a stencil of one shape, so all levels advance in a single batched tensor operation. On the $\gamma = 1.4$ subset of the Well's challenging compressible Euler benchmark, our symmetry-driven, patch-based approach achieves exceptional accuracy and generalization across spatial resolutions, outperforming whole-frame single-resolution SOTA neural solvers in one-step accuracy and across long-horizon autoregressive rollouts under identical capacity restrictions. Without retraining, PARA also generalizes to an unseen flow, the Kelvin-Helmholtz instability.
+
+论文链接　https://openreview.net/forum?id=r406Tukywm
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=r406Tukywm&noteId=ldUFyZ2giO
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

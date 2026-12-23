@@ -1,0 +1,14 @@
+﻿题目　RESCU: Optimizing GPU Register Management for Effective Kernel Fusion
+会议　2026 MICRO
+展示形式　【Oral】
+论文类别　Session 1A: GPU Microarchitecture & Numerical Precision
+
+关键词（自动提取自题目和摘要）　Kernel Fusion；RESCU；registers；intermediate values
+
+摘要
+GPUs are widely used to accelerate emerging machine learning models, where performance is often limited by memory bandwidth. In mitigation, recent algorithmic optimizations employ kernel fusion techniques by incorporating GEMM and memory-intensive operations into a single kernel (e.g., FlashAttention). Although such optimizations can effectively reduce global memory accesses, they shift pressure to registers and create a new performance bottleneck which is generally ignored. This is because fused kernels rely heavily on registers to store intermediate values that often outnumber available registers. As a commonly used solution, register spilling is applied to selectively offload some values from registers to the next-level SRAM memory. These values are later fetched back to the registers when needed in computation. Our investigation reveals that the existing spilling mechanism is suboptimal in overcoming the register challenge raised by kernel fusion. This is due to several reasons: firstly, the selection of spilling targets causes unnecessary thrashing. Secondly, there are excessive register spills caused by cross-thread reduction that can be consolidated through near-register computing. Thirdly, unmanaged SRAM accesses from normal and spilling operations cause severe interference and bandwidth contention. In this work, we propose an architectural and compilation framework named RESCU. Through compiler optimization, RESCU selects more appropriate registers to spill so that the spilling frequency can be reduced. A novel near-register computing mechanism is developed to aggregate intermediate values across concurrent threads to decrease register usage. Furthermore, a spilling-aware scheduler is developed to coordinate accesses to SRAM between spilling and normal operations. Our evaluation results show that RESCU can improve performance by as much as 1.61× and achieve an average speedup of 1.32×.
+
+论文链接　https://www.microarch.org/micro59/program/#:~:text=RESCU%3A%20Optimizing%20GPU%20Register%20Management%20for%20Effective%20Kernel%20Fusion
+录用依据　会议官网录用名单、论文集或正式日程
+核对链接　https://www.microarch.org/micro59/program/
+摘要来源　PaperHub 整理库所列英文摘要（按 MICRO 2026 报告场次和题名比对，可能与最终版有差异） https://xuanway.github.io/paperhub/MICRO/2026/Session-1A/rescu-optimizing-gpu-register-management-for-effective-kernel-fusion/

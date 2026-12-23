@@ -1,0 +1,14 @@
+﻿题目　TwinCache: A Retrieval- and Reranking-Aware Caching System for Efficient RAG Serving
+会议　2026 ACM SIGOPS ATC
+展示形式　【Oral】
+论文类别　主会正式论文集
+
+关键词（自动提取自题目和摘要）　Reranking-Aware Caching System；TwinCache；Retrieval；Efficient RAG Serving；cross-query locality
+
+摘要
+Retrieval-augmented generation (RAG) improves the factuality of large language models (LLMs) by grounding responses in external knowledge, but introduces substantial pre-generation latency. We observe that both database retrieval and neural reranking can dominate time-to-first-token (TTFT) under different serving configurations, while related queries exhibit cross-query locality in retrieved chunks and high-ranked evidence after reranking. However, existing optimizations typically target retrieval or reranking in isolation, leaving this locality underexploited across the two stages. To this end, we present TwinCache, a retrieval- and reranking-aware caching system that exploits cross-query locality to jointly accelerate both stages of RAG serving. TwinCache organizes historical queries and retrieved chunks into locality-aware cache regions and constructs a compact, high-utility candidate set for each incoming query using nearest-query evidence, historical reranking feedback, and current-query similarity. This avoids expensive database retrieval on validated cache hits while reducing the number of chunks submitted to the reranker. To further reduce pre-generation latency, TwinCache introduces priority-guided reranking, which processes high-priority chunks first, overlaps subsequent reranking with LLM chunked prefill, and stops once the leading evidence chunks stabilize. TwinCache also mitigates potential false cache hits through online validation and refreshes cache regions during low-load periods using online feedback. Across diverse serving loads, TwinCache achieves up to 2.44 × the serving throughput of a vLLM-based RAG system while maintaining response quality comparable to standard RAG.
+
+论文链接　https://doi.org/10.1145/3828523.3857039
+录用依据　Crossref 出版登记 · Proceedings of the 2026 ACM SIGOPS Annual Technical Conference · 2006-2021
+核对链接　https://atc.sigops.org/2026/schedule.html
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W7231137849

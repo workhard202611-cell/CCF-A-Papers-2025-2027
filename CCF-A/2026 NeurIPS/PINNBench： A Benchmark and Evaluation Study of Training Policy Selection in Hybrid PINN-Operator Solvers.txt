@@ -1,0 +1,15 @@
+﻿题目　PINNBench: A Benchmark and Evaluation Study of Training Policy Selection in Hybrid PINN-Operator Solvers
+会议　2026 NeurIPS
+展示形式　【Poster】
+录用类别　Accept (poster)
+论文类别　Evaluations and Datasets Track
+
+关键词（自动提取自题目和摘要）　PDE；Training Policy Selection；Hybrid PINN-Operator Solvers；PINNBench；Benchmark
+
+摘要
+We introduce PINNBench, a benchmark and evaluation study for training-policy selection in hybrid PINN-operator PDE solvers. Headline evidence uses analytical reference solutions; a 720-run noise $\times$ sparsity sweep and $d=3$ and multi-scale configurations test how far the main effect survives outside that regime, and we make no claim about real-data deployment. PINNBench comprises 3,545 recorded training runs across 13 PDE configurations drawn from 8 equation families, 3–5 training policies per PDE, and 10 seeds per core condition, with seven standardized metrics, Wilcoxon signed-rank tests, paired bootstrap 95% confidence intervals, Cohen's $d$, and Benjamini–Hochberg FDR correction. Baseline evaluation of 5 routing methods and a $2\times2$ stage ablation establish three findings that bear directly on how PDE solvers should be evaluated. (i) No single policy dominates: under PDE residual, hybrid_full wins 7/13, hybrid_no_gate 4/13, pinn_only 2/13. (ii) Accuracy and regret dissociate: under relative $L_2$, the physics-loss heuristic matches Random Forest and Gradient Boosting in top-1 accuracy (5/8 PDEs each)—Ridge regression reaches 75% on this objective and is not matched by the heuristic—but the heuristic suffers mean regret 0.0850 versus 0.0011 for Random Forest—a $77\times$ gap (0.0850/0.0011 at the four decimals of Table 7; $77.6\times$ unrounded). Evaluation by accuracy alone is misleading for PDE policy routing. (iii) Causal-loss effects are stage-mediated, but not through reweighting: after pretraining the causal-calibration stage lowers the PDE residual (+5.9%, 6/9 significant), yet an epoch-matched stage with uniform weights does the same (+6.0%); the causal weights themselves are negligible after pretraining (−0.2%) and harmful without it (−3.9%, 9/9 significant). A leave-one-family-out evaluation shows that the PDE-aware routers' 84.6% leave-one-PDE-out accuracy falls to 61.5–69.2% when a PDE's whole family is held out of training, at or below a training-free physics-loss heuristic (69.2%): part of that accuracy comes from same-family configurations. pinn_only shares the hybrid's reference data, so it isolates architecture, not data regime. All result JSONs, PDE implementations, policy configurations, statistical pipeline, and routing infrastructure are released as open-source artifacts.
+
+论文链接　https://openreview.net/forum?id=tV0S5T2Cz8
+录用依据　NeurIPS 正式会议日程
+核对链接　https://neurips.cc/virtual/2026/poster/138968
+摘要来源　NeurIPS 官网

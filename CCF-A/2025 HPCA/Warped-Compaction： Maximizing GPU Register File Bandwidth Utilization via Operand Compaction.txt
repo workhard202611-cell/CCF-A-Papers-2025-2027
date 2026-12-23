@@ -1,0 +1,15 @@
+﻿题目　Warped-Compaction: Maximizing GPU Register File Bandwidth Utilization via Operand Compaction
+会议　2025 HPCA
+展示形式　【Oral】
+论文类别　主会论文
+
+关键词（自动提取自题目和摘要）　Operand Compaction；Register File Bandwidth Utilization；RF banks；OCU sharing；GPU
+
+摘要
+The GPU has been successfully used for diverse emerging compute-intensive applications, including imaging, computer vision, and more recently, deep learning, to name a few. To offer high performance for such applications, it is provisioned with massive Register Files (RFs) to exploit high Thread-Level Parallelism (TLP). As RFs are designed to store thousands of contexts and provide very high bandwidth for uninterrupted supply of operands to hundreds of compute units for high TLP, they have become one of the most power-hungry components in the GPU. Meanwhile, faced with the end of Dennard scaling, it is more important than ever to innovate the microarchitecture of (power-constrained) GPUs to continuously improve the performance of future compute-intensive applications. In this work, we propose a GPU microarchitecture, WarpedCompaction, designed to utilize given RFs more efficiently, instead of relying on larger-capacity and/or higher-bandwidth RFs to further improve GPU performance. Specifically, first, we reverse-engineer the latest GPU’s RF organization through microbenchmarking. This uncovers that each sub-core within a streaming multiprocessor contains only two dual-ported RF banks, and accesses to these banks are arbitrated solely based on register IDs. We also reveal that, despite the modest configurations, RF banks are largely underutilized, staying inactive for 33.5% of the time. Second, we observe that previously proposed RF optimization techniques, data forwarding and dead register elimination, cannot address this underutilization problem. This is mainly due to the (R1) insufficient RF access requests from a limited number of Operand Collector Units (OCUs) and (R2) inefficient operand distribution by the conventional RF bank arbitration. Third, we present two architectural solutions to tackle the observed inefficiency: (S1) OCU sharing and (S2) skewed arbitrator. Building on enhanced OCU early allocation for partially ready instructions and operand forwarding to OCUs, OCU sharing allows two different warp instructions to share a single OCU, and skewed arbitrator evenly distributes register accesses across RF banks, maximizing the utilization of given RF bandwidth. The synergistic integration of these techniques, forming Warped-Compaction, results in $\mathbf{2 6. 1 \%}$ higher performance and $\mathbf{2 1. 7 \%}$ better energy efficiency of RF and OCU compared to baseline high-end GPU.
+
+论文链接　https://doi.org/10.1109/HPCA61900.2025.00106
+录用依据　DBLP 所列正式论文集 HPCA · 1408-1421
+核对链接　https://dblp.org/rec/conf/hpca/JeongJYK25
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W4409248441
+备注　Oral 依据为会议官网的论文报告场次或报告时间表。 https://hpca-conf.org/2025/main-program/

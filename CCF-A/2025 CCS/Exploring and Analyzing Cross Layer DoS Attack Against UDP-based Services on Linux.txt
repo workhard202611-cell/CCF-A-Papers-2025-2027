@@ -1,0 +1,15 @@
+﻿题目　Exploring and Analyzing Cross Layer DoS Attack Against UDP-based Services on Linux
+会议　2025 CCS
+展示形式　【Oral】
+论文类别　Main Conference Papers
+
+关键词（自动提取自题目和摘要）　Linux；UDP-based Services；Cross Layer DoS Attack；TCP/IP protocol stack
+
+摘要
+The layered architecture of the TCP/IP protocol stack enables protocol layers to be implemented independently and flexibly. However, this layered design introduces potential security risks when shared resources are not properly managed between different layers. This paper investigates a neglected cross-layer shared resource risk, termed SocketFilled, which exploits the insecure usage of the UDP send buffer at the transport layer by the link layer, resulting in the interruption of response packets from the upper application layer. To explore the root causes of cross-layer DoS vulnerabilities resulting from the implementation of the TCP/IP protocol stack, we systematically analyzed the protocol standards of address resolution and reviewed the implementation in mainstream open-source operating systems. Moreover, we conducted a comprehensive experimental evaluation of mainstream operating systems (e.g., Linux and FreeBSD) and UDP services (e.g., DNS and QUIC). The experimental results show that the latest version of Linux and UDP service software (e.g., BIND9, PowerDNS, and Nginx) are affected, causing significant packet loss and even complete service interruption. Then, we estimated the impact range of SocketFilled in the wild and demonstrated that 17.3% of open resolvers,54.3% of authoritative servers of the Tranco Top 100K domains, and 3.8% of these well-known domains' HTTP/3 servers are potentially affected, including Bing, Amazon, and Shopee, after excluding the influence of cloud servers. We have conducted responsible disclosure by reporting the vulnerability to the Linux community. Our research highlights the effectiveness of cross-layer mechanisms in DoS attacks and calls for heightened attention to the layered complexity of protocol stack implementations within the security community.
+
+论文链接　https://doi.org/10.1145/3719027.3744878
+录用依据　DBLP 所列正式论文集 CCS · 4559-4573
+核对链接　https://dblp.org/rec/conf/ccs/WuZLLAD25
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W4416549166
+备注　Oral 依据为ACM CCS 官网的分场报告时间表。 https://www.sigsac.org/ccs/CCS2025/schedule/

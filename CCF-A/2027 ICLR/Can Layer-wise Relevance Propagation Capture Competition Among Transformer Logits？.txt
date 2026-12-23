@@ -1,0 +1,16 @@
+﻿题目　Can Layer-wise Relevance Propagation Capture Competition Among Transformer Logits?
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Model Interpretability；Output Attribution；Large Language Models
+
+摘要
+Layer-wise Relevance Propagation (LRP) is a widely used framework for attributing Transformer predictions to input tokens. However, existing Transformer-based LRP methods typically propagate relevance from a single output logit, which implicitly assumes that the prediction is governed by that logit in isolation. This assumption is limiting, since what determines the prediction is not the absolute magnitude of any individual logit but the relative relationships among logits. Intuitively, a factor that contributes equally and positively to all logits does not affect the final decision and therefore should not be attributed as important, a property that current algorithms generally struggle to model. We formalize this limitation from two complementary perspectives in transformers: low-coupling projection heads and highly coupled parameters in deeper layers, showing that single-logit relevance cannot faithfully reflect inter-class competition. To address this, we propose a top-k differential weighting strategy that constructs scalar targets by contrasting the largest logit with its strongest competitors, thereby explicitly incorporating competition into the relevance propagation process. Extensive perturbation experiments show that our method, by down-weighting common-mode evidence that contributes equally to competing logits, helps LRP capture the truly target-specific features that primarily influence the target logit, and consistently outperforms state-of-the-art baselines. Our code is available at https://anonymous.4open.science/r/RI-LRP-6AF0.
+
+论文链接　https://openreview.net/forum?id=BQWZ6wdhHb
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=BQWZ6wdhHb&noteId=idKXPbvUan
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

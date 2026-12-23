@@ -1,0 +1,16 @@
+﻿题目　LISA: Head-Fused Linear Indexing for Efficient Sparse Attention
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Sparse Attention；Efficient LLM Inference；Long-Context Modeling；Attention Indexing；Head Fusion
+
+摘要
+Sparse attention reduces the cost of long-context inference by restricting attention to a small subset of tokens for each query. However, identifying this subset can still be expensive: the indexer in DeepSeek Sparse Attention (DSA) scores every visible token with multiple query heads, leaving substantial indexing overhead during long-context prefilling. We introduce LISA, a training-free indexer based on an exact decomposition of the weighted-ReLU score into a linear term and a nonlinear correction. Shared keys allow the linear contributions of all heads to be fused exactly into one dot product per token. LISA directly selects tokens using this linear term, omitting the nonlinear correction and removing the head-count factor from full-context scoring while preserving token-level granularity. LISA† adds candidate refinement with the original multi-head scorer, while LISA‡ shares candidate pools across layers with layer-specific refinement. LISA achieves average RULER scores close to the native baselines on DeepSeek-V3.2 and GLM-5.2, and comparable LongBench v2 accuracy on GLM-5.2, while candidate refinement in LISA† further improves scores on the more demanding evaluations. On DeepSeek-V3.2 with a 1M-token input, LISA achieves a 4.04× speedup over DSA in single-request offline time to first token, while LISA‡ with four-layer groups achieves 5.06×. These results support head-fused linear scoring as an efficient approximation to multi-head indexing for long-context prefilling.
+
+论文链接　https://openreview.net/forum?id=KLO0NPf46x
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=KLO0NPf46x&noteId=19lJCCtZ3w
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

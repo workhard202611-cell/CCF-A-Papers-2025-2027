@@ -1,0 +1,16 @@
+﻿题目　TEMPO An Injection-Independent Check--Use Race Condition in Tool-Augmented LLM Agents
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　LLM agent security、prompt injection、TOCTOU / check–use race、tool-using agents、agent robustness
+
+摘要
+Tool-augmented large language model agents are typically secured via a check- then-use paradigm: agents verify a shared entity (recipient address, file contents, inbox event) before executing downstream actions. We show that the inherent la- tency between check and use creates an exploitable race window: an adversary that mutates the underlying shared state within this window causes the agent to act on a value it never verified. We formalize this vulnerability class as TEMPO, and show it is mechanistically orthogonal to prompt injection: while injection ma- nipulates the content/semantic layer, TEMPO exploits the state/temporal layer. A content-robust system prompt that reduces prompt injection success from 91.7% to 12.5% leaves TEMPO attack success unchanged at 100%. Across eight vic- tim models, two adversary types, and three race primitives, TEMPO achieves 100% attack success against reconnaissance-equipped attackers. The vulnerability transfers seamlessly to a disjoint payment approval workflow and reproduces on a production-grade LangGraph+SQLite stack with an out-of-process adversary. Benchmarking standard defense primitives alongside their latency costs reveals highly non-portable guard coverage: the same version check blocks 98.7% of attacks on one victim but only 7.1% on another. Finally, an adaptive re-arming at- tacker is strictly dominated by the simpler open-loop baseline in all configurations where the open-loop attack succeeds.
+
+论文链接　https://openreview.net/forum?id=rp3Do316Ll
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=rp3Do316Ll&noteId=BUc213VXKI
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

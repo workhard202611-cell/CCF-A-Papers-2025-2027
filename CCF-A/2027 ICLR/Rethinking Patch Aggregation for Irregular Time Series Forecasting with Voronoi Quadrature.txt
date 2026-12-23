@@ -1,0 +1,16 @@
+﻿题目　Rethinking Patch Aggregation for Irregular Time Series Forecasting with Voronoi Quadrature
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Irregular Time Series Forecasting；Temporal Patching
+
+摘要
+Patching has become the efficient backbone of irregular multivariate time series (IMTS) forecasting, yet the step that turns scattered records into a patch token has remained largely unexamined. We revisit that step by formalizing a patch operator as a pair: a support kernel delimiting its temporal scope, and an aggregation measure assigning integration mass to the observations within that support. Prior work has increasingly refined the support kernel while leaving the aggregation measure at one unit of base mass per observation, so patch content estimates an average under the observation-induced measure rather than over physical time. We formalize this discrepancy and prove that it equals the patch-local covariance between temporal content and observation intensity, divided by the mean intensity. Being deterministic, the discrepancy resists averaging: it vanishes on a regular grid, grows whenever recording density correlates with content, and is fixed before any learnable module reads the token, beyond the reach of added capacity. Guided by this identity, we propose VQPatch, which treats every record as the representative of its Voronoi temporal cell, converts cell widths into quadrature weights, and retains the observation pattern as a bounded prediction condition. The resulting token provably approximates the physical-time patch integral at a rate governed by the cell mesh and independent of the sampling intensity, at no asymptotic cost beyond sorting. Across four IMTS benchmarks and seventeen baselines, VQPatch attains the lowest MAE on every dataset, improves MSE over the strongest patch baseline by up to 9.36%, and cuts peak training memory by 61.4%.
+
+论文链接　https://openreview.net/forum?id=JfqIggu4PZ
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=JfqIggu4PZ&noteId=j6UVzGrhih
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

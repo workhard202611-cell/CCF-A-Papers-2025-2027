@@ -1,0 +1,16 @@
+﻿题目　LaunderBench: Is Your Data Laundered and then Used in LLM Training?
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　training-data provenance detection；data laundering
+
+摘要
+Data laundering refers to an emerging threat that rewrites documents before training a language model. This threat will hide evidence of copyrighted data use from training-data provenance detection while preserving the training value of such source data (e.g., how well the model predicts them). However, the community has yet to establish an evaluation protocol that distinguishes whether the detector is simply underpowered, the laundering succeeded, or the model failed to learn. To address this confounding, we introduce LaunderBench, a benchmark grounded in three diagnostic criteria, namely *baseline detector auditability*, *audit evasion efficacy*, *source utility viability*. Specifically, LaunderBench trains three update-matched models from a shared checkpoint: laundered (on rewrites), unlaundered (on originals), and filler-only (on background text alone), and audits all three on the original documents. This setup lets us separate audit evasion from detector weakness, and distinguish whether the model actually learned from the sources or merely changed with continued training. Evaluating on Pythia-1.4B across 4 data corpora, 9 rewriting methods, and varying training exposure and source-token quota, with supplementary experiments across model scales and architectures reveals three findings: 1. rewrite-trained models retain source sequence-modeling utility over filler-only models, but lower detectability comes with a source modeling gain shortfall relative to unlaundered training that widens as training proceeds; 2. at low source exposure, even training on the originals is difficult to detect without the filler-only model as a reference; 3. under strict false-positive constraints, the relative evasion rankings of rewriting methods can invert. These findings show that reliable provenance audits must account for lost modeling gain, detector baseline power, and strict false-alarm budgets jointly, which LaunderBench operationalizes to enable rigorous benchmarking of laundering-resilient data provenance audits.
+
+论文链接　https://openreview.net/forum?id=hXHhXyZMor
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=hXHhXyZMor&noteId=5oI8pOiYUd
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

@@ -1,0 +1,14 @@
+﻿题目　Evaluating LLM-Based Regression Test Generation
+会议　2026 FSE
+展示形式　【Oral】
+论文类别　主会论文
+
+关键词（自动提取自题目和摘要）　code change；LLM-Based Regression Test Generation；commit message；regression test cases；input format
+
+摘要
+Large Language Models (LLMs) have shown tremendous promise in automated software engineering. In this paper, we investigate the opportunities of LLMs for just-in-time regression test generation for programs, like parsers, interpreters, or compilers, that take highly structured, human-readable inputs. When a new bug fix or code change is committed, the repository (as part of the CI/CD workflow) runs an LLM for a few minutes to generate regression test cases for that commit that exercise the changed code and potentially trigger any bugs. Specifically, we investigate LLM-based regression test generation as a machine translation task that takes the developer-provided commit message, the code change, and the name of the input format (e.g., XML) and produces regression test cases for the described change in the given input format. In our experiments testing 72 commits to Mujs, Libxml2, Poppler, JerryScript, Z3, PHP, JQ, and MicroPython, our feedback-directed, zero-shot LLM-based prototype C leverest performed well, even if we did not provide the code change. In under 2 minutes, on average, C leverest found as many bugs as the state-of-the-art directed greybox fuzzer WAFLGo in 24 hours, even though WAFLGo started with a commit-reaching seed corpus in the majority of cases. If we amplify the C leverest -generated test cases using those as a seed corpus in coverage-guided greybox fuzzing, the number of bugs found doubles. We call the integration with fuzzing as C lev F uzz. In addition, we found that some commit messages are more expressive than others, thus we wonder how this impacts the effectiveness of C leverest. Our results above demonstrate that C leverest picks up on the change intention. For instance, if the commit message describes that this patch changes how floating point variables are treated in the Mujs JavaScript interpreter, then C leverest generates JavaScript programs that contain floating point variables. To study the impact of expressiveness, we change the commit messages minimally to reduce and increase the information in the commit message, respectively, and find a substantial impact on effectiveness. For instance, adding 17 words on average (max. 43) to make ineffective commit messages more expressive significantly increased the number of bugs found.
+
+论文链接　https://doi.org/10.1145/3808129
+录用依据　DBLP 所列正式论文集 Proc. ACM Softw. Eng. · 3-FSE · 2744-2766
+核对链接　https://conf.researchr.org/track/fse-2026/fse-2026-research-papers
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W4406733913

@@ -1,0 +1,16 @@
+﻿题目　Contextual Credit Diffusion for LLM Post-training
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Large Language Model；Reinforcement Learning；Supervised Fine-tuning
+
+摘要
+LLM post-training has long relied on a single objective at each position: optimizing a weighted log-likelihood of a single reference token in the vocabulary. This reference token is either the sampled action in RL methods such as PPO and GRPO, or the ground-truth label in SFT. The loss can be written in the unified form \\(L = -E_t [ w_t \\cdot \\log \\pi_\\theta(a_t^{ref} \\mid s_t) ]\\), where \\(w_t\\) is an advantage in RL methods or a constant in SFT. However, solving a reasoning problem often admits multiple valid paths that all lead to the correct answer, yet the forced-reference objective locks the model onto a single path at each step and penalizes alternative tokens in the vocabulary that could also lead to a valid answer. We propose **Contextual Credit Diffusion (CCD)**. CCD diffuses the reference token’s credit across the vocabulary according to their contextual interchangeability, measured by the logit difference in the model’s next-token distribution under the current context, replacing the single-reference constraint with a dense reward. This offers a potential solution to both the credit assignment problem in RL and the one-hot label problem in SFT. CCD consistently outperforms RL and SFT baselines on six reasoning benchmarks, achieving significant gains. Furthermore, a token-replacement experiment shows that replacing the reference token with candidate tokens whose diffused credit is high yields the same final answer in most cases, confirming that the reward captures contextual interchangeability and identifies alternative valid paths.
+
+论文链接　https://openreview.net/forum?id=weVwQ9oAm3
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=weVwQ9oAm3&noteId=ofHuoyP0eB
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

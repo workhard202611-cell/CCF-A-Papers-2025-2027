@@ -1,0 +1,15 @@
+﻿题目　On the Pitfalls of Modeling Individual Knowledge
+会议　2026 CCS
+展示形式　【Oral】
+论文类别　主会正式论文集
+
+关键词（自动提取自题目和摘要）　Modeling Individual Knowledge；hash functions；long messages；CRYPTO；Pitfalls
+
+摘要
+The concept of knowledge has been central in cryptography, especially within cryptographic proof systems. Traditionally, research in this area considers an abstract prover defending a claim that it knows a message M. Recently, a stronger concept—termed ''individual'' (Dziembowski et al.,~CRYPTO'23) or ''complete'' (Kelkar et al.,~CCS'24) knowledge—has emerged. This notion ensures the prover physically stores M on a machine that it controls. As we argue in the paper, this concept also appears in earlier work on ''nonoutsourceable puzzles'' (Miller et al.,~CCS'15), which implicitly assumes that quickly performing complex computation on a string M implies storing it on a single machine. In this line of work, the authors typically rely on algorithms whose computation requires a massive number of queries to a hash function H. In this paper, we highlight a subtle issue in the modeling used in some of these papers: specifically, the assumption that H can be modeled as an atomic random oracle on long messages. Unfortunately, this does not correspond well to how hash functions are constructed in practice. For example, the real-world hash functions (e.g., Merkle-Damgård or sponge-based) allow partial evaluation on long inputs, violating this assumption. Another example is the hashing used in Bitcoin mining, which permits similar precomputation. This undermines some protocols relying on individual knowledge. We demonstrate practical attacks against Miller et al.'s and Kelkar et al.'s schemes based on this observation, and discuss secure alternatives. Our alternative constructions avoid reliance on the random oracle behavior of hash functions on long messages and provide security in the individual cryptography model of Dziembowski et al. (CRYPTO'23).
+
+论文链接　https://doi.org/10.1145/3830454.3832752
+录用依据　Crossref 出版登记 · Proceedings of the 2026 ACM SIGSAC Conference on Computer and Communications Security · 3385-3399
+核对链接　https://sigsac.org/ccs/CCS2026/program/accepted-papers.html
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W7225920650
+备注　Oral 依据为会议官网的论文报告场次或报告时间表。 https://www.sigsac.org/ccs/CCS2026/program/schedule.html

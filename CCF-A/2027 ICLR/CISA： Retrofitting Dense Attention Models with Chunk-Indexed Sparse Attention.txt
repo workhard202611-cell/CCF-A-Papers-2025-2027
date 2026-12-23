@@ -1,0 +1,16 @@
+﻿题目　CISA: Retrofitting Dense Attention Models with Chunk-Indexed Sparse Attention
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　attention；sparse attention；efficiency
+
+摘要
+As context becomes grows, LLM inference becomes increasingly expensive because attention repeatedly reads a growing key-value (KV) history. We introduce Chunk-Indexed Sparse Attention (CISA), a method for retrofitting pretrained dense attention models without gradient updates. CISA selects fixed-size chunks of the KV history using compact summaries derived from the model's existing keys, avoiding token-level indexing and a separate full-length index cache. For indexing, CISA uses a single query per KV group and shares the selected chunks across the query in that group. During prefill, we reuse chunk selections across adjacent queries to reduce indexing cost and improve KV reuse and GPU utilization. We call this technique *QShare*. We evaluate CISA on the NVIDIA Nemotron~3 Nano and Ultra models, as well as on Inkling-Small. In one-layer BF16 benchmarks at batch size 32 using Ultra's per-device attention dimensions, CISA accelerates core attention by $11.7\times$ for prefill queries near the end of a 1M-token prompt and $13.0\times$ during decode. Including chunk scoring, selection, and all other measured GPU work, the corresponding speedups are $8.6\times$ and $3.0\times$. On Ultra NVFP4, at $k_{\mathrm{chunks}}=4{,}096$, CISA keeps aggregate scores within 1.5 percentage points of dense attention on MRCR, LongBench v2, and GraphWalks. RULER sweeps on Nano and Ultra BF16 up to one million tokens show scores within 2.05 percentage points of dense attention with 8--16$\times$ fewer KV reads. When serving million-token prompts with 32 concurrent requests and 4K output tokens per request, CISA achieves $2.29\times$ the end-to-end throughput of dense attention using Nemotron~3 Ultra NVFP4 on four NVIDIA B300 GPUs. Selecting fewer chunks increases throughput to $2.61\times$ compared with dense attention; in separate GraphWalks evaluations, the smaller budget widens the aggregate score gap from 1.49 to 3.59 percentage points. These results expose a practical quality--speed tradeoff without requiring sparse training.
+
+论文链接　https://openreview.net/forum?id=UpR5uTu7JV
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=UpR5uTu7JV&noteId=EpNGTysT1H
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

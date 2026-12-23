@@ -1,0 +1,16 @@
+﻿题目　QuadraSHAP: $\epsilon$-Exact Shapley Values for Product Games in Logarithmic Parallel Time
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　shapley value；explainability；quadrature
+
+摘要
+We introduce \textsc{QuadraSHAP}, a method for \emph{$\epsilon$-exact} Shapley computation in \emph{product games}, cooperative games whose coalition values factorize multiplicatively across players. Given a tolerance $\epsilon\ge0$, our method determines a sufficient computational budget before evaluation, guaranteeing an absolute attribution error of at most $\epsilon$ for every feature in exact arithmetic. By extending to weighted sums of product games, the framework supports baseline and empirical interventional attribution across a broad class of models, including log-link regression models, Cox proportional-hazards models, odds-scale classifiers, product-kernel machines, and tree-based models. For a $d$-player product game, we replace the exponentially large coalition sum by a one-dimensional integral of a polynomial of degree at most $d-1$. Gauss--Legendre quadrature with $m_q=\lceil d/2\rceil$ nodes therefore recovers exact Shapley values when $\epsilon=0$. For given positive tolerances, we derive a computable, factor-dependent error bound that decays geometrically in $m_q$ and yields a sufficient node budget for the prescribed tolerance. Efficient evaluation at scale is enabled by sharing computations across features and evaluating products in log-space with sign tracking, mitigating intermediate overflow and underflow. Given the quadrature rule, computing all $d$ attributions requires $O(d\,m_q)$ work per product game, compared with $O(2^d)$ for direct coalition summation, and admits $O(\log d)$ parallel time with sufficient processors. On a survival analysis problem with $396{,}065$ features, the exact quadrature configuration computes all feature attributions in approximately five minutes of GPU evaluation per explanation, at a scale where exhaustive coalition enumeration is infeasible. Explicit error control enables a further reduction: setting $\epsilon=10^{-6}$ selects a smaller, theoretically certified quadrature budget and reduces the mean evaluation time to $0.36$ seconds per explanation. These results demonstrate scalable attribution with explicit error control and motivate application of low-latency explanations for real-time safety-critical decision support. Code is available at \url{https://anonymous.4open.science/r/quadrashap-28D7}.
+
+论文链接　https://openreview.net/forum?id=5aMUZIy1hu
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=5aMUZIy1hu&noteId=noZIg1sjQS
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

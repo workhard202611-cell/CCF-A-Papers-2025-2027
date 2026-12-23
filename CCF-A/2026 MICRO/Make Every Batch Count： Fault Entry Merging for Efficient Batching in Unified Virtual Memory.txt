@@ -1,0 +1,14 @@
+﻿题目　Make Every Batch Count: Fault Entry Merging for Efficient Batching in Unified Virtual Memory
+会议　2026 MICRO
+展示形式　【Oral】
+论文类别　Session 7A: Memory & Pipeline Efficiency Techniques for GPU
+
+关键词（自动提取自题目和摘要）　Unified Virtual Memory；Batch Count；Fault Entry Merging；Efficient Batching；duplicate fault entries
+
+摘要
+While traditional system architectures with heterogeneous memory domains impose significant programming complexity, the abstraction of a unified memory space substantially improves programmability in high-performance computing. Heterogeneous Memory Management (HMM) represents a prominent standardization approach, with NVIDIA Unified Virtual Memory (UVM) as its primary real-world implementation. Despite its advantages, UVM incurs significant overhead in page fault handling due to its demand paging mechanism. To alleviate this cost, NVIDIA UVM processes page faults in batches and merges duplicate fault entries, thereby reducing redundant transfers and enhancing PCIe utilization. However, our analysis reveals that the current fault merging mechanism adversely affects batching efficiency in two major respects. First, duplicate fault entries account for an average of 60.0% of each batch, wasting available batch capacity. Second, duplicate entries are merged only after being fetched, introducing unnecessary fetching and preprocessing overhead. These inefficiencies stem from the dependency between fault merging and fault batching, as duplicates can only be identified after fetching, causing the two to interfere with each other. To address this limitation, this work proposes a novel device-side fault merging mechanism using a 2D fault window that eliminates duplicate faults without compromising batching efficiency. By performing merging directly on the GPU without driver intervention, duplicate entries can be merged independently of the batching process. Although merging all duplicate fault entries in the fault buffer may yield optimal performance, such an approach is impractical in real systems due to the latency incurred when searching across the entire buffer. We therefore extend our design with fault coalescing, which combines contiguous page faults into a single fault, providing a more practical means of improving performance. Our evaluation demonstrates that the resulting 16x16 fault window achieves an average IPC improvement of 34.4% over the default host-side approach.
+
+论文链接　https://www.microarch.org/micro59/program/#:~:text=Make%20Every%20Batch%20Count%3A%20Fault%20Entry%20Merging%20for%20Efficient%20Batching%20in%20Unified%20Virtual%20Memory
+录用依据　会议官网录用名单、论文集或正式日程
+核对链接　https://www.microarch.org/micro59/program/
+摘要来源　PaperHub 整理库所列英文摘要（按 MICRO 2026 报告场次和题名比对，可能与最终版有差异） https://xuanway.github.io/paperhub/MICRO/2026/Session-7A/make-every-batch-count-fault-entry-merging-for-efficient-batching-in-unified-virtual-memory/

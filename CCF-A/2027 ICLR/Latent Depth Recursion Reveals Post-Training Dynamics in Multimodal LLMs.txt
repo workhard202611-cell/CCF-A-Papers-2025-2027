@@ -1,0 +1,16 @@
+﻿题目　Latent Depth Recursion Reveals Post-Training Dynamics in Multimodal LLMs
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Latent depth Recursion；Post-training；MLLMs
+
+摘要
+Recent work has shown that frozen large language models (LLMs) can correct their own predictions by re-executing a block of their own layers. Prior methods exploit this recursive structure at inference time, either by searching for the right block to repeat or by training a router to select one. All of these evaluations target pretrained or instruction-tuned LLMs. Every deployed model in practice, however, undergoes a longer training pipeline that adds multimodal continual pretraining, supervised fine-tuning, and reinforcement learning. In this work, we investigate whether the recursive structure that these methods rely on survives this pipeline. To this end, we measure a recursion budget: the fraction of instances that the default forward pass gets wrong but that some recursion route gets right. We compute this budget by exhaustively evaluating every route in a small, closed recursion family. Tracking it across the training stages of several LLM and multimodal LLM (MLLM) families, we find that the budget is large in pretrained models and shrinks along the pipeline, and what remains becomes harder to reach. Test-time routing methods that improve the pretrained LLM give little or no gain after post-training. One reason is that post-training has already internalized part of the recursive structure into the default forward pass. On instances it newly solves, we found its hidden-state updates align with the best recursion route more than with null routes. Instead of recovering recursion at test time, we thus propose recursion-aware post-training, which adds a fixed per-category recursion route to the training forward pass as an inductive bias. At the same parameter count, it outperforms standard GSPO in reasoning and perception categories, though it requires one model per category and the category at inference.
+
+论文链接　https://openreview.net/forum?id=cdXQV0nk5I
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=cdXQV0nk5I&noteId=9DZaalOHsl
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

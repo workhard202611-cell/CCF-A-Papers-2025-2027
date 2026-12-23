@@ -1,0 +1,15 @@
+﻿题目　SemGuard: Real-Time Semantic Evaluator for Correcting LLM-Generated Code
+会议　2025 ASE
+展示形式　【Poster】
+论文类别　Research Papers
+
+关键词（自动提取自题目和摘要）　SemGuard；Real-Time Semantic Evaluator；Correcting LLM-Generated Code
+
+摘要
+Large Language Models (LLMs) can translate natural language requirements into code, yet empirical analyses of representative models reveal that semantic errors—programs that compile but behave incorrectly—constitute the majority of observed faults (e.g., >60% on DeepSeek-Coder-6.7B and QwenCoder-7B). Post-hoc repair pipelines detect such faults only after execution, incurring latency, relying on incomplete test suites, and often mis-localizing the defect. Since semantic drift originates in the autoregressive decoding process, intervening while the code is being generated is a direct way to stop error propagation. Constrained-decoding approaches such as ROCODE attempt this, but still wait until the entire program runs to obtain feedback and use entropy heuristics that do not truly capture semantics. A more effective solution must inject semantic signals—early and precisely—into the decoding process. We present SemGuard, a semantic-evaluator-driven framework that performs real-time, line-level semantic supervision. To train the evaluator, we build SemDiff, the first dataset with fine-grained annotations that mark the exact line where a correct and an incorrect implementation diverge. The evaluator, once embedded in the LLM’s decoder, flags deviations on partial code, rolls back to the faulty line, and guides regeneration—without executing the program or requiring test cases. Across four benchmarks, SemGuard consistently outperforms state-of-the-art baselines. It lowers the semantic error rate by 19.86% on SemDiff relative to ROCODE, and lifts Pass@1 by 48.92% on the realworld LiveCodeBench with CodeLlama-7B. Similar gains hold for StarCoder2-7B on MBPP and for DeepSeekCoder-6.7B on the Java benchmark SemDiff-Java, demonstrating model- and language-agnostic effectiveness.
+
+论文链接　https://doi.org/10.1109/ASE63991.2025.00160
+录用依据　DBLP 所列正式论文集 ASE · 1919-1930
+核对链接　https://conf.researchr.org/track/ase-2025/ase-2025-papers
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W7125917904
+备注　官网将研究论文安排为短预告及海报，短预告不记作 Oral。https://conf.researchr.org/home/ase-2025

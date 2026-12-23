@@ -1,0 +1,16 @@
+﻿题目　JEVA: Joint Encoders for Variational Action World Models
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　world models
+
+摘要
+Learning world models for robotic control typically requires large amounts of action-labeled data, which is expensive to collect, whereas action-free demonstrations such as video are abundant. Latent action models address this imbalance by inferring the actions that explain observed transitions. We introduce JEVA, a latent-action world model that co-trains an inverse dynamics model (IDM), a latent forward model and an action decoder from scratch in a single stage, on trajectories of which only a small fraction carry action labels. JEVA treats the action between two visual states as a continuous Gaussian latent that sparse labels ground during training, that a planner can search over, and that decodes into continuous controls. Single-stage training needs two pieces to reach its best success rate: regularized latent actions and variance-reduced routing (VRR). Sampling the latent action adds a posterior-variance penalty to the prediction loss that pushes the forward model to ignore it. VRR removes this penalty from the labeled prediction loss by conditioning the forward model on the posterior mean on labeled transitions, and keeps sampling on unlabeled ones, without which training fails. Without VRR, a warm-up stage collapses every latent dimension, and single-stagetraining loses 14 points. Controls indicate that VRR helps through this change of objective rather than through lower gradient variance. With 5% of episodes labeled, a policy trained in JEVA’s latent action space matches or exceeds every baseline trained with 20% of labels on OGBench Cube-Double and Cube-Triple. Under CEM planning, JEVA leads the strongest world-model baseline by 11–22 points on all three Cube tasks.
+
+论文链接　https://openreview.net/forum?id=enLPR30GmE
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=enLPR30GmE&noteId=0bIZMuI7E7
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

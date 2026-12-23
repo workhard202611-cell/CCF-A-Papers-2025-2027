@@ -1,0 +1,16 @@
+﻿题目　APERTURE: MERGE-CONSISTENT ROTARY STATES FOR COMPRESSED TOKENS
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Token Compression；Rotary Position Embeddings；Fourier Moments；Support-Aware Position Encoding；Merge Consistency；Multimodal Transformers；Positional State；Token Merging
+
+摘要
+Video models often merge patches that look alike even when they come from different positions. Two separated patches can share a centre with a single patch yet contribute less to a rotary attention channel because their phases partly cancel. Aperture stores the total pooling weight and the weighted sum of the unit complex phases at each rotary frequency. These sums add across merges, so the model can discard the source coordinates and still recover the mean rotary multiplier of the original patches. For a uniformly pooled interval, the readout is a rotation at the centre scaled by a sinc factor that depends on interval width and frequency. For arbitrary position distributions on an interval, we prove that the normalised moments have the minimum dimension needed by a continuous state to recover the expected rotary logit for every choice of pooled query and key under independent position draws. In five trained EPIC-Kitchens readers, all 15,360 predictions across three merge orders agree with direct encoding of the same final tokens. On 2,498 StreamingBench visual questions, Qwen2.5-VL-7B averages 71.39% accuracy with Aperture and 71.84% with PPE, which reselects positions from the original members. At the longest prefix, Aperture stores 1.01 MiB of mass and moments for 1,024 slots, while PPE retains 17.91 MiB of coordinates for reselection.
+
+论文链接　https://openreview.net/forum?id=8cIJp7skPT
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=8cIJp7skPT&noteId=8moKYwlAdD
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

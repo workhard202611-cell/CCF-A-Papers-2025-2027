@@ -1,0 +1,16 @@
+﻿题目　A Smooth Temporal Low-Rank Basis for Neural Estimation of Cumulative Longitudinal Means
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　longitudinal data；cumulative exposure effects；neural network estimation；irregular observation times
+
+摘要
+To characterize how longitudinal outcomes are driven by the covariate history, we consider modeling the conditional mean of the outcome at visit $t$, $\mu_{t}=\sum_{s\le t}g_s(\mathbf{X}_{s})$, with nonlinear and unknown functions $g_s$ of the concurrent covariate vector $\mathbf{X}_s$, $s\in\{1,\ldots,t\}$. When $g_s$ is additive elementwise across $\mathbf{X}_s$, the estimation is well studied in the setting of distributed-lag non-linear models (DLNM) at the standard spline rates. When the structural assumption of additivity on $g_s$ is not imposed, little work addresses the sample sizes typical of cohort studies, hundreds to a few thousand subjects. In particular, DLNM cannot capture interactions, which costs prediction accuracy that no increase in sample size recovers. On the other hand, sequence models, such as recurrent networks, Transformers and state-space models, specify an unrestricted function of the covariate history and impose no structure, but must learn the functional form from the data; and the direct neural encoding of the cumulative mean model, with a separate network for each visit, has an estimation variance that grows with the number of visits. We propose SmoothCum, a neural estimator that keeps the cumulative form of the model, shares one feature-extracting network across all visits, and expresses the visit-specific output layer through B-spline basis functions of time. For a sample-split training procedure, we establish an exact decomposition of the mean squared error into squared bias and variance, where the variance term grows with the number of basis functions and the width of the network's last hidden layer. Simulation experiments use this decomposition to quantify the bias-variance trade-off of SmoothCum and to compare it with competing methods. The measured variance of SmoothCum is linear in the number of basis functions, with slopes scaling correctly in sample size and signal-to-noise ratio; the cross-validated number of basis functions adapts to the smoothness of the true time-varying coefficient; the advantage over the estimator with a separate network per visit grows with the number of visits, by a factor of $1.8$ to $3.2$; and under irregular observation times, where a separate network per visit cannot be built, SmoothCum outperforms all competing methods, including DLNM, by a factor of $1.4$ to $1.8$. An analysis of cohort data agrees with the bias-variance decomposition: the advantage of SmoothCum appears at cohort sample sizes and disappears in cohorts of thousands of subjects, where the variance it removes is small. When the model class is unknown, combining DLNM and SmoothCum by model averaging, with weights chosen by cross-validation over subject-level folds, was not worse than a single model in any setting we evaluated.
+
+论文链接　https://openreview.net/forum?id=WOa2NLorng
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=WOa2NLorng&noteId=pq2kcjv1Xg
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

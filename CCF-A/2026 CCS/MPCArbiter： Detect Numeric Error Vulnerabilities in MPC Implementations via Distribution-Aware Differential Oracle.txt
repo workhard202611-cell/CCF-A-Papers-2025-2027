@@ -1,0 +1,15 @@
+﻿题目　MPCArbiter: Detect Numeric Error Vulnerabilities in MPC Implementations via Distribution-Aware Differential Oracle
+会议　2026 CCS
+展示形式　【Oral】
+论文类别　主会正式论文集
+
+关键词（自动提取自题目和摘要）　MPC Implementations；Distribution-Aware Differential Oracle；probabilistic truncation protocols；MPCArbiter；Detect Numeric Error Vulnerabilities
+
+摘要
+Driven by emerging privacy regulations, multi-party computation (MPC) protocols have been widely adopted for cross-organizational data analysis with privacy preservation. Nevertheless, due to the inherent complexity of MPC protocols, MPC implementations often contain numeric error vulnerabilities (NEVs), which may yield incorrect results in data analysis tasks—e.g., misclassifying a malignant tumor as benign. Therefore, detecting and mitigating NEVs is crucial for the practical deployment of MPC protocols. However, since most MPC implementations rely on probabilistic truncation protocols to handle real-number computation, detecting NEVs faces a fundamental challenge: when we observe a discrepancy between the output of an MPC implementation and the corresponding real-number result, it is difficult to determine whether the discrepancy stems from NEVs or just from random truncation noise, which is introduced by probabilistic truncation protocols. In this paper, we propose MPCArbiter , a practical framework for detecting NEVs by establishing a distribution-aware differential oracle. Our key insight is that while truncation noise varies randomly across executions, correct implementations of the same MPC protocol with the same input should produce statistically identical output distributions. Based on this insight, our proposed oracle compares output distributions across different MPC implementations of the same protocol with the two-sample Kolmogorov-Smirnov test, reliably distinguishing NEVs from truncation noise. Besides, to reduce debugging effort, we complement MPCArbiter with an NEV localization method based on MPC operation dependency graph. Evaluating MPCArbiter on 36 MPC implementations of four mainstream MPC frameworks ( CrypTen, TF-Encrypted, MP-SPDZ, SecretFlow ), we discover 10 unique NEVs. Notably, we reveal an NEV in probabilistic truncation protocols that has been widely overlooked by the MPC community. This NEV persists in multiple influential research papers and has propagated into multiple MPC frameworks.
+
+论文链接　https://doi.org/10.1145/3830454.3832686
+录用依据　Crossref 出版登记 · Proceedings of the 2026 ACM SIGSAC Conference on Computer and Communications Security · 4223-4237
+核对链接　https://sigsac.org/ccs/CCS2026/program/accepted-papers.html
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W7225909863
+备注　Oral 依据为会议官网的论文报告场次或报告时间表。 https://www.sigsac.org/ccs/CCS2026/program/schedule.html

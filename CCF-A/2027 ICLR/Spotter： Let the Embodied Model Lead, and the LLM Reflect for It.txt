@@ -1,0 +1,16 @@
+﻿题目　Spotter: Let the Embodied Model Lead, and the LLM Reflect for It
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Large Language Model；Robot Agent；World Action Model；Test-time scaling；Failure recovery
+
+摘要
+Current embodied models do not respond to their own failures, although what just went wrong could inform a small adjustment on the next attempt; this is the mechanism behind the gains language models obtain from thinking, where a model reflects on an error and revises. We test whether they can repair a known error, which requires producing a correction and judging whether it is right. When an external interrupt stops them at a failure and lets them retry, their own randomness seldom repairs the error, a language description of the error changes little, and best-of-N selection cannot pick the successful candidate in post-failure states. We attribute this to training on successful demonstrations, which contain no failure or recovery, and to inputs too narrow to show what went wrong, and conclude that reflection must be supplied by a vision-language model (VLM), which can take in far more information, such as the history of the episode and text, and is more general. Prior VLM-led work has the VLM plan every step and invoke the embodied model as a tool, placing the VLM on the critical path. We propose Spotter, which reverses the roles: the embodied model leads and executes continuously, while the VLM runs in parallel, monitors through a lightweight local screener, intervenes only when an error is detected, reflects on and corrects it, and returns control. We run Spotter with Qwen and with GPT as the VLM, and both improve the embodied models; with GPT, Spotter improves Cosmos Policy and $\pi_{0.5}$ by 5.6 and 7.5 percentage points on RoboCasa, and raises $\pi_{0.5}$ from 47.2\% to 57.0\% on the Hard setting of RoboTwin 2.0 and from 53\% to 83\% on a real robot. Because the VLM steps in only when an error is confirmed, a successful episode with Qwen takes only 13 to 16\,s longer than with the embodied model alone and about 70\% less time than with a VLM-led baseline using the same model.
+
+论文链接　https://openreview.net/forum?id=EuZnUZZZra
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=EuZnUZZZra&noteId=cGYqXsiGJz
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

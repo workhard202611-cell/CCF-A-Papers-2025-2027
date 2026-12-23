@@ -1,0 +1,16 @@
+﻿题目　LiNA: Rethinking Shape Capacity for Efficient Nuclei Analysis
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　efficient deep learning；instance segmentation；computational pathology；nuclei analysis；Fourier contours；knowledge distillation
+
+摘要
+How much shape-decoding capacity does joint nuclei analysis actually need? High-performing systems devote substantial computation to predicting instance geometry, yet it is unclear whether this cost is justified by the complexity of nuclear shape. If nuclear geometry needs only a few degrees of freedom, dense shape decoding may spend much of that computation on capacity with little task-level benefit. We probe this by varying Fourier order N , which controls the boundary’s degrees of freedom. Across four histopathology datasets, a single Fourier harmonic reconstructs ground-truth contours at 85–89% IoU and order N =15 reaches 98.5–99.1%, with an independent boundary-distance measure showing the same low-order saturation. These results raise the possibility that current pipelines devote more capacity to nuclear geometry than the task requires. To test and exploit this observation, we instantiate LiNA (Lightweight Nuclei Analysis), which separates localization and typing from geometry prediction, represents each nucleus with a compact Fourier contour, and strengthens typing through prototype distillation. We then replace its Fourier pathway with a matched dense-mask decoder while keeping the remaining system fixed. Across four backbone scales, the dense-mask decoder improves none of the evaluated task metrics, while computation grows with nucleus density and reaches 6.4× that of the matched Fourier variant on the densest PanNuke tile for ConvNeXt-Small. This compact geometry pathway is nevertheless sufficient for strong joint analysis. At 57M parameters, roughly 8% of 700M-scale SAM-based pipelines, LiNA achieves the best performance on PanNuke and Lizard and the strongest zero-shot results on MoNuSeg and CPM17. Together, these results reveal a shape-capacity mismatch in joint nuclei analysis. LiNA exploits this mismatch to reduce geometry capacity without sacrificing recognition and, combined with its efficient overall design, reaches a new Pareto-efficient operating point among the compared models.
+
+论文链接　https://openreview.net/forum?id=ms8Vo8fyAZ
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=ms8Vo8fyAZ&noteId=3cU6BDZjig
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

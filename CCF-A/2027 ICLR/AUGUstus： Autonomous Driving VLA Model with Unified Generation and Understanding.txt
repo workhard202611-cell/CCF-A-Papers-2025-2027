@@ -1,0 +1,16 @@
+﻿题目　AUGUstus: Autonomous Driving VLA Model with Unified Generation and Understanding
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Autonomous Driving；VLA；Unify Model；GRPO
+
+摘要
+Vision-language-action (VLA) models have shown strong potential for end-to-end autonomous driving by leveraging world knowledge and understanding to achieve great performance in long-tail scenarios. However, current VLAs suffer from two major limitations: 1) Degeneration into vision-action (VA) models. To achieve low latency, regression-based and flow-based methods directly generate actions, yet they do not sufficiently leverage the VLM's understanding, leading to unsafe and unexplainable actions. 2) Autoregressive high latency. Autoregressive methods sequentially generate chain-of-thought (CoT) and action tokens, fully leveraging the VLM's understanding, but high latency makes deployment difficult. To enable low-latency deployment while properly using CoT to assist action generation, we propose $\textbf{AUGUstus}$, an $\underline{\textbf{A}}$utonomous-driving VLA model with $\underline{\textbf{U}}$nified $\underline{\textbf{G}}$eneration and $\underline{\textbf{U}}$nderstanding. Specifically, we first unify diffusion-based action generation and autoregressive CoT understanding in a single model, where understanding is optimized only to serve generation. More concretely, \rev{CoT acts as training-time, action-conditioned structured supervision that} preserves the VLM's spatial understanding in the shared representation and keeps it useful for safer and more accurate trajectories\rev{; understanding in AUGUstus is therefore action-centric and is evaluated by how much it improves the action}. Second, we propose \textbf{AUGUstus-mode}, which orders the action generation before the CoT so that the CoT supervises the reliable action during training while inference needs only the action output, which never reads CoT tokens, enabling low latency. Finally, we introduce $\textbf{AUGUstus-GRPO}$, a unified GRPO algorithm that jointly optimizes the action and CoT, further improving action performance. Extensive experiments demonstrate that $\textbf{AUGUstus}$ achieves 94.6 PDMS on NAVSIMv1 and 90.7 EPDMS on NAVSIMv2, establishing state-of-the-art (SOTA) planning performance without scorer module. On nuScenes, our method achieves an average L2 error of 0.27 m and an average collision rate of 0.05$\%$, both the best among the compared methods. To validate the practicality of $\textbf{AUGUstus}$, we train it on our in-house dataset using 512 NVIDIA H800 GPUs for approximately two days, then evaluate it on an internal 1,000 km dataset and preliminarily deploy it on a real vehicle, achieving 12 Hz operation. Code is available at https://anonymous.4open.science/r/AUGU-6ED0.
+
+论文链接　https://openreview.net/forum?id=R0M1g1bwwZ
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=R0M1g1bwwZ&noteId=dPp9tZRN9W
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

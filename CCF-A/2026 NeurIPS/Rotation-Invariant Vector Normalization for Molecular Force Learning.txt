@@ -1,0 +1,15 @@
+﻿题目　Rotation-Invariant Vector Normalization for Molecular Force Learning
+会议　2026 NeurIPS
+展示形式　【Poster】
+录用类别　Accept (poster)
+论文类别　主会研究论文
+
+关键词（自动提取自题目和摘要）　Molecular Force Learning；Rotation-Invariant Vector Normalization；SO；GroupRMS；Rotating
+
+摘要
+Rotating a molecule should leave its energy unchanged while rotating each force vector by the same rotation, as required in $SO(3)$-equivariant molecular learning. However, conventional normalization layers in neural networks are designed for scalar activations; when applied to vector channels through component-wise centering or scaling, they can break this symmetry. We study normalization modules for equivariant molecular networks under force supervision, where invariant scalar channels and covariant vector channels require different geometric treatment. We formalize an $SO(3)$-equivariance-preserving recipe that computes vector scale statistics from rotation-invariant squared norms and applies the resulting rescaling identically across Cartesian coordinates, which preserves $SO(3)$-equivariance without vector shifts. Building on this recipe, we introduce grouped vector RMS (GroupRMS), which shares vector RMS estimates across channel groups to reduce estimator variance and stabilize vector scaling in small-batch training. The proposed variant is lightweight and compatible with standard scalar normalization branches. We instantiate these ideas in practical scalar-vector normalization blocks for PaiNN-style backbones and evaluate them across several molecular benchmarks. On the paired three-trajectory subset, the strongest GroupRMS-family variant, GroupNorm-GroupRMS, improves average force MAE from 0.1190 to 0.0383 and average energy MAE from 0.0675 to 0.0424 relative to BatchNorm-VectorRMS. With the scalar branch fixed, GroupRMS improves its per-channel counterpart in all 40 paired runs across eight molecular systems. In public implementations, GroupRMS improves the matched ChannelRMS insertion in PaiNN and the native MACE baseline. These results support grouped scale estimation as an effective tool for robust molecular force learning.
+
+论文链接　https://openreview.net/forum?id=m5GgaGufcw
+录用依据　NeurIPS 正式会议日程
+核对链接　https://neurips.cc/virtual/2026/poster/149936
+摘要来源　NeurIPS 官网

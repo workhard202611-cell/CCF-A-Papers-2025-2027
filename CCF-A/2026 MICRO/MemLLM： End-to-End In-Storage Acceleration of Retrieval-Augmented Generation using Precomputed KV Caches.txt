@@ -1,0 +1,15 @@
+﻿题目　MemLLM: End-to-End In-Storage Acceleration of Retrieval-Augmented Generation using Precomputed KV Caches
+会议　2026 MICRO
+展示形式　【Oral】
+论文类别　Session 8A: PIM & Near-Memory Long-Context LLM Serving
+
+关键词（自动提取自题目和摘要）　Retrieval-Augmented Generation；Precomputed KV Caches；MemLLM；End-to-End In-Storage Acceleration；ISP
+
+摘要
+Retrieval-augmented generation (RAG) on edge devices enables personalized large language model (LLM) inference while preserving privacy. However, RAG's inherent length asymmetry makes the prefill phase the dominant bottleneck. While precomputing the KV caches offline alleviates the prefill cost on server systems, the multi-gigabyte caches over the narrow interconnect create a severe I/O wall for on-device systems. To mitigate this, we propose MemLLM, an end-to-end in-storage processing (ISP) architecture that executes the complete attention pipeline based on precomputed KV caches within the SSD. MemLLM utilizes per-channel accelerators to fully utilize the aggregated NAND channel bandwidth and accelerates all KV cache-related computations on the storage-side to minimize PCIe transfers. To efficiently handle the sparse updates required by RAG, MemLLM introduces a fused recomputation-query kernel paired with a hardware-based filter logic to halve the NAND read volume and eliminate write-back penalties. Furthermore, MemLLM's global SRAM-based stateful reduction engine enables a completely DRAM-less dataflow, thereby removing the internal memory bottlenecks and bounding the PCIe egress to an O(1) footprint. A full-stack software stack allows asynchronous, zero-copy transfers from the ISP to the host and provides transparent execution within modern ML frameworks. Evaluated across eight real-world RAG datasets and six on-device LLM models, MemLLM achieves an average end-to-end speedup of 4.06× over the GPU baseline.
+
+论文链接　https://www.microarch.org/micro59/program/#:~:text=MemLLM%3A%20End-to-End%20In-Storage%20Acceleration%20of%20Retrieval-Augmented%20Generation%20using%20Precomputed%20KV%20Ca
+录用依据　会议官网录用名单、论文集或正式日程
+核对链接　https://www.microarch.org/micro59/program/
+摘要来源　PaperHub 整理库所列英文摘要（按 MICRO 2026 报告场次和题名比对，可能与最终版有差异） https://xuanway.github.io/paperhub/MICRO/2026/Session-8A/memllm-end-to-end-in-storage-acceleration-of-on-device-retrieval-augmented-generation-using-precomputed-kv-caches/
+备注　公开摘要来源列出的题名为“MemLLM: End-to-end In-Storage Acceleration of On-Device Retrieval-Augmented Generation using Precomputed KV Caches”。

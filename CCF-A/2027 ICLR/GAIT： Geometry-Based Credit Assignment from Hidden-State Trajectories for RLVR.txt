@@ -1,0 +1,16 @@
+﻿题目　GAIT: Geometry-Based Credit Assignment from Hidden-State Trajectories for RLVR
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Reinforcement Learning with Verifiable Rewards；Credit Assignment；Interpretability
+
+摘要
+Reinforcement learning with verifiable rewards (RLVR) has become a popular approach for improving LLM reasoning. However, credit assignment in mainstream RLVR methods remains coarse-grained: a sequence-level reward is typically propagated across the entire response, regardless of which reasoning steps are essential for the final outcome. Existing approaches to step-level credit assignment often rely on additional supervision that is costly to obtain, such as process reward models, or computationally expensive Monte Carlo sampling that branches from intermediate steps. In this work, we propose **G**eometry-based Credit **A**ssignment from H**I**dden-state **T**rajectories (GAIT), a plug-and-play method that derives step-level credits directly from the model's hidden-state trajectories, without requiring any external step-level supervisor. To compare the geometry of responses with different lengths and reasoning paces, GAIT aligns each response with successful responses from the same rollout group using dynamic time warping, an algorithm for matching temporal sequences that may differ in length. It then measures step-wise divergence in a low-dimensional representation space, and uses temporal changes in this divergence to reweight the sequence-level advantage across reasoning steps. Intuitively, this assigns stronger negative updates to steps in incorrect responses that increasingly diverge from successful trajectories, and stronger positive updates to atypical but successful transitions in correct responses. Across model scales and families, GAIT outperforms existing RLVR baselines with and without fine-grained credit assignment. On challenging AIME 2024-2026 benchmarks with Qwen3-8b-Bases as the base model, GAIT improves over DAPO by 2.38 points and reaches DAPO's peak performance with 1.31$\times$ fewer GPU hours, while adding negligible computational overhead to each RL update.
+
+论文链接　https://openreview.net/forum?id=clQEFQi2pF
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=clQEFQi2pF&noteId=UUjfvmwlEh
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

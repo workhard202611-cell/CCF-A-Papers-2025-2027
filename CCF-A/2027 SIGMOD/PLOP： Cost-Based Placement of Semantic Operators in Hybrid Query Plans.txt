@@ -1,0 +1,15 @@
+﻿题目　PLOP: Cost-Based Placement of Semantic Operators in Hybrid Query Plans
+会议　2027 SIGMOD
+展示形式　未核实具体展示形式
+论文类别　SIGMOD Research Papers · Round 2
+
+关键词（自动提取自题目和摘要）　Semantic Operators；Hybrid Query Plans；PLOP；Cost-Based Placement；placing
+
+摘要
+Recent database systems have introduced semantic operators that leverage large language models (LLMs) to filter, join, and project over structured data using natural language predicates. These operators are often combined with traditional relational operators to produce hybrid query plans whose execution cost depends on both expensive LLM calls and conventional database processing. A key optimization question is where to place each semantic operator relative to the relational operators in the plan: placing them early reduces the data that subsequent operators process, but requires more LLM calls; placing them late reduces LLM calls through deduplication, but forces relational operators to process larger intermediate data. Existing systems either ignore this placement question or apply simple heuristics without considering the full cost trade-off. We present PLOP, a plan-level optimizer for hybrid semantic-relational queries. PLOP performs post-optimization placement of semantic operators over a fixed relational plan. PLOP reduces hybrid query planning to semantic filter placement via two equivalence-preserving rewrites. We prove that deferring all semantic filters to the latest possible position minimizes LLM invocations under function caching, but this heuristic can cause relational processing cost to dominate on complex multi-table queries. To balance LLM cost against relational cost, PLOP uses a dynamic-programming-based cost model that finds the placement of semantic operators minimizing their weighted sum. On 44 semantic SQL queries across five schemas and two benchmarks, PLOP-Cost achieves a 1.5x average speedup and PLOP-Pullup achieves a 4.29x average cost reduction while maintaining an average F1 of 0.85 against an unoptimized baseline and 0.84 against human-annotated ground truth. Overall, PLOP achieves significant cost reduction while preserving the highest accuracy among six publicly available systems for semantic query processing.
+
+论文链接　https://doi.org/10.1145/3857757
+录用依据　SIGMOD 2027 研究论文录用名单与 PACMMOD 第 4 卷第 6 期出版记录
+核对链接　https://2027.sigmod.org/sigmod_papers.shtml
+摘要来源　ACM 在 Crossref 登记的正式摘要　https://api.crossref.org/works/10.1145/3857757
+备注　会议录用名单中的题名为 Morrila: Cost-Based Placement of Semantic Operators in Hybrid Query Plans

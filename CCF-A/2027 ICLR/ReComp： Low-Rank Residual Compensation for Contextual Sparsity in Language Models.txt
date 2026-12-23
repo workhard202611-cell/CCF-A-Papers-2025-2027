@@ -1,0 +1,16 @@
+﻿题目　ReComp: Low-Rank Residual Compensation for Contextual Sparsity in Language Models
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Large language models (LLMs)；efficient inference；contextual sparsity
+
+摘要
+Contextual sparsity, or dynamically computing a subset of neurons during inference, reduces multilayer perceptron (MLP) cost in Large Language Models (LLMs), but discards the output of the remaining neurons, which is individually small but collectively substantial. We show that this output is predictable rather than lost, and evaluate whether part of a fixed compute budget is better spent on reconstructing it than computing more neurons. ReComp selects neurons with a low-rank importance predictor and estimates the skipped neurons' combined output with a low-rank affine map of the MLP input, fit via reduced-rank ridge regression and distilled against the dense model, with every component charged to one arithmetic budget. ReComp beats baselines such as TEAL, WINA, and R-Sparse in perplexity on every 7-8B model we test and in average zero-shot accuracy on three of four models when at 25\% of the MLP arithmetic. At 10\% of the arithmetic, the gap widens to a relative perplexity of 1.31 versus 9.7 for the best baseline on Qwen2.5-7B. ReComp's compensator also improves other selectors, for example, lowering TEAL's perplexity from 1.42 to 1.16 at the same arithmetic. With a fused kernel, ReComp decodes 7-14B models 1.34-1.45$\times$ faster than dense at batch size one, and as a drafter verified by the dense model, it makes generation lossless at up to 1.70$\times$, which is faster than every other compressed drafter we test.
+
+论文链接　https://openreview.net/forum?id=o6YIvAjXBd
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=o6YIvAjXBd&noteId=PZiDgmaS4r
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

@@ -1,0 +1,14 @@
+﻿题目　Accelerating Multi-modal LLM Training with Adaptive Model Placement and Parallelization
+会议　2026 INFOCOM
+展示形式　【Oral】
+论文类别　Main Technical Program
+
+关键词（自动提取自题目和摘要）　model placement；Parallelization；Accelerating Multi-modal LLM Training；GPU clusters；optimization problem
+
+摘要
+Multi-modal large language models (MLLMs) have become a focal point of recent AI research, with numerous works investigating their architectures, training strategies, and real-world applications. Unlike uni-modal LLMs, MLLMs introduce heterogeneous modules with various workloads, including different input modalities, model sizes (parameters can be trainable or frozen), and architectures. This results in significantly reduced scaling efficiency when MLLMs are trained on GPU clusters. Current training systems either place all MLLM modules on the same GPUs to minimize communication overheads or separate different modules onto different GPUs for more flexible task scheduling. However, both approaches underestimate the impacts of model placement and parallelization, leading to sub-optimal training performance on GPU clusters. In this paper, we propose MoPPTrain to adaptively determine a model placement and parallelization strategy to minimize the MLLM training time. To achieve this, we first design a novel pipeline schedule for the colocated placement to enable communication tasks to be well overlapped with computation tasks. Then we theoretically analyze possible model placement and parallelization strategies for any given MLLM on a GPU cluster to formulate an optimization problem. Finally, we develop a cost model for the end-to-end iteration time, which allows us to derive the near-optimal solution to the optimization problem. We implement MoPPTrain atop Megatron-LM and conduct extensive experiments on a 40-GPU cluster. Experimental results show that our MoPPTrain outperforms state-of-the-art baselines (Megatron-LM, DistTrain, and Optimus) by 1.06× ∼ 4.2× in end-to-end training time.
+
+论文链接　https://doi.org/10.1109/INFOCOM59046.2026.11571650
+录用依据　DBLP 所列正式论文集 INFOCOM · 1-10
+核对链接　https://infocom2026.ieee-infocom.org/main-technical-program
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W7166548093

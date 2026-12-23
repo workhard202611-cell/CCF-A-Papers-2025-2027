@@ -1,0 +1,14 @@
+﻿题目　SPLAT: A Framework for Optimised GPU Code-Generation for SParse reguLar ATtention
+会议　2025 OOPSLA
+展示形式　【Oral】
+论文类别　主会论文
+
+关键词（自动提取自题目和摘要）　sparse-MHSA patterns；SPLAT；Optimised GPU Code-Generation；SParse reguLar ATtention；sparse-MHSA models
+
+摘要
+Multi-head-self-attention (MHSA) mechanisms achieve state-of-the-art (SOTA) performance across natural language processing and vision tasks. However, their quadratic dependence on sequence lengths has bottlenecked inference speeds. To circumvent this bottleneck, researchers have proposed various sparse-MHSA models, where a subset of full attention is computed. Despite their promise, current sparse libraries and compilers do not support high-performance implementations for diverse sparse-MHSA patterns due to the underlying sparse formats they operate on. These formats are either too specialised, failing to cover a wide-range of sparse patterns, or too general, incurring high metadata overhead when computing on the moderately sparse (10-50% non-zeros) matrices present in sparse-MHSA. We bridge this gap, achieving both generality and performance, by proposing a novel sparse format: affine-compressed-sparse-row (ACSR) and supporting code-generation scheme, SPLAT, that generates highperformance implementations for diverse sparse-MHSA patterns on GPUs. Core to our proposed format and code generation algorithm is the observation that common sparse-MHSA patterns have uniquely regular geometric properties. These properties, which can be analyzed just-in-time, expose novel optimizations and tiling strategies that SPLAT exploits to generate high-performance implementations for diverse patterns. To demonstrate SPLAT’s efficacy, we use it to generate code for various sparse-MHSA models, achieving speedups of up-to 2.05x and 4.05x over hand-written kernels written in Triton and TVM respectively on A100 GPUs in single-precision.
+
+论文链接　https://doi.org/10.1145/3720503
+录用依据　DBLP 所列正式论文集 Proc. ACM Program. Lang. · 9-OOPSLA1 · 1632-1660
+核对链接　https://2025.splashcon.org/track/OOPSLA
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W4409310583

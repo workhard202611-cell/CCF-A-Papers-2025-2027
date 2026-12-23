@@ -1,0 +1,14 @@
+﻿题目　APT: Securing Against DRAM Read Disturbance via Adaptive Probabilistic In-DRAM Trackers
+会议　2026 ASPLOS
+展示形式　【Oral】
+论文类别　主会论文
+
+关键词（自动提取自题目和摘要）　APT；RFM；DRAM Read Disturbance；row-sampling misses；Securing
+
+摘要
+With exacerbated DRAM read disturbance, transparent in-DRAM defenses require space (to track the aggressor rows) and time (to perform more mitigations). To reduce storage overhead, recent works have developed probabilistic row-sampling techniques with several entries. To address the time issue, these techniques employ Refresh Management (RFM) commands introduced in DDR5. However, probabilistic defenses with RFM face two critical challenges: (i) fixed-probability sampling under dynamic activation patterns can cause row-sampling misses, allowing attacks to evade mitigation, and (ii) RFM causes timing variations that can be exploited for side and covert channels to leak sensitive information. The goal of this paper is to design a low-cost and secure in-DRAM defense that overcomes these challenges. Our solution, APT (Adaptive Probabilistic In-DRAM Tracker), builds on two key insights. First, by ensuring that mitigation probabilities across activations always sum to 1, row-sampling misses can be prevented and the likelihood of capturing attacked rows can be improved. Second, as RFM is insecure, mitigation should exploit the unutilized slack within the refresh cycle (tRFC) while minimizing per-mitigation latency. APT adaptively allots equal sampling chances to all activations, based on real-time activation counts, avoiding sampling misses. To increase the mitigation rate without relying on RFM, we develop customizable Step Mitigation, which securely protects against transitive attacks with only two victim refreshes. Step Mitigation enables APT to perform up to three mitigations (APT-3) per periodic refresh (REF). We analytically derive the minimum RowHammer threshold tolerated by APT across all patterns. APT achieves a worst-case threshold of 694, which can be reduced to 228 using secure Timing-Based RFM (TB-RFM) at negligible overhead. We also show that APT compares favorably to TPRAC.
+
+论文链接　https://doi.org/10.1145/3779212.3790126
+录用依据　DBLP 所列正式论文集 ASPLOS (2) · 137-156
+核对链接　https://www.asplos-conference.org/asplos2026/program/
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W7134918426

@@ -1,0 +1,16 @@
+﻿题目　ISPO: Correcting Policy-Induced Value Lag in PPO via Importance-Sampled Policy Shifts
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Reinforcement Learning；PPO；PDE；Physics-Informed Neural Networks
+
+摘要
+On-policy actor–critic RL, represented by PPO, trains the critic on rollouts from the policy it just replaced. After each actor update, the true value function moves while the critic still fits the previous one, leaving a **policy-induced value lag**. Our analysis shows that even a small policy update can induce substantial value lag, which can affect the advantage estimates used in subsequent actor updates. The lag is bounded by the product of effective horizon, action-wise residual dispersion, and policy-update size, identifying long-horizon, action-sensitive control as its worst case. Prior work addresses this through trajectory-level reweighting (Retrace, V-trace), which compounds importance-ratio variance, or policy-conditioned values (PeVFA), which add parameters and training costs. We argue neither is necessary: PPO constrains policy updates, making the value shift nearly first-order and estimable directly from the existing rollout. Motivated by this, we propose **I**mportance-**S**ampled **P**olicy-Shift **O**ptimization (**ISPO**). We construct a **PINN-style evaluation residual** per transition based on the policy evaluation PDE, and reweight it with a **single-step importance ratio**, avoiding cumulative off-policy weights on the whole trajectory. The resulting shift corrects the critic target after each actor update toward the updated policy's value function. We evaluate ISPO on an analytic LQR system, standard MuJoCo benchmarks, and an embodied manipulation task. Experiments show that ISPO achieves higher final return while adding no environment interaction, no learnable parameters, and no cumulative importance weights, improving return by 10\% to 40\% over vanilla PPO and matching or exceeding other baselines. [Here is Project Page](https://anonymous.4open.science/r/ISPO-FFF6/)
+
+论文链接　https://openreview.net/forum?id=N8vNHVGfgW
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=N8vNHVGfgW&noteId=0tYY1siGYO
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

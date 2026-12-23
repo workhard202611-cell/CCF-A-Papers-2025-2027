@@ -1,0 +1,16 @@
+﻿题目　CacheTok: One Binary State per Sampled Image Token, Read by Every Layer
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　visual autoregressive models；binary history；attention cache；generative models
+
+摘要
+Block-autoregressive image generators such as VAR, Infinity, and PAR sample an image in a few blocks of tokens, yet every block attends to all earlier tokens, whose keys and values the transformer stores separately at each layer: Infinity-2B keeps 3.1 GiB of them for one $1024^2$ image. Existing compressors for these models choose which tokens to keep, while later scales keep reading the oldest ones. We locate the redundancy along depth. Once a block is sampled, the per-layer keys and values of its tokens are views of one fixed content, and one linear subspace shared by all layers captures most of their energy. CacheTok writes each sampled token once, as $b$ sign bits per key–value head computed from its final hidden state and its token embedding, and every layer decodes its own keys and values from these bits through two linear readers; the losses of later blocks train the writer through a straight-through estimator. We prove that a shared state never needs more width than per-layer states and that exact training becomes sequential over blocks, a cost that grows with the number of blocks and stays small for next-scale generators with 10–13 blocks. On VAR-d16, PAR-XL4x, and Infinity-2B, CacheTok stores 512×, 1152×, and 1024× less visual history than matched full caches, changes FID by at most 0.03 and GenEval by −0.23 points, and doubles the batch capacity of Infinity-2B on one 80 GB GPU.
+
+论文链接　https://openreview.net/forum?id=xAkxxEXDXd
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=xAkxxEXDXd&noteId=TuiJjxPCBA
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

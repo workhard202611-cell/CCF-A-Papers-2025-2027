@@ -1,0 +1,13 @@
+﻿题目　ChronoShear: Breaking Loop-Carried Dependencies in RTL Simulation via Microarchitectural Oracles
+会议　2027 ASPLOS
+展示形式　未核实具体展示形式
+论文类别　Volume 1
+
+关键词（自动提取自题目和摘要）　RTL Simulation；ChronoShear；Breaking Loop-Carried Dependencies；Microarchitectural Oracles；uniform computations
+
+摘要
+RTL simulation is indispensable in modern hardware design for functional verification, design space exploration, and defect detection. Inter-cycle parallel simulation offers substantial potential because adjacent cycles perform highly uniform computations. The key challenge is that this approach is fundamentally hindered by the sequential nature of register updates, where the evaluation of each cycle depends on the state computed in the preceding one. Our key insight is that while the inter-cycle dependency graph of sequential logic contains numerous state-updating feedback loops, severing a small fraction of critical paths eliminates a lot of loop-carried dependencies. To exploit this, ChronoShear leverages a microarchitectural reference model that co-runs alongside the RTL simulator, providing oracles (i.e., lookahead values) for critical state variables to break these dependencies. With loop-carried dependencies resolved, the highly uniform computations across clock cycles naturally lend themselves to massive acceleration via SIMD ISA extensions (e.g., AVX-512). Furthermore, ChronoShear automatically cross-verifies the injected oracles against the RTL-computed ground truth at runtime, detecting discrepancies between the reference model and the RTL implementation. Across seven designs, ChronoShear achieves 2.1-9.6x speedup over Verilator and further improves performance when combined with existing multithreaded simulation techniques.
+
+论文链接　https://doi.org/10.1145/3845814.3850044
+录用依据　Crossref 出版登记 · Proceedings of the 32nd ACM International Conference on Architectural Support for Programming Languages and Operating Systems, Volume 1 · 153-168
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W7225263894

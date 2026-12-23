@@ -1,0 +1,15 @@
+﻿题目　TriMatch: Detecting Linux Kernel Memory Bugs with 3D Object-Aware Symmetry Checking
+会议　2026 CCS
+展示形式　【Oral】
+论文类别　主会正式论文集
+
+关键词（自动提取自题目和摘要）　TriMatch；Linux Kernel Memory Bugs；3D Object-Aware Symmetry Checking
+
+摘要
+Linux kernel memory management is characterized by deep wrapper chains, nested struct fields, and intricate error-handling paths. In such environments, a deallocation that appears syntactically correct at a call site can be semantically incomplete or mismatched, failing to truly invalidate the target logical object, thereby introducing subtle yet exploitable memory bugs. Existing pairing-based analyses reason about allocation-release symmetry mostly at the function level rather than at the object level, and therefore cannot verify whether the corresponding wrapper chains ultimately reach the same internal object. Summary-based approaches offer object-level precision, but cannot precisely track objects across nested fields and complex pointer manipulations, and ignore syntactic pairing constraints between alloc-side and release-side wrappers. We present TriMatch, an LLVM-based static analyzer for detecting Linux kernel memory bugs through 3D object-aware symmetry checking. TriMatch builds bidirectional memory-operation summaries over a normalized access-path representation, constructs a wrapper-aware pairing corpus for operations targeting the same logical object, and checks the resulting chains along three dimensions: Depth matching across wrapper layers, Horizontal matching across sibling branches, and Vertical matching within one execution path. This design detects incompatible release functions, missing releases, and repeated releases of the same logical object. Applied to Linux 6.13-rc1, TriMatch found 115 new bugs; as of this writing, 94 have been fixed or confirmed; 42 CVE IDs have been assigned to the reported bugs. These results show that TriMatch can uncover deep logic flaws in kernel memory management that evade existing sanitizers and static tools while remaining practical for large-scale analysis.
+
+论文链接　https://doi.org/10.1145/3830454.3846675
+录用依据　Crossref 出版登记 · Proceedings of the 2026 ACM SIGSAC Conference on Computer and Communications Security · 5686-5700
+核对链接　https://sigsac.org/ccs/CCS2026/program/accepted-papers.html
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W7225859784
+备注　Oral 依据为会议官网的论文报告场次或报告时间表。 https://www.sigsac.org/ccs/CCS2026/program/schedule.html

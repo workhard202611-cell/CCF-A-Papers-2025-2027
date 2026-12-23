@@ -1,0 +1,15 @@
+﻿题目　Expected Harm: Rethinking Safety Evaluation of (Mis)Aligned LLMs
+会议　2026 NeurIPS
+展示形式　【Spotlight】 【Poster】
+录用类别　Accept (spotlight)
+论文类别　Evaluations and Datasets Track
+
+关键词（自动提取自题目和摘要）　Expected Harm；Execution Likelihood；Rethinking Safety Evaluation；Mis；LLMs
+
+摘要
+Current evaluations of LLM safety predominantly rely on *severity-based taxonomies* to assess the harmfulness of models' responses to malicious queries. We argue that this formulation requires re-examination as it implicitly equates model output with realized harm while neglecting *Execution Likelihood*—the conditional probability of a threat being realized by a real-world actor given a model's response. In this work, we introduce **Expected Harm**, a metric that weights the severity of a jailbreak by its execution likelihood, modeled as a function of *execution cost*. Through empirical analysis of state-of-the-art models, we reveal a systematic *Inverse Risk Calibration*: models disproportionately exhibit stronger refusal behaviors for low-likelihood (high-cost) threats while remaining vulnerable to high-likelihood (low-cost) queries. Mechanistically, we first provide an analysis using linear probing, revealing that while refusal mechanisms linearly separate queries by severity, they do not use execution likelihood as an indicator for refusal. Then, we use Olmo-3's open-source staged checkpoints to trace the root cause of miscalibration to the Supervised Fine Tuning (SFT) training data distribution (82.8\% of safety examples at cost levels 0–1) and show that cost representations are weak from the SFT stage onward. Finally, we demonstrate that this miscalibration creates a vulnerability: by exploiting this property, we increase the attack success rate of existing jailbreaks by up to $2\times$.
+
+论文链接　https://openreview.net/forum?id=6SIPt7cfSm
+录用依据　NeurIPS 正式会议日程
+核对链接　https://neurips.cc/virtual/2026/poster/139760
+摘要来源　NeurIPS 官网

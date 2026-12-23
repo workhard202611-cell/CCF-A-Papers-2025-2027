@@ -1,0 +1,16 @@
+﻿题目　CFA: Mitigating Forgetting in RL Post-Training with Content-Free Anchors
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　RL post-training；catastrophic forgetting；vision language models；content-free anchors
+
+摘要
+RL post-training is deployed under the assumption that it forgets little of what it was not trained on. We show this is incomplete: across Qwen3-VL at 2B, 4B, and 8B scale, single-domain RL post-training silently collapses held-out capability, with worst-decile drops up to -67% hidden behind suite-wide averages that stay flat only because unrelated benchmarks improve on the same run. We introduce the *worst-k curve* to expose this tail. Every existing defense, parameter-importance penalties, replay, KL toward a reference, assumes the anchor set used to constrain the model must represent the real capabilities being protected. Protecting a handful of anticipated domains this way is expensive; protecting *general* capability this way is infeasible, since it requires anchoring on essentially the model's entire pretraining distribution. We find this assumption is not load-bearing: anchors made of uniformly random tokens, with no connection to any capability, match and at modest budgets outperform a curated real coreset spanning five capability dimensions. We instantiate this as CFA, a Fisher-weighted Maximum Mean Discrepancy penalty between current and reference next-token distributions, which we derive as a Gauss-Newton generalization of Elastic Weight Consolidation. We prove anchors affect retention only through a transfer coefficient, which content can improve over random anchors by at most a factor computable from the anchors alone. Across all nine domain-scale combinations tested, CFA holds worst-decile forgetting to -0.1% to -9.1%, against baselines losing at least 36% on some benchmark, while using no real, licensed, or curated data at all.
+
+论文链接　https://openreview.net/forum?id=QMY6yLW6bY
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=QMY6yLW6bY&noteId=RqBDkebJyf
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

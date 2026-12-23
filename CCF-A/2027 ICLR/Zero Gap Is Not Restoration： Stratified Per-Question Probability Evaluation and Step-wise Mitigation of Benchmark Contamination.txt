@@ -1,0 +1,16 @@
+﻿题目　Zero Gap Is Not Restoration: Stratified Per-Question Probability Evaluation and Step-wise Mitigation of Benchmark Contamination
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　benchmark contamination；data contamination；evaluation metrics；contamination mitigation；large language models
+
+摘要
+Test items from public benchmarks leak into pretraining corpora, and once memorized they would inflate evaluation scores. \textbf{Contamination mitigation evaluation} intervenes in decoding to suppress memorization and restore a contaminated model's genuine capability. However, its prevailing metric, the \textbf{G-AP} (\textbf{G}ap of \textbf{A}ggregate \textbf{P}erformance), has three flaws. First, a discrete correct/incorrect readout cannot characterize per-question performance. Second, averaging before differencing lets over- and under-suppression cancel. Third, uniform per-question weighting rewards restoring the clean model's most frequent solve probabilities while neglecting the rarer ones, which differ in how hard they are to restore. To address these issues, we propose \textbf{SA-PPG} (\textbf{S}tratified \textbf{A}ggregate of \textbf{P}er-question \textbf{P}robability \textbf{G}aps), which estimates each question's solve probability by sampling, differences it against the clean model per question, and aggregates the resulting gaps within groups defined by the clean model's solve probability. Further, on the mitigation side, since existing strategies first estimate where contamination lies and then act on that estimate, they are only as accurate as the estimate. Our strategy, \textbf{RailCap}, instead judges contamination during generation: whenever a sample falls back onto the greedy trajectory, the next trajectory token is capped to the runner-up, and suppression accumulates until the response distribution is sufficiently dispersed. Extensive experiments shows that SA-PPG excel G-AP in estimating the restoration of prior strategies, and RailCap attains the lowest SA-PPG in all nine settings (three models $\times$ three contamination domains). Code is available at \url{https://anonymous.4open.science/r/railcap}.
+
+论文链接　https://openreview.net/forum?id=ADb7PVMnKT
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=ADb7PVMnKT&noteId=IDDDqhLpoP
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

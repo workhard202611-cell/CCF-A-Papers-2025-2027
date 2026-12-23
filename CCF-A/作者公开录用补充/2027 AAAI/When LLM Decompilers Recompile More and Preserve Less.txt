@@ -1,0 +1,15 @@
+﻿题目　When LLM Decompilers Recompile More and Preserve Less
+会议　2027 AAAI
+展示形式　未核实具体展示形式
+录用类别　作者明确声明已录用，未计入主目录统计
+论文类别　作者说明未细分或未核实轨道
+
+关键词（自动提取自题目和摘要）　LLM Decompilers；compiled machine code；security tasks；function；recompilability
+
+摘要
+Decompilation recovers high-level source from compiled machine code and serves as a foundation for security tasks such as vulnerability detection and malware analysis. Traditional decompilers like Ghidra and Hex-Rays expose whatever they cannot resolve as visible placeholders and often emit pseudocode that will not compile or execute; LLM-based decompilers produce clean, idiomatic C and are now judged almost entirely by recompilability and re-executability: whether the output builds and passes its shipped input/output tests. We show that these metrics can reward the wrong path: a function may recompile and pass every shipped test yet diverge on other legitimate inputs, and a disclosed vulnerability may disappear from the recompiled code with no visible trace of the crash. Neither failure is caught by existing suites. To address this gap, we propose Decompile-Diverge, a test-free behavioral comparison approach: for each function, it synthesizes a driver, fuzzes the reference to build an input corpus, and replays the fuzz corpus on the decompiled code to detect behavioral differences. Empirical analysis across eight systems in nine configurations on established LLM decompilation corpora shows that 5.4% of candidates that pass all provided tests still diverge on fuzzer-generated inputs (up to 13% for one system and corpus). On real-world GitHub project functions, recompilability and behavioral agreement come apart: LLM4Decompile lifts Ghidra's build rate from 75% to 90%, while behavioral match rate falls from 74% to 62%; on disclosed vulnerabilities, the known crash no longer reproduces in up to 8.7% of functions. Source-level analysis traces these divergences to introduced fields, types, callees, and guards that replace the visible unknowns traditional tools leave behind.
+
+论文链接　https://arxiv.org/abs/2609.05370
+录用依据　arXiv 作者提交的公开说明，记录更新于 2026-12-14
+摘要来源　作者预印本，可能与会议最终版本不同
+备注　录用说明原文或节选　Accepted to AAAI 2027

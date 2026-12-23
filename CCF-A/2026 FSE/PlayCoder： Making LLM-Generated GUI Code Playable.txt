@@ -1,0 +1,14 @@
+﻿题目　PlayCoder: Making LLM-Generated GUI Code Playable
+会议　2026 FSE
+展示形式　未核实具体展示形式
+论文类别　主会论文
+
+关键词（自动提取自题目和摘要）　GUI applications；PlayCoder；LLM-Generated GUI Code Playable；PlayEval
+
+摘要
+Large language models (LLMs) have transformed code generation, but their ability to generate code for applications with graphical user interfaces (GUIs), particularly games, remains underexplored. Prior code generation benchmarks assess correctness using test cases, but this is insufficient for GUI applications. These applications are interactive and event-driven, and their correctness depends on stateful behavior over sequences ofuser actions. Consequently, evaluation should accountfor interaction flows andUI state transitions rather than relying solely on pass or fail test outcomes. To explore the performance of LLMs on GUI applications, we construct PlayEval, a repository-aware evaluation dataset from 43 multilingual (Python, TypeScript, and JavaScript) GUI applications. Different from existing GUI benchmarks which are difficult to transplant to Desktop platform, PlayEval consists of 6 major categories of GUI applications and directly facilitates evaluation on code generation tasks. To enable more reliable assessment beyond simple execution and unit tests, we propose Play@k, which measures whether at least one of k generated candidates yields an application that can be played end-to-end without logical errors. We further develop an LLM-based agent, PlayTester, that automates interactive evaluation by driving the GUI through task-oriented playthroughs and checking for logic violations. Through systematic evaluation, we demonstrate that 10 state-of-the-art code LLMs struggle to generate logically correct GUI applications, achieving near-zero Play@3 scores despite high compilation rates. To address these, we introduce PlayCoder, a multi-agent, repository-aware framework that writes, evaluates and refines GUI application code via closed-loop control. PlayCoder substantially improves functional correctness and semantic alignment for both open-source and closed-source models, achieving up to 38.1% Exec@3 and 20.3% Play@3. Case studies show that it detects silent logic flaws missed by traditional metrics and repairs them through targeted edits. These results indicate that coupling an end-to-end GUI testing agent with repository-aware automated program repair is an effective path towards reliable GUI code generation. Our implementation is publicly available at https://github.com/Tencent/PlayCoder.
+
+论文链接　https://doi.org/10.1145/3808097
+录用依据　DBLP 所列正式论文集 Proc. ACM Softw. Eng. · 3-FSE · 2003-2026
+核对链接　https://dblp.org/rec/journals/pacmse/PengTYYLG26
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W7166666112

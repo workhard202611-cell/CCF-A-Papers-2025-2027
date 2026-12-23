@@ -1,0 +1,16 @@
+﻿题目　Normalization Rigidity and Recovery in Matrix Momentum
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Matrix optimizers；muon；transformers
+
+摘要
+Muon divides each weight matrix’s momentum by its Frobenius norm and applies a polynomial to its singular values. We ask when this update, averaged over minibatch noise, can turn against the gradient of the loss, and we turn the answer into a safe operating zone for Muon. First, no map of this kind can rule it out for every task: for noise that is unchanged by a sign flip, staying aligned with the gradient on every task is equivalent to monotonicity of the update map, and we prove that applying any smooth nonlinear function to the normalized singular values breaks monotonicity once the matrix has three of them. This covers Muon, Polar Express and the Newton–Schulz step of Scion and Gluon. The cause is that the shared norm couples the singular values, so we then ask what this coupling needs in order to act. In a single step it is strongest exactly where the update barely responds to the gradient. Over many steps it can hold the gradient on a plateau only while the noise in the momentum never cancels, which takes light momentum and a batch of one; heavier momentum or averaging over a minibatch lowers that plateau below one percent of the noise. GPT-2-small training and a least-squares stress test agree. The resulting safe zone is simple: Muon’s default momentum at any batch size, and lighter momentum, down to β = 0.3, with minibatches of eight or more samples. A monotone map such as the exact polar factor covers the remaining cases, including a small floor that Muon’s own polynomial keeps.
+
+论文链接　https://openreview.net/forum?id=Rzb1DDbMI3
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=Rzb1DDbMI3&noteId=QsDjGwQ7Zc
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

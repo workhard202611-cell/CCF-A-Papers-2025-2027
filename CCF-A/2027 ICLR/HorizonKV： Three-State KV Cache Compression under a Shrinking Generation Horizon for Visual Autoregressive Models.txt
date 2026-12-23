@@ -1,0 +1,16 @@
+﻿题目　HorizonKV: Three-State KV Cache Compression under a Shrinking Generation Horizon for Visual Autoregressive Models
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Visual Autoregressive Models；KV Cache Compression；KV Cache Quantization；Multi-State Memory Management；Horizon-Aware Scheduling；Memory-Efficient Inference
+
+摘要
+Visual autoregressive (VAR) KV caches consume massive GPU memory—over 80 GB for Infinity-8B at 1024×1024 resolution. Existing compression relies on binary pruning: each KV state is either kept at full precision or discarded entirely. Our analysis shows that this forced choice is unnecessary: preserving all tokens at lower precision often proves more effective than discarding a fraction of them, demonstrating that fidelity reduction is not information deletion. This insight points to a different path: rather than deciding only whether to keep a state, we should also decide how faithfully to keep it as its future role evolves. To this end, we propose HorizonKV, which replaces binary decisions with a three-state lifecycle {Native (full precision), K8V8 (8-bit quantized), and Drop (released)} governed by the monotonically shrinking remaining generation horizon. Specifically, a small offline calibration first decouples future demand from compression sensitivity for each state. Afterwards, we allocate a global physical-byte budget via Lagrangian relaxation, enforcing irreversible $\texttt{Native}\rightarrow\texttt{K8V8}\rightarrow\texttt{Drop}$ transitions as future responsibility decreases. Extensive experiments across Infinity-2B and Infinity-8B show that HorizonKV consistently improves the memory–quality frontier: at only 1% KV storage, it approaches full-cache visual quality and achieves roughly 4× additional compression over the state-of-the-art pruning baseline HeatKV at comparable fidelity, while preserving semantic generation quality on GenEval and DPG-Bench.
+
+论文链接　https://openreview.net/forum?id=FMWoUsitKJ
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=FMWoUsitKJ&noteId=RloN2i6EKR
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

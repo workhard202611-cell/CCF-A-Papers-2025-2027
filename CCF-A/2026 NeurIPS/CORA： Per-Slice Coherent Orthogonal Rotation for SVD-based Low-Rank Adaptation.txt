@@ -1,0 +1,15 @@
+﻿题目　CORA: Per-Slice Coherent Orthogonal Rotation for SVD-based Low-Rank Adaptation
+会议　2026 NeurIPS
+展示形式　【Poster】
+录用类别　Accept (poster)
+论文类别　主会研究论文
+
+关键词（自动提取自题目和摘要）　CORA；SVD-based Low-Rank Adaptation；Per-Slice Coherent Orthogonal Rotation；weight matrix；trainable parameters
+
+摘要
+Parameter-Efficient Fine-Tuning (PEFT) commonly adapts pretrained weights through low-rank updates, and recent methods further exploit the singular value decomposition (SVD) of the base weight for initialization or subspace selection. Motivated by recent analysis of low-disruption fine-tuning, we study an explicit coupling of the pretrained left and right singular bases: the same orthogonal rotation acts on both bases, while a diagonal scale adjusts the spectrum. We implement this form as CORA (Coherent Orthogonal Rotation Adaptation), using one rotation per row slice of a rank-truncated weight and one scale vector per weight matrix. An exact Frobenius identity gives the displacement cost of mixing singular directions within each slice, weighted by their singular-value gaps. With slice height equal to the truncation rank $r$, CORA uses $m(r-1)/2+r$ trainable parameters for an $m \times k$ weight matrix, approximately one quarter of LoRA's count on square projections. On commonsense reasoning, CORA reaches $81.8 \pm 0.6$ on LLaMA-2-7B and $86.5 \pm 0.3$ on LLaMA-3-8B over three runs, outperforming LoRA and DoRA with one sixth to one eighth of their trainable parameters. It transfers to code generation, where removing only the right-frame rotation lowers HumanEval Pass@1 by $2.4$–$9.8$ points in controlled experiments. On mathematical reasoning, CORA matches or exceeds LoRA on GSM8K across LLaMA-2-7B, Mistral-7B, and Gemma-7B.
+
+论文链接　https://openreview.net/forum?id=TMmhacwh3s
+录用依据　NeurIPS 正式会议日程
+核对链接　https://neurips.cc/virtual/2026/poster/152402
+摘要来源　NeurIPS 官网

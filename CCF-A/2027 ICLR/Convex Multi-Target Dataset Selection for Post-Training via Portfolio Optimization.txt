@@ -1,0 +1,16 @@
+﻿题目　Convex Multi-Target Dataset Selection for Post-Training via Portfolio Optimization
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　data valuation；large language model post-training；data marketplace；kernel mean matching；gradient-based attribution
+
+摘要
+Post-training multiple target capabilities under a fixed auxiliary-data budget is harder than single-target selection because one auxiliary mixture must account for transfer across potentially conflicting targets. Inspired by single-target data selection with Kernel Mean Matching (KMM), we view this problem through the lens of Markowitz portfolio optimization: auxiliary datasets are assets, target-auxiliary alignment is return, and the similarity matrix among auxiliary datasets is the risk in the capital asset pricing model. This view naturally extends to multiple targets by letting a user-specified preference vector define the aggregate return across target capabilities, while the redundancy penalty among auxiliary datasets remains shared. Based on this formulation, we introduce Multi-Target KMM (MT-KMM), which uses linear scalarization to compute continuous dataset scores, then post-processes them into a common auxiliary training mixture for multiple targets. Motivated by Adam's first update from zero moments, we represent each dataset by its normalized signed gradient at a frozen reference model, which coincides with Adam's normalized first-step features from zero moments in the zero-stabilizer limit. The gradients are computed only once, and the resulting selection can be reused to train models up to 70B. Theoretically, we show that finite-preview MT-KMM valuations converge to their population counterparts at the $\widetilde{O}(m^{-1/2})$ rate for raw gradients and, under a linear near-zero condition, for SignGD, where $m$ is the size of the preview gradients. Empirically, MT-KMM achieves the highest mean target accuracy among the compared methods at every tested Llama scale and auxiliary-data budget for SFT, with gains extending to Qwen models from 0.6B to 32B and to RL post-training. By varying the target preference vector across different target capabilities, we show that MT-KMM can adapt the selected auxiliary mixture to different downstream priorities.
+
+论文链接　https://openreview.net/forum?id=AvP3MH0PjD
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=AvP3MH0PjD&noteId=wqeY6DqMxh
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

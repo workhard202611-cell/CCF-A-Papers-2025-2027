@@ -1,0 +1,16 @@
+﻿题目　Quantizing Recursive Reasoning Models
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　quantization；recursive reasoning models；weight-tied recursion；post-training quantization；microscaling formats；MXINT4；low-bit inference；tiny recursive models；activation quantization；error accumulation
+
+摘要
+Recursive reasoning models solve hard puzzles by applying compact, weight-tied blocks over many refinement steps. Because these blocks are reused many times, quantizing them creates a severe error accumulation challenge: the quantization error is incurred at every step. While 8-bit quantization (integer or float) preserves accuracy on TRM and HRM, moving to a per-tensor 4-bit format with an unclipped scale reduces exact-solution accuracy on Sudoku from $83.3\%$ to $0.8\%$ over three training seeds. There an isolated error contracts, and quantizing a single step costs about one point, so the collapse arises only when every step is quantized. Noise with the same per-step error already removes about $60$ of these $83$ points and the quantizer $22$ to $25$ more, and we test the role of reuse directly on the weights only. In this work, we show that this collapse is governed by activation-scaling granularity rather than bit-width or number format. Crucially, moving to per-block scaling restores stable contraction and most of the lost accuracy on all five models we test, while clipping and rotation repair a per-tensor scale on some of them. To implement this, we apply MXINT4, a blockwise integer format for weights and activations, to recursive reasoning models. It is competitive with blockwise float formats on our tasks, while keeping integer elements and power-of-two block scales, and it has no accuracy advantage over float block scales or a rotation baseline. Finally, sensitivity differs across recursive models, with the deepest trained model we test (EqR) the most sensitive. Yet blockwise scaling overcomes this vulnerability, staying robust across the evaluated recursive models (TRM, EqR, HRM) and transferring to the open-ended ARC-AGI benchmark.
+
+论文链接　https://openreview.net/forum?id=9fAgUx2f15
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=9fAgUx2f15&noteId=brbMUvwh91
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

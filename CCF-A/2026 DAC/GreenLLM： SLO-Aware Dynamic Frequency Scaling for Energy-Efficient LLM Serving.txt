@@ -1,0 +1,15 @@
+﻿题目　GreenLLM: SLO-Aware Dynamic Frequency Scaling for Energy-Efficient LLM Serving
+会议　2026 DAC
+展示形式　【Oral】 【Poster】
+论文类别　Research Manuscript
+
+关键词（自动提取自题目和摘要）　GreenLLM；Energy-Efficient LLM Serving；SLO-Aware Dynamic Frequency Scaling；GPU energy；head-of-line blocking
+
+摘要
+Large Language Models (LLMs) are becoming the backbone of modern cloud services, yet their inference costs are dominated by GPU energy. Unlike traditional GPU workloads, LLM inference has two stages with different characteristics: the prefill phase, which is latency sensitive and scales quadratically with prompt length, and the decode phase, which progresses token by token with unpredictable length. Current GPU power governors (for example, NVIDIA's default) overlook this asymmetry and treat both stages uniformly. The result is mismatched voltage and frequency settings, head-of-line blocking, and excessive energy use. We introduce GreenLLM, an SLO-aware serving framework that minimizes GPU energy by explicitly separating prefill and decode control. At ingress, requests are routed into length-based queues so short prompts avoid head-of-line blocking and TTFT improves. For prefill, GreenLLM collects short traces on a GPU node, fits compact latency-power models over SM frequency, and solves a queueing-aware optimization to select energy-minimal clocks per class. During decode, a lightweight dual-loop controller tracks throughput (tokens per second) and adjusts frequency with hysteretic, fine-grained steps to hold tail TBT within target bounds. Across Alibaba and Azure trace replays, GreenLLM reduces total energy by up to 34 percent versus the default DVFS baseline, with no loss of throughput and with less than 3.5 percent additional SLO violations.
+
+论文链接　https://doi.org/10.1145/3770743.3804074
+录用依据　DBLP 所列正式论文集 DAC · 81:1-81:7
+核对链接　https://dblp.org/rec/conf/dac/LiuHZA26
+摘要来源　同题预印本，可能与最终版不同　https://arxiv.org/abs/2508.16449
+备注　Oral 依据为会议日程的逐篇报告时间。 https://63dac.conference-program.com/?post_type=page&p=16&id=RESEARCH976&sess=sess124 Poster 依据为会议日程的RM Poster Session 海报专场。

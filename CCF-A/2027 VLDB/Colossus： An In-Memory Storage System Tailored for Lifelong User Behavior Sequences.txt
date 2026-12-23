@@ -1,0 +1,14 @@
+﻿题目　Colossus: An In-Memory Storage System Tailored for Lifelong User Behavior Sequences
+会议　2027 VLDB
+展示形式　未核实具体展示形式
+论文类别　PVLDB Vol. 20 No. 3（至少 8 页）
+
+关键词（自动提取自题目和摘要）　Lifelong User Behavior Sequences；Colossus；In-Memory Storage System；Base；industrial scale
+
+摘要
+Modern recommendation systems increasingly rely on storing lifelong user behavior sequences (UBS) to capture long-term user interests, generating petabytes of data at an industrial scale. Because UBS retrieval sits directly on the critical path of online inference, the storage backend must simultaneously achieve high throughput, strict sub-millisecond latency, and low cost. We present Colossus, the first storage system purpose-built for lifelong user behavior sequences. Colossus keeps all data in memory to meet the high throughput and stringent latency requirements, and relies on compression to make this economically feasible at an industrial scale. To reconcile compression efficiency with performance, it introduces a Base-Delta decoupled architecture that decouples compressed, read-optimized historical data (Base) from mutable, write-optimized recent events (Delta). Base utilizes a column-oriented format driven by a budget-aware per-field compression optimizer, which maximizes the overall compression ratio while bounding decompression time in a given budget. Delta follows a row-oriented format and is merged into Base when triggered by reads. Colossus introduces skewed merge, which exploits the skewed size distribution between Delta and Base to accelerate the merge process. Experiments show that Colossus improves latencybounded throughput by 2.1−54.5× over competitors on production datasets, while achieving a 2.18× compression ratio. Colossus has been deployed in production on one of the world’s largest shortvideo platforms, sustaining tens of millions of QPS daily.
+
+论文链接　https://www.vldb.org/pvldb/vol20/p692-xie.pdf
+录用依据　会议官网录用名单、论文集或正式日程
+核对链接　https://www.vldb.org/pvldb/volumes/20/
+摘要来源　PVLDB 论文首页，按双栏提取　https://www.vldb.org/pvldb/vol20/p692-xie.pdf

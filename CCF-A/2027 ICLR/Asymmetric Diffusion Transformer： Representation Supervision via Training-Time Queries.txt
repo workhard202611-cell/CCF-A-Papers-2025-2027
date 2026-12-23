@@ -1,0 +1,16 @@
+﻿题目　Asymmetric Diffusion Transformer: Representation Supervision via Training-Time Queries
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Diffusion models；Representation learning
+
+摘要
+Pretrained representations are now widely used to train diffusion transformers, and the open question is not whether to use them but what role to give them. Existing methods answer in two ways: representation alignment (REPA) keeps the representation outside the transformer and pulls an internal activation toward it with an explicit loss, while joint diffusion brings it inside but makes it a variable the model must generate alongside the latent. We introduce **Asym-DiT**, a third option: the representation enters the transformer as a training-time query, yet never conditions the generative path, so it is dropped at inference with no added cost. An asymmetric mask lets representation tokens read the latent, but not vice versa; the representation solves its own denoising task by reading the latent, and its loss reaches the latent only through backpropagation, reshaping the latent hidden states to expose the information the representation needs. The representation's information enters the latent through this query-induced learning rather than an explicit loss: the representation only specifies what information the latent should expose. We evaluate Asym-DiT on text-to-music generation, observing large improvements over vanilla DiT, REPA, and joint-diffusion baselines. Gains are particularly pronounced when applied as a short fine-tuning stage to a pretrained model, persist across model scales up to 1.7B parameters, and carry over to ImageNet fine-tuning.
+
+论文链接　https://openreview.net/forum?id=ruxbHpoG5G
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=ruxbHpoG5G&noteId=0ittsLJTrx
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

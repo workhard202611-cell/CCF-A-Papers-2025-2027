@@ -1,0 +1,15 @@
+﻿题目　XClipGS: Exact Half-Space Clipping for Medical Volume Gaussian Splatting
+会议　2027 AAAI
+展示形式　未核实具体展示形式
+录用类别　作者明确声明已录用，未计入主目录统计
+论文类别　作者说明未细分或未核实轨道
+
+关键词（自动提取自题目和摘要）　XClipGS；Exact Half-Space Clipping；Medical Volume Gaussian Splatting；650 FPS
+
+摘要
+Gaussian-splatting proxies enable interactive rendering of volumetric medical scans, but a clipping plane exposes anatomy not constrained by external-view training and intersects primitives that conventional splatting can only keep or drop whole. We present XClipGS (eXact Clipping), which treats these as two separate problems: the render-time clip operator and supervision of the hidden interior. Under the local affine model used by EWA splatting, each half-space-restricted Gaussian's ray integral factorizes exactly into its ordinary 2D footprint and a conditional Gaussian CDF whose argument is affine in pixel coordinates. The resulting closed-form per-splat operator introduces no learned clipping parameters or auxiliary network and remains differentiable with respect to the primitive and plane offset. We use multi-distance reference views with varied clipping-plane axes and offsets to supervise the interior through the same operator. We also introduce a paired clipped/unclipped cut-face protocol with difference-referenced cut error (CDE) and culled-side leakage (Leak), because global image metrics dilute errors near the plane. On eight CT and MRI volumes with plane offsets not used for training, XClipGS exceeds the ClipGS reimplementation in PSNR on every volume (33.56 versus 32.34 dB for ClipGS) while rendering at over 650 FPS, far above real time, versus 278 FPS. On voxel-axis cut-face views it raises average band SSIM from .809 to .860 and leaks roughly 41 times less. Without retraining, it improves cut-face metrics over ClipGS on arbitrary-normal planes; on a fixed interior it matches RaRa's face fidelity with about 16 times less leakage. Project page: https://gaozhongpai.github.io/XClipGS/.
+
+论文链接　https://arxiv.org/abs/2608.07760
+录用依据　arXiv 作者提交的公开说明，记录更新于 2026-12-15
+摘要来源　作者预印本，可能与会议最终版本不同
+备注　录用说明原文或节选　Accepted by AAAI 2027

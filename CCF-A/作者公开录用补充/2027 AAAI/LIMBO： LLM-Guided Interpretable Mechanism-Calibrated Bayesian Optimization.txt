@@ -1,0 +1,15 @@
+﻿题目　LIMBO: LLM-Guided Interpretable Mechanism-Calibrated Bayesian Optimization
+会议　2027 AAAI
+展示形式　未核实具体展示形式
+录用类别　作者明确声明已录用，未计入主目录统计
+论文类别　作者说明未细分或未核实轨道
+
+关键词（自动提取自题目和摘要）　LIMBO；Interpretable Mechanism-Calibrated Bayesian Optimization；high-performing regions；surrogate；observations
+
+摘要
+LLM-assisted Bayesian optimization (BO) has shown promise for accelerating expensive black-box optimization by leveraging semantic and contextual knowledge that standard BO often ignores. Existing methods typically use LLMs to propose candidates, initialize the search, or provide preferences, but rarely validate or calibrate hypotheses against observations, potentially leaving hallucinated knowledge to undermine optimization performance and surrogate reliability. To address these challenges, we propose LIMBO, a BO framework that couples efficient search with optimization-oriented interpretability through a feedback loop: LLM-derived mechanism hypotheses are encoded as human-inspectable basis functions to construct the surrogate and accelerate cold-start search, while observations acquired during BO calibrate the hypotheses that explain high-performing regions, where expert interpretation is most actionable. LIMBO injects LLM-derived domain knowledge into the surrogate as mechanism basis functions and jointly models these with a residual Gaussian process, allowing observations to assess and adjust the contribution of each proposed mechanism hypothesis. It further uses the KL divergence between the mechanism-only posterior and the full mechanism-residual posterior as a discrepancy signal to guide sampling toward regions where the mechanism branch and the data-driven surrogate disagree. After each evaluation, the resulting evidence is fed back to the LLM to revise the mechanisms for the next iteration. Comprehensive experiments on 6 synthetic benchmarks, hyperparameter optimization tasks, and chemical optimization problems demonstrate that LIMBO improves optimization efficiency and surrogate prediction accuracy in high-performing regions while remaining robust to unreliable LLM-generated mechanism hypotheses.
+
+论文链接　https://arxiv.org/abs/2612.06880
+录用依据　arXiv 作者提交的公开说明，记录更新于 2026-12-08
+摘要来源　作者预印本，可能与会议最终版本不同
+备注　录用说明原文或节选　29 pages. Accepted at AAAI 2027. Code available at https://github.com/MingyuanHou/LIMBO

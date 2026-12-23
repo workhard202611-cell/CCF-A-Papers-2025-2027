@@ -1,0 +1,16 @@
+﻿题目　Which Key-Value Cache Compressions Can Continued Pretraining Repair?
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　architecture retrofit；continual pretraining；model conversion；attention；KV head merging；initialization；long-context retrieval；pre-registration
+
+摘要
+Retrofitting pretrained transformers with smaller key–value (KV) caches can reduce memory use and accelerate decoding with limited additional training. Next-token prediction incentivizes the use of context, but whether continued pretraining restores retrieval after cache compression is unclear. We compare head merging, joint low-rank compression of keys and values, and token pooling at matched cache sizes and training budgets on Qwen3 from 0.6B to 8B and on Falcon3-1B, and extend the merge to five model families spanning 0.6B–14B parameters. Each conversion is evaluated against an unconverted control trained with the same recipe. Recovery in language-modeling loss and commonsense performance does not reliably predict multi-key retrieval, which requires distinguishing a target key from many similar entries. At 4K tokens and half the cache, a low-rank latent retains 97.9% of the control's multi-key retrieval at 4B, but head merging only 34.0%, despite similar commonsense performance. At the same size, preserving the retrieval heads identified in one forward pass also improves recovery at the training length, at a smaller cache saving, and at 16K tokens only when training also runs at 16K. Continued pretraining also fails on a conversion that removes nothing. Rotating value heads without adjusting their output projections permits an exact inverse correction, yet continued pretraining lowers the loss without restoring retrieval. From 0.6B to 8B, a closed-form local re-alignment recovers at least 93.6% of the control's multi-key retrieval without continued pretraining. These results motivate three principles for KV-cache retrofitting: evaluate multi-key retrieval explicitly, preserve retrieval-relevant structure, and, where a misalignment is known, try a local correction before continued pretraining, then measure retrieval again.
+
+论文链接　https://openreview.net/forum?id=ewLDXGTHGt
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=ewLDXGTHGt&noteId=KnJAp6Amei
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

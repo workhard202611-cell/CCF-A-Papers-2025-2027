@@ -1,0 +1,16 @@
+﻿题目　Recovery Under Drift: When Failed Context Helps or Hurts
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　large language models；self-correction；self-repair；recovery training；LLM agents；code generation；context effects；test-time inference
+
+摘要
+After failure, an AI agent's previous context may contain both useful information and misleading mistakes. We investigate four factors affecting recovery: information available inside and outside the old context, failed code exposure, the failure source used for training, and conversation retention at restored repository file checkpoints. First, we test how the value of an outdated tool map changes when the model receives correct information separately. On 80 fixed ScrambleToolBench failures, we keep the old map unchanged and supply either unrelated valid tool mappings or correct mappings needed for the current task. The benefit of retaining the old map changes from +7.7 to -6.6 percentage points for Qwen3-8B and from +1.9 to -8.3 for Llama-3.1-8B. In a separate Qwen experiment, supplying two of four correct current mappings increases the old map's benefit from +6.4 to +14.1 points, while supplying all four reduces it to -7.3 points. We also vary correct facts inside the retained record while keeping its misleading content fixed, finding positive retained-fact effects across Qwen and Gemma in both tool-use and ALFWorld experiments, including an independent ALFWorld replication. Second, extending earlier findings that failed code can hinder recovery, we show that its effect depends on the failure type: showing failed code reduces the same task-only model's success by 16.0 percentage points on model-generated failures but improves it by 9.8 points on artificially edited failures. Third, across five model settings, supervised recovery training produces larger relative gains on failure types matching its training data. On BigCodeBench, a recovery-trained model outperforms a task-only model by 35.9 points when both repair failed code, but still falls 6.6 points behind when the same task-only model starts fresh. Finally, to separate conversation retention from file restoration, we compare recovery at identical restored repository files. On 34 MettleBench failures, keeping the earlier conversation up to the selected checkpoint increases success from 11.8\% to 35.8\%. Together, these controlled experiments show that the benefits of retaining failed context and training for recovery are not fixed. They depend on what information is available, the type of failure, the model's training, and how recovery is evaluated.
+
+论文链接　https://openreview.net/forum?id=SrBlVXzuG2
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=SrBlVXzuG2&noteId=4DrFVtic93
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

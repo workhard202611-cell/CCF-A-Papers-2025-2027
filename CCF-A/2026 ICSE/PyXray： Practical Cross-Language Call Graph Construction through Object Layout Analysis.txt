@@ -1,0 +1,14 @@
+﻿题目　PyXray: Practical Cross-Language Call Graph Construction through Object Layout Analysis
+会议　2026 ICSE
+展示形式　【Oral】
+论文类别　主会论文
+
+关键词（自动提取自题目和摘要）　Cross-Language Call Graph Construction；Object Layout Analysis；PyXray；native functions；Python
+
+摘要
+A great number of software packages combine code in high-level languages, such as Python, with binary extensions compiled from low-level languages such as C, C++ or Rust to either boost efficiency or enable specific functionalities. In this context, high-level function calls can trigger native (binary) code execution. This setup introduces challenges for call graph generation. Accurate call graphs are essential for various applications, including vulnerability management and software maintenance, as they help track execution paths, assess security risks, and identify unused or redundant code. This work tackles the problem of cross-language call graph construction in Python. Instead of relying on static analysis, which struggles with identifying Python-native interactions, we propose a dynamic analysis technique which does not require inputs to execute code. Our approach is based on two key insights: (1) when a binary extension is imported from Python code, all its objects (e.g., functions) are loaded into memory, and (2) the layout of callable Python objects contains pointers to the native functions they invoke. By analyzing these memory layouts for every loaded object, we identify corresponding graph edges, which link Python functions to the native functions they eventually invoke. This is an essential element for constructing call graphs across language boundaries. We implement this approach in PyXray, a tool that efficiently analyzes massive Python packages such as NumPy and PyTorch in minutes, while significantly outpeforming existing static analysis methods in terms of precision and recall. PyXray enables two key applications: (1) cross-language vulnerability management, by identifying whether a Python package potentially calls a vulnerable native function and (2) cross-language bloat analysis, by quantifying unnecessary code across Python and native components.
+
+论文链接　https://ieeexplore.ieee.org/document/11812263
+录用依据　DBLP 所列正式论文集 ICSE · 3436-3448
+核对链接　https://conf.researchr.org/track/icse-2026/icse-2026-research-track
+摘要来源　会议官网论文详情页　https://conf.researchr.org/details/icse-2026/icse-2026-research-track/38/PyXray-Practical-Cross-Language-Call-Graph-Construction-through-Object-Layout-Analys

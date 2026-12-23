@@ -1,0 +1,14 @@
+﻿题目　Security and Performance Implications of GPU Cache Eviction Priority Hints
+会议　2025 MICRO
+展示形式　【Oral】
+论文类别　主会论文
+
+关键词（自动提取自题目和摘要）　Cache Eviction Priority Hints；Security；Implications；NVIDIA
+
+摘要
+NVIDIA provides cache eviction priority hints such as evict_first and evict_last on recent GPUs. These hints allow users to specify the eviction priority that should be used for individual cache lines to improve cache utilization. However, NVIDIA does not disclose the microarchitectural details of these hints or cache eviction behaviors when using them, which makes their security and performance implications unclear. In this paper, we first reverse engineer the detailed comprehensive behaviors of these eviction priority hints. Then based on our findings, we analyze their impact on system security and performance. First, we found that these priority hints introduce new security problems. Specifically, we develop a new covert channel using the evict_first priority hint, which is more efficient than existing GPU covert channels. We also demonstrate a performance degradation attack using the evict_last priority hint, which is more stealthy compared to the known methods. Second, from the performance perspective, we show that marking a cache line as evict_last does not always keep it in the cache. In fact, if more than 12/16 (or 3/16, depending on the driver version) of the L2 cache size worth of data are marked as evict_last, cache thrashing can occur, which leads to performance degradation for real GPU workloads.
+
+论文链接　https://doi.org/10.1145/3725843.3756116
+录用依据　DBLP 所列正式论文集 MICRO · 1058-1072
+核对链接　https://www.microarch.org/micro58/program/
+摘要来源　PaperHub 所列英文摘要（按题名或完整首段与论文核对，可能与出版版有差异）　https://xuanway.github.io/paperhub/MICRO/2025/Session-6A/security-and-performance-implications-of-gpu-cache-eviction-priority-hints/

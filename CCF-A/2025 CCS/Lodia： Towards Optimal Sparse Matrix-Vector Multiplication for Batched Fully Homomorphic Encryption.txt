@@ -1,0 +1,15 @@
+﻿题目　Lodia: Towards Optimal Sparse Matrix-Vector Multiplication for Batched Fully Homomorphic Encryption
+会议　2025 CCS
+展示形式　【Oral】
+论文类别　Main Conference Papers
+
+关键词（自动提取自题目和摘要）　Homomorphic Encryption；sparse matrix；Lodia；FHE operations；sparsity
+
+摘要
+Encrypted matrix-vector multiplication is a fundamental component of a variety of applications that involve data privacy concerns. Current algorithms utilizing fully homomorphic encryption (FHE) generally use batching to enhance computational efficiency while neglecting the sparsity of the matrices, a characteristic that exists naturally in many practical situations. Alternatively, porting plaintext algorithms that skip zero elements to address sparsity may fail to utilize batching and introduce additional privacy concerns. We propose Lodia, an efficient outsourced sparse matrix-vector multiplication (SpMV) algorithm for batched FHE schemes without sacrificing privacy. It only requires Θ(( n + m )log( n + m )/ s ) FHE operations, where n is the number of rows/columns, m is the number of non-zero elements of the matrix, and s is the batch size of the FHE scheme. This is optimal for m =Ω( n ) and m = O ( n ρ ) for some ρ< 2 (i.e., an ≤ m ≤ bn ρ asymptotically), covering most practical cases. To our knowledge, no method has been published with better than Θ( n 2 / s ) FHE operations, suitable for any sparse matrix, and without privacy concerns. Lodia utilizes a novel low-diagonal decomposition , which decomposes a sparse matrix into a series of special matrices named low-diagonal matrices. Based on a conventional method encoding the matrix in diagonal order, each low-diagonal matrix can be efficiently multiplied by a vector. This results in an efficient SpMV method suitable for any sparse matrix. Experiments show that Lodia practically achieves a speedup of up to 96× compared to baselines that ignore matrix sparsity, and up to 3.6× compared to implementations even with fewer security guarantees. This is the first SpMV solution on encrypted data that can process a substantial matrix with over 8 million rows/columns and 125 million non-zero elements.
+
+论文链接　https://doi.org/10.1145/3719027.3765025
+录用依据　DBLP 所列正式论文集 CCS · 3649-3663
+核对链接　https://dblp.org/rec/conf/ccs/Yu0FC0C25
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W4416549473
+备注　Oral 依据为ACM CCS 官网的分场报告时间表。 https://www.sigsac.org/ccs/CCS2025/schedule/

@@ -1,0 +1,16 @@
+﻿题目　How to Train Your Latent Flow Map for Few-Step Text Generation
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　diffusion language models；flow maps；few-step generation；latent space co-training；distillation；latent diffusion
+
+摘要
+Diffusion language models generate tokens in parallel, but they need many denoising steps, which offsets their speed advantage. Flow maps reduce the number of steps by learning to jump between noise levels in a single network evaluation. Prior flow-map language models build these maps over token embeddings or frozen encoder states, and each makes its own design choices, so it is unclear which choices matter. We study them in a latent space learned jointly with the denoiser: we distill a latent diffusion language model into a flow map within its own latent space and analyze each component of the distillation, namely the regression target, self-conditioning, rollout depth, decoder alignment and the treatment of the latent space. Refining the target with the teacher matters most for open-ended text, while aligning the decoder to the flow map's outputs is essential on GSM8K, where a single wrong token breaks a program. The pre-trained latent space can stay frozen, and adapting it during distillation, together with the teacher, can improve coverage (pass@$k$ at large $k$) but not single-sample accuracy, which drops on Sudoku. With the resulting recipe, distillation on GSM8K takes $5$k iterations, and our model with $8$ steps exceeds its teacher with up to $64$ steps and matches the best baseline, which needs $64$ steps. On OpenWebText, with $8$ steps, it has $40$% lower generative perplexity than the strongest flow-map baseline at matched entropy.
+
+论文链接　https://openreview.net/forum?id=bPRgkZ2qJC
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=bPRgkZ2qJC&noteId=qIBsb06Mly
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

@@ -1,0 +1,14 @@
+﻿题目　SINDI: An Efficient Index for Sparse Vector Approximate Maximum Inner Product Search
+会议　2026 ICDE
+展示形式　【Oral】
+论文类别　Research Papers
+
+关键词（自动提取自题目和摘要）　SINDI；Efficient Index；SIMD acceleration
+
+摘要
+Sparse vector Maximum Inner Product Search (MIPS) is crucial in multi-path retrieval for Retrieval-Augmented Generation (RAG). Recent inverted index-based and graph-based algorithms have achieved high search accuracy with practical efficiency. However, their performance in production environments is often limited by redundant distance computations and frequent random memory accesses. Furthermore, the compressed storage format of sparse vectors hinders the use of SIMD acceleration. In this paper, we propose the sparse inverted non-redundant distance index (Sindi), which incorporates three key optimizations: (i) Efficient Inner Product Computation: Sindi leverages SIMD acceleration and eliminates redundant identifier lookups, enabling batched inner product computation; (ii) Memory-Friendly Design: Sindi replaces random memory accesses to original vectors with sequential accesses to inverted lists, substantially reducing memory-bound latency. (iii) Vector Pruning: Sindi retains only the high-value non-zero entries of vectors, improving query throughput while maintaining accuracy. We evaluate Sindi on multiple real-world datasets. Experimental results show that Sindi achieves state-of-the-art performance across datasets of varying scales, languages, and models. On the MsMarco dataset, when Recall@50 exceeds 99%, Sindi delivers singlethread query-per-second (QPS) improvements ranging from $4.2 \times$ to 26.4× compared with Seismic and PyANNS. Notably, Sindi has been integrated into Ant Group's open-source vector search library, VSAG.
+
+论文链接　https://doi.org/10.1109/ICDE65706.2026.00208
+录用依据　DBLP 所列正式论文集 ICDE · 2793-2806
+核对链接　https://icde2026.github.io/program_details.html
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W7202267173

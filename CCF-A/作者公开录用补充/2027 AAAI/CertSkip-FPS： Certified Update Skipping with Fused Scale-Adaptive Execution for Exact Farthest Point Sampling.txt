@@ -1,0 +1,15 @@
+﻿题目　CertSkip-FPS: Certified Update Skipping with Fused Scale-Adaptive Execution for Exact Farthest Point Sampling
+会议　2027 AAAI
+展示形式　未核实具体展示形式
+录用类别　作者明确声明已录用，未计入主目录统计
+论文类别　作者说明未细分或未核实轨道
+
+关键词（自动提取自题目和摘要）　CertSkip-FPS；Certified Update Skipping；Fused Scale-Adaptive Execution；Exact Farthest Point Sampling
+
+摘要
+Farthest point sampling (FPS) is a common downsampling operator in point-cloud networks, but it repeatedly updates the maintained nearest-sample distance for every point. As point clouds scale up, these full updates become a bottleneck for large-scene inference. Existing throughput-oriented accelerators can reduce computation, but they often alter the sampling trajectory, breaking ordered-index consistency with a deployed FPS implementation and potentially degrading downstream task accuracy. We propose CertSkip-FPS, an FPS accelerator that skips redundant distance updates while preserving the complete sampling order. For safe skipping, a conservative point-to-axis-aligned bounding box (AABB) lower bound determines whether an entire spatial leaf remains unchanged, allowing its distance updates to be safely skipped. For exact candidate maintenance, we design a fused-flat path that unifies skip-certificate evaluation, exact refresh of unresolved points, and winner reduction. For large inputs, we construct a monotone witness hierarchy. This hierarchy reduces global candidate-maintenance overhead by reusing still-valid exact shard champions. A deterministic dispatcher selects between the two exact execution paths based solely on problem scale. We prove certificate safety and complete ordered-index equivalence between CertSkip-FPS and FPS-CUDA under matched execution semantics. Experiments on an NVIDIA RTX 4090 GPU show that CertSkip-FPS preserves the task metrics of PointVector-L and PointNeXt-L on the S3DIS and ScanNet datasets while achieving 1.81--2.06$\times$ end-to-end speedups. In real-cloud operator benchmarks, it exactly reproduces all reference sequences and achieves a 5.08$\times$ weighted operator speedup. Moreover, comparable acceleration is observed on NVIDIA RTX 2080 Ti and A800 GPUs, which further demonstrates the generality of our method.
+
+论文链接　https://arxiv.org/abs/2612.26257
+录用依据　arXiv 作者提交的公开说明，记录更新于 2026-12-17
+摘要来源　作者预印本，可能与会议最终版本不同
+备注　录用说明原文或节选　17 pages, 4 figures, including supplementary material. Accepted by the 41st Annual AAAI Conference on Artificial Intelligence (AAAI-27)

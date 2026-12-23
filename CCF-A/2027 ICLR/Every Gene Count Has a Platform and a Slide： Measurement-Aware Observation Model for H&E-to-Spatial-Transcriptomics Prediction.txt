@@ -1,0 +1,16 @@
+﻿题目　Every Gene Count Has a Platform and a Slide: Measurement-Aware Observation Model for H&E-to-Spatial-Transcriptomics Prediction
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Spatial Transcriptomics；Computational Pathology；Gene Expression Prediction
+
+摘要
+Predicting spatial transcriptomics (ST) from H\&E images is moving toward foundation models trained by pooling data across cohorts and platforms, on the assumption that a larger pool makes the model more generalizable in a new cohort. We tested this assumption with five H\&E-to-ST models and found that the larger pool gave no consistent gain on the HEST benchmark or across downstream tasks. The cause, we argue, lies in the target, not the model. We first clarify that gene counts, the prediction target, are measurements rather than expression itself, and show how far this shifts the target: expression is read at a scale that differs by platform and gene, at a level that varies from slide to slide, and as counts whose noise varies by gene and platform. The standard objective, squared error on log counts, has a term for none of these, so the output must account for everything the measurement contributed. We then propose an observation model that attaches to any regressor without changing its architecture, with a term for each of the three: the per-gene scale of each platform, estimated once and held fixed; the variation of each slide, absorbed in training by an intercept of its own; and the counts themselves, modeled with a negative binomial likelihood. Under our observation model, the same five models all improve with pooling on the benchmark. The improvement carries over to three further tasks: detection of tertiary lymphoid structures, spatial clustering, and evaluation on a new platform, with a gain over the standard objective in nearly every comparison. Our code is available at https://anonymous.4open.science/r/ST-Obs/.
+
+论文链接　https://openreview.net/forum?id=E6NwtxX4HC
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=E6NwtxX4HC&noteId=bxtpHlmJPX
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

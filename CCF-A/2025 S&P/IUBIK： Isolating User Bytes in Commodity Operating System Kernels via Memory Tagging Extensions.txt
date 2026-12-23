@@ -1,0 +1,14 @@
+﻿题目　IUBIK: Isolating User Bytes in Commodity Operating System Kernels via Memory Tagging Extensions
+会议　2025 S&P
+展示形式　【Oral】
+论文类别　主会论文
+
+关键词（自动提取自题目和摘要）　IUBIK；Isolating User Bytes；Commodity Operating System；Memory Tagging Extensions
+
+摘要
+Hardening OS kernels against memory errors is generally addressed by protecting security-critical data against corruption and disclosure. However, establishing a sound model for identifying sensitive memory objects in need of protection is hard, leading to emergent attack vectors that can be abused by attackers. In this paper, we propose rethinking how OS kernels are hardened by introducing IUBIK for compartmentalizing kernel memory. IUBIK prevents kernel exploitation by segregating attacker-controlled data-frequently used to manipulate security-critical data-in shadow memory, preventing it from interacting with sensitive kernel objects. To achieve this, IUBIK uses MTE: a recent hardware feature, available in ARM CPUs, which allows mitigating exploits based on both spatial and temporal memory-errors, efficiently. We ensure that segregated objects do not contain sensitive fields, such as pointers, by rewriting their struct definitions. Moreover, we develop a profiling framework that explores the kernel codebase in-depth and records code sites where attacker-controlled objects are allocated, allowing IUBIK to isolate them; our profiler recorded 292 privileged and 212 non-privileged allocation sites for a diverse set of workloads. Finally, we evaluate an implementation of IUBIK for the Linux kernel, across a suite of micro- and macro-benchmarks, demonstrating that our prototype incurs no runtime overhead in most tests and negligible additional memory consumption.
+
+论文链接　https://doi.org/10.1109/SP61157.2025.00135
+录用依据　DBLP 所列正式论文集 SP · 867-885
+核对链接　https://www.ieee-security.org/TC/SP2025/program.html
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W4411337592

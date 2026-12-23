@@ -1,0 +1,14 @@
+﻿题目　HyPIM: A Unified PIM Architecture for Accelerating Mamba-Transformer Hybrid Model Inference
+会议　2026 MICRO
+展示形式　【Oral】
+论文类别　Session 1B: 3D-Stacked & PIM Architectures for LLM/MoE Serving
+
+关键词（自动提取自题目和摘要）　Unified PIM Architecture；HyPIM；Mamba-Transformer Hybrid Model Inference；attention；long-context inference
+
+摘要
+While Transformer-based large language models (LLMs) achieve remarkable accuracy, their large KV cache footprint and quadratic attention complexity make long-context inference increasingly inefficient. Hybrid architectures that combine Transformers with state space models (SSMs) have emerged as a promising alternative, offering improved performance-efficiency trade-offs. Since both Transformer attention and SSM state updates are limited by memory bandwidth, processing-in-memory (PIM) offers an attractive path to efficient acceleration. However, accelerating hybrid models on PIM remains challenging because attention and state updates exhibit fundamentally different dataflows and memory access patterns. Attention relies on parallel reduction over streaming read-only accesses, whereas state updates require sequential execution with recurrent read-modify-write operations. Existing PIM units specialized for either attention or SSM execution are ineffective for the other workload, while integrating multiple dedicated engines is impractical under the tight area constraints of commodity DRAM. To address this challenge, we propose HyPIM, a unified PIM architecture for end-to-end hybrid-model inference. HyPIM efficiently accelerates both attention and state updates through a mode-adaptive reconfigurable datapath and a switching-aware burst scheduling mechanism that groups same-direction accesses to reduce read write switching overhead during state updates. Experimental results show that HyPIM achieves 2.41x (up to 2.98x), 1.32x, and 1.21x speedups over the GPU, attention-centric PIMs, and SSM-centric PIMs, respectively. Furthermore, HyPIM scales robustly to long-context inference, reaching a 3.26x speedup over the GPU at a 32K sequence length.
+
+论文链接　https://www.microarch.org/micro59/program/#:~:text=HyPIM%3A%20A%20Unified%20PIM%20Architecture%20for%20Accelerating%20Mamba-Transformer%20Hybrid%20Model%20Inference
+录用依据　会议官网录用名单、论文集或正式日程
+核对链接　https://www.microarch.org/micro59/program/
+摘要来源　PaperHub 整理库所列英文摘要（按 MICRO 2026 报告场次和题名比对，可能与最终版有差异） https://xuanway.github.io/paperhub/MICRO/2026/Session-1B/hypim-a-unified-pim-architecture-for-accelerating-mamba-transformer-hybrid-model-inference/

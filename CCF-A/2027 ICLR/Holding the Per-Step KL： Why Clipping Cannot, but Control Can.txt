@@ -1,0 +1,16 @@
+﻿题目　Holding the Per-Step KL: Why Clipping Cannot, but Control Can
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Flow Matching；Policy Optimization；KL Control
+
+摘要
+GRPO-based reinforcement learning (RL) aligns flow-matching models with task rewards, but ratio clipping does not directly control the KL divergence of policy updates. We analyze this gap through an exact Gaussian decomposition of the per-step log-ratio, in which the per-step KL sets both its mean and variance. This reveals a distinction between calibrating the clipping frequency and controlling policy displacement: for the centered threshold rules considered, standardization removes the first-order dependence of the clipping gate on the overall displacement scale. Building on this distinction, we develop the method in three layers. F-Clip clips the centered log-ratio in KL-scaled coordinates; Z-Clip adapts the clipping range to the batch spread, so that its threshold corresponds to a target clipping fraction; and K-Hold uses learning-rate feedback to keep the floor-corrected mean KL over selected denoising steps near a prescribed target. Our analysis provides a unified characterization of ratio clipping in flow-matching RL, connecting the per-step log-ratio to the KL quantity that must ultimately be controlled. Experiments on OCR-based text rendering with SD3.5-M and FLUX.2-klein validate the predicted clipping and KL behavior. K-Hold improves held-out reward-model scores over the baselines, while preserving the gain under matched OCR performance.
+
+论文链接　https://openreview.net/forum?id=YflE98S0mI
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=YflE98S0mI&noteId=sm5uF8et6m
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

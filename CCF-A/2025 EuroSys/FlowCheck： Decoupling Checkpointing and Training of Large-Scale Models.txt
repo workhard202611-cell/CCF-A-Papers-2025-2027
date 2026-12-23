@@ -1,0 +1,15 @@
+﻿题目　FlowCheck: Decoupling Checkpointing and Training of Large-Scale Models
+会议　2025 EuroSys
+展示形式　【Oral】
+论文类别　主会论文
+
+关键词（自动提取自题目和摘要）　FlowCheck；Decoupling Checkpointing；checkpoint operations
+
+摘要
+Checkpointing is becoming a hotspot of interest in both academia and industry as the primary fault-tolerance method for large model training. However, existing checkpoint designs are tightly coupled with the training process, leading to interruptions that reduce overall training efficiency. To reduce the impact of checkpoints on training, this paper presents FlowCheck, a novel checkpointing system that decouples checkpoint operations from the training process, enabling checkpoint saving without blocking the training. Specifically, FlowCheck updates the checkpoints by extracting complete gradient information from the network traffic of normal training. FlowCheck deploys a traffic-mirroring network to support this design. To utilize mirrored traffic for checkpointing operations, two key challenges need to be addressed. First, we need to achieve precise identification and extraction of gradient packets from training traffic. Second, the transmission on the mirror link is unreliable due to its inability to trigger retransmission upon packet loss. Through two key designs: (1) packet-counting-based traffic identification, and (2) packet redundancy recovery mechanism, FlowCheck implements an efficient checkpointing system using the existing training network and solves the above two challenges. Experiments and estimations verify that FlowCheck achieves checkpoint operations with zero impact on training, and demonstrate that FlowCheck achieves over 98% effective training time under practical fault conditions.
+
+论文链接　https://doi.org/10.1145/3689031.3696088
+录用依据　DBLP 所列正式论文集 EuroSys · 1334-1349
+核对链接　https://dblp.org/rec/conf/eurosys/HuangNJJGLWLZW25
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W4408847328
+备注　Oral 依据为会议官网的论文报告场次或报告时间表。 https://2025.eurosys.org/preliminary-program.html

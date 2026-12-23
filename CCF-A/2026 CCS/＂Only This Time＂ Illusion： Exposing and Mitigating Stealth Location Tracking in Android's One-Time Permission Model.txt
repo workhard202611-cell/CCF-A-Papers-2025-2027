@@ -1,0 +1,15 @@
+﻿题目　"Only This Time" Illusion: Exposing and Mitigating Stealth Location Tracking in Android's One-Time Permission Model
+会议　2026 CCS
+展示形式　【Oral】
+论文类别　主会正式论文集
+
+关键词（自动提取自题目和摘要）　Android；Mitigating Stealth Location Tracking；fgsvc；Invisible State；Illusion
+
+摘要
+Android introduced Foreground Services (fgsvc) to allow applications to perform long-running tasks, such as turn-by-turn navigation or fitness tracking, while the app is not directly visible to the user. To prevent these services from operating silently, Android strictly requires every fgsvc to display a persistent, visible system notification. Separately, to limit continuous data collection, Android introduced the ''one-time'' permission model, which grants temporary access to sensitive resources such as location, camera, and microphone, and automatically revokes access when the app is no longer in active use. In this paper, we reveal how the intersection of these two mechanisms creates a critical state-mismatch vulnerability. To avoid interrupting legitimate user tasks, the operating system pauses the one-time permission revocation timer whenever an fgsvc is running, relying on the mandatory notification as a proxy for user awareness. However, if an application launches an fgsvc but intentionally omits the privileges required to display the notification, it enters an ''Invisible State''. The OS keeps the hidden service alive and blindly extends the one-time permission indefinitely, enabling continuous, silent background tracking. To evaluate the real-world ecosystem impact, we conducted a dynamic measurement study of 500 applications from the Google Play Store. We discovered that 19.6% (98 apps) actively trigger this Invisible State to bypass background restrictions, a behavior largely driven by aggressive commercial tracking SDKs. Finally, we designed and implemented an OS-level mitigation within the Android Open Source Project (AOSP) to effectively neutralize the vulnerability and realign Android's privacy architecture.
+
+论文链接　https://doi.org/10.1145/3830454.3846811
+录用依据　Crossref 出版登记 · Proceedings of the 2026 ACM SIGSAC Conference on Computer and Communications Security · 3804-3818
+核对链接　https://sigsac.org/ccs/CCS2026/program/accepted-papers.html
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W7225902257
+备注　Oral 依据为会议官网的论文报告场次或报告时间表。 https://www.sigsac.org/ccs/CCS2026/program/schedule.html

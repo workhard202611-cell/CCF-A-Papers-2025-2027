@@ -1,0 +1,16 @@
+﻿题目　Layer Activation Schedule: Novel Method for Efficient Structuring and Pruning of Neural Networks Using Monotonic Gating
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Structured Neural Networks；Structured Pruning；Model Compression；Dynamic Neural Networks；Representation Learning；Efficient Inference；Intrinsic Regularization
+
+摘要
+Deep neural networks typically exhibit highly unstructured and entangled internal representations, which obscures interpretability, necessitates external regularization, and limits the hardware efficiency of post-training pruning due to irregular sparsity patterns. We introduce the Layer Activation Schedule, an end-to-end differentiable gating framework that imposes a strict structural hierarchy on neural network representations during training. By modulating pre-activations with a monotonically decaying survival probability mask, our method forces robust core features to accumulate in high-probability (leading) dimensions, while relegating highly specific details and noise to low-probability (trailing) dimensions. This self-organizing topology provides intrinsic regularization, yields highly interpretable, importance-ordered feature maps, and transforms network sparsification into a trivial structural truncation of trailing dimensions. Because representations are structurally sorted, pruning yields dense, smaller matrices without requiring unstructured masks or subsequent fine-tuning. Furthermore, our framework naturally produces a continuous family of nested sub-networks within a single trained model, enabling dynamic adjustments to computational capacity based on real-time deployment constraints without retraining. We validate our approach on ResNet and Transformer architectures, demonstrating massive reductions in parameters, Multiply-Accumulate operations (MACs), latency, and memory footprint while maintaining competitive accuracy. For GPT-2 medium, our approach maintains a decent level of generation quality (MAUVE within 20\% of the dense model) after removing 92.8\% of FLOPs, extending the breaking point by 2.7$\times$ over the strongest baseline while achieving up to a $2.71\times$ autoregressive decode speed-up, an 87.5\% KV cache reduction, and an 89.8\% reduction in peak GPU memory. On ResNet-50, it preserves 64.62\% Top-1 accuracy at a 60.47\% MAC reduction (delivering a $1.56\times$ inference speed-up and 56.5\% weight memory savings, and up to $2.86\times$ speed-up with 81.0\% memory reduction at full truncation). Our method significantly outperforms traditional pruning techniques under strict computational constraints, offering an efficient paradigm for scalable AI deployment.
+
+论文链接　https://openreview.net/forum?id=kD7YopjxTg
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=kD7YopjxTg&noteId=O8MDU0ruCo
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

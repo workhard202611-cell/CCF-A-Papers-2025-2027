@@ -1,0 +1,16 @@
+﻿题目　No Man Is an Island: Overlapping Pruning for Near-Unstructured Quality at 2:4 Efficiency
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Post-Training Pruning；Sparsity；N:M Semi-Structured Pruning；Large Language Models；Efficient ML；Inference Acceleration；Combinatorial Optimization；2:4
+
+摘要
+Semi-structured 2:4 sparsity is the dominant fine-grained pruning pattern on modern ML accelerators, yet for large language models it degrades quality far more than unstructured pruning at the same 50\% sparsity. We trace this gap to mask rigidity: 2:4 partitions weights into disjoint four-element windows, so both selectors draw from the same four inputs, severely constraining the feasible mask space. We propose Overlapping Pruning (OP), an algorithm--hardware co-designed sparsity structure that overlaps neighboring selector windows, enlarging the mask space while preserving 2:4's selector count, 50\% sparsity, 2-bit index, and datapath. At 4-, 8-, and 16-bit, OP-1D and OP-F2D match 2:4's core area, with $0.94{-}1.04\times$ its delay and $0.96{-}1.02\times$ its power in the ASAP7 7nm process. OP-2D additionally yields transposable masks. Feasible masks are the independent sets of a transversal matroid, so a saliency-ordered greedy pass with a per-candidate feasibility check is exact for every OP pattern; our kernels generate OP-F2D masks within $1.6\times$ the 2:4 mask-generation cost. One-shot with Wanda++, OP-F2D increases perplexity by at most 10.4% over unstructured 50\%, versus up to 59.8\% for 2:4; OP-1D achieves lower perplexity than 4:8 on all 13 models, while OP-F2D stays within 1.1\% of 8:16. N:M sparsity patterns such as 4:8 and 8:16 cost $1.3{-}2.7\times$ 2:4's core area, $1.6{-}2.2\times$ its delay, and $1.8{-}2.9\times$ its power. Furthermore, OP-F2D matches or improves on reported results from learned-mask and factorized 2:4 methods at a fraction of their pruning cost, with no mask training or added parameters. By relaxing mask geometry alone, OP-F2D closes 75.7-88.8\% of the unstructured-to-2:4 quality gap at 2:4's hardware cost.
+
+论文链接　https://openreview.net/forum?id=KZGndNHcs6
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=KZGndNHcs6&noteId=exwGa7O0kI
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

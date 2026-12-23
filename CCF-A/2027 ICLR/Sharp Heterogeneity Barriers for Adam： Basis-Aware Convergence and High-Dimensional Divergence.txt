@@ -1,0 +1,16 @@
+﻿题目　Sharp Heterogeneity Barriers for Adam: Basis-Aware Convergence and High-Dimensional Divergence
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Adam；optimization theory；convergence and divergence；gradient heterogeneity；coordinatewise adaptivity；basis dependence
+
+摘要
+Convergence proofs for Adam on a finite sum $f=n^{-1}\sum_i f_i$ often assume that the component gradients do not disagree too much, as measured by the strong growth constant $D_1$ in $\sum_i\Vert\nabla f_i\Vert^2\le D_1\Vert\nabla f\Vert^2$. The ratio $C=D_1/n$ is at least one, equals one only when all component gradients coincide, and $C-1$ bounds their variance relative to the squared mean gradient. Known counterexamples need $D_1=\Omega(n^2)$. We ask how large $C$ may be when Adam's memory parameters $0\le\beta_1\le\beta_2<1$ are fixed, as they are in practice. In one dimension the answer is exact: cyclic Adam with diminishing steps converges on strongly convex averages whenever $C<2$, and examples with $C=2+O(\log n/n)$ diverge. In higher dimensions no value above one is safe by itself: Adam can diverge on positive-definite quadratics with a common minimizer while $C$ tends to one, under cyclic, reshuffled and IID sampling. The cause is that Adam normalizes each coordinate separately, so many coordinates with tiny but conflicting gradients barely change $C$, yet each still takes a step of ordinary size. Such failures need poor conditioning and many coordinates: for condition number $\kappa$ and $\epsilon>0$ the largest safe value of $C$ is exactly $\max\lbrace1,8\kappa/(\kappa+1)^2\rbrace$ for every memory pair, and in dimension $p$ every $C<1+1/p$ is safe. The threshold $2$ returns in every dimension when the disagreement is bounded coordinate by coordinate, when the average is separable, or when Adam uses a single shared second moment; since separability depends on the basis, a rotation alone can turn divergence into convergence. Interval arithmetic certifies divergent instances at the default $(0.9,0.999)$. In a small Transformer, a function-preserving rotation leaves aggregate gradient statistics unchanged but changes Adam's per-coordinate statistics and its test loss.
+
+论文链接　https://openreview.net/forum?id=MwK3UtexbN
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=MwK3UtexbN&noteId=4YUs37rUmi
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

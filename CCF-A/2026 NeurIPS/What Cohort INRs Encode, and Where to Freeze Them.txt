@@ -1,0 +1,15 @@
+﻿题目　What Cohort INRs Encode, and Where to Freeze Them
+会议　2026 NeurIPS
+展示形式　【Poster】
+录用类别　Accept (poster)
+论文类别　主会研究论文
+
+关键词（自动提取自题目和摘要）　Cohort INRs Encode；cohort-trained INRs；shared encoder；SIREN
+
+摘要
+Reusing the early layers of cohort-trained INRs as initialization for new signals has been shown to accelerate and improve signal fitting, yet it remains unclear which layers of the shared encoder learn transferable representations and what those representations encode. We address both questions for two standard backbones, SIREN and Fourier-feature MLPs (FFMLP). First, sweeping the freeze depth across the shared encoder at test time, we find that the optimum coincides with the layer of the highest weight stable rank. Moreover, freezing at this depth matches or improves on the standard fine-tuning recipe in most settings, with average gains of $3$ dB on Kodak targets under a matched test-time budget and losses of at most $1.5$ dB. Second, identifying which layer transfers does not characterize what that layer encodes. To address this, we adopt sparse autoencoders (SAEs), the dominant tool in mechanistic interpretability, and present the first SAE decomposition of INR activations into sparse dictionary atoms. Interestingly, SIREN and FFMLP achieve comparable cohort-fitting quality, but learn qualitatively different dictionaries. Cohort SIREN's atoms are localized, tiling the coordinate plane such that each atom fires in a confined region independent of cohort content. Cohort FFMLP's atoms are image-spanning, tracing the contours of the cohort's memorized signals. Single-atom ablations confirm causal use of these dictionaries: a single FFMLP atom out of 4096 can drop PSNR by up to 10.6 dB across the image, while SIREN ablations remain confined to where the atom fires. Together, these results provide the first mechanistic account of what transfers in cohort-trained INRs and how their activations are turned into inspectable dictionary atoms. These tools open a path towards characterizing what INRs encode and towards architectures designed for generalization rather than memorization. Code is available at \url{https://github.com/vasl12/xp_inrs}.
+
+论文链接　https://openreview.net/forum?id=Cwk1nNVMQY
+录用依据　NeurIPS 正式会议日程
+核对链接　https://neurips.cc/virtual/2026/poster/154524
+摘要来源　NeurIPS 官网

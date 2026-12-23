@@ -1,0 +1,16 @@
+﻿题目　Block-Causal Encoding: Converting Large MLLM Encoders for Efficient On-Device Inference
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　vision transformer；MLLM；mobile-friendly；NPU
+
+摘要
+Large pretrained vision encoders provide the detailed representations needed by Multimodal Large Language Models (MLLMs), but high-resolution encoding is costly on mobile Neural Processing Units (NPUs). Beyond its quadratic computation, their full attention couples image regions across layers, making it difficult to complete encoding in small blocks suited to limited on-chip memory. We introduce **BLoCE (Block-Causal Encoding)**, which preserves the original ViT layer structure and standard operators while restructuring attention for blockwise execution. It features block-causal attention allowing each image block to complete all encoder layers without waiting for future blocks and a bounded historical key-value cache supplying context for subsequent blocks. This organizes encoding around smaller intermediate features and attention inputs while retaining every output token. We further design Progressive Conversion to adapt the pretrained encoder to the new attention pattern through post-training, avoiding encoder pretraining from scratch. Based on two encoders, AIMv2-300M and SigLIP2-300M, BLoCE achieves a comparable performance across 12 MLLM benchmarks. At $1344\times1344$, BLoCE achieves $2.67$--$3.18\times$ encoder speedups across three NPU platforms and two toolchains. These results demonstrate the value of restructuring attention for efficient high-resolution inference while reusing large pretrained vision encoders.
+
+论文链接　https://openreview.net/forum?id=IipQ8XBfS9
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=IipQ8XBfS9&noteId=G6qB7ZmRUN
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

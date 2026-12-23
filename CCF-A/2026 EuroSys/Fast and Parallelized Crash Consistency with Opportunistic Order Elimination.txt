@@ -1,0 +1,15 @@
+﻿题目　Fast and Parallelized Crash Consistency with Opportunistic Order Elimination
+会议　2026 EuroSys
+展示形式　【Oral】
+论文类别　主会论文
+
+关键词（自动提取自题目和摘要）　Parallelized Crash Consistency；Opportunistic Order Elimination；PM；File systems
+
+摘要
+File systems rely on enforcing storage order for crash recovery. However, this ordering requirement limits I/O parallelism, especially in persistent memory (PM) file systems where ordered I/Os are synchronized for direct access, preventing file systems from fully exploiting PM I/O parallelism. This paper proposes a new I/O mechanism, called opportunistic order elimination , to achieve fast and parallelized crash consistency in PM file systems. The key idea is to eliminate the order between user data and file system metadata via fast checksums, and overlap checksum computation and metadata I/O with parallel data writes, thereby fully exploiting the parallelism of PM. An array of techniques are further introduced to control, dispatch, and recover parallelized I/O for efficiency, concurrency, and reliability. Based on this, we build ChimeraFS atop Linux kernel. A range of benchmarks and applications suggest that ChimeraFS achieves reliable crash recovery, significantly outperforms state-of-the-art PM file systems (e.g., OdinFS), and potentially approaches the ideal parallel write bandwidth of PM.
+
+论文链接　https://doi.org/10.1145/3767295.3769368
+录用依据　DBLP 所列正式论文集 EuroSys · 1797-1811
+核对链接　https://dblp.org/rec/conf/eurosys/ChenPXHZS26
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W7155497157
+备注　Oral 依据为EuroSys 官网的初步报告日程，场次可能调整。 https://2026.eurosys.org/preliminary-program.html

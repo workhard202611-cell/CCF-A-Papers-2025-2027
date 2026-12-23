@@ -1,0 +1,16 @@
+﻿题目　Learning to Optimize Actions with Flows
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　learning-to-optimize；trajectory optimization；model predictive control；generative models
+
+摘要
+Model-based planning requires repeatedly solving complex non-convex optimization problems over action sequences. These problems are predominantly tackled by sampling-based optimizers, whose hand-crafted updates cannot exploit structure patterns across planning instances. From a complementary perspective, generative modeling has enabled expressive policies that directly generate action sequences, yet without optimizing them over a horizon through a predictive model. We bridge these two paradigms by introducing **FlowOpt Policy**, which casts planning as a learned transport problem over action sequences: rather than reweighting candidates and resampling from a proposal, or generating actions directly, a flow iteratively transports a population of candidate action sequences toward lower cost, conditioned on their rollout evaluations. Our framework is theoretically grounded in a split step of the Wasserstein gradient flow of a free energy over action populations, which determines the training targets and motivates attention over the population as the form of the learned flow, where each candidate's update depends on the others' locations and costs. We further show that classical methods such as MPPI and CEM emerge as specific instances of this step. FlowOpt Policy is trained without demonstration data, via self-supervised flow matching on improvements by a higher-budget sampling-based optimizer on the populations the planner encounters. Across classical robotics and world model planning tasks, FlowOpt Policy consistently outperforms sampling-based planners at equal rollout budget, and is more robust than state-conditioned generative policies, generalizing better to unseen objectives as it learns how to optimize rather than what to output.
+
+论文链接　https://openreview.net/forum?id=4DnF1faD6W
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=4DnF1faD6W&noteId=dWJUOyVjbe
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

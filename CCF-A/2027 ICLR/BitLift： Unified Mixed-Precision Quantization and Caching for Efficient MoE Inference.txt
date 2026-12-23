@@ -1,0 +1,16 @@
+﻿题目　BitLift: Unified Mixed-Precision Quantization and Caching for Efficient MoE Inference
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Mixture-of-experts；large language models；post-training quantization；dynamic mixed precision；progressive quantization；expert caching；memory-constrained inference
+
+摘要
+Mixture-of-Experts (MoE) models reduce computation through sparse activation, but moving expert weights can dominate decoding when the model exceeds device memory. Dynamic mixed precision and DRAM-caching can reduce this cost, yet their effectiveness depends on how weight representation, precision allocation, and cache residency interact. We introduce $\mathrm{BitLift}$, a training-free framework that co-designs these components. A router-rank policy dynamically allocates a fixed nominal precision budget across selected experts. Each expert is encoded as a 2-bit base and two 1-bit refinements, jointly optimized for the target policy through weighted scale fitting and error compensation. A two-pool cache separates base and refinement planes and applies cache-resident precision refinement without fetching additional weights for an upgrade. Across three MoE model families, rank-assigned execution approaches independently optimized 3-bit quality at nominal budgets of 2.333--2.375 bits per routing slot, and outperforms the evaluated 2.5-bit baselines. On Qwen3-30B-A3B, cache-resident refinement matches uniform 4-bit WikiText-2 perplexity with a cache holding 50\% of the 4-bit routed-expert footprint. At smaller matched capacities of 6.25--25\%, it improves on uniform 3-bit perplexity. In this flash-limited regime, our analytical hardware model estimates a throughput gain of $1.17$--$1.26\times$ over uniform 3-bit and $2.06$--$2.49\times$ over uniform 4-bit inference.
+
+论文链接　https://openreview.net/forum?id=dMu09wVQ9Y
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=dMu09wVQ9Y&noteId=nS6E5yz2DS
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

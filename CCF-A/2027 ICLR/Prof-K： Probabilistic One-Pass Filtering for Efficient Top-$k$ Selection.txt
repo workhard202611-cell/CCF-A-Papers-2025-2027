@@ -1,0 +1,16 @@
+﻿题目　Prof-K: Probabilistic One-Pass Filtering for Efficient Top-$k$ Selection
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Top-$k$ selection；distribution-agnostic guarantees；sparse autoencoders；gradient sparsification
+
+摘要
+Top-$k$ selection is a fundamental computational primitive with applications spanning databases, information retrieval, signal processing, and modern machine learning workloads, including sparse activations and attention pruning. As data sizes grow, existing approaches become inefficient: exact methods incur high memory and compute overhead, while approximate methods often rely on brittle heuristics that degrade under adversarial or heavy-tailed inputs. In this paper, we introduce Prof-K, a fast, scalable, and distribution-agnostic top-$k$ algorithm with probabilistic correctness guarantees. Prof-K performs a single-pass filtering procedure: a small random sample estimates an adaptive threshold, the $N$ input elements are streamed once into a compact buffer, and an exact top-$k$ routine on this buffer recovers the true top-$k$ elements with probability at least $1-\varepsilon$, where $\varepsilon>0$ is user specified. We derive high-probability guarantees for correctness and buffer size, together with an approximately optimal sample size that minimizes overhead as a function of $N$ and $k$. On large inputs, Prof-K is up to $17\times$ faster than PyTorch topk, $3\times$ faster than RadiK, the state-of-the-art radix selection, and $9\times$ faster than NVIDIA CUB's AIR-based DeviceTopK, using megabytes of extra memory where RadiK needs gigabytes. Unlike previous approaches, these guarantees hold independently of the input distribution, ensuring robustness to adversarial settings. A run-time check detects the rare failures, so the returned set can always be exact and $\varepsilon$ bounds only the frequency of a second pass. Unlike radix selection, Prof-K can run inside the computation that produces the scores: a small sample fixes the threshold and the buffer before the remaining scores exist, so they are selected as they are computed and never stored. This speeds up training steps of sparse autoencoders (SAEs) by up to $2.2\times$ and DeepSeek-V3.2's sparse-attention indexer by up to $1.75\times$. We further demonstrate its impact on training BatchTopK SAEs, where top-$k$ selection constitutes a significant portion of the training cost. The source code is provided in the supplementary materials and will be made publicly available.
+
+论文链接　https://openreview.net/forum?id=imjnCDDD6V
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=imjnCDDD6V&noteId=lpdlXFBmK5
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

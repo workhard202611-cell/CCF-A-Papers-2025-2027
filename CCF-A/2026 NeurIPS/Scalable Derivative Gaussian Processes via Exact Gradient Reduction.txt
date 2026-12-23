@@ -1,0 +1,15 @@
+﻿题目　Scalable Derivative Gaussian Processes via Exact Gradient Reduction
+会议　2026 NeurIPS
+展示形式　【Poster】
+录用类别　Accept (poster)
+论文类别　主会研究论文
+
+关键词（自动提取自题目和摘要）　Exact Gradient Reduction；TERA；Scalable Derivative Gaussian Processes；Vecchia approximation
+
+摘要
+Gradient observations can substantially improve Gaussian process (GP) surrogates, particularly in high-dimensional settings where function evaluations are expensive. However, exact inference with $n$ function values and $n$ full gradients in $d$ dimensions scales cubically in the joint state size, imposing an intractable $\mathcal{O}(n^3 d^3)$ computational bottleneck. We introduce TERA, a highly scalable derivative GP method that combines target-specific exact gradient reduction with a Vecchia approximation. We prove that for stationary kernels under exact or metric-matched noisy gradients, the gradient components orthogonal to the directions connecting the target and conditioning points are conditionally independent of the target function value; consequently, the exact conditional density is fully characterized by at most $m^2$ directional derivatives once a conditioning set of size $m$ is specified. By using these reduced, dimension-free conditionals as local factors in a Vecchia approximation, TERA effectively decouples $n$ and $d$ from the dense matrix inversion. This reduces the per-target evaluation cost to $\mathcal{O}(dm^2 + m^6)$ time and $\mathcal{O}(dm^2 + m^4)$ memory, preserving the corresponding full-gradient target conditional. Empirical evaluations demonstrate that TERA achieves state-of-the-art predictive accuracy while operating orders of magnitude faster than standard derivative GPs. Crucially, both computation time and peak GPU memory remain essentially flat with respect to $d$ over the tested range, enabling highly scalable inference in high-dimensional spaces. Code is available at https://github.com/hseung88/tera.
+
+论文链接　https://openreview.net/forum?id=0mN2CCr29C
+录用依据　NeurIPS 正式会议日程
+核对链接　https://neurips.cc/virtual/2026/poster/156058
+摘要来源　NeurIPS 官网

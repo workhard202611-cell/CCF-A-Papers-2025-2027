@@ -1,0 +1,16 @@
+﻿题目　Belief Propagation enables Compositional Diffusion for Constraint Reasoning
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　constraint satisfaction problems；compositional diffusion；graphical models
+
+摘要
+Diffusion models have shown promise as iterative solvers for constraint reasoning problems. Most approaches train a single model on complete problem instances, inhibiting systematic generalization to novel combinations of the same constraints. *Compositional diffusion* instead seeks to learn reusable local constraint "experts" that are assembled at inference time, enabling generalization to new problem structures. Existing methods in this setting inherit two challenges of compositional diffusion without resolving them. First, noising and composition do not commute: composing independently noised experts does not recover the distribution obtained by first composing the experts in the clean space and then applying the forward diffusion process. Second, to produce a consistent solution, variables that participate in multiple constraints must resolve conflicts in the experts' value preferences. We introduce *CompDiff-BP*, a compositional diffusion method that addresses both challenges by performing inference over clean assignments using loopy belief propagation. At each diffusion step, we construct a constraint-based factor graph for the posterior over clean assignments conditioned on the current noisy state, then use belief propagation to approximate variable marginals. Their means then parameterize the next reverse step. In this way, without retraining the local experts, we directly approximate the denoiser of the forward-noised clean composition while reconciling overlapping experts on their shared variables. We evaluate *CompDiff-BP* on 3-SAT, Graph Coloring, N-Queens, and Crosswords, where it consistently outperforms existing compositional approaches, with particularly strong gains on larger problem instances.
+
+论文链接　https://openreview.net/forum?id=jts6KTjtAX
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=jts6KTjtAX&noteId=90RZItv3rq
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

@@ -1,0 +1,16 @@
+﻿题目　DELMOE: DUAL-SPARSE ROUTE DELETION WITH RECTIFICATION FOR EFFICIENT BATCHED DECODING
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Mixture-of-Experts；Efficient Inference；Batched Decoding；Dual-Sparse Route Deletion；Gate-Weight Rectification
+
+摘要
+Mixture-of-experts (MoE) models expand model capacity through sparse expert activation without proportionally increasing per-token computation. In batched decoding, different requests can collectively activate many experts, increasing latency without necessarily improving accuracy. Yet skipping experts can reduce accuracy, and surviving gate weights may no longer suit the reduced expert mixture. Existing batch-aware route replacement reduces active experts but largely preserves route counts and redistributes weights without calibrating them for accuracy under the altered routing state. We propose DelMoE with two modules for retraining-free batched MoE decoding. (1) Reuse-aware dual-sparse route deletion: We build a backbone from high-priority native routes, reuse its experts across requests, and supplement the retained set. Deleting routes outside this set reduces both active experts and token–expert routes. (2) Routing-aware gate-weight rectification: We calibrate one rectification coefficient per model offline and keep it fixed during inference to adjust surviving gate weights. To avoid executing deleted zero-weight slots, our custom vLLM CUDA backend processes retained routes as variable-length workloads. Across three MoE models and eight benchmarks, DelMoE achieves higher average accuracy and generally faster decoding than batch-aware route-replacement baselines, with particularly large accuracy gains at high sparsity. Compared with Vanilla, DelMoE achieves up to 2.49× decoding speedup at comparable or higher average accuracy while activating fewer experts.
+
+论文链接　https://openreview.net/forum?id=0qGAC6KQj3
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=0qGAC6KQj3&noteId=c6oCzYEmzT
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

@@ -1,0 +1,16 @@
+﻿题目　AuralLoop: Language-Guided Encoder Re-entry for Audio Question Answering
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　audio-language models；audio question answering；language-guided encoder re-entry；parameter-efficient fine-tuning；acoustic perception
+
+摘要
+One-pass audio-language models complete acoustic encoding before language-side inference, so intermediate language states cannot guide further encoder computation. We introduce AuralLoop, a parameter-efficient architecture that makes acoustic encoding responsive to evolving language context. A shared low-rank cell conditions a cached acoustic anchor on an intermediate language state and reruns the original frozen encoder tail. Incremental embedding differences are injected into existing audio-token positions at later language layers. Two re-entry steps share the anchor and encoder weights, with the second conditioned on a language state that has incorporated the first revision. Instantiated on Qwen2.5-Omni-7B, AuralLoop uses 3.20M trainable parameters while keeping pretrained backbone weights frozen. It requires no additional encoder, generated control tokens, or chain-of-thought supervision during adaptation. Evaluations on ADQA, VoxParadox, MMSU, and MUGEN compare re-entry with direct acoustic adaptation, static feature access, and additional training computation. On VoxParadox, AuralLoop improves mean accuracy by 1.10 percentage points over a single re-entry at a later language layer and by 0.97 points over joint audio-language LoRA under a controlled training-work budget. Same-depth interventions suggest task-dependent benefits from updated language conditioning, while capability analyses show the largest gains in paralinguistic perception. Paired error and latency analyses characterize the accompanying answer regressions and prefill cost. These results support language-guided encoder re-entry as a targeted approach to acoustic question answering.
+
+论文链接　https://openreview.net/forum?id=QeGW2SC1I1
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=QeGW2SC1I1&noteId=kj9aiosbZm
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

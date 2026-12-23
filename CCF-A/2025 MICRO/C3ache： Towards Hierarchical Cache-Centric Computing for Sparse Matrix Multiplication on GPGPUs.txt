@@ -1,0 +1,14 @@
+﻿题目　C3ache: Towards Hierarchical Cache-Centric Computing for Sparse Matrix Multiplication on GPGPUs
+会议　2025 MICRO
+展示形式　【Oral】
+论文类别　主会论文
+
+关键词（自动提取自题目和摘要）　GPGPUs；𝐶3𝑎𝑐ℎ𝑒；Sparse Matrix Multiplication；Hierarchical Cache-Centric Computing；memory access pattern
+
+摘要
+Sparse matrix multiplications (SPMMs) are fundamental kernels in various domains and are highly demanded to be executed on general-purpose graphics processing units (GPGPUs). However, it is a challenge to efficiently execute SPMMs across varying sparsity regimes on GPGPUs due to the significant variations in sparsity patterns across different domains. Most of the state-of-the-art works enhance GPGPUs by integrating dedicated accelerator units in processor, which prioritize computational density over memory subsystem optimizations. As sparsity increases, the overhead from expensive memory accesses and redundant input fetches in sparse matrices constrains the effectiveness of processor-centric optimization schemes. Consequently, these optimizations become suboptimal for workloads dominated by irregular memory access patterns and low arithmetic intensity. To address these problems, we proposed a hierarchical cachecentric computing architecture with hybrid dataflow, 𝐶3𝑎𝑐ℎ𝑒, to achieve near-optimal memory efficiency and data reuse. First, the hybrid dataflow based on the outer-product dataflow and Gustavson’s dataflow is proposed to decouple the SPMM computation into two distinct phases (multiplication and merging) with different behavioral characteristics and align with the memory access pattern. Furthermore, 𝐶3𝑎𝑐ℎ𝑒 restructures the cache hierarchy through in-cache computing, transforming the two levels of cache into largescale data parallel processing in memory (PIM) units and in-situ merging PIM units respectively to map the two computation phases of SPMMs. To synchronize the granularity of data fetching with the memory access pattern, a novel memory-aware compressed format is proposed for sparse encoding to further reduce the memory transaction and the decoding overhead of 𝐶3𝑎𝑐ℎ𝑒. To realize 𝐶3𝑎𝑐ℎ𝑒, an efficient multi-precision matrix multiplication PIM macro is also implemented. Experimental results demonstrate that 𝐶3𝑎𝑐ℎ𝑒 achieves 7.22× and 2.4× speedup on average with 42.4× and 22.9× EDP reduction over the GPGPU CUDA Cores and Sparse Tensor Cores respectively, while reducing memory access more than 80%.
+
+论文链接　https://doi.org/10.1145/3725843.3756077
+录用依据　DBLP 所列正式论文集 MICRO · 1026-1039
+核对链接　https://www.microarch.org/micro58/program/
+摘要来源　PaperHub 所列英文摘要（按题名或完整首段与论文核对，可能与出版版有差异）　https://xuanway.github.io/paperhub/MICRO/2025/Session-6A/c3ache-towards-hierarchical-cache-centric-computing-for-sparse-matrix-multiplication-on-gpgpus/

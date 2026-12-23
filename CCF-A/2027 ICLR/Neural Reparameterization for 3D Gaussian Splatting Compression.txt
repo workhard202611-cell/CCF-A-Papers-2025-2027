@@ -1,0 +1,16 @@
+﻿题目　Neural Reparameterization for 3D Gaussian Splatting Compression
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Gaussian Spatting；Compression
+
+摘要
+While effective in diverse applications, including 3D/4D novel-view synthesis, Gaussian Splatting typically requires substantial storage to represent high-quality scenes. Many existing compression methods partially formulate this problem as point-based coding, treating Gaussians as a set of primitives with positions (or anchor locations) and rich appearance and shape attributes. These positions must therefore be encoded at high precision, as the storage cost scales with the number of primitives. However, many different sets of Gaussians can render the same scene equally well, so it is their spatial distribution that carries visual information and needs to be transmitted rather than any particular set. In this work, we propose GSRC, a Gaussian Splatting compression framework that achieves efficient representation and compression through neural reparameterization, which represents the Gaussians implicitly as the output of two networks instead of storing them. The first network maps a set of deterministic pseudo-random samples to a coarse point cloud representing the scene geometry, while the second one predicts the fine attributes of the Gaussians at these points using multi-resolution hash tables. To enable compact storage, we apply rate-aware training and entropy-code the resulting network parameters. Our results demonstrate that point cloud compression is not strictly necessary to achieve high-quality Gaussian Splatting representations, and that GSRC yields strong compression performance while preserving rendering quality, through implicit representation learning and model compression alone. Before entropy coding, the reparameterized model is 4$\times$ smaller than 3D-GS on Mip-NeRF 360 at 0.5\,dB higher PSNR, which we attribute to the prior of the network. After coding, GSRC is about 100$\times$ smaller than 3D-GS at 0.25\,dB higher PSNR, outperforms recent codecs with context models in most cases, especially in SSIM and LPIPS, and requires 49\% fewer bytes than HAC++ at equal PSNR while decoding 24$\times$ faster. The implementation will be released.
+
+论文链接　https://openreview.net/forum?id=4t6aJxVlqz
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=4t6aJxVlqz&noteId=f3ySPLv7dy
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

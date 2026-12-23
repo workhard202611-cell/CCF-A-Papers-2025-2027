@@ -1,0 +1,14 @@
+﻿题目　SpecGen: Accelerating Agentic Kernel Optimization with Speculative Generation
+会议　2027 PPoPP
+展示形式　【Oral】
+论文类别　主会初步日程 · Talk
+
+关键词（自动提取自题目和摘要）　Speculative Generation；SpecGen；Accelerating Agentic Kernel Optimization；reasoning LLMs；validation
+
+摘要
+Agentic kernel optimization automates manual GPU kernel tuning via iterative generation, validation, and profiling with reasoning LLMs, casting the optimization task as feedback-guided search. However, our workload characterization reveals three system-level inefficiencies that limit search efficiency: (1) long generation latency due to LLM reasoning, (2) insufficient profiling feedback, and (3) underutilized validation/profiling resources. Our key insight is that the ongoing reasoning generation exposes a window for producing additional candidate kernels before it completes, allowing the system to terminate reasoning early once a satisfactory kernel appears. We present SpecGen, an agentic kernel optimization system with \emph{speculative generation}. First, SpecGen forks non-reasoning generations at well-chosen trigger points in the reasoning trace to yield kernels, increasing the candidate kernel count per iteration. These kernels are validated and profiled in parallel with the ongoing reasoning, increasing profiling feedback, and keeping resources busy during generation. When a kernel meets the termination criterion, SpecGen terminates the reasoning generation early to reduce the generation latency. Second, SpecGen dynamically reallocates validation and profiling GPU pools based on the arrival rate and prioritizes requests to reduce profiling feedback latency under bursty speculative generation load. Furthermore, SpecGen utilizes spare memory of the validation/profiling GPUs as remote KV cache storage to eliminate prefix recomputation of speculative generations under limited memory budget. Experiments with two reasoning LLMs on H200 show that SpecGen reduces end-to-end time over three baseline systems, while producing more profiling feedback, increasing resource utilization, and improving kernel speedup under a fixed time and token budget.
+
+论文链接　https://ppopp27.sigplan.org/info/ppopp-2027-preliminary-program#:~:text=SpecGen%3A%20Accelerating%20Agentic%20Kernel%20Optimization%20with%20Speculative%20Generation
+录用依据　会议官网录用名单、论文集或正式日程
+核对链接　https://ppopp27.sigplan.org/info/ppopp-2027-preliminary-program
+摘要来源　同题预印本，可能与最终版不同　https://arxiv.org/abs/2606.17518

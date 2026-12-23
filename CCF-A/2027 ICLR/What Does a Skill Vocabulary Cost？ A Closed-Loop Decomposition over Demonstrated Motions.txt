@@ -1,0 +1,16 @@
+﻿题目　What Does a Skill Vocabulary Cost? A Closed-Loop Decomposition over Demonstrated Motions
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Discrete Skill Policies；Movement Primitives；Imitation Learning
+
+摘要
+Discrete skill policies execute motions drawn from a finite vocabulary. In most current methods this vocabulary is a latent codebook, learned jointly with a selector and a decoder and validated by offline reconstruction. When such a policy fails in closed loop, the failure cannot be traced to the vocabulary, to the choice of skill, or to its execution. We present Movement Prototype Quantization (MPQ), which separates these costs by placing the vocabulary after the policy instead of inside it. The library stores demonstration segments as B-spline control points. At execution time, MPQ replaces each predicted action chunk with its nearest library element and corrects that element toward the prediction, within a bound given by the spread of the demonstrations themselves. MPQ trains no parameters. Across six architectures in simulation, including a 7B vision-language-action model, the wrapped policy is statistically equivalent to the original. Its success changes by $+0.6$ points on average, less than the spread between repeated evaluations of the same checkpoint. A reference policy executed through the library is therefore a baseline for any selector over the same library. Replacing the reference's components with those of a trained selector, one at a time, then attributes the selector's shortfall to its parts. On LIBERO-90 with 256 prototypes and selectors on three backbones, quantization costs nothing and a selector's choice costs at most 2 points when the reference places and corrects it, whereas its learned placement and correction account for nearly all of the remaining gap, between 0 and 12 points depending on the selector. Offline reconstruction predicts none of these differences, and it misjudges library size, design and transfer across benchmark suites.
+
+论文链接　https://openreview.net/forum?id=VlHmHiE5g4
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=VlHmHiE5g4&noteId=IzcHaheVdY
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

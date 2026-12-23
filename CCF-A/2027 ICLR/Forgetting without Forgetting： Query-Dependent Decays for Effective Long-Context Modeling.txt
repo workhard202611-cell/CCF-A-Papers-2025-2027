@@ -1,0 +1,16 @@
+﻿题目　Forgetting without Forgetting: Query-Dependent Decays for Effective Long-Context Modeling
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　position encoding；decay-based position encoding；attention；long-context modeling
+
+摘要
+Position encodings are an integral part of transformers, heavily influencing language modeling performance as well as capabilities like recall and extrapolation to long contexts. Yet no existing encoding excels at all three aspects. The ubiquitous encoding RoPE performs well within training lengths, but degrades beyond. Decay-based encodings (like ALiBi or FoX) can extrapolate better, as they favor recent tokens more strongly, but this hurts long-range recall. Removing position encodings entirely (NoPE) can improve recall, but hurts language modeling. To resolve this, we introduce Query-Dependent Decay (QDecay): a lightweight component that can be added on top of any decay-based encoding, enabling each query to independently control the intensity of the underlying decay. A query can choose to either favor recent tokens (like ALiBi), or "turn off" the decay completely when distant information matters (like NoPE). Critically, this choice is made independently for each query in the sequence -- favoring recent tokens for one query does not affect the decay for the next. Attaching QDecay on top of the simple ALiBi decay, the resulting position encoding achieves strong performance on all three desiderata. On standard language modeling benchmarks, QDecay matches or outperforms other position encodings, including the popular RoPE. Next, QDecay achieves the best recall on RULER at 32K+ token context, improving on other encodings by 18+ accuracy points, and remains competitive at shorter lengths. Third, QDecay extrapolates well: on PG19 books, it matches or outperforms other encodings on validation perplexity at all context lengths, maintaining and even improving performance through 64K tokens (16× training length), whereas all other encodings degrade. Our interpretability ablations identify QDecay's ability to completely "turn off" the underlying decay as a key driver of recall. QDecay adds negligible (< 0.1%) overhead in parameters and is compatible with fast FlashAttention-based algorithms.
+
+论文链接　https://openreview.net/forum?id=4kLlUj4bJa
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=4kLlUj4bJa&noteId=OIE44juowF
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

@@ -1,0 +1,14 @@
+﻿题目　JetFire: Approximate-then-Correct Attention on Hybrid Memory for Long-Context LLM Inference
+会议　2026 ACM SIGOPS ATC
+展示形式　【Oral】
+论文类别　主会正式论文集
+
+关键词（自动提取自题目和摘要）　Hybrid Memory；Long-Context LLM Inference；JetFire；Approximate-then-Correct Attention；GPU HBM
+
+摘要
+Long-context LLM inference is bottlenecked by GPU high-bandwidth memory (HBM), which the key–value (KV) cache rapidly exhausts. Existing designs compress, select, or offload KV entries, exposing trade-offs among HBM use, approximation error, and data movement. Our key insight is that locating the few tokens that dominate attention needs far less precision than computing the output over them: a heavily quantized cache can no longer reproduce the output, yet it still ranks tokens reliably. JetFire exploits this asymmetry with an approximate-then-correct (ATC) attention backend over hybrid memory. A dense low-precision pipeline scans a compact replica of the whole sequence in GPU HBM, fitting long contexts without dropping tokens. A sparse high-precision pipeline on the CPU corrects the dominant tokens from the full-precision replica in host DRAM. The correction overlaps the GPU value phase when transfer and computation fit within it. JetFire remains near-lossless relative to full attention, and JetFire-K3V2 achieves 1.3–3.0 × speedup in end-to-end execution time over TurboQuant within vLLM at the largest common contexts. Against offloading-based systems, it achieves 1.4–2.7 × speedup over NEO and 13–180 × over InfiniGen. JetFire is open-sourced at https://github.com/Xtra-Computing/JetFire.
+
+论文链接　https://doi.org/10.1145/3828523.3857090
+录用依据　Crossref 出版登记 · Proceedings of the 2026 ACM SIGOPS Annual Technical Conference · 504-518
+核对链接　https://atc.sigops.org/2026/schedule.html
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W7231040437

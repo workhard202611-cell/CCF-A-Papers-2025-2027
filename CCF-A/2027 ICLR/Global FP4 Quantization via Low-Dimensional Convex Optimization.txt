@@ -1,0 +1,16 @@
+﻿题目　Global FP4 Quantization via Low-Dimensional Convex Optimization
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　post-training quantization；FP4 quantization
+
+摘要
+Hardware-native 4-bit floating-point formats such as NVFP4 accelerate large language model inference by partitioning weight rows into small groups that share low-precision scales. However, correlated input activations cause quantization errors from different groups to interact at the layer output. Existing post-training quantizers face a fundamental trade-off when handling these dependencies, as independent rounding ignores cross-group coupling, sequential compensation cannot revise earlier group commitments, and joint discrete optimization becomes intractable at scale. To make global coordination tractable, we approximate layer reconstruction curvature with dense within-group blocks plus a rank-\(r\) cross-group factor, capturing inter-group interactions under this structured surrogate through an \(r\)-dimensional shared residual. Relaxing discrete selection over finite lists of hardware-legal scales and codes yields a convex problem that coordinates all groups in parallel via lightweight dual optimization. For discrete recovery, we prove constructively via extreme-point geometry that any feasible candidate mixture can be reduced to at most \(r\) fractionally mixed groups while preserving the shared residual and without increasing the relaxed objective. Nearly all groups resolve directly to valid discrete encodings, while rounding the few remaining mixed groups increases the structured objective relative to the relaxed solution by an explicitly bounded amount. We realize this approach in LDC-FP4 with asymmetric quantized-prefix calibration, outputting standard packed weights for unmodified native inference kernels with zero runtime or storage overhead. Evaluations across diverse model families and scales show consistent gains in perplexity, downstream accuracy, and output distribution fidelity over strong native FP4 baselines, while surpassing heuristic search with faster calibration.
+
+论文链接　https://openreview.net/forum?id=sqsJWJ5DII
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=sqsJWJ5DII&noteId=AwUZ3SLX84
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

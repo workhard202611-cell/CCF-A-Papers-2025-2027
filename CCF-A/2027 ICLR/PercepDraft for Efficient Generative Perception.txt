@@ -1,0 +1,16 @@
+﻿题目　PercepDraft for Efficient Generative Perception
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　multimodal models；adaptive computation；efficient inference，Generative Perception
+
+摘要
+Generative perception models express different visual perception tasks as one generation process, in which sparse tasks such as detection are decoded autoregressively into structured symbol sequences and dense tasks such as segmentation, depth and surface normals are produced as pixel-level perception maps through iterative denoising. Both generation processes call the full backbone repeatedly, which makes inference expensive. We find that the structural regularity inherent in perception outputs makes their generation predictable from step to step: the serialization pattern of a structured sequence is largely fixed, and the global spatial layout of a dense perception map is essentially formed early in denoising. Based on this observation we propose \method{}, which keeps the pretrained backbone frozen and introduces two lightweight drafters, a token drafter and a trajectory drafter. They respectively propose several future tokens, or future denoising velocities with per-offset error estimates used to select a trusted horizon. The backbone then verifies the proposals in one call, so that fewer backbone calls are needed at inference. Experiments confirm the effectiveness of \method{} across multiple generative perception models. On \model{}, it achieves end-to-end speedups of up to 1.6$\times$, 2.0$\times$, 6.3$\times$, and 5.4$\times$ on detection, panoptic segmentation, depth estimation, and surface normal estimation, respectively, with limited changes in task performance.
+
+论文链接　https://openreview.net/forum?id=I5CQFZWM7f
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=I5CQFZWM7f&noteId=Q9H67wGZFx
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

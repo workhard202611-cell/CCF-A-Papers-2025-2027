@@ -1,0 +1,15 @@
+﻿题目　When More Reformulations Hurt: Avoiding Drift using Ranker Feedback
+会议　2026 SIGIR
+展示形式　【Oral】
+论文类别　Full Research Papers
+
+关键词（自动提取自题目和摘要）　Reformulations Hurt；Avoiding Drift；Ranker Feedback；ReformIR；recall
+
+摘要
+Modern retrieval pipelines increasingly rely on query reformulation and neural reranking to improve effectiveness, but this comes at a significant computational cost and introduces a fundamental tradeoff between recall and query drift. Generating many reformulated queries can substantially increase recall, yet naïvely merging or exhaustively reranking their results is prohibitively expensive. In this work, we argue that the core challenge is not reformulation generation itself, but the adaptive selection of reformulations and their retrieved documents under a strict inference budget. We propose ReformIR, a budget-aware retrieval framework that treats query reformulations as first-class features and performs online relevance estimation using a strong reranker as a teacher. Given multiple reformulated queries, ReformIR constructs a large candidate pool and learns a lightweight surrogate model that estimates document utility from reformulation-specific retrieval signals. Under a fixed reranking budget, the surrogate adaptively prioritizes both reformulations and documents, selectively querying a teacher reranker anchored to the original query. This process increases recall while actively suppressing drift through online feature selection over reformulations. We conduct extensive experiments on the MSMARCO passage corpora and TREC Deep Learning benchmarks (DL19–DL22), evaluating effectiveness under realistic reranking budgets. Our results show that ReformIR consistently outperforms existing reformulation strategies, particularly as the number of reformulations increases, where prior methods suffer from severe quality degradation due to drift. Our findings also suggest a shift in retrieval system design: rather than using large language models as rerankers, their capacity is more effectively leveraged in the reformulation stage with feedback-driven optimization. Our code: https://github.com/VenkteshV/ReformIR
+
+论文链接　https://doi.org/10.1145/3805712.3809721
+录用依据　DBLP 所列正式论文集 SIGIR · 1778-1788
+核对链接　https://sigir2026.org/en-AU
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W7167901157
+备注　官网报告指南将 Full Research Papers 列为 15 分钟口头报告。

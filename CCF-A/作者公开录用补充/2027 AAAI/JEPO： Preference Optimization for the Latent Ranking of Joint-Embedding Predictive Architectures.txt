@@ -1,0 +1,15 @@
+﻿题目　JEPO: Preference Optimization for the Latent Ranking of Joint-Embedding Predictive Architectures
+会议　2027 AAAI
+展示形式　未核实具体展示形式
+录用类别　作者明确声明已录用，未计入主目录统计
+论文类别　Main Track
+
+关键词（自动提取自题目和摘要）　Preference Optimization；JEPO；Latent Ranking；Joint-Embedding Predictive Architectures；predicted embedding
+
+摘要
+Preference optimization has become central to aligning language and multimodal models, but its objectives assume the system scores candidate responses by token-level likelihood. Joint-Embedding Predictive Architecture for Vision-Language (VL-JEPA) instead ranks candidates by the cosine similarity of a predicted embedding to each response, so likelihood-based methods such as DPO do not apply to this ranker directly. Its contrastive pretraining and supervised finetuning give this ranker semantic relevance and question-answering but not preference, so a plausible yet incorrect or unaligned response can rank as highly as a correct one. We introduce Joint-Embedding Preference Optimization (JEPO), a preference optimization method for this latent-ranking setting. It scores each candidate response by the cosine similarity between the predicted embedding and the frozen Y-Encoder's embedding of the response, and applies a margin-based preference loss that trains the predictor to pull the predicted embedding closer to the chosen response than to the rejected one. Relative to the supervised finetuned reference, JEPO improves preference ordering from 58.5 to 66.6 on average across three alignment scenarios spanning hallucination, helpfulness, and safety, while preserving downstream visual-task performance (grounding, VQA). Our analyses show that JEPO is robust to the loss-shape design choice (logistic vs. hinge), and that grounding is preserved not by the choice of loss but by freezing the Y-Encoder, which stops candidate drift, together with an InfoNCE anchor, which stops predictor collapse. Failure modes documented for token-space preference optimization reappear here, which suggests they are not specific to token likelihood.
+
+论文链接　https://arxiv.org/abs/2612.21055
+录用依据　arXiv 作者提交的公开说明，记录更新于 2026-12-15
+摘要来源　作者预印本，可能与会议最终版本不同
+备注　录用说明原文或节选　Accepted to AAAI 2027 (main track). Extended version with appendix

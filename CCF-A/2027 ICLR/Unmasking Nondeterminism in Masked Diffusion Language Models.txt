@@ -1,0 +1,16 @@
+﻿题目　Unmasking Nondeterminism in Masked Diffusion Language Models
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　diffusion language models；nondeterminism；reproducibility；trajectory analysis；mixed-precision inference；selective verification
+
+摘要
+Greedy decoding of masked diffusion language models (MDLMs) is nominally deterministic, yet the same prompt can yield different outputs when only the batch size or the GPU changes, while accuracy barely moves and so hides the problem. In autoregressive models, the first differing token permanently separates two generations, but MDLMs also decide at every step where to write, and how nondeterminism develops under this second decision is not understood. Tracking the partially decoded response over 512 steps for LLaDA and Dream, we find that forks arise mainly from the position decision. These forks are often transient: on LLaDA, 92.6\% of prompts return to an identical intermediate response, and the token conflicts that make a difference permanent appear much later. Treating the two decisions separately, we compute the order in which positions are filled in 32-bit floating point (FP32) once every few steps and keep it fixed in between, and we recompute a token in FP32 only when its top two candidates are nearly tied. This cuts LLaDA's MATH500 output divergence from 69.2\% to 1.0\% at less than half the cost of LayerCast, which computes every step in FP32, and most of Dream's. On LLaDA the same settings carry over, without retuning, to two further tasks, to block-wise and two-token-per-step decoding and to larger batches. Freezing changes the decoding rule, however, so the recipe's outputs agree with each other but often not with LayerCast's, and accuracy can shift, although on Dream a shorter freezing window recovers most of the lost accuracy at a higher cost. Reproducible MDLM evaluation should therefore track states beyond the first fork and report agreement across executions and accuracy separately. More broadly, locating where nondeterminism enters the decoding rule lets a remedy target the fragile decision instead of paying for full precision.
+
+论文链接　https://openreview.net/forum?id=dpHxvmkB39
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=dpHxvmkB39&noteId=wWP9gp2cp4
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

@@ -1,0 +1,14 @@
+﻿题目　NetSparse: In-Network Acceleration of Distributed Sparse Kernels
+会议　2025 MICRO
+展示形式　【Oral】
+论文类别　主会论文
+
+关键词（论文原文关键词　https://gergerog.github.io/files/micro25-3.pdf）　High-performance Computing；In-network Computing；Sparsity；Sparse Computations；SmartNIC；Programmable Switch；RDMA；Hardware Acceleration
+
+摘要
+Many hardware accelerators have been proposed to accelerate sparse computations. When these accelerators are placed in the nodes of a large cluster, distributed sparse applications become heavily communication-bound. Unfortunately, software solutions to optimize network communication are inefficient. In this paper, we introduce novel hardware mechanisms to optimize network communication in distributed sparse computations. Our proposal, called NetSparse, consists of four mechanisms. Communication is offloaded to new processing units in the NIC that support efficient remote indexed gather operations, minimizing host-NIC communication. Moreover, these units have the ability to identify and eliminate redundant requests, which minimizes traffic. Further, new hardware modules in the NICs and switches concatenate multiple requests with the same destination node in a single packet, saving traffic and header overheads. Finally, switches are augmented with a hardware cache that stores fetched data from remote racks, making it available to all the nodes in the local rack on demand. Our evaluation on a simulated 128-node cluster with per-node sparse accelerators running sparse workloads reveals that NetSparse improves performance substantially. When the cluster uses traditional software-based communication, the workloads run only 3x faster than on a single-node system; when it is augmented with the NetSparse hardware, the workloads run 38x faster than on the single-node system—attaining more than half of the performance of an ideal system that has no communication overheads.
+
+论文链接　https://doi.org/10.1145/3725843.3756076
+录用依据　DBLP 所列正式论文集 MICRO · 958-974
+核对链接　https://www.microarch.org/micro58/program/
+摘要来源　公开论文原文　https://gergerog.github.io/files/micro25-3.pdf

@@ -1,0 +1,14 @@
+﻿题目　SinkRouter: Sink-Aware Routing for Efficient Long-Context Decoding in Large Language and Multimodal Models
+会议　2026 ACM MM
+展示形式　【Poster】 【Oral】
+论文类别　Main Track
+
+关键词（自动提取自题目和摘要）　SinkRouter；Sink-Aware Routing；Efficient Long-Context Decoding；Large Language；Multimodal Models
+
+摘要
+In long-context decoding for LLMs and LMMs, attention becomes increasingly memory-bound because each decoding step must load a large amount of KV-cache data from GPU memory. Existing acceleration strategies often trade efficiency for accuracy by relying on heuristic pruning that may discard useful information. At a deeper level, they also tend to indiscriminately preserve all high-scoring tokens, treat early tokens as indispensable anchors, or rely on heuristic head routing, reflecting an insufficient mechanistic understanding of the attention sink phenomenon. In this paper, we show that attention sinks correspond to a model-encoded initial-position state with distinctive key geometry and low-impact value updates. Counterfactual anchor and head-output interventions further indicate that detected sink computations can be skipped with negligible output distortion. Based on this insight, we propose \textbf{SinkRouter}, a training-free selective routing framework that detects the sink signal and skips computations that would otherwise produce near-zero output. To translate this mechanism into real-world acceleration, we develop a \textbf{hardware-aware Triton kernel} with block-level branching and Split-K parallelism. We conduct extensive evaluations on a diverse suite of long-context benchmarks, including \textsc{LongBench}, \textsc{InfiniteBench}, \textsc{CVBench}, \textsc{MileBench}, and \textsc{MMVP}, using both text-only and multimodal backbones such as Llama-3.1-8B, Llama-3.1-70B, Yi-9B-200K, LLaVA-1.5-7B, and LLaVA-1.5-13B. Across these settings, SinkRouter consistently improves decoding efficiency while maintaining competitive accuracy, and reaches \textbf{2.03$\times$ speedup} with a \textbf{512K} context. Code is available at \url{https://github.com/streamer-AP/SinkRouter}.
+
+论文链接　https://doi.org/10.1145/3767308.3835358
+录用依据　会议官网录用名单、论文集或正式日程
+核对链接　https://2026.acmmm.org/site/technical-programme.html
+摘要来源　会议官网

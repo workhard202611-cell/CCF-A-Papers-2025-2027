@@ -1,0 +1,16 @@
+﻿题目　SpecRouter: Reusable Payoff Prediction for Cost-Aware Speculative Decoding
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Speculative Decoding；router；inference
+
+摘要
+Speculative decoding can obtain draft tokens in very different ways---copying from the context, n-gram lookup, a small draft model, or a learned tree drafter---and which drafter is fastest depends both on the text being generated and on the hardware and batch size that execute it. We introduce \method{}, which separates these two factors. A 0.58M-parameter predictor reads the target model's hidden state and estimates how many tokens each drafter would commit; a separately calibrated cost model prices each drafter on the current hardware; only the drafter with the lowest predicted cost per committed token runs. The predictor needs no exploration to train: with deterministic drafters and greedy verification, the output is the same whichever drafter runs, so every drafter's committed length at every prefix can be computed exactly offline. We evaluate on sixteen workloads with 100 held-out requests each. Averaged over workloads, \method{} speeds up decoding by $2.75\times$ on Llama-3.1-8B and $2.95\times$ on Qwen3-8B, which is 30\% and 27\% higher than the speedup of EAGLE-3, the strongest fixed drafter. It also exceeds the best fixed drafter chosen separately for each workload in hindsight. Comparing costs explicitly is the largest single source of this gain. \method{} also outperforms online methods that learn drafter choice during generation, reaching $4.34\times$ versus $3.96\times$ on a pool of domain-specialized drafters. A single predictor, never retrained, is the fastest policy on A40 and H200 GPUs at batch sizes 1, 4, and 16; only its cost model is recalibrated.
+
+论文链接　https://openreview.net/forum?id=19r4PNX4jz
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=19r4PNX4jz&noteId=8eK9Z3JyQD
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

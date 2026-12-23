@@ -1,0 +1,16 @@
+﻿题目　Fast Weights in Fast Weights: Towards Bridging Parallel and Sequential Test-Time Learning
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Test time training；large language models；efficient transformer；test time adaptation；online learning；implicit bias
+
+摘要
+Test-time training (TTT) layers store context in the weights of a small inner network that is trained by gradient descent as the sequence is read. For hardware efficiency, practical TTT evaluates every gradient in a chunk at the chunk-entrance weights, discarding the effect of earlier within-chunk updates on later gradients. What this mini-batch approximation loses, and which part is worth recovering, is not well understood. Using block-level backward error analysis, we show that the leading-order gap between sequential and mini-batch TTT is the causal interaction $\Acal=\sum_t H_t\sum_{i<t}g_i$, which is also the leading perturbation of the inner loop's modified vector field. For a two-layer fast-weight MLP, $\Acal$ splits into four layer-wise interactions with closed forms. This motivates \methodname{}, a fast-weights-in-fast-weights design that keeps the first layer as a chunk-level fast weight and makes the output layer a token-level memory, while retaining chunk parallelism. With features fixed, the output layer follows the delta rule, which a chunkwise WY solve computes exactly. The influence of earlier first-layer updates reduces to \emph{feature transport}, a causal linear-attention pass that shifts the key and query features before the solve. For small step sizes, we prove that \methodname{} matches the sequential output-layer update through second order, leaving the two first-layer interactions as the entire second-order residual. From 340M to 1B parameters, \methodname{} improves on the chunk-parallel baseline \texttt{LaCT} in perplexity and average zero-shot accuracy at every scale. On long-context tasks, it improves the average score by 8.5 points over \texttt{LaCT} and by 3.8 points over an ablation without feature transport.
+
+论文链接　https://openreview.net/forum?id=bZXUddyKmp
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=bZXUddyKmp&noteId=em8FpSN9aa
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

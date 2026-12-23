@@ -1,0 +1,14 @@
+﻿题目　SigmaTrace: Library-Agnostic Observability for CPU/GPU-Initiated RDMA Communication
+会议　2026 SC
+展示形式　【Oral】
+论文类别　Technical Papers
+
+关键词（自动提取自题目和摘要）　Library-Agnostic Observability；CPU/GPU-Initiated RDMA Communication；SigmaTrace；GPU-initiated networking
+
+摘要
+RDMA networking enables low-latency, high-bandwidth communication on large systems. Despite its adoption, however, observability is lacking. Existing tools target specific communication libraries or only report aggregated data, missing per-operation behavior. The gap is widest for GPU-initiated networking, whose in-kernel RDMA operations are invisible to the host.We present SigmaTrace, a library-agnostic RDMA profiling framework providing fine-grained, per-operation visibility for CPU and GPU-initiated networking. It traces operations at the libibverbs/mlx5dv layers, the common denominator beneath communication libraries on InfiniBand and RoCE, and employs a low-overhead memory interposition technique that, to our knowledge, gives the first observability into GPU-initiated RDMA without source patching or binary instrumentation.Host-side tracing adds 1.3% overhead on NCCL AllReduce at 128 GPUs and under 2% on RCCL at 1,024 GPUs. On a persistent-kernel BFS and Mixture-of-Experts inference, SigmaTrace exposes an in-kernel barrier spread and 2.13x inter-node traffic skew invisible to existing profilers.
+
+论文链接　https://sc26.supercomputing.org/proceedings/papers/paper_pages/pap192.html
+录用依据　会议官网录用名单、论文集或正式日程
+核对链接　https://sc26.supercomputing.org/proceedings/papers/index.html
+摘要来源　会议官网

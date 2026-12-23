@@ -1,0 +1,16 @@
+﻿题目　Multiphysics Post-Training: From Decoupled Modules to Coupled Equilibria
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　multiphysics；post training；data-driven simulation
+
+摘要
+Multiphysics simulation is essential for systems governed by interacting physical processes, classically relying on partitioned analysis to couple interdisciplinary solvers through interface exchange. Neural simulation can inherit this modular architecture by assembling independently pretrained physical modules. However, directly assembling modules pretrained to learn isolated single physics introduces an objective mismatch, as they are never optimized for the target coupled equilibrium. To address this, we derive module-to-system error bounds, proving that coupled accuracy is governed by cross-interface operator coupling rather than module fidelity on isolated single physics alone. This motivates multiphysics post-training, a learning paradigm that adapts pretrained modules via a system-level loss on their joint predictions while keeping each module's inputs, outputs, and exchange structure unchanged. Under this paradigm, we provide two complementary implementations, Finite Unrolling (Unrolled-$K$) for low-latency inference and Equilibrium Post-Training (EquiPT), which achieves $\mathcal{O}(1)$ activation memory and high fidelity via an implicit adjoint. Across neutron--thermal, reaction--diffusion, and fluid--structure interaction benchmarks, EquiPT reduces system error by 50.2\% to 96.1\% over frozen assembly. These gains stem from training at the coupled equilibrium rather than from coupled data alone, as EquiPT also reduces system error by 34.2\% to 74.1\% relative to module-wise continued training on the same coupled data. Pretrained initialization further improves accuracy under the same post-training budget. Furthermore, post-training shifts the measured coupling spectral radii toward lower values, lowering the ceiling on interface error amplification along each eigenmode.
+
+论文链接　https://openreview.net/forum?id=hppVhs94xI
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=hppVhs94xI&noteId=CG0hyRdIO1
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

@@ -1,0 +1,16 @@
+﻿题目　MaliciousSkillBench: A Comprehensive Benchmark for Malicious Agent Skill Detection
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　AI agent security；agent skills；malicious skill detection；benchmark；dataset；distribution shift
+
+摘要
+Agent Skills extend LLM agents with reusable instruction packages that can carry scripts, resources, and service configuration, turning the Skill distribution channel into a direct vector for malicious behavior. Progress on pre-installation detection is limited by its data: existing malicious Skill resources are fragmented across sources, artifact formats, evidence regimes, and benign coverage, and they overlap enough that concatenating published rows both inflates apparent scale and places related content on both sides of any evaluation split. We present MaliciousSkillBench, a consolidated benchmark for malicious Agent Skill detection. From 13 frozen public sources, 11 of which yield eligible malicious Skill artifacts, we recover artifact-level Skills and apply canonicalization, deduplication, structural analysis, and conflict filtering, preserving provenance throughout. The malicious Core reduces from 8,414 raw to 7,539 normalized unique identities organized into 4,588 structural families, yielding 9,740 Skills: 7,505 malicious and 2,235 benign. Source-native labels map 4,983 malicious identities to 11 attack categories whose composition differs sharply across sources. On static primary-instruction text, the strongest sparse baseline falls from 0.932 Random Macro-F1 to 0.665 when whole sources are held out, and a fine-tuned ModernBERT encoder from 0.964 to 0.734; class prevalence explains little of this gap. Diagnostics place the gap in the training pool rather than in the held-out attacks: holding out only benign sources reproduces it (47.3% benign FPR), holding out only malicious sources does not (5.6%), and a retrained encoder flags 77% of unattacked carrier Skills, so its high recall on payloads routed to companion files reflects source and carrier cues rather than payload detection. Evidence placement sets a second boundary: 65% of held-out malicious items keep their payload outside the primary file. A zero-shot LLM judge that abstains on such delegation reaches only 41.6% recall when abstentions count as benign, but 85.5% recall at 2.9% benign FPR (Macro-F1 0.898) when they are escalated; three further judges reproduce this shift at 14.7–22.6% benign escalation. Malicious Skill detection should therefore report ranking quality, fixed-operating-point performance, benign false-positive rate, and evidence location separately, together with the abstention policy.
+
+论文链接　https://openreview.net/forum?id=MWgRLRwOWd
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=MWgRLRwOWd&noteId=TrczFyO8rt
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

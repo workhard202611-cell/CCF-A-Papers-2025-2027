@@ -1,0 +1,14 @@
+﻿题目　FlashCodec: Unleash All Decoding Resources for Low-Latency Video Decoding in MLLM Inference
+会议　2026 ACM SIGOPS ATC
+展示形式　【Oral】
+论文类别　主会正式论文集
+
+关键词（自动提取自题目和摘要）　Decoding Resources；Low-Latency Video Decoding；FlashCodec；MLLM Inference
+
+摘要
+Multimodal Large Language Models (MLLMs) increasingly support video understanding workloads, where video decoding constitutes a substantial portion of end-to-end inference latency, as raw video streams must be decoded into pixel frames before model processing. However, existing frameworks fail to effectively leverage abundant decoding resources (e.g., CPUs and NVDECs ) to minimize per-video decoding latency while maintaining high throughput. As a result, video decoding becomes a dominant contributor to the Time-To-First-Token (TTFT). This inefficiency arises from inter-frame dependency constraints in video decoding, device-level heterogeneity between CPU and GPU, and intrinsic limitations of decoding resources themselves, along with GPU resource contention with co-located MLLM inference, collectively limiting effective resource utilization. In this paper, we present FlashCodec, a video decoding framework designed to effectively utilize heterogeneous decoding resources for low-latency, high-throughput video decoding. FlashCodec introduces: (1) a dependency-isolated GOP-level scheduling scheme that enables parallelism without redundant decoding; (2) a runtime adaptive scheduler that dynamically assigns GOPs to heterogeneous decoders without pre-allocation, guided by device characteristics to maximize utilization; and (3) an SM-light decoding pipeline that minimizes reliance on GPU SMs, reducing interference under co-located inference. Together, these techniques enable efficient and low-latency video decoding for latency-critical online MLLM inference. Experiments across a wide range of codecs and GPU servers show that FlashCodec achieves 6.8–25.7 × decoding speedup over out-of-the-box implementations with over 90% peak efficiency, surpasses static chunking parallelization strategies 2.7-7.0 × in latency and 2.6-9.8 × in throughput, incurs minimal overhead when co-located with MLLM services, and enables up to 7.1 × stricter TTFT SLOs in end-to-end inference.
+
+论文链接　https://doi.org/10.1145/3828523.3857057
+录用依据　Crossref 出版登记 · Proceedings of the 2026 ACM SIGOPS Annual Technical Conference · 534-548
+核对链接　https://atc.sigops.org/2026/schedule.html
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W7232885395

@@ -1,0 +1,16 @@
+﻿题目　CrossLayerTopK: Dynamically Allocating Sparsity Across Layers in Transcoders
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　LLM；interpretability；Cross Layer Transcoders；Transcoders
+
+摘要
+Cross-Layer Transcoders (CLTs) decompose the activations of large language models into human-interpretable features and trace how these features interact across layers to form circuits, making them a key tool for mechanistic interpretability. However, training CLTs effectively and efficiently is hard. Beyond the usual trade-off between sparsity and reconstruction quality, a CLT has to model all layers at once, which adds a further challenge. The common JumpReLU recipe controls sparsity only indirectly through a penalty, while the direct extension of TopK selects a fixed number of latents in every layer. Yet reconstruction difficulty differs widely across layers, and intermediate layers are much harder than others, so giving every layer the same budget is suboptimal. We propose \CLTK, which sets a single $L_0$ budget for the whole model and dynamically allocates it across layers during training. In a comparison with JumpReLU and other TopK variants on Qwen3-8B-Base, this gives lower FVU while using $20\%$ fewer active latents than JumpReLU. The better reconstruction carries over to circuit tracing, yielding more complete circuits with higher replacement and completeness scores. The fixed per-token budget of \CLTK also makes it easy to pair with sparse decoding, which cuts both computation and communication and gives a $2.9\times$ speedup per training step. We further show that \CLTK follows scaling laws in both latent size and sparsity.
+
+论文链接　https://openreview.net/forum?id=Gn7L2vyVNh
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=Gn7L2vyVNh&noteId=u71Xfu15iu
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

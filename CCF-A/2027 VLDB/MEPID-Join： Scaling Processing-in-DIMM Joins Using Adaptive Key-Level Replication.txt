@@ -1,0 +1,14 @@
+﻿题目　MEPID-Join: Scaling Processing-in-DIMM Joins Using Adaptive Key-Level Replication
+会议　2027 VLDB
+展示形式　未核实具体展示形式
+论文类别　PVLDB Vol. 20 No. 2（至少 8 页）
+
+关键词（自动提取自题目和摘要）　MEPID-Join；Scaling Processing-in-DIMM Joins；Adaptive Key-Level Replication；IDPs；limited PID-side memory capacity
+
+摘要
+Recent Dual In-line Memory Modules (DIMMs) enable Processingin-DIMM (PID) by placing In-DIMM Processors (IDPs) near memory banks. Prior studies have shown that in-memory joins can benefit from PID by offloading their operations to IDPs. As IDPs lack hardware support for fast and efficient inter-IDP communication, accelerating joins requires matching tuples to be co-located within the same IDP. To achieve fast join execution, prior studies partition or replicate the build table to IDPs, but both scale poorly under limited PID-side memory capacity. Partitioning turns data skew into severe load imbalance, overloading a few IDPs while under-utilizing the rest. Full-table replication avoids this imbalance by duplicating large amounts of data, which quickly consumes memory capacity and severely limits the supported input table sizes. In this paper, we propose MEPID-Join, a novel PID-accelerated in-memory join algorithm that effectively utilizes limited PID-side memory capacity and robustly handles data skew. MEPID-Join adapts to skew at fine granularity by estimating per-key access frequencies on the probe table and using them to determine replication ratios. It then selectively replicates individual join keys, minimizing unnecessary replication while distributing heavily skewed keys across multiple IDPs to avoid load imbalance. As analyzing the entire probe table incurs non-trivial overhead, MEPID-Join further incorporates a cost model that selects an appropriate sampling rate, enabling efficient skew estimation while effectively balancing analysis overhead and join performance across different PID system configurations. Our experiments using eight UPMEM DIMMs and a total of 1,024 IDPs show that MEPID-Join supports up to 16× larger probe table sizes and accelerates join executions by up to 3.93× over SPID-Join, the state-of-the-art PID-accelerated join algorithm.
+
+论文链接　https://www.vldb.org/pvldb/vol20/p66-kim.pdf
+录用依据　会议官网录用名单、论文集或正式日程
+核对链接　https://www.vldb.org/pvldb/volumes/20/
+摘要来源　PVLDB 论文首页，按双栏提取　https://www.vldb.org/pvldb/vol20/p66-kim.pdf

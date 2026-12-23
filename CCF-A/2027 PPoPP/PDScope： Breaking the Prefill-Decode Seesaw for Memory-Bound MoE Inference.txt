@@ -1,0 +1,14 @@
+﻿题目　PDScope: Breaking the Prefill-Decode Seesaw for Memory-Bound MoE Inference
+会议　2027 PPoPP
+展示形式　【Oral】
+论文类别　主会初步日程 · Talk
+
+关键词（自动提取自题目和摘要）　PDScope；Prefill-Decode Seesaw；Memory-Bound MoE Inference；Breaking；phase
+
+摘要
+Local deployment of MoE-based LLMs on CPU-GPU nodes is attractive for cost and privacy reasons, yet limited GPU memory forces most experts into CPU memory. Prefill is then compute-bound and benefits from aggressive GPU loading, while decode is I/O-bound and requires conservative PCIe transfers. These demands cannot be amortized under low batching---typical of local assistants and document tools---forcing phase-agnostic schedulers into a seesaw: favoring prefill's aggressive loading injects unmaskable I/O that stalls decode, while favoring decode's conservative transfers starves prefill's GPU of work. We observe that expert routing is predictable in phase-specific ways, allowing us to decouple the two phases and optimize prediction, scheduling, and execution independently for each phase. PDScope predicts expert activations to guide placement and prefetching, adapts these policies to each phase's bottleneck via cross-layer cost modeling, and compiles decisions into overhead-free pipelines using a static computation graph, cache prefetching, and zero-copy asynchronous I/O. On mainstream MoE models, PDScope achieves 2.5-10.3x higher prefill throughput and 2.1-6.1x higher decode throughput than existing systems, showing that phase-aware co-design unlocks efficient MoE inference under memory constraints and extends naturally to multi-batch settings.
+
+论文链接　https://ppopp27.sigplan.org/info/ppopp-2027-preliminary-program#:~:text=PDScope%3A%20Breaking%20the%20Prefill-Decode%20Seesaw%20for%20Memory-Bound%20MoE%20Inference
+录用依据　会议官网录用名单、论文集或正式日程
+核对链接　https://ppopp27.sigplan.org/info/ppopp-2027-preliminary-program
+摘要来源　同题预印本，可能与最终版不同　https://arxiv.org/abs/2610.39216

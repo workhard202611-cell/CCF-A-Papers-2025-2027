@@ -1,0 +1,14 @@
+﻿题目　Accelerating Fully Homomorphic Encryption for Large Language Model Inference on Multi-GPU Systems
+会议　2027 PPoPP
+展示形式　【Oral】
+论文类别　主会初步日程 · Talk
+
+关键词（自动提取自题目和摘要）　Homomorphic Encryption；HOLMES；Multi-GPU Systems；FHE；Large Language Model Inference
+
+摘要
+In sensitive domains such as healthcare and finance, large language models (LLMs) can use fully homomorphic encryption (FHE) to protect both user data and model parameters. However, FHE incurs prohibitive computational overhead, and even single-GPU execution remains too slow for practical deployment, necessitating multi-GPU acceleration. Existing systems typically either partition each FHE primitive across GPUs using a general-purpose strategy or exploit application-level parallelism by distributing tokens or linear-projection outputs across GPUs. However, FHE-based LLM inference differs fundamentally from plaintext inference and therefore requires specialized multi-GPU algorithms. This paper presents HOLMES, a multi-GPU framework for FHE-based LLM inference. Rather than partitioning individual primitives, HOLMES parallelizes at the granularity of complete LLM operations, targeting the two dominant kernels: linear projection and activation evaluation. For linear projection, a cost model jointly captures computation, memory usage, and communication to select partitioning strategies. Component- and tower-granular pipelining overlaps input broadcasts with rotations, while readiness-driven reduction mitigates runtime imbalance. For activation evaluation, HOLMES maps polynomial evaluation onto a binary-anchor wavefront to shorten the critical path, pre-aggregates giant-step partial sums to reduce communication, and permutes block ownership across stages to balance baby-step workloads. Evaluation shows that HOLMES achieves average and peak speedups of 5.86X and 7.65X, respectively, on an A100 SXM system, versus 2.47X and 3.37X for the state-of-the-art multi-GPU implementation.
+
+论文链接　https://ppopp27.sigplan.org/info/ppopp-2027-preliminary-program#:~:text=Accelerating%20Fully%20Homomorphic%20Encryption%20for%20Large%20Language%20Model%20Inference%20on%20Multi-GPU%20Systems
+录用依据　会议官网录用名单、论文集或正式日程
+核对链接　https://ppopp27.sigplan.org/info/ppopp-2027-preliminary-program
+摘要来源　作者或机构公开的同题摘要，可能与最终版不同 https://mingzhe-zhang.github.io/publications/PPoPP2027

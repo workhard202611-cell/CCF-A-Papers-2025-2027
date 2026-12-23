@@ -1,0 +1,14 @@
+﻿题目　MFNNS: A Multiplier-Free Near-Memory Accelerator for Graph-based ANNS
+会议　2026 MICRO
+展示形式　【Oral】
+论文类别　Session 9B: Near-Memory & In-Storage Search Acceleration
+
+关键词（自动提取自题目和摘要）　Graph-based ANNS；MFNNS；Multiplier-Free Near-Memory Accelerator；ET；distance evaluation
+
+摘要
+Approximate nearest neighbor search (ANNS) is a key primitive in vector databases, but remains inefficient on CPUs due to high memory traffic and wasted computation on non-nearest candidates. Recent near-memory processing (NMP) accelerators reduce data movement by moving distance evaluation near memory and employ early termination (ET) to prune non-promising candidates. However, they still rely on multiplication-heavy datapaths in both distance evaluation and ET, shifting the bottleneck from memory access to rank-side computation. We present MFNNS, a multiplier-free NMP accelerator for graph-based ANNS. MFNNS is built on two key ideas. First, it leverages floating-point multiplication approximation (FPMA) to replace multiplication in distance evaluation, and further specializes the design for the square-dominated structure of ℓ_2 distance, reducing compensation from a generic 2D table to a compact 1D lookup. Second, it exploits exponent-domain information as a lightweight signal for pruning, and redesigns early termination (ET) as order-preserving screening using sign/exponent metadata. This allows many non-promising candidates to be filtered before full-distance evaluation. MFNNS further co-designs the NMP architecture, data layout, and access policy to expose screening metadata early and reduce unnecessary payload accesses. At 90% recall, MFNNS improves energy efficiency by 5.23× over the CPU baseline and 26.06× over the GPU baseline. Compared with the state-of-the-art NMP accelerator, MFNNS delivers 1.8× higher throughput and 3.18× better area efficiency. MFNNS is open-sourced at https://github.com/CLab-HKUST-GZ/micro59-mfnns.
+
+论文链接　https://www.microarch.org/micro59/program/#:~:text=MFNNS%3A%20A%20Multiplier-Free%20Near-Memory%20Accelerator%20for%20Graph-based%20ANNS
+录用依据　会议官网录用名单、论文集或正式日程
+核对链接　https://www.microarch.org/micro59/program/
+摘要来源　PaperHub 整理库所列英文摘要（按 MICRO 2026 报告场次和题名比对，可能与最终版有差异） https://xuanway.github.io/paperhub/MICRO/2026/Session-9B/mfnns-a-multiplier-free-near-memory-accelerator-for-graph-based-anns/

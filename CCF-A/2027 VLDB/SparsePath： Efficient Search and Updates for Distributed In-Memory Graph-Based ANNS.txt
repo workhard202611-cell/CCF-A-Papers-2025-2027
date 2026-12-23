@@ -1,0 +1,14 @@
+﻿题目　SparsePath: Efficient Search and Updates for Distributed In-Memory Graph-Based ANNS
+会议　2027 VLDB
+展示形式　未核实具体展示形式
+论文类别　PVLDB Vol. 20 No. 3（至少 8 页）
+
+关键词（自动提取自题目和摘要）　SparsePath；Efficient Search；Distributed In-Memory Graph-Based ANNS；Updates；remote vectors
+
+摘要
+Approximate nearest neighbor search (ANNS) has become a core primitive in modern AI services, including retrieval-augmented generation and large-scale recommendation. To serve ever-growing vector datasets, recent systems adopt distributed in-memory graphbased ANNS, where a single global graph is distributed across multiple machines and remote vectors are accessed over RDMA. Existing distributed ANNS systems mainly focus on optimizing the search path over a fixed graph index. However, practical vector datasets are incrementally updated, and we find that such insertions and deletions can gradually create unnecessary remote edges, causing significant network communication overhead during search. In this paper, we present SparsePath, a fast and scalable distributed in-memory graph-based ANNS system designed to sustain high search throughput under incremental graph updates. SparsePath combines three techniques to reduce network overhead across search and update paths. First, LITS-Aware Update prevents graph updates from adding remote edges that are rarely traversed during search. Second, Convergence-Aware Fetching batches remote fetches after traversal converges to reduce sequential remoteaccess latency. Lastly, Consolidation Cache reuses remote vectors across graph-repair tasks to eliminate duplicate fetches. We evaluate SparsePath on four real datasets. SparsePath achieves up to 4.29× the total query throughput of Balanced at Recall@10≥0.95, while reducing mean per-machine NIC receive bandwidth by up to 77.6%. For update operations, SparsePath accelerates consolidation by up to 2.31×.
+
+论文链接　https://www.vldb.org/pvldb/vol20/p770-kim.pdf
+录用依据　会议官网录用名单、论文集或正式日程
+核对链接　https://www.vldb.org/pvldb/volumes/20/
+摘要来源　PVLDB 论文首页，按双栏提取　https://www.vldb.org/pvldb/vol20/p770-kim.pdf

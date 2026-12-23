@@ -1,0 +1,16 @@
+﻿题目　Interpretable sparse fine-tuning with TopKLoRA enables faithful circuit discovery
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　interpretability；mechanistic interpretability；interpretability-by-design；model diffing；low-rank adaptation
+
+摘要
+Fine-tuning on datasets of unknown origin can create a backdoor in the trained model when the data includes poisoned examples. Difficult to localise and remove, backdoors can persist through safety training. While parameter-efficient fine-tuning methods capture the full parameter changes introduced during training, they are not easily interpretable. We present the full method of TopKLoRA, first proposed in preliminary form by Masiak et al. (2025), an interpretable-by-design LoRA variant in which only the $k$ largest adapter latents are active at each token. Unlike SAEs, TopKLoRA is trained purely on downstream loss, where optimisation pressure incentivises learning functionally causal latents. We demonstrate this sparse LoRA adapter in a sleeper-agent backdoor case study where we create model organisms by fine-tuning $\verb|gemma-2-2b|$, $\verb|Qwen2.5-1.5B|$, and $\verb|Qwen2.5-7B|$ on a poisoned instruction-following dataset. For each organism, we identify and ablate a circuit that is both $\textit{necessary}$ and $\textit{sufficient}$ to implement the backdoor. Furthermore, our new fine-tuning method produces sparse circuits that are up to an order of magnitude smaller than a dense LoRA baseline, allowing surgical ablation of the malicious capability without sacrificing instruction-following performance. Finally, we propose a technique to construct model organisms with localised circuits using TopKLoRA latents and gradient-routing, which we use to validate the findings of our circuit search algorithm. We consider these findings as a step toward interpretable-by-design architectures that provide faithful units of analysis without compromising model performance. We share our code: $\url{https://anonymous.4open.science/r/topklora}$.
+
+论文链接　https://openreview.net/forum?id=ElDLETb4Xn
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=ElDLETb4Xn&noteId=mhKCZmEMyF
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

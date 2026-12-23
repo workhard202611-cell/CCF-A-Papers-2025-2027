@@ -1,0 +1,16 @@
+﻿题目　Loop-PP: Pipeline Parallelism for Looped Transformers
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Pipeline Parallelism；Looped Transformers；Depth Recurrence；Distributed Training；Large Language Models
+
+摘要
+Looped Transformers increase effective model depth and capacity by recursively applying shared blocks, but their recurrent execution is poorly matched to conventional pipeline parallelism (PP), which assumes a one-pass feed-forward execution order. When recurrent blocks span multiple pipeline stages, outputs from later stages feed back to earlier ones, disrupting conventional PP's fixed compute and communication orders. Supporting recurrence therefore requires globally rescheduling computation and communication. To this end, we present Loop-PP, the first pipeline-parallel training system designed for Looped Transformers. Its core, the Loop-Aware Pipeline Compiler, first makes repeated logical visits and recurrent dependencies explicit in a scheduling-independent Semantic Graph, then synthesizes a Global Compute Order under these semantic constraints, and finally compiles cross-stage dependencies into Per-Rank Action Streams that overlap communication with computation. Across 8B-60B models, Loop-PP maintains broadly comparable throughput to compute-matched baseline with interleaved 1F1B while reducing memory by up to 32.8%. Under an equal resource budget, it improves the best measured throughput by up to 12.7%.
+
+论文链接　https://openreview.net/forum?id=sKMgK9vm03
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=sKMgK9vm03&noteId=jYDlPZchtr
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

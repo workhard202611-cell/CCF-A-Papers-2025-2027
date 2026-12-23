@@ -1,0 +1,16 @@
+﻿题目　Context-Grounded Data Curation and Gate-First RL Reward Design for SQL Autocomplete
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　SQL autocomplete；context grounding；reinforcement learning；data curation；calibrated abstention；fill-in-the-middle；GRPO；reward design
+
+摘要
+SQL autocomplete models trained on user editing logs suffer from a supervision mismatch: the recorded completion often depends on information absent at the cursor, such as a table not yet referenced, a literal not in the session, or a clause whose intent emerges only with further typing. We address three coupled problems: what constitutes a valid training target, how to measure both suggestion quality and firing-abstention behavior, and how to train the model to balance useful completions with calibrated silence. Raw editing logs contain content the model could not have inferred at the cursor; we enforce context grounding by trimming each SFT target to its longest inferable prefix and retaining empty targets as silence labels, raising precision by nearly 13 percentage points. To further improve suggestion quality and calibrate the firing decision, we apply RL with deterministic abstention and grounding gates before a graded LLM-judge reward, which prevents the silent collapse observed with a judge-only reward and raises pass@1 on predictable triggers from 35.8% to 43.4%. Since public benchmarks do not score silence, we reconstruct intended completions from real editing sessions and design a selective evaluation framework that jointly measures suggestion quality and firing-abstention behavior. In matched seven-day deployment windows, the 4B dense model, trained on no customer data, raises live acceptance from 17.8% to 26.35% over the previous 30B-A3B MoE while reducing median latency by 71%; same-backbone ablations show that the offline precision gain comes from grounded targets and gated rewards, since a 4B model trained on raw edits only matches the previous system.
+
+论文链接　https://openreview.net/forum?id=2zNMbonNRe
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=2zNMbonNRe&noteId=EetwY1qjML
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

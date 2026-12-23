@@ -1,0 +1,15 @@
+﻿题目　AdaPO: Towards Principled Efficient Rollout Allocation in Test-Time Training
+会议　2026 NeurIPS
+展示形式　【Poster】
+录用类别　Accept (poster)
+论文类别　主会研究论文
+
+关键词（自动提取自题目和摘要）　Test-Time Training；AdaPO；Efficient Rollout Allocation；leader
+
+摘要
+Test-time training and test-time policy optimization have emerged as effective tools for improving the robustness of LLMs under distribution shift. A common approach constructs label-free reward signals from multiple sampled rollouts using majority voting, but existing methods typically rely on a fixed, large rollout budget for every query. This fixed allocation is inefficient because many queries reach consensus well before the rollout budget is exhausted. In this work, we introduce AdaPO, which replaces fixed-budget majority voting with an adaptive two-stage voting procedure that moves from electing to confirming when a leader is statistically dominant, and stops once the posterior error of accepting that leader is sufficiently low. AdaPO is plug-and-play with standard policy optimization algorithms such as PPO and GRPO, and it is also compatible with supervised fine-tuning at test time. Our theoretical results show that, under the symmetric categorical noise model with known likelihood parameters and on paths where the leading pair of answers is stable, AdaPO’s electing-stage trigger reduces to the classical sequential probability ratio test (SPRT), while the confirming-stage rule yields a principled posterior-threshold stopping mechanism. Across representative reasoning benchmarks, AdaPO substantially reduces compute, achieving over 40% token savings on GPQA while maintaining competitive accuracy. The source code is available at https://github.com/GeometricMLMechanism/AdaPO
+
+论文链接　https://openreview.net/forum?id=VhEkh5UxQR
+录用依据　NeurIPS 正式会议日程
+核对链接　https://neurips.cc/virtual/2026/poster/152071
+摘要来源　NeurIPS 官网

@@ -1,0 +1,16 @@
+﻿题目　Late-Fusion Transformer with Selective Homomorphic Token Encryption for Efficient Private Language Processing
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　homomorphic encryption；CKKS；private inference；privacy-preserving NLP；selective token encryption；text redaction；re-identification；text classification
+
+摘要
+To protect sensitive information when processing text with an external language model, it is necessary to safely protect the data throughout the entire inference pipeline. Token redaction can safely remove sensitive information trading accuracy for protection, while encrypting entire tokens significantly increases the inference cost. To overcome these limitations, we present Late-Fusion Transformer (LFT) that merges homomorphically encrypted tokens after the final attention block via cross-attention to minimize the computation overhead while keeping the sensitive data in the inference path. The client encrypts under CKKS only the embeddings of the tokens it designates for protection, and the redacted text runs through a plaintext transformer backbone. Then, the merger module combines the sensitive information (ciphertext) with the backbone's plaintext representation through a single encrypted cross-attention layer. This allows only a small portion of computations to be done under homomorphic encryption, efficiently enabling private language processing. Finally, the server returns an encrypted output that can only be decrypted by the client using the secret key. We evaluate LFT with 13 globally deduplicated text classification datasets on RoBERTa-base and ModernBERT-base. The mean gain over the redacted-input baseline was positive or at par across twelve datasets, where larger redaction losses typically yielded greater gains. A GPU implementation of LFT on FIDESlib reproduces its plaintext-based implementation on 99.9% of the evaluation inputs, verifying reliable CKKS implementation. Against full-layer encrypted RoBERTa-base and ModernBERT-base built on the same GPU and CKKS library, the proposed LFT with selective token encryption is 235× faster on a single text input and 2,279× faster per input under batching, on average, demonstrating its efficiency.
+
+论文链接　https://openreview.net/forum?id=CdPmNDVZen
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=CdPmNDVZen&noteId=ITRr8R0way
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

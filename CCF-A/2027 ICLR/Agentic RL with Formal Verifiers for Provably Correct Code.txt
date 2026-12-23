@@ -1,0 +1,16 @@
+﻿题目　Agentic RL with Formal Verifiers for Provably Correct Code
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Formal Verification；Agentic Reinforcement Learning；Coding Agents
+
+摘要
+Reinforcement learning for code usually rewards passing tests, which a model can do while remaining wrong on the inputs the tests do not cover. A formal program verifier instead decides whether a program satisfies a formal specification for all inputs. Most existing systems use formal verifiers only at inference time. Using them to train models presents two challenges: a pass/fail verdict provides little guidance when most attempts fail, and models may obtain verification dishonestly by weakening specifications or introducing unproved assumptions. We introduce VGA-RL (Verifier-Grounded Agentic Reinforcement Learning), an agentic framework and reward that address both challenges. The reward reads the verifier's diagnostics rather than its verdict, scoring a candidate by the weighted fraction of proof obligations it discharges, extended with hidden probes from a reference proof's annotations. An integrity audit outranks the verifier, rejecting any candidate that alters the specification or assumes what it was meant to prove. The model works as an agent against a live verifier over many turns, with a separately trained proof specialist as a frozen collaborator. Across Qwen3 models from 1.7B to 14B and a 35B Qwen3.6 mixture-of-experts model, held-out verification on code generation rises from 66.1% to 93.5% on DafnyBench and from 56.3% to 100% on SWE-Proof. This reward leads every other training signal we compare, including a binary pass-or-fail reward trained under otherwise identical settings, with the widest margin on code generation. When the agent must also deliver the repository patch, graded by each project's withheld tests, the fraction of held-out issues it resolves rises from 59.6% to 72.5%. Evaluated unchanged on three verification suites withheld from training, the checkpoints improve on all of them, including one whose language and verifier are absent from training.
+
+论文链接　https://openreview.net/forum?id=cBDL3Ou0Mt
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=cBDL3Ou0Mt&noteId=1pxF4QTQvN
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

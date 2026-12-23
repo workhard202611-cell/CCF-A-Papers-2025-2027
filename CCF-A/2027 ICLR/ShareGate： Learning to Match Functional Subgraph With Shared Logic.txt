@@ -1,0 +1,16 @@
+﻿题目　ShareGate: Learning to Match Functional Subgraph With Shared Logic
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Subgraph matching；circuit verification；logic synthesis
+
+摘要
+Functional subgraph matching identifies circuit regions that implement the same Boolean functions as query patterns, supporting datapath optimization, arithmetic verification, and hardware Trojan analysis. Logic synthesis creates shared inter- mediate expressions, so functional regions overlap and gates serve multiple oper- ations. This shared logic interferes with learned recognition: neighborhood aggre- gation mixes operation cues at shared gates, leaving gate classes ambiguous. To address this, we propose ShareGate, a framework that recovers and certifies arith- metic cores in post-synthesis netlists with shared logic. Specifically, a graph neu- ral network first assigns each gate one of five classes (adder, multiplier, subtractor, comparator, and control) and proposes candidate regions. Verification-driven re- finement (VDR) then simulates each candidate together with a fixed reference function on the same random input patterns, and the candidate takes the class only if the two outputs agree on every pattern. As a result, a label is revised only through a passing functional check, and every reported region is complete and closed, ready for formal equivalence checking. A shared gate keeps a single label and lies in the region of every core that uses it. Experiments on 21 netlists with em- bedded arithmetic cores from EPFL, ISCAS-85, and ITC-99 show that ShareGate certifies all three arithmetic cores in every case at all four levels of observation- gate injection, and that VDR reaches the certified result 6.0 to 34.5 times faster than the closed-region search used by nine baselines. At the highest injection level, ShareGate achieves 92.3% gate accuracy, compared with 76.8% for the strongest baseline and 91.2% for the best baseline refined by the same VDR. When actual shared gates rise to 53.4% of the netlist, ShareGate achieves 99.0% accuracy on the shared gates and certifies every adder and subtractor core.
+
+论文链接　https://openreview.net/forum?id=GpCGeMWN0w
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=GpCGeMWN0w&noteId=0as9b8Nsmf
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

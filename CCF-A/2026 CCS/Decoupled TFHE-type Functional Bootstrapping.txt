@@ -1,0 +1,15 @@
+﻿题目　Decoupled TFHE-type Functional Bootstrapping
+会议　2026 CCS
+展示形式　【Oral】
+论文类别　主会正式论文集
+
+关键词（自动提取自题目和摘要）　ciphertext conversion；Multi-input Bootstrapping；Functional Bootstrapping；blind rotation；LUT evaluation
+
+摘要
+Functional Bootstrapping (FBS) is a powerful technique in the FHE scheme that can evaluate the lookup table (LUT) while refreshing ciphertexts. In TFHE schemes, this process embeds the LUT in the initial state of the accumulator and then blind-rotate the accumulator to achieve LUT evaluation. However, integrating these two steps incurs some inherent limitations that affect efficiency and versatility of some bootstrapping variants. In this paper, we first propose an efficient TFHE-type decoupled functional bootstrapping, which divides FBS into two independent steps: ciphertext conversion and external product. Specifically, ciphertext conversion can transform LWE( m ) to RGSW( X Encode ( m ) through a single blind rotation. Subsequently, the external product step enables noise reduction and function evaluation. Building upon independence between LUT evaluation and ciphertext conversion in DFBS, we further improve several bootstrapping variants of TFHE as follows: • Full Domain Bootstrapping . We present an efficient algorithm for full-domain functional bootstrapping that requires only one blind rotation. Furthermore, our solution extends FDFB to support both multi-valued and encrypted LUT properties. • Multi-input Bootstrapping . We propose two new tree-based methods to reduce the computational overhead for the multi-input functional bootstrapping. The first is the external product tree, which reduces the number of blind rotations required in the blind rotation tree [28] from exponential growth to linear growth. The external product tree can be easily updated to the CMux tree, facilitating efficient processing of functions with large input sizes. • Large Precision Bootstrapping . We reduce the computation overhead for the large-precision bootstrapping. By leveraging decoupled functional bootstrapping, we integrate the two subroutines, i.e., homomorphic digit decomposition and multi-input bootstrapping, which eliminates redundant blind rotations of the multi-input bootstrapping. Finally, we implement our schemes in the MOSFHET library and compare them with similar schemes. For the FDFB algorithms, our approach requires 31.14ms under 4-bit precision, which outperforms previous methods. For the multi-input LUT evaluation, external product tree method achieves 12.7× and 2.17× speedups compared to the state-of-the-art blind rotation tree [28] and CMux tree [47] under 12 bits, respectively.
+
+论文链接　https://doi.org/10.1145/3830454.3832615
+录用依据　Crossref 出版登记 · Proceedings of the 2026 ACM SIGSAC Conference on Computer and Communications Security · 3579-3593
+核对链接　https://sigsac.org/ccs/CCS2026/program/accepted-papers.html
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W7225919085
+备注　Oral 依据为会议官网的论文报告场次或报告时间表。 https://www.sigsac.org/ccs/CCS2026/program/schedule.html

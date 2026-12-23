@@ -1,0 +1,14 @@
+﻿题目　DualPath: Accelerating Agentic LLM Inference by Harvesting Disaggregated KV-Cache Storage I/O
+会议　2026 SIGCOMM
+展示形式　【Oral】
+论文类别　Research Sessions
+
+关键词（自动提取自题目和摘要）　DualPath；Accelerating Agentic LLM Inference；Disaggregated KV-Cache Storage I/O；decoding engines
+
+摘要
+The performance of multi-turn, agentic LLM inference is increasingly dominated by KV-Cache storage I/O rather than computation. In prevalent disaggregated architectures, loading the massive KV-Cache from external storage creates a fundamental imbalance: storage NICs on prefill engines become bandwidth-saturated, while those on decoding engines remain idle. This asymmetry severely constrains overall system throughput. We present DualPath, an inference system that breaks this bottleneck by introducing dual-path KV-Cache loading. Beyond the traditional storage-to-prefill path, DualPath enables a novel storage-to-decode path, in which the KV-Cache is loaded into decoding engines and then efficiently transferred to prefill engines via RDMA over the compute network. DualPath combines this optimized data path — which inherently avoids network congestion and avoids interference with latency-critical model execution communications — with a global scheduler that dynamically balances load across prefill and decode engines. Our evaluation on three models with production agentic workloads demonstrates that DualPath improves offline inference throughput by up to 1.87x on our in-house inference system. It can also improve online serving throughput by an average factor of 1.96x without violating SLO.
+
+论文链接　https://doi.org/10.1145/3789240.3829159
+录用依据　DBLP 所列正式论文集 SIGCOMM · 16-29
+核对链接　https://conferences.sigcomm.org/sigcomm/2026/program/papers/
+摘要来源　会议官网正式议程

@@ -1,0 +1,16 @@
+﻿题目　Semigroup Riemannian Transport Flow for Few-Step Crystal Generation
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　crystal generation；generative models；materials discovery；few-step generation；flow matching；Riemannian transport
+
+摘要
+Deep generative models are the default engine for inorganic crystal design, but diffusion and flow models spend 50–5000 neural function evaluations per structure, a cost that matters wherever sampling is repeated, from large generate-and-filter screens to inverse problems that need many samples per query. The obstacle is what the model learns: flow matching predicts an *instantaneous* velocity, whereas one large step needs the *finite-horizon* velocity—the average of that velocity over the interval the step covers. Supervising it is the hard part: distillation needs a converged teacher, and derivative-based self-consistency objectives differentiate through the model, requiring a Jacobian–vector product (JVP). The finite-horizon velocity is instead characterized by a composition law—one long transport step equals two composed shorter steps—together with a boundary condition that pins the field down as the step length goes to zero, and on the flat product manifold used for crystal generation the composition law holds *exactly*. It can be imposed with ordinary forward evaluations of a frozen copy of the model, with no teacher and no derivative through the model, as in semigroup Riemannian MeanFlow. This yields **Semigroup Riemannian Transport Flow (SRTF)**: a semigroup consistency loss supplies the composition law, a standard flow-matching loss supplies the boundary condition, and the field is parameterized as a local velocity plus horizon corrections—first order, with a quadratic extension in the benchmark model—so they can be read and tested separately. We prove that the objective's population fixed point recovers the transport coefficients to leading order, so the correction is identified rather than merely fitted, and on trained networks the residual follows the predicted expansion to within 3%. On the four standard crystal-structure-prediction benchmarks SRTF exceeds the single-sample match rates of published CDVAE, DiffCSP and FlowMM with only two to five sampling steps, 10–25× fewer than FlowMM's 50, and among the evaluated recent generators it achieves the highest match rate at two, five and ten steps on MP-20 and MPTS-52. Against a memory-efficient MeanFlow baseline on the same backbone, it trains 1.7× faster per step at the same memory and reaches that baseline's two-hour accuracy in about a third of the training time.
+
+论文链接　https://openreview.net/forum?id=h2q445S12D
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=h2q445S12D&noteId=JcLF50jRN1
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

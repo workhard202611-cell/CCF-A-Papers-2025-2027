@@ -1,0 +1,14 @@
+﻿题目　ULTRA: Bridging the VQ Gap in Anisotropic LLM Quantization via a Unified LUT-Based TRansformer Architecture
+会议　2026 MICRO
+展示形式　【Oral】
+论文类别　Session 8A: PIM & Near-Memory Long-Context LLM Serving
+
+关键词（自动提取自题目和摘要）　ULTRA；VQ Gap；Anisotropic LLM Quantization；Unified LUT-Based TRansformer Architecture；Bridging
+
+摘要
+Large Language Models (LLMs) are increasingly memory-bound during autoregressive decoding due to the massive movement of weights and KV caches. While Vector Quantization (VQ) offers a path to ultra-low-bit inference via lookup-table (LUT) based execution, existing VQ schemes exhibit a critical hardware-software mismatch: algorithmic codebook fragmentation forces frequent, low-reuse LUT reloads, while contemporary accelerators, optimized for dense matrix multiplication, lack native support for the index-gather and anisotropic table-lookup operations that VQ demands across heterogeneous linear layers. To bridge this gap, we propose ULTRA, a hardware-algorithm co-design for VQ-based LLM inference. Algorithmically, we eliminate codebook fragmentation via a hardware-friendly, block-wise framework with unified per-layer codebooks, enabling single-pass distance table construction through standard GEMM—a crucial step to leverage dense compute units. We recover sub-3-bit accuracy through a cascade of outlier-aware scaling and GPTQ-based error compensation. Architecturally, we address the resulting LUT access irregularity with a dual-mode computation engine that natively fuses both input-dimension and output-dimension VQ within a unified datapath, eliminating runtime dequantization overhead and fully enabling anisotropic quantization. Prototyped on a Xilinx U280 FPGA, ULTRA effectively bridges the gap between the theoretical compression benefits of VQ and practical deployment, delivering up to 2.63× end-to-end speedup over the FP16 GPU baseline and up to 2.97× over the state-of-the-art VQ framework Quip#, while achieving up to 35.6× energy efficiency improvement over Quip# on a commercial GPU.
+
+论文链接　https://www.microarch.org/micro59/program/#:~:text=ULTRA%3A%20Bridging%20the%20VQ%20Gap%20in%20Anisotropic%20LLM%20Quantization%20via%20a%20Unified%20LUT-Based%20TRansformer%20Archi
+录用依据　会议官网录用名单、论文集或正式日程
+核对链接　https://www.microarch.org/micro59/program/
+摘要来源　PaperHub 整理库所列英文摘要（按 MICRO 2026 报告场次和题名比对，可能与最终版有差异） https://xuanway.github.io/paperhub/MICRO/2026/Session-8A/ultra-bridging-the-vq-gap-in-anisotropic-llm-quantization-via-a-unified-lut-based-transformer-architecture/

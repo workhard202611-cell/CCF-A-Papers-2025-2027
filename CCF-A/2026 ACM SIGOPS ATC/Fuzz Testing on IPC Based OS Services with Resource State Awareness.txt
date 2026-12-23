@@ -1,0 +1,14 @@
+﻿题目　Fuzz Testing on IPC Based OS Services with Resource State Awareness
+会议　2026 ACM SIGOPS ATC
+展示形式　【Oral】
+论文类别　主会正式论文集
+
+关键词（自动提取自题目和摘要）　IPC Based OS Services；RAIF；Fuzz Testing；Resource State Awareness；clients
+
+摘要
+Modern operating systems increasingly implement core functionality in IPC based OS services. Existing syscall and IPC fuzzers model producer-consumer dependencies to generate structured inputs and reach service handlers. However, handler reachability is insufficient when resources persist across requests, clients, and threads. Without tracking accepted resources, fuzzers may miss bugs requiring multiple requests. In this paper, we present RAIF, a fuzzer for IPC based OS services. RAIF organizes fuzzing around service-side resource dependencies rather than isolated IPC messages. It first generates workloads that connect resource creation, operations, and update APIs around the same service resources. It then dispatches test cases across clients, so related resources are exposed to the service in a compact request order. Finally, RAIF collects resource dependency information after IPC unmarshalling and uses it to guide subsequent fuzzing. Evaluation shows that RAIF identified 23 bugs on OpenHarmony, Android, and D-Bus. On the three Android services, it improved branch coverage by 25.8% and triggered 3.5 × more resource state transitions than baselines.
+
+论文链接　https://doi.org/10.1145/3828523.3857101
+录用依据　Crossref 出版登记 · Proceedings of the 2026 ACM SIGOPS Annual Technical Conference · 1639-1653
+核对链接　https://atc.sigops.org/2026/schedule.html
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W7226741025

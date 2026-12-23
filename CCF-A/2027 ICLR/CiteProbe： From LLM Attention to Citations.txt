@@ -1,0 +1,16 @@
+﻿题目　CiteProbe: From LLM Attention to Citations
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　attention attribution；context attribution；sentence-level citation；retrieval-augmented generation；mechanistic interpretability；attention heads；linear probes；evidence attribution；LLM explainability
+
+摘要
+tence-level citations make Retrieval-Augmented Generation (RAG) outputs easy to verify by identifying the source sentences that support a generated answer. Yet existing methods face a trade-off between effectiveness and efficiency. Perturbation-based approaches require repeated LLM inference, while attention-based approaches typically rely on fixed aggregation rules that obscure informative variations across layers and heads. Can accurate citations instead be directly decoded from the attention weights without any additional pass? We show that they can, and that signals are concentrated in a few heads. To leverage this, we introduce CiteProbe, a lightweight approach that formulates sentence-level citation as a readout problem over the attention weights of a frozen LLM. For each candidate sentence, CiteProbe constructs an attention profile capturing the attention it receives from response tokens across individual layers and heads, thereby preserving the full layer–head structure. A lightweight, model-specific linear probe then learns to map these attention profiles to citation scores. This formulation exploits citation-relevant signals already present in the attention weights and scores all candidate sentences using a single generation pass, avoiding the repeated LLM inference required by perturbation-based methods. Experiments across six LLMs and four datasets show that CiteProbe outperforms existing attribution methods while substantially reducing inference cost. These results demonstrate that sentence-level citation signals are directly decodable from structured LLM attention, offering an effective and efficient approach to citation attribution. We also show that CiteProbe can be applied to black-box LLMs under surrogacy mode. We release CiteProbe as open source at https://www.github.com/citeprobe/citeprobe.
+
+论文链接　https://openreview.net/forum?id=6wfS5dCSF7
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=6wfS5dCSF7&noteId=pJU5S3EepC
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

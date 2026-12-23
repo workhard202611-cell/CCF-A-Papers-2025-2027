@@ -1,0 +1,15 @@
+﻿题目　Plug-and-Play Diffusion Meets ADMM: Dual-Variable Coupling for Robust Medical Image Reconstruction
+会议　2026 ICML
+展示形式　【Poster】
+录用类别　Accept (regular)
+论文类别　主会研究论文
+
+关键词（作者关键词，OpenReview）　diffusion model；inverse problem；plug-and-play；CT；MRI；reconstruction；ADMM
+
+摘要
+Plug-and-Play diffusion prior (PnPDP) frameworks have emerged as a powerful paradigm for solving imaging inverse problems by treating pretrained generative models as modular priors. However, we identify a critical flaw in prevailing PnP solvers (e.g., based on HQS or Proximal Gradient): they function as *memoryless operators*, updating estimates solely based on instantaneous gradients. This lack of historical tracking inevitably leads to non-vanishing *steady-state bias*, where the reconstruction fails to strictly satisfy physical measurements under heavy corruption. To resolve this, we propose **Dual-Coupled PnP Diffusion (DC-PnPDP)**, which restores the classical *dual variable* to provide integral feedback, progressively enforce agreement between the data-consistency and prior. However, this rigorous geometric coupling introduces a secondary challenge: the accumulated dual residuals exhibit spectrally colored, structured artifacts that violate the Additive White Gaussian Noise (AWGN) assumption of diffusion priors, causing severe hallucinations. To bridge this gap, we introduce **Spectral Homogenization (SH)**, a frequency-domain adaptation mechanism that modulates these structured residuals into statistically compliant *pseudo-AWGN* inputs. This effectively aligns the solver's rigorous optimization trajectory with the denoiser's valid statistical manifold. Extensive experiments on CT and MRI reconstruction demonstrate that our approach resolves the bias-hallucination trade-off, achieving state-of-the-art fidelity with significantly accelerated convergence. The code is available at https://github.com/duchenhe/DC-PnPDP.
+
+论文链接　https://openreview.net/forum?id=jEBkuuETjr
+录用依据　ICML 正式会议日程
+核对链接　https://icml.cc/virtual/2026/poster/62159
+摘要来源　ICML 官网

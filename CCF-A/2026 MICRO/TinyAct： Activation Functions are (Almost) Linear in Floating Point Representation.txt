@@ -1,0 +1,14 @@
+﻿题目　TinyAct: Activation Functions are (Almost) Linear in Floating Point Representation
+会议　2026 MICRO
+展示形式　【Oral】
+论文类别　Session 7A: Memory & Pipeline Efficiency Techniques for GPU
+
+关键词（自动提取自题目和摘要）　Activation Functions；Floating Point Representation；TinyAct；SiLU；GeLU
+
+摘要
+Activation functions and other nonlinear functions such as exponential, SiLU, GeLU, and tanh are fundamental to modern neural networks inference and training. While these operations constitute less than 1% of total FLOPs in transformer inference, their hardware implementations are disproportionately expensive: each evaluation requires either large lookup tables or multi-cycle floating-point pipelines, and they lie on the critical path of every layer. Due to their computational complexity, they have become a pipeline bottleneck in recent GPU architectures, motivating improvements to methods for area-efficient and low-latency evaluation of transcendental functions. We introduce TinyAct, a hardware-efficient activation unit that reinterprets floating-point inputs in log space to approximate exponentiation using a single integer multiply-accumulate operation. Sigmoid-family activations (SiLU, GeLU, tanh) require only one additional floating-point multiply-accumulate. The implementation relies on very small lookup tables, achieves 5.19x lower area than traditional methods, and synthesizes cleanly at high clock rates, making it suitable for both high-throughput datacenter accelerators and resource-constrained edge devices. We show that our approximation framework unifies several classical floating-point tricks, including Schraudolph's method and the fast inverse square root, under a common theoretical foundation. Evaluations on BF16 and FP32 formats show 1.04% average error, and inference on Qwen3, Gemma-3, ViT, and Yolo v8 demonstrates that our approximations preserve model accuracy with no significant degradation (<0.1%). We evaluate training stability by fine-tuning and pre-training on Gemma-3 and demonstrate no tranining loss degradation during training.
+
+论文链接　https://www.microarch.org/micro59/program/#:~:text=TinyAct%3A%20Activation%20Functions%20are%20%28Almost%29%20Linear%20in%20Floating%20Point%20Representation
+录用依据　会议官网录用名单、论文集或正式日程
+核对链接　https://www.microarch.org/micro59/program/
+摘要来源　PaperHub 整理库所列英文摘要（按 MICRO 2026 报告场次和题名比对，可能与最终版有差异） https://xuanway.github.io/paperhub/MICRO/2026/Session-7A/tinyact-activation-functions-are-almost-linear-in-floating-point-representation/

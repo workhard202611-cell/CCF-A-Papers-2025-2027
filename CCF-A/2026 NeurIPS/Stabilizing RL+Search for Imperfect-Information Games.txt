@@ -1,0 +1,15 @@
+﻿题目　Stabilizing RL+Search for Imperfect-Information Games
+会议　2026 NeurIPS
+展示形式　【Poster】
+录用类别　Accept (poster)
+论文类别　主会研究论文
+
+关键词（自动提取自题目和摘要）　SHA；Imperfect-Information Games；Stabilizing RL+Search；value network；depth
+
+摘要
+Imperfect-information games model decision making when no player sees the whole state. Solving a large one is computationally prohibitive, because equilibrium-finding algorithms traverse the game tree, which grows exponentially with depth. Depth-limited solving sidesteps the cost by searching only a few moves ahead from the current state and estimating the value of the deeper nodes with a neural network, and the strongest programs for these games combine this search with reinforcement learning (RL+Search). In the Recursive Belief-based Learning (ReBeL) framework, every depth-limited subgame is solved with the same fixed number of counterfactual regret minimization (CFR) iterations. We show that this fixed budget is the dominant remaining source of seed-dependent noise in the recursive self-play loop. It forces the value network to fit policies of one solver maturity, and the resulting errors compound along the recursion. We propose Stochastic Horizon Annealing (SHA), which draws the budget of each subgame from a truncated Gaussian centered at the same mean and leaves the rest of ReBeL’s loop unchanged. The value network then regresses targets from a continuum of solving. depths, which weakens the correlation of the recursive errors and acts as an implicit ensemble at zero expected cost. SHA is a one-line change to any ReBeL-style trainer. Our analysis gives three results. SHA preserves the convergence rate of linear CFR. Under a regularity condition on how a target responds to its budget, the variance it adds to a single target is a small fraction of the squared error of one solve. Under an explicit cross-depth error-correlation model, which we verify on trained networks, the ratio of SHA to fixed-budget target variance decreases monotonically with the recursion depth. The theory therefore predicts lower variance across training runs, growing with the depth of the game, and experiments bear this out. On three Liar’s Dice variants and two Leduc variants, SHA narrows the across-run spread of final exploitability, the amount a best-responding opponent wins, by 34\% to 61\%, and within each family the reduction grows with the size of the game. Randomizing the horizon of the inner solver is thus a cheap stabilizer for recursive self-play with search.
+
+论文链接　https://openreview.net/forum?id=NzsjoeFQ45
+录用依据　NeurIPS 正式会议日程
+核对链接　https://neurips.cc/virtual/2026/poster/153095
+摘要来源　NeurIPS 官网

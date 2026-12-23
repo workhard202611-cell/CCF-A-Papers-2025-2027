@@ -1,0 +1,16 @@
+﻿题目　A Committee of One: Detecting and Correcting Label Noise with Test-Time Augmentation
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　learning with noisy labels；instance-dependent label noise；label noise detection；label correction；test-time augmentation；contrastive representation learning；memorization；data cleaning
+
+摘要
+Label noise can substantially degrade the stability and generalization of deep classifiers. Rather than designing a noise-robust training procedure, we address the problem at the data level by identifying and correcting corrupted labels before training the final model. We propose a data-cleaning framework based on a Siamese network and test-time augmentation. The network is trained once on the noisy dataset using a joint contrastive and classification objective and is then frozen. For each training sample, we generate views from a fixed set of twelve augmentation families and measure how often their predictions disagree with the recorded label. In all eleven settings with reference labels, mislabeled samples draw more disagreeing views on average than clean ones. That disagreement can come from predictions that change from view to view or from views that consistently favor another class. We use this augmented-view disagreement to identify suspicious samples, relabel them to the most frequently predicted class when predictions are sufficiently consistent, and remove them otherwise. We further show that the gap in expected disagreement splits into a margin term, non-negative whenever clean samples dominate in sensitivity-normalized margin, and an excess we measure to be positive. The detector is trained once and never retrained; only threshold selection trains a downstream classifier. Across CIFAR-10, CIFAR-100, and Fashion-MNIST with synthetic instance-dependent noise, our approach achieves detection AUROC values ranging from $0.907$ to $0.994$. On real annotation noise, a standard classifier trained on our cleaned labels reaches $93.90 \pm 0.11$ accuracy on CIFAR-10N, compared with $92.06 \pm 0.12$ for the strongest of nine single-model robust-training baselines evaluated together in a published common-codebase study, while matching its performance on CIFAR-100N. On Animal-10N, it achieves $87.11 \pm 0.44$.
+
+论文链接　https://openreview.net/forum?id=drp6gf7Elo
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=drp6gf7Elo&noteId=Ys0vlKd3Y8
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

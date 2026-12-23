@@ -1,0 +1,16 @@
+﻿题目　Reasoning Deeper through Controlled Sharpness
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Transformer；Softmax；Multi-hop Reasoning；Attention
+
+摘要
+Self-attention in Transformers uses softmax to normalize query–key products into a distribution of attention scores. A sharp distribution concentrates attention on a small number of tokens, whereas a flat one spreads it more evenly across tokens. Softmax, however, has no parameter that directly controls this sharpness. Instead, sharpness depends indirectly on the magnitudes of the query–key products, emerging through training and varying across random seeds. We identify an empirical association between attention sharpness and reasoning depth under softmax. Motivated by this association, we introduce powered L1 attention (L1p), a normalizing function whose sharpness is controlled by a per-layer exponent and whose attention scores are invariant to the overall magnitude of the query–key products. We further introduce a signed form of L1p that permits negative attention scores, which our ablations show is critical for reasoning depth. On a synthetic multi-hop reasoning task with an exactly controllable number of hops, L1p reaches greater reasoning depth than softmax and five alternative normalizing functions within the same training budget. At 4 hops, L1p solves the task in 18 of 32 runs with different random seeds, whereas every alternative succeeds in at most 3 of 32. At the same time, across 24 random seeds, L1p matches the language modeling perplexity of softmax within a pre-specified margin. These results show that directly controlling attention sharpness through an exponent, together with signed attention scores, can substantially increase the reasoning depth a Transformer achieves within a single forward pass under a fixed training budget.
+
+论文链接　https://openreview.net/forum?id=KTpdAjZKco
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=KTpdAjZKco&noteId=xGdg79jkxb
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

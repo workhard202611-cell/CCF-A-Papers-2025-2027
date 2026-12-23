@@ -1,0 +1,16 @@
+﻿题目　Bitwise-Identical Latent Reuse for Causal Video Encoders
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　video diffusion；VAE inference efficiency；latent caching；training-free acceleration；exact reuse；causal convolutions；receptive field；streaming video generation
+
+摘要
+Building latent caches for video training repeatedly encodes overlapping clips. Causal encoders initialize each clip independently, so cropping a source encoding can change its output. ClipStore exploits compatibility across encoder depths: shallow features become reusable earlier, while deeper features replace more computation. It repairs each request boundary, reuses shallow features, and switches to deeper features when dependencies and sampling phase match. The remaining layers maintain continuous request-local state. Given a request plan, ClipStore retains only consumed feature positions and uses calibrated costs to choose cuts, temporal groups, and GPU or host placement under feature budgets. Its Wan2.1 and CogVideoX implementations reproduce independent encodings bit for bit. Four-video studies reduce complete construction time by $9.5\%$ and $24.7\%$, respectively, and retained feature bytes by $21.9\%$ and $31.9\%$, relative to the faster optimized fixed-cut baseline. Speedups over the fastest measured independent tensor batches are $2.52\times$ and $2.39\times$. With Musubi's actual loader, sliding-window cache construction saves $14.2\%$ over the fastest fixed cut chosen per video, including decoding, preprocessing, and latent writes. The planner adapts reuse depth and feature placement as request count, clip length, overlap, temporal grouping, and feature budgets change.
+
+论文链接　https://openreview.net/forum?id=CBZwWadNFf
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=CBZwWadNFf&noteId=bzgGjPyaaY
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

@@ -1,0 +1,14 @@
+﻿题目　SeaStore: Redesigning Ceph’s Storage Backend for CPU-Efficient NVMe Performance
+会议　2026 ACM SIGOPS ATC
+展示形式　【Oral】
+论文类别　主会正式论文集
+
+关键词（自动提取自题目和摘要）　SeaStore；Redesigning Ceph；CPU-Efficient NVMe Performance
+
+摘要
+This paper presents SeaStore, a new CPU-efficient, NVMe-oriented storage backend for Ceph, a general-purpose distributed storage system. Over the past decade, Ceph has evolved alongside advancements in storage technology. However, it faces fundamental challenges in random I/O performance due to the structural limitations of its software stack that cannot be addressed via the modular changes adopted in the past. Addressing these limitations requires solving three design challenges: (1) the limitations of a heterogeneous and tightly coupled RocksDB-based architecture, (2) the lack of efficient per-core transaction processing, (3) maintaining high transaction concurrency without excessive contention. SeaStore efficiently overcomes these limitations by introducing three techniques: sharding with hybrid layout, cooperative optimistic pipeline processing, and contention reduction via structure-free updates. We have completely rebuilt the storage backend and integrated SeaStore into the Ceph mainline as a next generation storage backend. Our evaluation results show that SeaStore achieves up to 70% improvement in small random write performance, and scales IOPS with the number of cores. Furthermore, it offers at least 2x higher IOPS under mixed workloads and serves small random reads while reducing CPU usage by 25%.
+
+论文链接　https://doi.org/10.1145/3828523.3857112
+录用依据　Crossref 出版登记 · Proceedings of the 2026 ACM SIGOPS Annual Technical Conference · 399-413
+核对链接　https://atc.sigops.org/2026/schedule.html
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W7228923561

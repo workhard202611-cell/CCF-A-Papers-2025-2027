@@ -1,0 +1,16 @@
+﻿题目　Are Datasets Reliable? Pitfalls in Evaluating Decomposition-Attack Detection
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Large Language Models；Benchmark Dataset；Query Decomposition Attack；LLM Jailbreak
+
+摘要
+Decomposition attacks against large language models (LLMs) bypass safety measures by splitting a malicious query into multiple sub-queries that appear individually benign. Evaluating and defending against such attacks requires datasets of realistic attack instances. However, existing decomposition attack datasets suffer from several limitations, one of the most critical being that many of the generated sub-query sequences could plausibly arise from a benign query, making them insufficient as genuine attack instances. To address this limitation, we propose the Intent Ambiguity Score (IAS), a metric that quantifies how plausible it is that a given decomposed sequence could also arise from decomposing some benign query. IAS is computed by predicting a benign query whose decomposition is semantically equivalent to a malicious query's sub-query sequence, generating that query's own sub-query sequence, and then cross-evaluating whether each sub-query sequence is a natural decomposition of the other's original query. We provide a formal justification for IAS and compare it against human and LLM-based annotations. We also develop a new decomposition attack dataset generation pipeline that incorporates an IAS-based filtering mechanism. The resulting dataset provides more reliable ground truth for evaluating decomposition attacks: each sub-query appears benign in isolation, while the overall sequence is unlikely to be explained by a benign query. Experiments show that current closed- and open-weight LLMs frequently respond to every sub-query without refusal, and that the malicious intent of these decompositions is hidden from per-query detection but recoverable from the full sequence.
+
+论文链接　https://openreview.net/forum?id=F0NzC1CdRm
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=F0NzC1CdRm&noteId=5w1UooPHxv
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

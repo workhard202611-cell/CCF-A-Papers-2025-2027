@@ -1,0 +1,15 @@
+﻿题目　Toward a Secure Fixed-Point Implementation of the Falcon Signature Scheme
+会议　2026 CRYPTO
+展示形式　【Oral】
+论文类别　主会论文
+
+关键词（会议官网所列关键词）　Lattice constructions；Implementations；Real-world constructions
+
+摘要
+Falcon was selected by NIST in 2022 for standardization as a post-quantum digital signature scheme. Among all standardized signature schemes, Falcon achieves the smallest signature size. Its main drawback, however, is its reliance on floating-point arithmetic, which plays a critical role in the security analysis. In particular, the security of the sampling algorithm depends on relative error bounds in the analysis of Prest (ASIACRYPT 2017). This reliance poses significant challenges for practical implementations: some platforms lack floating-point units, floating-point division is not constant time on many processors, and protecting floating-point computations against side-channel attacks using masking techniques is particularly difficult on embedded devices. To address portability issues, Pornin proposed an implementation of Falcon that emulates floating-point arithmetic using integer operations only. While this approach enables deployment on a wider range of platforms, it incurs a substantial performance penalty compared to the native floating-point implementation (EPRINT 2019/893). In this work, we revisit the security analysis of Falcon ’s sampling algorithm and propose a new analysis based on absolute error bounds. We provide experiments to estimate error bounds. Building on this analysis, we present an efficient implementation relying solely on fixed-point arithmetic. Our approach requires a careful estimation of variable ranges and a precise determination of the required numerical precision. To this end, we devise lemmas that adapt the security analysis to absolute error. Furthermore, to obtain tighter bounds on the sampler inputs, we slightly modify the key generation procedure, following an approach similar to the Antrag key generation. The generated keys are genuine Falcon ones and they yield valid signatures with a distribution very close to the floating-point implementation once a key is fixed. Our C fixed-point implementation is approximately a factor of two slower than the original floating-point Falcon implementation, but achieves a speedup of five to ten times compared to integer-only implementations that emulate floating-point arithmetic.
+
+论文链接　https://doi.org/10.1007/978-3-032-35377-1_6
+录用依据　DBLP 所列正式论文集 CRYPTO (3) · 166-197
+核对链接　https://dblp.org/rec/conf/crypto/BragaFLP26
+摘要来源　Springer Nature Link　https://link.springer.com/chapter/10.1007/978-3-032-35377-1_6
+备注　Oral 依据为会议主日程的逐篇报告安排。 https://crypto.iacr.org/2026/json/program.json

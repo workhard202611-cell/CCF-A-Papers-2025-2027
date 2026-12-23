@@ -1,0 +1,16 @@
+﻿题目　Keepsake: Selective Spatial Memory for Long-Horizon Video Generation
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Video Generation；Memory；World Model；Long Horizon Video Generation
+
+摘要
+Long-horizon camera-controlled video generation relies on persistent memory to maintain scene consistency beyond the model's immediate temporal context. Existing systems follow two strategies to achieve this consistency. Full-history approaches retain all generated observations, causing unbounded storage and retrieval costs to grow while allowing low-fidelity memories to persist. Selective-construction approaches reduce redundancy, but make one-time retention decisions that are never revisited, even as an observation’s value changes with the evolving memory bank. Both strategies leave a shared question unresolved: as the generated history evolves, which stored observations should still remain in memory? Our key insight is that the value of a stored observation is not fixed, but relational: it depends on the alternatives currently available in the memory bank. A view supported by many geometrically and visually similar substitutes can be relinquished with little loss of coverage, whereas an observation with few viable alternatives should remain regardless of age. We introduce Keepsake, an online, training-free controller for fixed-capacity spatial memory. At each update, Keepsake constructs a pose–appearance graph over retained and newly generated observations, combining camera-pose proximity with visual similarity. A retention priority jointly captures the number of strong substitutes and the similarity of the closest alternative, allowing Keepsake to continually reassess memory value, preserve observations with little alternative support, and evict highly replaceable ones under a fixed budget. The controller modifies only the persistent-memory update; the host generator, denoising schedule, and retrieval rule remain unchanged. Across MemCam and WorldMem, Keepsake improves FVD and LPIPS under a fixed memory budget; on 180-second MemCam trajectories, it retains only 32 of 5,397 frames while reducing FVD by 35.1\%.
+
+论文链接　https://openreview.net/forum?id=La5pYzpBsd
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=La5pYzpBsd&noteId=J0Vtu8Su7J
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

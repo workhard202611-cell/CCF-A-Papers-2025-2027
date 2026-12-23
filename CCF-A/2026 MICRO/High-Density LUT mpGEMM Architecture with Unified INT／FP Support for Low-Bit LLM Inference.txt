@@ -1,0 +1,14 @@
+﻿题目　High-Density LUT mpGEMM Architecture with Unified INT/FP Support for Low-Bit LLM Inference
+会议　2026 MICRO
+展示形式　【Oral】
+论文类别　Session 1D: Low-Bit LUT-Based & Sparse Inference
+
+关键词（自动提取自题目和摘要）　High-Density LUT；Unified INT/FP Support；Low-Bit LLM Inference；LUT fabric；Architecture
+
+摘要
+With the rapid adoption of low-bit large language models (LLMs), mixed-precision GEMM (mpGEMM) has become a key efficiency bottleneck, which entails multiplying low-precision weights with high-precision activations. Lookup table (LUT)-based mpGEMM is a promising alternative that exploits data reuse opportunities by directly retrieving precomputed partial sums (psums). However, 2existing LUT-based designs suffer from two fundamental deficiencies. First, the reliance on inherently integer-only bit-serial compression renders them incompatible with modern FP4-family weights. Second, they necessitate dedicated precomputing units that, despite a duty cycle of less than 1%, may occupy up to 1/2 of the core area, leading to a severe structural area-utility paradox. To bridge these gaps, we propose Slime, the first high-density format-unified LUT-based mpGEMM architecture that provides native support for a diverse spectrum of 4-bit (and lower) integer and floating-point formats, including those with fine-grained scaling. Slime is underpinned by two key architectural innovations: (1) Exp-fold, a mathematical-to-architectural unification method that decomposes numbers into base and exponent components. By structurally folding the static exponential logic out of the memory table, it forms a highly compressed common representation, enabling a single LUT fabric to process both INT4 and FP4-family weights seamlessly. (2) Flow-match, a dynamic resource-recycling mechanism that repurposes the LUT fabric between precomputing and computation modes. It adaptively matches the hardware throughput and resource flow to the varying granularities of modern block-wise scaling. These mechanisms are physically realized through a novel multi-mapping LUT fabric that decouples logical lookups from physical storage. At core level, RTL implementation and evaluation demonstrate that Slime achieves up to 2.8× higher compute density and 1.2× higher energy efficiency compared to state-of-the-art LUT-based accelerators across representative LLM workloads.
+
+论文链接　https://www.microarch.org/micro59/program/#:~:text=High-Density%20LUT%20mpGEMM%20Architecture%20with%20Unified%20INT%2FFP%20Support%20for%20Low-Bit%20LLM%20Inference
+录用依据　会议官网录用名单、论文集或正式日程
+核对链接　https://www.microarch.org/micro59/program/
+摘要来源　PaperHub 整理库所列英文摘要（按 MICRO 2026 报告场次和题名比对，可能与最终版有差异） https://xuanway.github.io/paperhub/MICRO/2026/Session-1D/high-density-lut-mpgemm-architecture-with-unified-int-fp-support-for-low-bit-llm-inference/

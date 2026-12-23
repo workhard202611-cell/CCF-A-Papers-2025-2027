@@ -1,0 +1,14 @@
+﻿题目　FasterGS: Workload-Balanced Gaussian Splatting for Faster Training and Rendering
+会议　2026 ACM MM
+展示形式　【Poster】
+论文类别　Main Track
+
+关键词（自动提取自题目和摘要）　Workload-Balanced Gaussian Splatting；Faster Training；FasterGS；Rendering
+
+摘要
+3D Gaussian Splatting (3DGS) achieves high-quality real-time novel-view synthesis, yet its GPU efficiency is often limited by heterogeneous workloads and sequential alpha compositing. In practice, Gaussian primitives exhibit highly uneven spatial density and footprint sizes, causing substantial workload variance across threads/warps and introducing heavy-tailed latency in both per-Gaussian preprocessing and per-tile rasterization. Moreover, conventional tile-based rasterization relies on strictly ordered alpha blending, which exposes limited intra-pixel parallelism and amplifies warp divergence under irregular visibility and contribution counts. We present a scale-aware acceleration framework that reshapes 3DGS workloads to improve parallel efficiency without modifying the underlying representation. For small-footprint Gaussians, we aggregate multiple primitives and evenly distribute their computation across warp lanes to reduce underutilization. For large-footprint Gaussians, we decompose each primitive into independent sub-tasks and dispatch them across blocks to avoid single-block stragglers. To address the sequential dependency of alpha blending, we further introduce bucket-based parallel local compositing: per-tile primitives are partitioned into fixed-size buckets that are rendered independently and merged through an associative compositing rule, preserving correctness and differentiability. Across diverse standard benchmarks, our method consistently reduces training and rendering latency while maintaining comparable visual performance. Source code is available at \href{https://github.com/GoogolplexGoodenough/FasterGS}{{https://github.com/\allowbreak{}GoogolplexGoodenough/\allowbreak{}FasterGS}}.
+
+论文链接　https://2026.acmmm.org/site/technical-programme.html#:~:text=FasterGS%3A%20Workload-Balanced%20Gaussian%20Splatting%20for%20Faster%20Training%20and%20Rendering
+录用依据　会议官网录用名单、论文集或正式日程
+核对链接　https://2026.acmmm.org/site/technical-programme.html
+摘要来源　会议官网

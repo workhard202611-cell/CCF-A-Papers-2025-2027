@@ -1,0 +1,16 @@
+﻿题目　Where the Error Lives: Spectral Representations of Learned Kohn-Sham Hamiltonians
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　quantum chemistry；graph neural network；density functional theory
+
+摘要
+Kohn–Sham density functional theory (DFT) is the standard method for computing the electronic structure of molecules and materials, but its self-consistent- field (SCF) iterations make it expensive for large systems and high-throughput screening. Machine-learned Hamiltonian models offer a shortcut: an equivariant network predicts the Kohn–Sham Hamiltonian matrix from the atomic structure in one forward pass, and diagonalizing the prediction yields orbital energies, the HOMO–LUMO gap, molecular orbitals and the electron density, or an initial guess that accelerates DFT. These models are trained to match the reference matrix entry by entry, yet a small entry-wise error does not guarantee accurate eigenvalues and eigenvectors, which are what every downstream use requires. We represent the prediction error in the eigenbasis of the reference Hamiltonian, where it separates into sectors that each property, and each training signal, reads selectively. This representation explains why existing physics-informed losses help only partially: the wavefunction-alignment loss either weights all sectors uniformly or sees orbital energies only to first order, and the electron density is unchanged along about two thirds of the directions in which the prediction can be wrong, including every orbital-energy error. It also points to a representation of the Hamiltonian that sees every sector while staying in the language of the density: the cumulative local density of states (LDOS), the number of electrons at each point in space below each energy. We prove that it contains the density as a special case, responds to every component of the error, determines the Hamiltonian uniquely, and yields gradients that do not vanish for orbital energies far from their targets. Supervising a network through this representation requires no change to its architecture. Fine-tuning three Hamiltonian networks (QHNet, SPHNet and WANet) on QH9 in this way reduces the HOMO–LUMO gap error by 48–81%, 2.3–2.4 times more than the wavefunction-alignment loss, without increasing the element-wise error by more than 0.3%, and the gains carry over to out-of-distribution and molecular-dynamics splits (32–75%), where the wavefunction-alignment loss helps less and, on QHNet, makes the gap worse. These results show that how a predicted Hamiltonian is represented during training, not only the architecture that produces it, decides whether it is useful in practice.
+
+论文链接　https://openreview.net/forum?id=Gnb9q66kfJ
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=Gnb9q66kfJ&noteId=Wecy8OUPZm
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

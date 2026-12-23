@@ -1,0 +1,14 @@
+﻿题目　Compass: Dissecting Communication and Computation Operators for Efficient LLM Training
+会议　2026 INFOCOM
+展示形式　【Oral】
+论文类别　Main Technical Program
+
+关键词（自动提取自题目和摘要）　Computation Operators；Compass；Dissecting Communication；Efficient LLM Training；InterDecom
+
+摘要
+Overlapping communication and computation operators is a common practice to hide communication overheads, accelerating large language models (LLMs) training on GPU clusters. Existing systems achieve this through either intra-operator fusion (IntraFusion), which packs operators into a single large kernel, or inter-operator decomposition (InterDecom), which splits a tensor into multiple parts for pipelined execution. However, current IntraFusion methods underutilize network topology, causing suboptimal bandwidth usage on multiGPU systems, while InterDecom struggles to determine the optimal number of decomposed parts for peak performance. To address these issues, we introduce Compass, which employs systematic optimization and comprehensive modeling. First, we design a novel IntraFusion algorithm leveraging double-ring communications to maximize bandwidth utilization in hybrid NVLink-PCIe systems, achieving 1.5x-2.5x speedups. Second, we develop a decomposition model that mathematically derives the optimal tensor decomposition degree for InterDecom, improving performance by up to 1.3x. Finally, we develop a unified performance framework that accurately determines the best strategy for different scenarios. We validate Compass through extensive evaluation across 288 configurations and end-to-end experiments on real-world applications. The results demonstrate that Compass consistently selects the optimal strategy, achieving up to a 1.42x end-to-end speedup compared to the Megatron-LM baseline.
+
+论文链接　https://doi.org/10.1109/INFOCOM59046.2026.11571341
+录用依据　DBLP 所列正式论文集 INFOCOM · 1-10
+核对链接　https://infocom2026.ieee-infocom.org/main-technical-program
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W7166521938

@@ -1,0 +1,15 @@
+﻿题目　MedCache: Training-Free Spatially Aware Caching for Accelerated Medical Video Generation
+会议　2026 NeurIPS
+展示形式　【Poster】
+录用类别　Accept (poster)
+论文类别　主会研究论文
+
+关键词（自动提取自题目和摘要）　MedCache；Aware Caching；Accelerated Medical Video Generation；operating point；latent
+
+摘要
+Video world models are increasingly adapted to medical applications such as surgical simulation, procedural rehearsal, and synthetic data generation, but their inference cost remains a major barrier to practical use. Training-free caching can accelerate existing checkpoints without retraining, yet current methods trade decision quality against decision cost. Lightweight caches reduce the latent change to a single global statistic that weights every region equally, which is a poor fit for medical video, where clinically meaningful change is often confined to a small region, such as a tool-tissue interaction. Probe-based caches recover spatial awareness by partially running the network at every step, but this cost is paid whether or not the step is skipped, eroding the speedup. Our key observation is that the spatial signal needed for selective reuse is already present in the latent. We introduce $\textbf{MedCache}$, a training-free and probe-free cache for rectified-flow video generation. MedCache computes a spatial risk map directly from the latent with inexpensive arithmetic and uses it to weight the accumulated drift so that changes in high-risk regions count more toward the recompute decision. A prompt-derived domain prior sets the operating point, and a lazy consistency guard runs only when reuse is no longer clearly safe. Across three open world-model families (WAN2.1, Cosmos-Predict-2.5, and Cosmos-H-Surgical) and a HunyuanVideo transfer evaluation, MedCache accelerates every model tested and gives the strongest speed-quality trade-off in the medical and image-conditioned settings that motivate its design. On Cosmos-H-Surgical 2B Text2World, it raises Total quality from 0.767 to 0.837, achieving a $2.86\times$ speedup over the uncached baseline. Ablations show that risk-weighted drift is the main source of runtime gain, while the prompt prior and the lazy guard are optional controls that tune the operating point.
+
+论文链接　https://openreview.net/forum?id=nJdSfl9uaK
+录用依据　NeurIPS 正式会议日程
+核对链接　https://neurips.cc/virtual/2026/poster/149788
+摘要来源　NeurIPS 官网

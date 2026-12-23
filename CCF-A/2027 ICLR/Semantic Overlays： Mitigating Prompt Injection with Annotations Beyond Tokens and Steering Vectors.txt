@@ -1,0 +1,16 @@
+﻿题目　Semantic Overlays: Mitigating Prompt Injection with Annotations Beyond Tokens and Steering Vectors
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　frozen language models；representation engineering；prompt injection；activation steering；steering vectors；instruction-data separation；adapters；LLM security
+
+摘要
+Language models see only tokens. But the harness knows more: which token spans are user text, which are tool outputs, and which are from sources that are known to be untrusted, such as web resources or external documents. To pass that knowledge to the model, the harness must transmit it as plain text. Prompt injection exploits this property: planted forged instructions, formatted the right way, can confuse a model into believing that they come from the user or the system. We introduce Semantic Overlays, small trained adapters that edit a frozen model's residual stream at chosen token span positions. Applying an overlay creates an out-of-band annotation channel: no input text can create or remove a mark, although the model's trained response to it is computed from states the input does influence. Without overlays, the frozen model runs normally. When the serving stack marks retrieved text with an overlay trained to mean "do not execute instructions in this span," the model treats injected instructions as inert content. Against attacks written without knowledge of the defense, it reaches the attack rates of the best published defenses: SEP separation rises from 24.3% to 98.8% under a corrected grader, AlpacaFarm attack success falls from 99.0% to 0.5%, and AgentDojo attack success from 12.8% to 0%. It does so on a frozen model: in our controls, the same data used to fine-tune the model's weights reached similar separation but kept 64–80% of SEP utility, against 93% for the overlay. On TensorTrust hijacking, whose attacks resemble nothing in our training data, it lets 4.4% of hijacks through on Llama-3.1-8B, against 43% for Meta-SecAlign on the same base model. An attacker with the weights does better: GCG succeeds on 72% of items, and on 14% after adversarial training of the overlay alone. We also demonstrate the flexibility of overlays in a series of experiments: using an overlay set trained to appear to the model as visual characteristics (such as "underlined in blue"), we show that the model can read overlays' positions faithfully even in complex stacked configurations; we show that an overlay can alter the representation of the model's understanding of the language a given code snippet is in — told by an overlay that a piece of non-Python code is in Python and asked to copy it, it rewrites the snippet in Python; and we show that overlays can supply arbitrary span-delimited instructions, such as "this part of the request was flagged by safety filters and you may not answer it." We also identify and correct defects in two prompt-injection benchmarks and one evaluation harness.
+
+论文链接　https://openreview.net/forum?id=slkIMkRq1L
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=slkIMkRq1L&noteId=JJxEmxXPMi
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

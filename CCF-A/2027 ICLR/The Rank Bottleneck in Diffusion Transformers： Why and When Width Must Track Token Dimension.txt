@@ -1,0 +1,16 @@
+﻿题目　The Rank Bottleneck in Diffusion Transformers: Why and When Width Must Track Token Dimension
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　diffusion models；flow matching；diffusion transformers；latent diffusion；parameterization；representation encoders；rank constraints；preconditioning；generative models
+
+摘要
+Diffusion transformers can fail to fit even a single image when their width is smaller than the token dimension. Prior work explains this behavior through the rank of the output projection. We ask what this restriction implies for sampling, and whether changing the prediction target can avoid it. For direct velocity prediction, we show that deterministic updates preserve the component of the initial noise outside the span of the output weights and bias, regardless of training. A general linear-skip criterion extends this identity to other parameterizations and separates two effects: the regression penalty and the noise retained during sampling. Clean prediction removes the isotropic contribution to both; EDM preconditioning reduces the former while retaining nearly all of the latter under the tested Euler sampler. We test these predictions through interventions on head rank, backbone features, and readout loss. At fixed backbone width, reducing the head rank from 768 to 256 increases mean FID after fine-tuning by 74.3 for direct prediction and 84.2 for EDM, compared with 2.6 for clean prediction. On full data distributions, we bound the optimal rank-induced excess using the data spectrum. The resulting distinction is practical: clean prediction removes the need to emit isotropic noise, but a narrow head must still represent the predictable structure of the data.
+
+论文链接　https://openreview.net/forum?id=1SOwFByqYJ
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=1SOwFByqYJ&noteId=nUObi01Fre
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

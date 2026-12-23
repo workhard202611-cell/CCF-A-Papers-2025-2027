@@ -1,0 +1,14 @@
+﻿题目　BMV: Breaking Monolithic Verification for Fast Speculative LLM Inference
+会议　2026 ACM SIGOPS ATC
+展示形式　【Oral】
+论文类别　主会正式论文集
+
+关键词（自动提取自题目和摘要）　BMV；Breaking Monolithic Verification；Speculative LLM Inference；H200 GPU；drafting
+
+摘要
+Speculative decoding accelerates autoregressive generation by drafting and verifying multiple tokens in bulk. However, in many existing systems, verification remains monolithic: the candidate tree is processed through all transformer layers and projected over the full vocabulary before acceptance is resolved. This all-or-nothing design wastes verifier work on rejected branches, materializes transient KV state for discarded candidates, and creates pipeline imbalance. We present BMV, a serving system that breaks monolithic verification into staged verifier admission and exact final verification. The key insight is that intermediate target-model states provide evidence for pruning low-confidence branches before full-depth execution. BMV inserts a lightweight pruning stage between drafting and final verification: it performs prefix-guided pruning, preserves reusable KV state for surviving candidates through token-level prefix sharing, and coordinates the stages through a feedback-controlled asynchronous runtime. Final acceptance remains deferred to the exact verifier; pruning affects only speculation opportunities, not committed-token semantics. Across three LLMs (8B–70B) and diverse workloads, BMV achieves up to 5.80 × speedup over autoregressive decoding and 1.31 × over EAGLE-3 on a single H200 GPU, and improves pipeline throughput by 1.93 × on 5 × V100. A cost breakdown shows that auxiliary pruning logic adds less than 1% overhead, while verifier-side KV footprint is reduced by 30.9%. With a false negative rate of at most 2.61%, BMV demonstrates that staged verification is practical for scaling speculative LLM serving. The source code of BMV will be released at https://github.com/CGCL-codes/BMV .
+
+论文链接　https://doi.org/10.1145/3828523.3857099
+录用依据　Crossref 出版登记 · Proceedings of the 2026 ACM SIGOPS Annual Technical Conference · 1467-1483
+核对链接　https://atc.sigops.org/2026/schedule.html
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W7227177743

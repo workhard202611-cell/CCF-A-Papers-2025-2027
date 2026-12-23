@@ -1,0 +1,16 @@
+﻿题目　Audio Token Attention Is Predictable Before the Language Model Runs
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　audio language models；multimodal large language models；inference efficiency；token pruning；prefill reduction；KV cache；long-context inference；attention analysis；linear probing；training-free
+
+摘要
+A large audio language model (LALM) turns a minute of speech into 750–1,500 tokens and prefills every one. Image-token pruning often cuts after the language model's first layers, where image tokens draw little attention. Audio tokens draw much more attention there, and their ranking is still far from final, so a cut there is poorly guided. A cut before the language model saves more, but it needs a ranking before the model runs. Surprisingly, the attention an audio token will receive across the language model is already linearly predictable from its encoder output, before the language model runs. A linear map, fitted in closed form without labels, predicts this all-layer attention ranking at ρ ≥ .69 on eleven of thirteen LALMs. Our method, Triage, cuts audio tokens by this prediction and cuts again at layer 2, correcting the prediction with the attention observed there. Triage sets its compression without labels, under two budgets that limit how far its output may differ from the model's own full-audio output. At the conservative budget, its accuracy falls by a median of .03, and its word error rate rises by a median of .011. At the aggressive budget, its word error rate is below DART's in all twelve transcription cases, by a median of .138. On multiple choice, at 2.9–10× compression, it outperforms DART, on average the strongest baseline that cuts before the language model, in all twelve cases and by .07 in mean accuracy. Its accuracy loss against full audio is 40% smaller than DART's. Because it cuts before the language model, it raises the audio that fits in Qwen2.5-Omni-3B's context window from 21.8 to about 62 minutes. At its most compressive point, Triage lets one A100 serve 6.9× as many concurrent 5-minute streams of that model as with full audio. Project page: https://audio-triage.github.io
+
+论文链接　https://openreview.net/forum?id=1DvvJkCmz2
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=1DvvJkCmz2&noteId=0u2JbxeSfi
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

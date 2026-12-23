@@ -1,0 +1,16 @@
+﻿题目　Learning What the Group Cannot Tell: Decomposed Critics for LLM Reinforcement Learning
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　large language models；reinforcement learning；value estimation；credit assignment
+
+摘要
+Reinforcement learning (RL) has become an important approach for post-training large language models (LLMs). In many LLM RL tasks, feedback is sparse or available only at the end of a trajectory, making credit assignment across intermediate states important for effective policy optimization. Proximal Policy Optimization (PPO) addresses this problem with a learned value function, which estimates the expected return of intermediate states and provides state-dependent advantages for policy updates. However, modern LLM-based RL algorithms typically collect multiple rollouts for each prompt, thereby exposing group-level information that conventional critics do not explicitly exploit. In this work, we revisit critic learning in such grouped settings.Instead of learning the full state value directly from individual terminal outcomes, We decompose value estimation into two complementary components: a prompt-level success prior estimated from grouped rollouts and history-dependent evidence learned by the critic. Based on this decomposition, we introduce **G**roup-**A**nchored **V**alue **E**stimation (GAVE), which trains the critic with a group-conditional objective and reconstructs standard state values by combining the learned correction with an empirical prompt prior. We further prove that estimation errors in the empirical prior are not amplified in expectation during reconstruction, yielding a finite-sample error bound. Experiments on LLM agent tasks show that GAVE consistently improves both overall and within-prompt value estimation compared with conventional critics and information-matched baselines, while also leading to improved policy optimization.
+
+论文链接　https://openreview.net/forum?id=Mar13jaBrq
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=Mar13jaBrq&noteId=mthE38WHc7
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

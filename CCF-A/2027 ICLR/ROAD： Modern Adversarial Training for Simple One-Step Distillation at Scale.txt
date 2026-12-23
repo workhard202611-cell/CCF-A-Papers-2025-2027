@@ -1,0 +1,16 @@
+﻿题目　ROAD: Modern Adversarial Training for Simple One-Step Distillation at Scale
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　one-step diffusion distillation；adversarial distillation；GAN；text-to-image generation；projected discriminator；Transformer critic；random feature mixing；Jacobian R1；diffusion models
+
+摘要
+One-step distillation turns pretrained diffusion models into fast generators. However, the strongest one-step methods often simplify inference at the cost of complicated training, which combines multiple objectives or stages. Pure adversarial training against real data is far simpler, but it has struggled at modern text-to-image scale. We propose ROAD (Representation-grounded One-step Adversarial Distillation), a single-stage framework that trains a one-step generator with a single adversarial objective. Our central finding is that pure adversarial distillation becomes stable and prompt-aligned at scale only when its critic is able to effectively exploit the semantic representations of a frozen visual encoder. We identify three requirements for such a critic. First, semantic tokens call for content-based aggregation, so we design a Lipschitz-controlled Transformer critic with token-level text conditioning. Second, a critic that views the features through one fixed random mixing co-adapts with the generator, and long training then degrades. We therefore re-draw the mixing periodically, which prevents this degradation. Third, a dense, vector-valued critic needs a penalty on every logit. We therefore introduce Jacobian R1 (JR1), which penalizes the full input–logit Jacobian. One-step ROAD reaches an FID of 11.25 and a CLIP score of 0.338 on SDXL, and 13.89 and 0.343 on SD3.5-M. In both metrics, it surpasses the two multi-step teachers. On SD3.5-M, it also surpasses all evaluated four-step baselines. Moreover, ROAD retains substantial diversity, with higher per-prompt diversity than both teachers. ROAD also converges much more quickly, and on SDXL it reaches ODE-initialized DMD2’s best FID with 9.25 times fewer GPU-hours.
+
+论文链接　https://openreview.net/forum?id=F2yhDYSxM2
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=F2yhDYSxM2&noteId=qIxGEejegU
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

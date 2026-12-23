@@ -1,0 +1,14 @@
+﻿题目　Don't Get Stuck in Traffic: A Case for Contention-Aware Translation Offloading
+会议　2026 MICRO
+展示形式　【Oral】
+论文类别　Session 8B: DRAM Reliability, ECC & Address Translation
+
+关键词（自动提取自题目和摘要）　local DRAM；CMM；CATO；Contention-Aware Translation Offloading；Traffic
+
+摘要
+CXL-based tiered memory is emerging as a promising approach for scaling memory capacity and bandwidth beyond the limits of conventional DRAM channels. In this architecture, local DRAM serves as the fast tier, while CXL-attached memory (CMM) provides capacity expansion. Consequently, performance increasingly depends on how effectively memory traffic is balanced across the two tiers. However, page tables remain in local DRAM, forcing all page walks to access the fast tier regardless of its contention level. These page walks increase contention in local DRAM and compete with regular data accesses. Under heavy contention, local DRAM latency can increase substantially and even exceed CMM latency. To tackle this problem, we propose CATO, a contention-aware translation offloading mechanism that adapts the translation path based on runtime tier latency. CATO periodically monitors the latency of local DRAM and CMM using low-overhead hardware counters, then selects the faster tier for address translation. On each TLB miss, the MMU follows this decision, either performing a conventional page-table walk in local DRAM or offloading the translation to CMM. To enable offloading, CATO maintains a compact, hash-indexed replica of last-level PTEs in a reserved region of CMM. Across memory-intensive and irregular workloads, CATO reduces translation latency by 33% and improves application performance by 15.8% on average. Even with Transparent Huge Pages (THP) enabled, which inherently reduces translation overhead, CATO still delivers a 7% performance improvement.
+
+论文链接　https://www.microarch.org/micro59/program/#:~:text=Don%27t%20Get%20Stuck%20in%20Traffic%3A%20A%20Case%20for%20Contention-Aware%20Translation%20Offloading
+录用依据　会议官网录用名单、论文集或正式日程
+核对链接　https://www.microarch.org/micro59/program/
+摘要来源　PaperHub 整理库所列英文摘要（按 MICRO 2026 报告场次和题名比对，可能与最终版有差异） https://xuanway.github.io/paperhub/MICRO/2026/Session-8B/don-t-get-stuck-in-traffic-a-case-for-contention-aware-translation-offloading/

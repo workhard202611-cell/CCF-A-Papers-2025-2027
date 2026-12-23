@@ -1,0 +1,16 @@
+﻿题目　Quadrature-TreeSHAP: Fast and Stable Shapley Values and Interactions
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　SHAP；Shapley；TreeSHAP；explainability；decision trees；Gauss Legendre
+
+摘要
+Shapley values are a standard tool for explaining predictions of tree ensembles, with Path-Dependent SHAP being the most widely used variant. Despite substantial progress, existing methods still exhibit trade-offs between depth-dependent runtime, numerical stability, and support for higher-order interactions. To address these challenges, we introduce Quadrature-TreeSHAP, a quadrature-based reformulation of Path-Dependent TreeSHAP that is numerically stable, naturally extends to any-order Shapley interaction values and is practically insensitive to tree depth. Our implementation supports both CPU and GPU and is integrated into XGBoost. Our method is based on a weighted-Banzhaf interaction polynomial, which expresses Banzhaf interaction values as expectations under a feature participation probability $p$. Shapley values and any-order interaction values are then recovered by integrating these polynomials over $p$ from 0 to 1. We evaluate these integrals using Gauss--Legendre quadrature, and show that, in practice, only $8$ fixed quadrature points are sufficient to reach machine precision. In fact, Quadrature-TreeSHAP with $8$ fixed points achieves greater numerical stability than TreeSHAP. This fixed-point formulation removes depth dependence from the inner computation and enables efficient SIMD execution. We confirm these advantages empirically. On 12 XGBoost benchmarks, Quadrature-TreeSHAP computes Shapley values $1.06\times$ to $10.59\times$ faster than TreeSHAP on CPU and $1.84\times$ to $6.95\times$ faster than GPUTreeSHAP on GPU. Shapley pairwise interactions are $3.80\times$ to $58.11\times$ faster on CPU, with higher-order interactions achieving speedups of up to $1200\times$ compared to TreeSHAP-IQ.
+
+论文链接　https://openreview.net/forum?id=WiR8LMoIJi
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=WiR8LMoIJi&noteId=Dp2oHPoEy6
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

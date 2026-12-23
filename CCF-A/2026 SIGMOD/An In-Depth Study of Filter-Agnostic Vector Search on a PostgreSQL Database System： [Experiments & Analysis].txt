@@ -1,0 +1,15 @@
+﻿题目　An In-Depth Study of Filter-Agnostic Vector Search on a PostgreSQL Database System: [Experiments & Analysis]
+会议　2026 SIGMOD
+展示形式　【Oral】 【Poster】
+论文类别　SIGMOD Research Papers · Round 4
+
+关键词（自动提取自题目和摘要）　In-Depth Study；Filter-Agnostic Vector Search；PostgreSQL Database System；distance computations；system-level overheads
+
+摘要
+Filtered Vector Search (FVS) is critical for supporting semantic search and GenAI applications in modern database systems. However, existing research most often evaluates algorithms in specialized libraries, making optimistic assumptions that do not align with enterprise-grade database systems. Our work challenges this premise by demonstrating that in a production-grade database system, commonly made assumptions do not hold, leading to performance characteristics and algorithmic trade-offs that are fundamentally different from those observed in isolated library settings. This paper presents the first in-depth analysis of filter-agnostic FVS algorithms within a production PostgreSQL-compatible system. We systematically evaluate post-filtering and inline-filtering strategies across a wide range of selectivities and correlations. Our central finding is that the optimal algorithm is not dictated by the cost of distance computations alone, but that system-level overheads that come from both distance computations and filter operations (like page accesses and data retrieval) play a significant role. We demonstrate that graph-based approaches (such as NaviX/ACORN) can incur prohibitive numbers of filter checks and system-level overheads, compared with clustering-based indexes such as ScaNN, often canceling out their theoretical benefits in real-world database environments. Ultimately, our findings provide the database community with crucial insights and practical guidelines, demonstrating that the optimal choice for a filter-agnostic FVS algorithm is not absolute, but rather a system-aware decision contingent on the interplay between workload characteristics and the underlying costs of data access in a real-world database architecture.
+
+论文链接　https://doi.org/10.1145/3802011
+录用依据　会议官网录用名单、论文集或正式日程
+核对链接　https://2026.sigmod.org/sigmod_papers.shtml
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W7141390690
+备注　Oral 依据为SIGMOD Research 报告时段，按出版 DOI 核对。 https://2026.sigmod.org/sigmod_program_detailed.shtml Poster 依据为大会逐篇海报分配表，改题项按作者名单核对。 https://2026.sigmod.org/sigmod-pods_poster_session.shtml

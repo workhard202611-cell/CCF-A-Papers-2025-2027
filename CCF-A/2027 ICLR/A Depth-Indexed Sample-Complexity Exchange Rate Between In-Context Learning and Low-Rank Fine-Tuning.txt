@@ -1,0 +1,16 @@
+﻿题目　A Depth-Indexed Sample-Complexity Exchange Rate Between In-Context Learning and Low-Rank Fine-Tuning
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Sample Complexity；Exchange Rate；LoRA；ICL
+
+摘要
+In-context learning (ICL) and low-rank (LoRA) fine-tuning are rarely compared on equal footing. We place both on one statistical model, a rank-$r$ linear map estimated from $K$ demonstrations or $m$ fine-tuning examples, and ask how many demonstrations $K^\ast(m,L)$ match an $m$-example fine-tune at depth $L$. The answer depends on what attention can store. Any in-context estimator that is linear in the labels, including gradient-descent linear attention and any head bottleneck, needs asymptotically at least $d^2/[r(2d-r)]$ demonstrations per fine-tuning example, at every depth. With $r$ register tokens, the role played by system prompts, soft prompts and memory tokens, a fixed weight-tied block implements factored gradient descent exactly, so ICL and LoRA become the same algorithm. Against a converged fine-tune, the exchange rate then measures the optimization budget that depth affords: it diverges below a critical depth $L^\ast=\log(\sigma_r/\lambda_0)/[2\log(1+2\eta\sigma_r)]$ and reaches $1{:}1$ above it, while at matched budget label-linear attention departs from LoRA in both directions, needing fewer demonstrations below a crossover depth and $3.4\times$ more above it. We prove a two-sided escape-time bound whose constants are independent of the initialization scale $\lambda_0$, which the registers set. Task families with $k<rd$ effective parameters lower the achievable rate to $k/[r(2d-r)]$, and pretrained registers shift $L^\ast$ by roughly $4\times$ without removing the transition. Trained linear transformers confirm the label-linear separation and reach the reduced-rank floor by a shallower route than factored descent.
+
+论文链接　https://openreview.net/forum?id=NT9WMkWqlG
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=NT9WMkWqlG&noteId=HE22IY4Y95
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

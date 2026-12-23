@@ -1,0 +1,16 @@
+﻿题目　String Atlas: Breaking the One-Tokenizer Assumption in Language Modeling
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　LLM；Tokenization；Pre-training
+
+摘要
+Standard language models are trained with a single canonical tokenizer. This is problematic because the tokenizer gets effectively fixed into the weights, and changing it afterwards typically requires a post-hoc transfer method and continued training. However, tokenizer choice is far from a cosmetic preprocessing step; each tokenizer trades off multiple competing qualities, including domain compression, effective context length, arithmetic capabilities, multilingual fairness, etc. As such, it would be useful to be able to train a single model to support multiple tokenizers, and then be able to easily switch between them at inference time instead of being locked to one canonical tokenizer. To this end, we introduce String Atlas, an architecture that natively supports multiple tokenizers from pretraining. Instead of allocating separate embedding tables for each tokenizer, which fragments learning, String Atlas keys embedding parameters by the *underlying byte string*, and shares parameters across tokenizers whenever they share strings in common. Across suites of tokenizer sets varying domains, granularity, and even algorithm, we find that String Atlas allows a language model to support several tokenizer interfaces simultaneously, nearly matching the performance of independently trained specialists while *maintaining the training and inference costs of a single model*. Together, these results break the one-tokenizer assumption that binds a model to its vocabulary and reframe tokenizers as interchangeable views over a single shared lexicon.
+
+论文链接　https://openreview.net/forum?id=Fmz7UBEMzG
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=Fmz7UBEMzG&noteId=C8gCkddAGi
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

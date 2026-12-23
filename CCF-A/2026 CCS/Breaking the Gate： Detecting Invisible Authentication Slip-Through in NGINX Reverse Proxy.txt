@@ -1,0 +1,15 @@
+﻿题目　Breaking the Gate: Detecting Invisible Authentication Slip-Through in NGINX Reverse Proxy
+会议　2026 CCS
+展示形式　【Oral】
+论文类别　主会正式论文集
+
+关键词（自动提取自题目和摘要）　NGINX Reverse Proxy；Detecting Invisible Authentication Slip-Through；Breaking；Gate；NginxBuster
+
+摘要
+Nginx serves as the authentication enforcement point for millions of web applications, yet its configuration language can silently disable authentication through cross-directive interactions among location ordering, map variable resolution, URI normalization, and per-block access controls. We identify seven classes of configuration-semantic authentication bypasses that arise from these interactions and present NginxBuster, a detection framework combining static configuration analysis with targeted active validation. NginxBuster's static analyzer models nginx's four-phase location matching algorithm to detect cross-location routing conflicts, while a configuration-aware mutation engine derives all test payloads from the target configuration's structure. A dual-baseline detection model confirms bypasses only when unauthenticated requests achieve authenticated-equivalent responses. On 20 synthetic benchmarks containing 55 planted vulnerability instances, the static analyzer detected 54 true positives with 3 false positives (precision 0.95, recall 0.98); an active scanner issuing 1.1 million mutated requests independently confirmed 44 of these as working bypasses against live nginx deployments. Five widely-used security tools tested under identical conditions detected at most one vulnerability class. On 1,344 real-world nginx configurations drawn from 10,434 configuration files collected from public GitHub repositories, NginxBuster flagged 11.8% as vulnerable; manual verification confirmed 144 of 195 vulnerability-class flags as genuine bypasses. These results demonstrate that authentication correctness is a property of the entire routing configuration, not of any individual directive, and that detecting configuration-semantic bypasses requires routing-aware analysis that no existing tool provides.
+
+论文链接　https://doi.org/10.1145/3830454.3846523
+录用依据　Crossref 出版登记 · Proceedings of the 2026 ACM SIGSAC Conference on Computer and Communications Security · 5284-5298
+核对链接　https://sigsac.org/ccs/CCS2026/program/accepted-papers.html
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W7225862648
+备注　Oral 依据为会议官网的论文报告场次或报告时间表。 https://www.sigsac.org/ccs/CCS2026/program/schedule.html

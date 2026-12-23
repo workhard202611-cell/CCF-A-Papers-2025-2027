@@ -1,0 +1,16 @@
+﻿题目　Fork-dLLM: Avoiding the Flexibility Trap in Diffusion Language Models
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Diffusion Language Models；RL；Flexibility Trap
+
+摘要
+Masked diffusion language models (dLLMs) have shown strong potential for faster inference through parallel token generation when combined with confidence-based samplers. However, recent work has shown that such methods can defer unmasking high-entropy *fork* positions at which multiple plausible continuations exist. This results in reduced generation diversity, as shown by worse pass@$k$ scaling, and limits gains obtainable from RL post-training. To avoid this *flexibility trap*, prior work advocated for autoregressive (AR) sampling. Here, we show that discarding confidence-based sampling is unnecessary and, once inference cost is taken into account, wasteful. We first propose *Fork-dLLM*, a simple hybrid sampler that uses AR-style ordering only at uncertain fallback steps while retaining parallel generation otherwise. We then extend the same principle to post-training with *ForkGRPO*, which uses Fork-dLLM rollouts and applies the GRPO objective only at fallback steps, therefore substantially reducing rollout and optimization cost. In our experiments, Fork-dLLM matches the strong pass@$k$ scaling of AR sampling while being $2$--$3\times$ more efficient, and ForkGRPO achieves downstream performance comparable to or better than AR-based GRPO baselines at a substantially lower training cost.
+
+论文链接　https://openreview.net/forum?id=BXpfO5jRYk
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=BXpfO5jRYk&noteId=dT7Cru1SMG
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

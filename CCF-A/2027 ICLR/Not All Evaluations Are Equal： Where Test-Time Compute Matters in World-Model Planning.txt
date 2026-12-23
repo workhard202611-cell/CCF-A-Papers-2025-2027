@@ -1,0 +1,16 @@
+﻿题目　Not All Evaluations Are Equal: Where Test-Time Compute Matters in World-Model Planning
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　world models；model-based planning；test-time compute；cross-entropy method；model predictive control
+
+摘要
+Planning with a learned world model spends its test-time compute on scoring candidate action sequences. Sampling-based planners such as the cross-entropy method (CEM) give every candidate in every round the same full world-model evaluation, although the proposal contracts as the search proceeds. We ask which of these evaluations shape the decision. A common multi-fidelity strategy spends cheap evaluations on exploration and reserves exact ones for refinement. With pretrained latent world models on PushT, Reacher, and Two-Room, we find the opposite: the decision is made early, and late rounds refine it. Approximating late-round scores with a run-time linear operator does not change success detectably on any task. Approximating the same number of early rounds lowers success on PushT under CEM, iCEM, and MPPI and on Two-Room under CEM and MPPI. It harms the search more than score noise that moves it nearly as far. The contraction accounts for the asymmetry: a selection error shifts the proposal in proportion to its scale, so on PushT the displacement caused by the operator falls 2.7-fold across rounds while its rank correlation stays at 0.21–0.28. Late refinement still lowers model cost, and Exact-to-Local CEM (E2L-CEM) keeps it at a lower price: it scores the early rounds exactly, scores later rounds with the operator refitted every few rounds, and spends the time saved on more rounds. Against truncated native CEM at comparable planning time on 3,375 PushT and 2,950 Two-Room start states, it improves the trade-off between pre-success cost and planning time with no detectable success difference. At the high budget, its mean pre-success cost is close to native CEM with 60 rounds while using 24% less planning time on PushT and 7% less on Two-Room.
+
+论文链接　https://openreview.net/forum?id=1vmM17t1R8
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=1vmM17t1R8&noteId=Bc2TPzKOsR
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

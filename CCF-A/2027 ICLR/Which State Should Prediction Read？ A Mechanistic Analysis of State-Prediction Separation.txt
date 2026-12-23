@@ -1,0 +1,16 @@
+﻿题目　Which State Should Prediction Read? A Mechanistic Analysis of State-Prediction Separation
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　mechanistic interpretability；induction heads；language models；transformer architecture；state–prediction separation；compute efficiency
+
+摘要
+Each hidden state in a decoder-only Transformer does two jobs: it stores context for later tokens and predicts the next token. To trace each job on its own, we give the two jobs separate towers with separate weights. In attention patterns, we find that state heads record the previous token at each position and prediction heads match against that record. Ablating these state heads, we observe that prediction’s retrieval weakens more than its other predictions, and restoring one of them af- ter the context is corrupted recovers part of it. Our probes show that state keeps previous-token information through all its layers, while prediction loses it in its later layers. Restricting prediction’s reads and lesioning layers, we find that it de- pends most on later state layers and distant positions. We therefore design Sequen- tial, in which every prediction layer reads the final state. At equal non-embedding parameters and floating-point operations (FLOPs), we show that Sequential beats the Transformer at all four sizes we compare, up to 327M non-embedding param- eters: validation loss is lower by 0.042–0.079 nats/token and zero-shot accuracy is higher. Sequential also leads on out-of-domain text at 92M and 327M and, at 92M, keeps its lead across 32K-token documents. Against State–Prediction Sepa- ration (SPS), which spends nearly twice the FLOPs per token, Sequential matches or beats it per token at small sizes and beats it at equal training FLOPs.
+
+论文链接　https://openreview.net/forum?id=FgNg0T6sTW
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=FgNg0T6sTW&noteId=7TseU8CAL9
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

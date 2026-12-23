@@ -1,0 +1,16 @@
+﻿题目　Length-Independent State Tracking Under a Parallel Scan
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　state tracking；recurrent neural networks；parallel scan；finite precision；length generalization；finite automata；state space models；linear RNNs；transformation monoids；attractor dynamics；automata extraction；sequence processing
+
+摘要
+Learning robust and scalable finite-state tracking is fundamental to sequence processing. Linear recurrent neural networks (RNNs), linear attention and state space models train in parallel because their recurrences are affine, but their expressivity guarantees assume idealized arithmetic and do not extend to finite precision, where the parallel scan that makes them fast is itself a source of perturbation. We formalize finite-state tracking at finite precision and characterize *length independence*: tracking that stays correct at every sequence length, at a precision cost that does not grow with the length. It requires two competing dynamics within a single map: *contraction* to suppress numerical perturbations and *separation* to keep distinct states apart. Affine recurrences offer a single rate at each step to serve both roles, and we prove that at finite precision they realize at most *definite* automata, whose state depends only on a bounded window of recent inputs. Reading scan compatibility as a computational budget instead of a restriction on the update map, we introduce the *Neural Finite-State Machine* (Neural-FSM), a nonaffine, scan-compatible RNN built for length-independent finite-state tracking. On synthetic tasks spanning groups, noninvertible monoids and textual state tracking, affine baselines fail on every nondefinite task, while a single Neural-FSM layer learns the exact transition tables of every algebraic task, which certifies correctness beyond the tested lengths. On streamed keyword spotting, where the state is abstract and only the final answer is supervised, a Neural-FSM keeps a spoken digit through hours of noise, while the affine baselines lose it. The theory also offers a reading of why pretrained Mamba-2 models fail on long contexts even when the information to retrieve sits right before the question: their decay is too weak to remove the perturbation that accumulates in their state. Enforcing a stronger decay without retraining restores a definite, length-independent behavior.
+
+论文链接　https://openreview.net/forum?id=U4SXtm1SBf
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=U4SXtm1SBf&noteId=bDwi5JRcC7
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

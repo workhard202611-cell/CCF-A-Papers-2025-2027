@@ -1,0 +1,16 @@
+﻿题目　Correct Answers, Invalid Traces: What Verifiable Grade-School Math Reveals About Chain-of-Thought Traces
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　chain-of-thought；reasoning traces；trace validity；faithfulness；iGSM；synthetic grade-school math；out-of-distribution generalization
+
+摘要
+Chain-of-thought traces are widely read as records of how models reach their answers, informing debugging, agent auditing, and claims about reasoning. Testing this interpretation is difficult because natural-language thinking traces are rarely mechanically verifiable. We revisit it in iGSM, a synthetic grade-school mathematics benchmark designed to study thinking traces and used to support claims of learned reasoning and planning. Crucially, iGSM exposes the exact quantities and dependencies a correct solution must use, so we can check generated traces step by step and test whether correct answers are reliably accompanied by valid traces. We train GPT-2-size models from scratch and vary only the trace that accompanies each training problem. Clean models, which are trained on the reference traces of iGSM, reach almost 100% accuracy in distribution. Models trained on traces swapped between unrelated problems still answer 82% of in-distribution problems correctly. Models whose training traces have the tokens of the first 10% of their sentences shuffled still keep near-clean accuracy, even out of distribution. In both cases no generated trace passes verification as a whole, although for the shuffled models the derivation after the shuffled block is valid most of the time (81.6% for the hardest instances). For the clean model, answer correctness and trace validity almost coincide in distribution, but decouple out of distribution. On the hardest instances we test, 31.6% of correct answers have invalid traces. Even under a strict count that leaves out every failure a coincidence of values can explain, 16.7% of correct answers still have invalid traces. This decoupling persists in a model four times the size, in models trained by others on a related benchmark, and after reinforcement learning with an outcome reward. Gating the reward on the checker raises trace validity, but validity still decays with distance from the training range. Finally, the minimal traces of these models have been read as evidence of planning. A minimal trace computes exactly the quantities the question depends on, and a non-minimal trace computes others too. We find that training on non-minimal traces makes the emitted traces non-minimal, and that re-asking the same problem about a different quantity reveals unnecessary computations inherited from the original query. So minimality is weak evidence of planning. We discuss the implications for chain-of-thought monitoring and AI safety under distribution shift.
+
+论文链接　https://openreview.net/forum?id=Cx5GsIJgpZ
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=Cx5GsIJgpZ&noteId=wWAbteGEit
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

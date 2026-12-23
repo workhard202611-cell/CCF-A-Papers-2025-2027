@@ -1,0 +1,15 @@
+﻿题目　LDM-is-AE: Latent Diffusion is an Auto-Encoder for End-to-End Image Generation
+会议　2026 NeurIPS
+展示形式　【Poster】
+录用类别　Accept (poster)
+论文类别　主会研究论文
+
+关键词（自动提取自题目和摘要）　Latent Diffusion；End-to-End Image Generation；Auto-Encoder；latent space；denoising dynamics
+
+摘要
+Latent Diffusion Models (LDMs) typically adopt a two-stage pipeline: an auto-encoder (AE) is first pre-trained to define a latent space, then a diffusion model is trained to perform denoising within it. Such a two-stage design introduces a representation mismatch, as the latent space is optimized for reconstruction rather than adapting the denoising dynamics. We reveal that the **LDM** itself **is** an **AE**, and consequently present **LDM-is-AE**, an end-to-end one-stage LDM training framework that eliminates the need for a separately trained tokenizer. Our key observation is that the LDM backbone actually performs a *latent-to-feature-to-latent* transformation at each denoising step, which can be interpreted as an internal decoding--encoding process. Leveraging this structure, we split the DiT backbone into two reciprocal components, **DiT-E** (i.e., DiT Encoding) and **DiT-D** (i.e., DiT Decoding), and impose image-space supervision on the intermediate features across all timesteps. Our model encourages the internal representation to align with the image domain throughout denoising, thereby establishing an explicit *latent-to-image-to-latent* path. At the zero-noise timestep, our model further performs an *image-to-latent-to-image* mapping, corresponding to an auto-encoding process. As a result, LDM-is-AE jointly learns latent representations and denoising dynamics in an end-to-end manner, yielding a diffusion-native latent space tailored to the generation process. Experiments demonstrate that LDM-is-AE exhibits highly competitive generation performance, achieving an FID of 1.80 and 1.90 on $256\times 256$ and $512\times 512$ class-conditional image generation, respectively. Code can be found in https://github.com/PolyU-VCLab/LDMisAE.
+
+论文链接　https://openreview.net/forum?id=6ZJ78XqDXZ
+录用依据　NeurIPS 正式会议日程
+核对链接　https://neurips.cc/virtual/2026/poster/155308
+摘要来源　NeurIPS 官网

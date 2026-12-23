@@ -1,0 +1,16 @@
+﻿题目　Self-Evolving Decomposition for Multi-Agent Proof Autoformalization
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Self-evolution；Large Language Model；Autoformalization
+
+摘要
+Large language models are beginning to produce proofs at the frontier of mathematics, whose correctness can no longer rest on human review alone. Formal verification in Lean has thus become the standard for certifying such results, and autoformalization is the bridge from informal proofs to verifiable ones. Existing efforts mostly formalize only the theorem statement. However, verifying the reasoning requires formalizing the entire proof, which is crucial for frontier mathematics yet remains underexplored. Current approaches either train models at high cost or retry blindly at inference time. We introduce ToMap, a pipeline of a Decomposer, a Formalizer, and a Prover that evolves at test time under the guidance of rubrics and Lean verification. Bottleneck analysis identifies the Decomposer as the critical stage, since its proof units govern whether downstream agents succeed. ToMap therefore keeps the Formalizer and the Prover fixed and spends its test time computing on the decomposition alone. At its core, ToMap maintains a pool of candidate decompositions, scores each one with rubrics, and evolves those on the Pareto frontier. A frontier candidate whose rubric scores all exceed a threshold is then verified in Lean. If it fails, its diagnostics guide the next round. The decomposition thus self-evolves at test time. On ProofFlowBench and miniF2F, ToMap improves verified and faithful formalization by an average of 20.3\% in absolute terms over the strongest training-free baseline, with less running time, and most of the improvement arrives within the first few iterations.
+
+论文链接　https://openreview.net/forum?id=EcF0c2Sf1M
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=EcF0c2Sf1M&noteId=tOmekREZdy
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

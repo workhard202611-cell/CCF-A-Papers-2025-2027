@@ -1,0 +1,16 @@
+﻿题目　When Weak Attention Goes Silent: Repairing Context-Amplified Attention Distortion in Spiking Language Models
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Spiking Neural Network；Optimization
+
+摘要
+Spiking neural networks (SNNs) offer sparse, event-driven inference for large language models (LLMs). Converting pretrained artificial neural networks (ANNs) to SNNs with few timesteps can preserve performance on mainstream language-modeling and question-answering benchmarks, yet we find that converted models increasingly fail to use relevant information as input length grows. Controlled interventions identify the few-spike encoding of post-Softmax attention as the dominant recoverable bottleneck: its zero-response region suppresses weak but collectively substantial attention probabilities. Uniformly rescaling the response to recover these probabilities compromises coverage of larger ones. We propose the Downstream-Calibrated Phase Neuron (DCPN) to repair both ends of the response at a fixed deployment budget. DCPN adjusts the final phase's threshold and readout to make weak probabilities accessible with appropriately small outputs, while coordinating earlier-phase readouts to preserve coverage of salient probabilities. It screens candidate responses by reconstructing attention-weighted value outputs, then confirms them using validation negative log-likelihood in the progressively converted model. DCPN changes only post-Softmax response parameters, preserving pretrained weights, timestep count, response-parameter storage, and few-spike inference structure. It improves conventional language-modeling and short-input task performance across evaluated settings. At eight timesteps, DCPN substantially improves long-context retrieval across four LLaMA and Qwen models, increasing RULER and NeedleBench scores by 47.89 and 73.33 percentage points, respectively, on Qwen3-8B at 16K relative to DMPC. Evaluation further extends to 64K on NeedleBench, with additional gains in Qwen3 multi-hop QA and lower mean perplexity across all four models.
+
+论文链接　https://openreview.net/forum?id=0zJ8SGJr0a
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=0zJ8SGJr0a&noteId=uS5uHqryXd
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

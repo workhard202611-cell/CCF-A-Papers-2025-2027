@@ -1,0 +1,16 @@
+﻿题目　Understanding, Stabilizing and Accelerating High-Ratio N:M Sparse Training in Deep Reinforcement Learning
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Semi-Structured Sparsity；Dynamic Sparse Training；Continuous Control；Efficient Reinforcement Learning；Training Acceleration
+
+摘要
+Row-wise $N{:}M$ sparsity has emerged as a promising approach to accelerate matrix-matrix multiplications. However, the behavior of this type of sparsity remains under-explored in deep reinforcement learning (RL). Although magnitude-based $N{:}M$ sparsity implementations perform well at lower sparsity levels, they fail to maintain performance as sparsity increases. In this paper, we systematically investigate, stabilize, and accelerate high-ratio row-wise $N$:$M$ sparse training in continuous-control RL. Under static 1:8 sparsity, randomly sampled initial mask topology has little predictive power for final return, whereas lower Fraction of Active Units (FAU) in the dense critic generally accompanies smaller sparse-dense return gaps. Under dynamic sparsity, we identify a three-stage actor saturation collapse and a mask-update shock in the critics. Scale-tuned initialization mitigates the former. Additional updates right after a mask update shorten the latter, but a constant replay ratio with as many updates yields equal or higher returns. With increased width and a higher replay ratio, stabilized 1:8 agents achieve higher mean returns than same-width dense agents in 13 of 18 environment-buffer configurations. We further introduce time-multiplexed $N$:$M$ training, which co-trains adjacent discrete patterns through shared parameters while keeping each subnetwork deployable at inference. On Walker2d, both subnetworks of a 3.5:8 schedule, trained with 12.5\% fewer active weights than fixed 4:8, exceed independently trained 3:8 and 4:8 networks in mean return. Finally, our custom CPU sparse kernels enable 1:8 sparse TD3 to train 2.2-3.8$\times$ faster per environment step than dense TD3 of the same width and hyperparameters. On a GPU, static row-and-column $1{:}8$ masks on Tensor Cores let SAC with SimBa networks of width 2048 match dense returns while training $3.2$-$3.7\times$ faster with more than $7\times$ less training-state memory.
+
+论文链接　https://openreview.net/forum?id=j2s7UJYUU9
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=j2s7UJYUU9&noteId=n5QhqbjF0I
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

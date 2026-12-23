@@ -1,0 +1,16 @@
+﻿题目　When Mismatch Misleads: Stabilizing Low-Precision Reinforcement Learning via Reliable Correction
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Reinforcement Learning；Low Precision Training；Train-Inference Mismatch
+
+摘要
+Reinforcement learning (RL) has become a key component of large language model post-training, but its substantial computational cost increasingly motivates end-to-end low-precision training. Despite improving training efficiency, it also introduces numerical perturbations that amplify train-inference mismatch and create a tradeoff between efficiency and stability. Existing approaches primarily stabilize low-precision RL by aligning rollout and actor policies. However, actor-rollout alignment alone does not guarantee improvement of the underlying full-precision objective, since the observed mismatch conflates genuine policy mismatch with numerical noise. We therefore formulate low-precision RL as a three-policy alignment problem, where noisy rollout and actor policies provide observable training signals while the inaccessible full-precision policy defines the learning problem. Based on this formulation, we propose **ERIS (Excess-Risk-guided Importance Sampling)**, an excess-risk-guided method that corrects high-reliability mismatch tokens while retaining identity weighting for noise-dominated tokens. Across multiple Qwen model scales and architectures, ERIS consistently improves FP8 training stability and performance. ERIS improves the average mathematical reasoning score over standard FP8 by 14.29\% on Qwen3-8B, while achieving performance comparable to BF16. Mechanism analysis further confirms the advantage of three-policy alignment in preserving consistency with the full-precision policy. Meanwhile, ERIS preserves the efficiency benefits of FP8, achieving up to a 1.17$\times$ end-to-end throughput improvement over BF16.
+
+论文链接　https://openreview.net/forum?id=cA6zJCAZVg
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=cA6zJCAZVg&noteId=54nyOA2YHd
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

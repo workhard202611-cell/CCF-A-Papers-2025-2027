@@ -1,0 +1,15 @@
+﻿题目　Reproducing Web Application Vulnerabilities with Patch-Guided Routing Inference and Sink Exploration
+会议　2026 CCS
+展示形式　【Oral】
+论文类别　主会正式论文集
+
+关键词（自动提取自题目和摘要）　Patch-Guided Routing Inference；Sink Exploration；Reproducing Web Application Vulnerabilities；P2PGen；5 XSS
+
+摘要
+Vulnerability reproduction is essential for verifying vulnerability existence, assessing impact, and validating patch effectiveness. Till now, patch-based directed fuzzing has been embraced as the mainstream approach to achieve this goal, which takes a known security patch as input to attempt to generate the corresponding Proof-of-Concept (PoC). However, its effectiveness in the PHP web ecosystem is severely limited by two critical gaps: (1) the routing challenge, where flexible and fragmented routing semantics in modern applications make it difficult to construct valid entry URLs; and (2) the sink challenge, where security patches typically implement upstream checks rather than modifying the sinks, which are often shielded by deep encapsulation. In this paper, we propose P2PGen, a novel patch-guided PoC generation framework dedicated to PHP web applications. To navigate complex routing, we design an LLM-powered agent augmented with a reachability beacon-feedback mechanism, allowing the agent to autonomously self-correct routing hypotheses based on execution feedback. To bridge the gap between patches and sinks, we introduce forced path exploration coupled with an interpreter-level sink monitor based on vulnerability indicator functions. This approach enables deterministic traversal of downstream execution paths and precise detection of encapsulated sinks. We evaluated P2PGen on 140 known vulnerabilities across 15 popular PHP applications. It successfully generated PoCs for 124 instances (88.57%), achieving a 95.95% reproduction success rate on 74 ground-truth cases. Notably, P2PGen significantly outperformed the state-of-the-art directed fuzzer, Predator, by 407.14%. Beyond reproduction, P2PGen identified 8 incomplete patches and 10 potential new vulnerabilities, 7 of which remain exploitable in the latest version (5 XSS, 2 SQLi), yielding 2 CVEs to date.
+
+论文链接　https://doi.org/10.1145/3830454.3832678
+录用依据　Crossref 出版登记 · Proceedings of the 2026 ACM SIGSAC Conference on Computer and Communications Security · 5254-5268
+核对链接　https://sigsac.org/ccs/CCS2026/program/accepted-papers.html
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W7225906350
+备注　Oral 依据为会议官网的论文报告场次或报告时间表。 https://www.sigsac.org/ccs/CCS2026/program/schedule.html

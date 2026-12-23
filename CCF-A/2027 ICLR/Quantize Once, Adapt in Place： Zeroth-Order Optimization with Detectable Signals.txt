@@ -1,0 +1,16 @@
+﻿题目　Quantize Once, Adapt in Place: Zeroth-Order Optimization with Detectable Signals
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Quantized Large Language Models；Zeroth-Order Optimization；Low-Bit Quantization；Memory-Efficient Fine-Tuning
+
+摘要
+Quantization reduces the memory required to store and deploy large language models, while zeroth-order (ZO) optimization avoids storing activations for backpropagation. Combining these two advantages still leaves a key question: which parameters should be optimized? We therefore study a simple constraint: keep the packed weights and quantization metadata fixed, and fine-tune only the floating-point model tensors retained in the checkpoint. We collect these tensors into the Quantization-Preserved Subspace (QPS) and propose Quantization-Preserved Zeroth-order Optimization (QPZO), which applies two-point ZO updates only in QPS. This enables adaptation without adding trainable modules or dequantizing the low-bit backbone for optimization. We support QPZO with theoretical analysis and empirical evidence. Specifically, (1) we show that an updateable output head retained in QPS yields a nonzero projected gradient whenever its aggregate gradient is nonzero, establishing the presence of task-relevant signal; and (2) because ZO accesses this signal only through finite forward-loss differences, we introduce Signal-to-Error Ratio (SER) to compare directional task-signal energy with measurement-error energy. Under the stated error bound, we prove that SER above one is the sharp threshold for guaranteeing positive expected alignment, characterizing when finite forward queries robustly preserve a useful task direction. Our theoretical analysis and extensive experiments demonstrate that QPZO offers a simple approach that substantially reduces GPU memory usage while maintaining highly competitive performance and stability.
+
+论文链接　https://openreview.net/forum?id=DnAsidFUmk
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=DnAsidFUmk&noteId=87aipoNt3D
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

@@ -1,0 +1,16 @@
+﻿题目　Privileged Likelihood is not Automatically Value: Three Checks for Token Credit in On-Policy Self-Distillation
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　on-policy distillation；self-distillation；reinforcement learning
+
+摘要
+On-policy self-distillation aims to improve upon reinforcement learning from verifiable rewards (RLVR) by providing token-level scores derived from privileged information, such as reference solutions or critic feedback available only during training. These scores are implicitly treated as estimates of token-level action values, yet they answer a fundamentally different question: how the model's prediction changes when its input context is enriched, rather than how the expected outcome changes when a token is changed. We examine this gap along three dimensions: (i) whether the token-level score tracks task success; (ii) whether feedback generated from the same rollout causes the score to reflect agreement with its own description, and whether using feedback from other rollouts in the group mitigates this self-referential effect; and (iii) what behavior the resulting training objective actually reinforces. In experiments with gpt-oss-20b on AIME~2025, the implemented two-sided score distinguishes correct from incorrect trajectories at approximately chance level (AUC=0.505); using feedback from a different rollout does not consistently improve this discrimination; and all five token-score training configurations achieve only 24.2--33.9\% Avg@4, compared with 64.2\% for outcome-only GRPO. Moreover, the highest-entropy token decile accounts for 57--71\% of the total absolute token-advantage mass, despite the score being least informative about reasoning quality in this regime. By contrast, similar experiments with Qwen3-8B on SciKnowEval Biology improves held-out Avg@8 by 26.8--28.0\%, while its corresponding trajectory scores achieve AUCs of 0.813--0.924. Together, these results suggest that dense credit assignment through distillation can be effective when its likelihood-based scores are empirically validated as meaningful proxies for outcome-relevant credit. When this alignment does not hold, however, the resulting supervision can fail to generalize and may substantially underperform outcome-based RL.
+
+论文链接　https://openreview.net/forum?id=vhGIb7G58i
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=vhGIb7G58i&noteId=ZhTXdJz0bl
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

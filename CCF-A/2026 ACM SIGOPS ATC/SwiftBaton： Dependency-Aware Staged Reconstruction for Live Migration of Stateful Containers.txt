@@ -1,0 +1,14 @@
+﻿题目　SwiftBaton: Dependency-Aware Staged Reconstruction for Live Migration of Stateful Containers
+会议　2026 ACM SIGOPS ATC
+展示形式　【Oral】
+论文类别　主会正式论文集
+
+关键词（自动提取自题目和摘要）　Stateful Containers；SwiftBaton；Dependency-Aware Staged Reconstruction；Live Migration；pause
+
+摘要
+Cloud platforms must move stateful containers between hosts without losing their running state. A good migration must meet two goals at once: a short service pause and fast recovery after resume. Existing systems struggle to meet both. They improve checkpoint/restore through transfer scheduling and pipelined restoration, but still leave costly structural reconstruction on the downtime path. They treat memory largely as a bulk stream or reactive fault service, even though different pages are needed at different times. Even with faster networks, reconstructing interdependent kernel state and completing missing pages remain costly. These systems thus trade pause length against recovery speed. We present SwiftBaton , a live migration system for stateful Linux containers. SwiftBaton treats migration as dependency-aware staged reconstruction: each part of the state is rebuilt when it is needed, not when checkpoint/restore order reaches it. SwiftBaton pre-builds stable structural state through placeholders before the pause, validates it at cutover, and rebuilds the small remainder in parallel. It completes memory per page in demand order: stable pages before the pause, hot pages first, and the rest on demand. On a 2 GB Redis container, SwiftBaton cuts downtime to 40 ms and recovers full throughput in 188 ms, improving over a strengthened hybrid-copy baseline by 14.2 × and 6.3 ×, respectively.
+
+论文链接　https://doi.org/10.1145/3828523.3857009
+录用依据　Crossref 出版登记 · Proceedings of the 2026 ACM SIGOPS Annual Technical Conference · 317-333
+核对链接　https://atc.sigops.org/2026/schedule.html
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W7227758974

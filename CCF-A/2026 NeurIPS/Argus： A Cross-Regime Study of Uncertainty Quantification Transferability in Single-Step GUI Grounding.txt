@@ -1,0 +1,15 @@
+﻿题目　Argus: A Cross-Regime Study of Uncertainty Quantification Transferability in Single-Step GUI Grounding
+会议　2026 NeurIPS
+展示形式　【Poster】
+录用类别　Accept (poster)
+论文类别　Evaluations and Datasets Track
+
+关键词（自动提取自题目和摘要）　Cross-Regime Study；Single-Step GUI Grounding；Uncertainty Quantification Transferability；UQ rankings；fixed model
+
+摘要
+Single-step GUI grounding for computer-use agents turns visual predictions into executable clicks, so uncertainty estimates must support rejection, calibration, miss-severity ranking, and spatial safety regions. Existing post-hoc uncertainty quantification (UQ) evidence is fragmented across isolated model and dataset pairs, leaving unclear whether UQ rankings remain stable when the agent, benchmark, or observable interface changes. We present a cross-regime study of post-hoc UQ in single-step executable GUI grounding, covering a 27-method, seven-family open-weight matrix over 4 GUI-grounding VLM agents and 4 datasets, plus an 8-method API-compatible closed-source matrix across 3 frontier vendors where logits, hidden states, and attention maps are unavailable. The main finding is selective transfer: for error detection and selective execution, UQ rankings are stable across datasets for a fixed model, but degrade across model classes and observable interfaces. Hidden-state and density methods form the most stable open-weight family, while CoCoA-1MCA, Focus, sampling-based scores, and verbalised self-assessment win in specific regimes. Ranking transfer is strongest within a fixed model across datasets, reaching Spearman $\rho=0.969$ and averaging $\rho=0.794$ over 24 same-model pairs, with mean $\rho=0.705$ over all 120 open-weight pairs. In contrast, cross-tier transfer to closed-source vendors is much weaker: Spearman $\rho$ averages only $+0.08$ over 12 vendor x dataset pairs on the shared 8-method intersection, so closed-source UQ recommendations should be reranked on the target rather than extrapolated. Model-class transitions further reshape UQ preferences: attention, verbalised, and VLM-native families lose AUROC on every dataset, while density methods remain stable, and a scale-only baseline shows that logit-family degradation on ScreenSpot-Pro is partly confounded by scale rather than grounding fine-tuning alone. Finally, conformal click regions show that score-level discrimination is not enough for deployment: locally weighted disks can shrink radii by up to $38\%$ when the plug-in UQ suits the regime, but they can also enlarge radii, and coverage can degrade under calibration-test or interface mismatch. We release per-item records, calibration/test splits, UQ scores, and analysis scripts as a reproducible basis for regime-aware UQ selection in GUI agents. Code and data are available at https://github.com/divake/argus-uq.
+
+论文链接　https://openreview.net/forum?id=PcafO7KeeW
+录用依据　NeurIPS 正式会议日程
+核对链接　https://neurips.cc/virtual/2026/poster/139443
+摘要来源　NeurIPS 官网

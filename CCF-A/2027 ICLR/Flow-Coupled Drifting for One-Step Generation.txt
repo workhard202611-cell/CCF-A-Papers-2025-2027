@@ -1,0 +1,16 @@
+﻿题目　Flow-Coupled Drifting for One-Step Generation
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　few-step generation；diffusion model
+
+摘要
+One-step generation produces samples with a single network evaluation, but training high-quality one-step generators remains challenging. Drifting Models train such generators with attraction and repulsion fields, yet estimating these fields requires many real and generated samples per condition and therefore large batches. With only one real sample, the positive, and one other generated sample, the negative, the normalized field reduces to the positive–negative difference, which ignores where the current output lies relative to the positive and the negative. We propose Flow-Coupled Drifting (FCD) to make such single-pair training effective. First, we scale the attraction and repulsion displacements separately according to their distances from the current output. The resulting force depends on the output, and its expectation is proportional to the formal 2-Wasserstein gradient-flow velocity of a smoothed energy distance in pretrained feature spaces. Second, to pair each generator input with its own positive, we form two inputs by interpolating the same positive with independent Gaussian noises at a shared time, and the generator maps them to the output and the negative. We also train at the pure-noise endpoint used for one-step inference. On class-conditional ImageNet $256\times256$, FCD adapts pretrained SiT models into one-step generators, achieves an FID of 1.38, and its performance improves consistently with model size. Ablations show that flow-coupled training accelerates convergence and remains effective with a batch size of 16. The code will be made publicly available.
+
+论文链接　https://openreview.net/forum?id=HgFXgrR56Y
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=HgFXgrR56Y&noteId=gVNDhM6EQo
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

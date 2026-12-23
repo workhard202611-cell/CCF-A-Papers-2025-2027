@@ -1,0 +1,15 @@
+﻿题目　Step-dLLM: Adaptive Step-aware Sparse Attention for Efficient Diffusion LLM Inference
+会议　2026 NeurIPS
+展示形式　【Poster】
+录用类别　Accept (poster)
+论文类别　主会研究论文
+
+关键词（自动提取自题目和摘要）　Adaptive Step-aware Sparse Attention；Efficient Diffusion LLM Inference；Step-dLLM；heads
+
+摘要
+Diffusion large language models (dLLMs) generate tokens in parallel via iterative denoising, but their bidirectional attention prevents the KV caching used by autoregressive models and recomputes the full attention map at every step, incurring quadratic per-step cost. Existing sparse attention methods for dLLMs construct a sparse mask after an initial full-attention warm-up and reuse it for the remaining steps, while allocating the sparsity budget uniformly across heads. We argue both choices ignore key structural properties of attention in dLLMs: empirically, attention patterns are only locally consistent across steps and shift abruptly at certain transitions, and different heads concentrate their attention mass to very different extents. To this end, we design \textbf{Step-dLLM}, which periodically refreshes a block-sparse mask at anchor steps along the denoising trajectory and reuses it within each locally consistent interval, while employing a head-adaptive global budget that more aggressively compresses heads with concentrated attention. Backed by a fused IO-aware Triton kernel for block-sparse attention, Step-dLLM applies to pre-trained LLaDA-1.5 and Dream-7B-Instruct without retraining, achieving a $2.78\times$ end-to-end speedup over dense FlashAttention on LLaDA-1.5 at 8K context with 256 denoising steps and $90\%$ sparsity, while improving the accuracy--latency trade-off over prior sparse-attention methods.
+
+论文链接　https://openreview.net/forum?id=5sFFGPtDy2
+录用依据　NeurIPS 正式会议日程
+核对链接　https://neurips.cc/virtual/2026/poster/155406
+摘要来源　NeurIPS 官网

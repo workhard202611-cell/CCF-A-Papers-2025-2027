@@ -1,0 +1,16 @@
+﻿题目　Flat by Theorem: What Truncated Chain-of-Thought Accuracy Curves Measure
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　chain-of-thought；reasoning；truncation curves；martingale；forced readout；survivorship bias；evaluation methodology
+
+摘要
+A growing literature asks when a chain of thought (CoT) decides its answer: truncate it, read out an answer, plot accuracy against the truncation point, and read the rise as the moment of commitment. The quantity such a claim is about, the probability that a trajectory ends correct given its prefix, $P_t(a^{\star})=\Pr[Y=a^{\star}\mid c_{1:t}]$, is a bounded martingale under exact continuation, so its expectation $K(t)=\mathbb{E}[P_t(a^{\star})]$ is constant in the index and equals full-CoT accuracy; the companion agreement curve $G(t)=\mathbb{E}\lVert P_t\rVert_2^2$ is a submartingale that rises for every model. A rise in a published curve therefore comes from the measurement, and reading it as the time at which the trajectory's answer was fixed needs more than the curve. We decompose a published-style pipeline, rebuilt on our traces, into three departures: a readout that intervenes rather than conditions, survivorship, and an index that is not a stopping time. On 8 models and 4 datasets (1,237,682 generations) the exact-continuation curve rises on no arm, equivalent to no change within 0.03–0.05, while the forced-readout curve on the same traces climbs by +0.03 to +0.64, an amount tracking the ordinary chain-of-thought gain. The readout dominates: survivorship and index leakage are null when paired within a trace. Of 18 chat endpoints audited, 12 silently ignore assistant prefill, also through OpenAI's and DeepSeek's own APIs. We give internal checks with positive controls and show that the martingale property identifies the continuation law only with its terminal boundary. What survives is the corrected agreement curve's shape: on prompts that fix where the answer is computed, exact continuation finds it predictable before it is written, while the forced readouts we tested understate this through missing or foreign answers.
+
+论文链接　https://openreview.net/forum?id=y2VNlwDT4z
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=y2VNlwDT4z&noteId=GqM03H0Xn2
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

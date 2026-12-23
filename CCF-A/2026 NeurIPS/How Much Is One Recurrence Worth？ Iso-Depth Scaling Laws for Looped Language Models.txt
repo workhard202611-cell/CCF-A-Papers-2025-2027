@@ -1,0 +1,15 @@
+﻿题目　How Much Is One Recurrence Worth? Iso-Depth Scaling Laws for Looped Language Models
+会议　2026 NeurIPS
+展示形式　【Spotlight】 【Poster】
+录用类别　Accept (spotlight)
+论文类别　主会研究论文
+
+关键词（自动提取自题目和摘要）　validation loss；Recurrence Worth；Iso-Depth Scaling Laws；Looped Language Models
+
+摘要
+We measure how much one recurrence is worth to a looped transformer in equivalent unique parameters. From an iso-depth pretraining sweep across recurrence counts $r \\in \\{1, 2, 4, 8\\}$ spanning ${\\sim}50\\times$ in training compute, we fit a joint scaling law $L = E + A\\,(N_\\text{once} + r^{\\varphi} N_\\text{rec})^{-\\alpha} + B\\,D^{-\\beta}$ and measure a recurrence-equivalence exponent $\\varphi = 0.46$. Intuitively, $\\varphi$ tells us whether looping a block $r$ times is equivalent in validation loss to $r$ unique blocks of a non-looped model (full equivalence, $\\varphi{=}1$) or to a single block run repeatedly with no capacity gain ($\\varphi{=}0$). Our $\\varphi = 0.46$ sits in between, so replacing unique blocks with shared recurrences increases validation loss at matched training compute. For example, at $r{=}4$ a 410M looped model performs on par with a 580M non-looped model, but incurs the training cost of a 1B non-looped one. We demonstrate the utility of $\\varphi$ as a diagnostic tool on two case studies: commonly used truncated backpropagation lowers $\\varphi$ to $0.38$, indicating that the loop mechanism is poorly trained under truncation, even though validation loss decreases. Conversely, hyperconnections raise $\\varphi$ to $0.65$, a genuine capacity gain. Our method separates true loop improvements from training-side gains, a distinction raw validation loss cannot make.
+
+论文链接　https://openreview.net/forum?id=iBvm5lCnAJ
+录用依据　NeurIPS 正式会议日程
+核对链接　https://neurips.cc/virtual/2026/poster/150418
+摘要来源　NeurIPS 官网

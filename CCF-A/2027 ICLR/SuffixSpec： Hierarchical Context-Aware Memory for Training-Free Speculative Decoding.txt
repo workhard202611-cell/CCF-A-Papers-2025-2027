@@ -1,0 +1,16 @@
+﻿题目　SuffixSpec: Hierarchical Context-Aware Memory for Training-Free Speculative Decoding
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Speculative Decoding；Training-free；Hierarchical Memory
+
+摘要
+Speculative decoding accelerates large language model (LLM) inference by drafting candidate tokens and verifying them in one forward pass. Training-free drafters avoid training a draft model for every target model, but they either copy text from the prompt, the generated history, or an external corpus, or index the target model's own predictions, made during verification or during prefill, by a single token. We cast drafting as retrieval from a memory of these predictions, organized along two axes: the granularity at which contexts are keyed and the lifetime of stored evidence. Along these axes we build **SuffixSpec**, a hierarchical memory whose suffix-local, token-local, and token-global layers are queried in order of decreasing specificity; a *prefill bootstrap* populates it before the first decoding step, a *dual-timescale commit* updates the persistent layer once per request with decode-time predictions only, and a *budgeted tree construction* spends a given number of verification nodes on the continuations that the memory scores highest. On seven tasks and three models from 8B to 32B parameters, SuffixSpec achieves up to $2.37\times$ speedup over autoregressive decoding and is up to $17.9\%$ faster than the strongest training-free baseline. With every method running inside the SGLang serving engine on Qwen3-8B, it reaches $2.26\times$ and $2.51\times$ on 2K- and 8K-token contexts, $22\%$ and $36\%$ faster than the best of nine training-free baselines. Without a draft model, it is $21\%$ to $46\%$ faster than EAGLE-3 at equal node budgets, on par with DFlash and DSpark on 2K-token contexts, and $21\%$ and $6\%$ faster than them on 8K-token contexts, while adding 67 MiB of GPU memory. The code is available at [https://anonymous.4open.science/r/suffixspec-8075](https://anonymous.4open.science/r/suffixspec-8075).
+
+论文链接　https://openreview.net/forum?id=HDFKzKI82d
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=HDFKzKI82d&noteId=vwfX5v4xpa
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

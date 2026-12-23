@@ -1,0 +1,14 @@
+﻿题目　Entropy-based compaction for LSM-trees
+会议　2027 SIGMOD
+展示形式　未核实具体展示形式
+论文类别　SIGMOD Research Papers · Round 2
+
+关键词（自动提取自题目和摘要）　Entropy-based compaction；EBC；steady workloads；peak write traffic；write bursts
+
+摘要
+Traditional LSM-tree compaction policies are optimized for steady workloads. However, real-world workloads often exhibit highly variable and unpredictable write throughput. Policies with static configurations face a dilemma: an aggressive policy (high write amplification) achieves low read amplification during off-peak periods but fails to sustain peak write traffic. Conversely, a lazy policy (low write amplification) accommodates peak write traffic but incurs unnecessarily high read amplification during off-peak hours. Ideally, compaction aggressiveness should adapt to write pressure: remaining lazy during peaks and becoming aggressive during off-peaks. Since compaction fundamentally increases data ordering and reduces entropy, we quantify its efficiency by estimating the entropy reduction per unit of write I/O. Compactions with high efficiency, which require accumulating more sorted runs, are naturally lazier, while those with low efficiency are more aggressive. We present Entropy-based Compaction (EBC), a level-free framework that governs compaction selection based on this entropy-based efficiency metric. EBC enforces a baseline efficiency threshold that admits only sufficiently cost-effective compactions. This baseline threshold guarantees a strict upper bound on write amplification while also regulating read and space amplification. To handle write bursts, EBC introduces a preemption mechanism that allows a small, highly efficient compaction to preempt an ongoing large one. We show that preemption introduces a negative feedback loop that automatically raises the effective efficiency threshold above the baseline during write bursts and relaxes it as write pressure eases, thereby adapting compaction aggressiveness to varying write pressures without manual retuning. Experiments show that EBC consistently matches the best-performing static policies across both variable and steady workloads.
+
+论文链接　https://doi.org/10.1145/3856339
+录用依据　SIGMOD 2027 研究论文录用名单与 PACMMOD 第 4 卷第 6 期出版记录
+核对链接　https://2027.sigmod.org/sigmod_papers.shtml
+摘要来源　ACM 在 Crossref 登记的正式摘要　https://api.crossref.org/works/10.1145/3856339

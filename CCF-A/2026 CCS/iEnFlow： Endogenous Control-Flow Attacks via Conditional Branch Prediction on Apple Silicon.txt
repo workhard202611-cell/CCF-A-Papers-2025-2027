@@ -1,0 +1,15 @@
+﻿题目　iEnFlow: Endogenous Control-Flow Attacks via Conditional Branch Prediction on Apple Silicon
+会议　2026 CCS
+展示形式　【Oral】
+论文类别　主会正式论文集
+
+关键词（自动提取自题目和摘要）　Apple Silicon；Endogenous Control-Flow Attacks；Conditional Branch Prediction；iEnFlow；branch predictor
+
+摘要
+Control-flow attacks have drawn increasing attention in microarchitectural security research due to their ability to expose sensitive data by revealing or manipulating program control-flow. Prior work has primarily focused on x86 architectures, with relatively few studies exploring such attacks on ARM-based Apple silicon processors. Meanwhile, existing microarchitectural side-channels that leak control-flow information on Apple silicon either rely on microarchitectural components beyond the branch predictor or lack a detailed understanding of branch predictor designs, which limits their generality and scalability. In this paper, we present iEnFlow, the first endogenous and fine-grained control-flow attacks on Apple silicon that directly exploit control-flow information originating from the branch predictor itself. We target the conditional branch predictor (CBP) and reverse-engineer its internal design, including branch history length, hashing function, and predictor-table indexing scheme. Based on these reverse-engineering results, we develop primitives to read and write branch history and predictor-table entries, enabling unprivileged leakage and manipulation of the CBP on macOS. Using these primitives, we implement two attacks to demonstrate the effectiveness of iEnFlow. First, we perform a KASLR break attack, successfully leaking kernel addresses and bypassing mitigations deployed on macOS. Second, we demonstrate an out-of-place Spectre-PHT attack on Apple silicon. Our results show that control-flow leakage and speculative exploitation can originate purely from the branch prediction unit itself, rather than from side-effects in other microarchitectural components.
+
+论文链接　https://doi.org/10.1145/3830454.3832569
+录用依据　Crossref 出版登记 · Proceedings of the 2026 ACM SIGSAC Conference on Computer and Communications Security · 6061-6075
+核对链接　https://sigsac.org/ccs/CCS2026/program/accepted-papers.html
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W7225871688
+备注　Oral 依据为会议官网的论文报告场次或报告时间表。 https://www.sigsac.org/ccs/CCS2026/program/schedule.html

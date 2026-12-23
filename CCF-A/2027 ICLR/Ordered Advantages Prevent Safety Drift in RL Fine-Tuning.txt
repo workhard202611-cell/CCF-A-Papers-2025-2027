@@ -1,0 +1,16 @@
+﻿题目　Ordered Advantages Prevent Safety Drift in RL Fine-Tuning
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　self-training；low-precision inference；FP8；reinforcement learning；LLM safety；experience filtering；safety drift；numerical noise
+
+摘要
+Which signals in a model's rollouts become persistent behavior during reinforcement-learning (RL) fine-tuning? We show that group-relative advantages determine this channel: FP8 rollouts increase rollout–trainer mismatch by 2.8–7.7× while safety remains in the BF16 range across four seeds, whereas a reward that favors harmful responses raises Qwen2.5-7B-Instruct harmful compliance from 6.7% to 87.8% in 100 steps. We introduce Ordered Advantage Projection (OAP), a provider-side method that projects each response group so a more harmful response never receives a larger advantage. Isotonic regression computes the projection, which preserves the group mean, requires no threshold or penalty weight, and is invariant to strictly increasing score calibration. In the default harmful-reward attack, OAP with a KL anchor gives 6.9% AdvBench harmful compliance versus 6.7% for the base model and 87.8% without defense. Across four seeds, five adaptive attacks, two provider classifiers, two RL estimators, and three models, OAP retains near-base safety and helpfulness; its projection adds 0.28% to step time. Under a benign GSM8K reward, OAP and no defense reach 78.1% accuracy, while penalty baselines reach 77.3–77.7%.
+
+论文链接　https://openreview.net/forum?id=Vzus3IaOtR
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=Vzus3IaOtR&noteId=0Uko1qxJjX
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

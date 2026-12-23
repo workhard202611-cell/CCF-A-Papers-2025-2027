@@ -1,0 +1,15 @@
+﻿题目　Delegato: Locality-Aware Atomic Memory Operations on Chiplets
+会议　2025 MICRO
+展示形式　【Oral】
+论文类别　主会论文
+
+关键词（自动提取自题目和摘要）　AMOs；Delegato；Locality-Aware Atomic Memory Operations；Chiplets；cache hierarchy
+
+摘要
+The irruption of chiplet-based architectures has been a game changer, enabling higher transistor integration and core counts in a single socket. However, chiplets impose higher and non-uniform memory access (NUMA) latencies than monolithic integration. This harms the efficiency of atomic memory operations (AMOs), which are fundamental to implementing fine-grained synchronization and concurrent data structures on large systems. AMOs are executed either near the core (near) or at a remote location within the cache hierarchy (far). On near AMOs, the core’s private cache fetches the target cache line in exclusiveness to modify it locally. Near AMOs cause significant data movement between private caches, especially harming parallel applications’ performance on chiplet-based architectures. Alternatively, far AMOs can alleviate the communication overhead by reducing data movement between processing elements. However, current multicore architectures only support one type of far AMO, which sends all updates to a single serialization point (centralized AMOs). This work introduces two new types of far AMOs, delegated and migrating, that execute AMOs remotely without centralizing updates in a single point of the cache hierarchy. Combining centralized, delegated, and migrating AMOs allows the directory to select the best location to execute AMOs. Moreover, we propose Delegato, a tracing optimization to effectively transport usage information from private caches to the directory to predict the best atomic type to issue accurately. Additionally, we design a simple predictor on authored top of Delegato that seamlessly selects the best placement to perform AMOs based on the data access pattern and usage activity of cores. Our evaluation using gem5 shows that Delegato can speed up applications on average by 1.07× over centralized AMOs and by 1.13× over the state-of-the-art AMO predictor.
+
+论文链接　https://doi.org/10.1145/3725843.3756030
+录用依据　DBLP 所列正式论文集 MICRO · 1793-1808
+核对链接　https://dblp.org/rec/conf/micro/PardosAMGJM25
+摘要来源　PaperHub 所列英文摘要（按题名或完整首段与论文核对，可能与出版版有差异）　https://xuanway.github.io/paperhub/MICRO/2025/Session-9B/delegato-locality-aware-atomic-memory-operations-on-chiplets/
+备注　采用 MICRO 日程题名。书目索引记作“A. Delegato: Locality-Aware Atomic Memory Operations on Chiplets”。 Oral 依据为会议正式报告日程，经作者名单核实。 https://www.microarch.org/micro58/program/

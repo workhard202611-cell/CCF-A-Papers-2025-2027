@@ -1,0 +1,15 @@
+﻿题目　ATLAS: Efficient Out-of-Core Inference for Billion-Scale Graph Neural Networks
+会议　2026 HPDC
+展示形式　【Oral】
+论文类别　Main Conference Papers
+
+关键词（自动提取自题目和摘要）　ATLAS；Efficient Out-of-Core Inference；Billion-Scale Graph Neural Networks；Full-graph inference；memory
+
+摘要
+Graph Neural Network (GNN) inference on billion-scale graphs is critical for domains like fintech and recommendation systems. Full-graph inference on these large graphs can be challenging due to high communication costs in distributed settings and high I/O costs in disk-backed Out-of-Core (OOC) settings. Existing OOC systems, operating across disk and memory, primarily focus on GNN training and perform poorly for full-graph inference due to massive read amplification, irregular I/O and memory pressure. We present ATLAS, a disk-based GNN inference framework that enables efficient full-graph, layer-wise inference on graphs whose topologies, features and intermediate embeddings exceed the available memory on single machines. ATLAS replaces gather-based execution with a broadcast-based model that enables sequential, single-pass streaming reads of features and embeddings per layer. A tiered memory–disk hierarchy with minimum-pending-message eviction, graph reordering and a GPU-accelerated pipeline sustains high throughput within 128 GiB RAM and 2 TiB SSD. Across out-of-core graphs with up to 4B edges and 550 GiB features and multiple GNN architectures, ATLAS improves end-to-end inference time by ≈ 12–30 × over State-of-the-Art (SOTA) OOC baselines on a single workstation, while remaining within \(\approx 5\%\) when features fit in memory.
+
+论文链接　https://doi.org/10.1145/3806645.3807597
+录用依据　DBLP 所列正式论文集 HPDC · 457-470
+核对链接　https://dblp.org/rec/conf/hpdc/NamanS26
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W7161049550
+备注　Oral 依据为主会正式日程，按出版 DOI 或作者与题名核对。 https://hpdc.sci.utah.edu/2026/program.html

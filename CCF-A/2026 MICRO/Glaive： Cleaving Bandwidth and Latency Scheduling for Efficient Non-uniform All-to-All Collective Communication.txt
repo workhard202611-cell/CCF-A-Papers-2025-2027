@@ -1,0 +1,14 @@
+﻿题目　Glaive: Cleaving Bandwidth and Latency Scheduling for Efficient Non-uniform All-to-All Collective Communication
+会议　2026 MICRO
+展示形式　【Oral】
+论文类别　Session 2A: ML System Interconect
+
+关键词（自动提取自题目和摘要）　Glaive；Cleaving Bandwidth；Latency Scheduling；Non-uniform All-to-All Collective Communication
+
+摘要
+Non-uniform All-to-All (Alltoallv) induced by expert parallelism (EP) is a major communication bottleneck in distributed Mixture-of-Experts (MoE) systems. Unlike regular collectives, MoE Alltoallv exhibits a bimodal demand matrix: a few source-destination flows dominate total transferred bytes, while a much larger set of flows is small and latency-sensitive. Existing collective synthesizers largely assume uniform chunking and global timestep-based scheduling. Under non-uniform Alltoallv, this formulation inflates solver state with both data volume and schedule horizon, leading to high synthesis cost and poor bandwidth utilization. We present Glaive, an efficient and scalable Alltoallv synthesizer that explicitly exploits this bimodality. Glaive decomposes the demand matrix into bandwidth-dominated HotSpot flows and latency-dominated ColdSpot flows, then schedules them with two specialized strategies. Thrust splits only large HotSpot flows into a few profitable chunks and places them on load-aware complete paths to improve bandwidth utilization. Sweep keeps ColdSpot flows intact and routes them along load-aware time-shortest paths to minimize overhead. This flow-grained, path-level formulation avoids the uniform chunk-and-timestep explosion of prior solver-based approaches while preserving schedule quality. Across common LLM system topologies and real MoE traces, Glaive achieves average speedups of 7.89x over bidirectional Ring and 6.93x over MPICH. On real 8- and 16-GPU testbeds, it delivers 1.25x higher bandwidth than TE-CCL on average while reducing synthesis time by over 1,000,000x. Glaive synthesizes schedules for 4,000 devices in 25 seconds.
+
+论文链接　https://www.microarch.org/micro59/program/#:~:text=Glaive%3A%20Cleaving%20Bandwidth%20and%20Latency%20Scheduling%20for%20Efficient%20Non-uniform%20All-to-All%20Collective%20Co
+录用依据　会议官网录用名单、论文集或正式日程
+核对链接　https://www.microarch.org/micro59/program/
+摘要来源　PaperHub 整理库所列英文摘要（按 MICRO 2026 报告场次和题名比对，可能与最终版有差异） https://xuanway.github.io/paperhub/MICRO/2026/Session-2A/glaive-cleaving-bandwidth-and-latency-scheduling-for-efficient-non-uniform-all-to-all-collective-communication/

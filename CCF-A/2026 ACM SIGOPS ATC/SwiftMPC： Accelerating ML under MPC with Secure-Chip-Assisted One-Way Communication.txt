@@ -1,0 +1,14 @@
+﻿题目　SwiftMPC: Accelerating ML under MPC with Secure-Chip-Assisted One-Way Communication
+会议　2026 ACM SIGOPS ATC
+展示形式　【Oral】
+论文类别　主会正式论文集
+
+关键词（自动提取自题目和摘要）　SwiftMPC；Accelerating ML；Secure-Chip-Assisted One-Way Communication；party
+
+摘要
+Secure multi-party computation (MPC) is a promising foundation for privacy-preserving machine learning. Its deployment for modern ML is limited by communication: Beaver-based multiplication requires bidirectional communication that places network latency directly on the critical path. We present SwiftMPC, a secure-chip-assisted MPC architecture built on a simple protocol insight: if one party sets its first two Beaver-triple components equal to its existing input shares, that party’s masked differences become identically zero and need not be transmitted. Secure multiplication thus becomes one-way, letting communication and computation be pipelined. Such triples cannot be precomputed cryptographically, nor supplied by a trusted third party without reintroducing a round trip. SwiftMPC instead generates them with a secure chip attached to one participant. The chip plays a narrow, fixed-function role limited to triple generation, keeping it simple to verify. We implement SwiftMPC with an FPGA secure-chip prototype and a drop-in runtime compatible with PyTorch-style programming. To better support machine-learning workloads, SwiftMPC further generates Beaver triples at matrix granularity, which reduces triple consumption and communication volume for dominant ML operators. Across representative ML workloads, SwiftMPC completes ResNet-18 inference in 2.22 s at 65 ms network latency, achieving up to 1.64 × speedup over the strongest prior hardware-assisted MPC design and up to 125 × over software-only MPC.
+
+论文链接　https://doi.org/10.1145/3828523.3857086
+录用依据　Crossref 出版登记 · Proceedings of the 2026 ACM SIGOPS Annual Technical Conference · 907-921
+核对链接　https://atc.sigops.org/2026/schedule.html
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W7231864951

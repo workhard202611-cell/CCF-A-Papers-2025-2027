@@ -1,0 +1,15 @@
+﻿题目　PolarKV: Tier Locally, Serve Globally—A KV Cache over Cloud Memory and Storage
+会议　2026 VLDB
+展示形式　【Oral】 【Poster】
+论文类别　PVLDB Vol. 19 No. 12（至少 8 页）
+
+关键词（自动提取自题目和摘要）　Cloud Memory；PolarKV；Storage；KV Cache；Tier
+
+摘要
+KV caching is essential for reducing redundant attention computation in LLM inference, yet existing memory-centric or storagecentric approaches operate inefficiently in cloud environments due to the bandwidth–capacity–cost coupling of cloud resources. Furthermore, conventional hierarchical cache designs treat each tier as a global pool and often incur substantial cross-tier data movement, which in cloud deployments becomes inter-node network traffic—an extremely scarce and expensive resource. In this paper, we first analyze the bandwidth–capacity–cost characteristics of cloud memory and storage and derive practical guidelines for selecting and combining cloud resources for KV caching. Building on these insights, we present PolarKV, a cloud-native distributed KV cache pool deployed at scale in Alibaba Cloud. PolarKV organizes disaggregated memory and cloud block storage into a shard-paired, co-located hierarchy, treating memory as a bandwidth tier and storage as a capacity tier. PolarKV breaks the “tier-as-awhole” abstraction: instead of migrating data between two global tiers, it partitions both the memory tier and the storage tier into aligned shards and performs tiering as shard-to-shard movement. By co-locating each memory shard with its corresponding storage shard on the same VM, PolarKV confines most tiering traffic to local paths rather than the network, removing additional VM-to-VM data movement network traffic. PolarKV is already commercially available as an independent KV cache service on Alibaba Cloud, enabling customers to connect inference engines such as vLLM and SGLang through a lightweight library. In our evaluation across controlled benchmarks and real production deployments, PolarKV reduces time-to-first-token (TTFT) by up to 80%.
+
+论文链接　https://www.vldb.org/pvldb/vol19/p4480-chen.pdf
+录用依据　会议官网录用名单、论文集或正式日程
+核对链接　https://www.vldb.org/pvldb/volumes/19/
+摘要来源　PVLDB 论文首页，按双栏提取　https://www.vldb.org/pvldb/vol19/p4480-chen.pdf
+备注　Oral 依据为会议官网的论文报告场次或报告时间表。 https://vldb.org/2026/program.html Poster 依据为会议公布的逐篇海报安排。

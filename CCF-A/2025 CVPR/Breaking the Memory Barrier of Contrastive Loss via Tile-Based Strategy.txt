@@ -1,0 +1,14 @@
+﻿题目　Breaking the Memory Barrier of Contrastive Loss via Tile-Based Strategy
+会议　2025 CVPR
+展示形式　【Highlight】 【Poster】
+论文类别　主会论文
+
+关键词（自动提取自题目和摘要）　Contrastive Loss；Memory Barrier；Tile-Based Strategy；similarity matrix；Breaking
+
+摘要
+Contrastive loss is a powerful approach for representation learning, where larger batch sizes enhance performance by providing more negative samples to better distinguish between similar and dissimilar data. However, the full instantiation of the similarity matrix demands substantial GPU memory, making large batch training highly resource-intensive. To address this, we propose a tile-based computation strategy that partitions the contrastive loss calculation into small blocks, avoiding full materialization of the similarity matrix. Additionally, we introduce a multi-level tiling implementation to leverage the hierarchical structure of distributed systems, using ring-based communication at the GPU level to optimize synchronization and fused kernels at the CUDA core level to reduce I/O overhead. Experimental results show that the proposed method significantly reduces GPU memory usage in contrastive loss. For instance, it enables contrastive training of a CLIP-ViT-L/14 model with a batch size of 4M using only 8 A800 80GB GPUs, without sacrificing accuracy. Compared to state-of-the-art memory-efficient solutions, it achieves a two-order-of-magnitude reduction in memory while maintaining comparable speed. The code will be made publicly available.
+
+论文链接　https://openaccess.thecvf.com/content/CVPR2025/html/Cheng_Breaking_the_Memory_Barrier_of_Contrastive_Loss_via_Tile-Based_Strategy_CVPR_2025_paper.html
+录用依据　CVPR 主会官方日程
+核对链接　https://cvpr.thecvf.com/virtual/2025/poster/34451
+摘要来源　CVPR 官网

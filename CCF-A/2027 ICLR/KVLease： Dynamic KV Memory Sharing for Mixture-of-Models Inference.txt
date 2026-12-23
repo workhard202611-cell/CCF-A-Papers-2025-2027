@@ -1,0 +1,16 @@
+﻿题目　KVLease: Dynamic KV Memory Sharing for Mixture-of-Models Inference
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Mixture of Models；LLM Serving；KV Cache；Dynamic Memory Sharing；Multi-Model Serving；GPU Memory Management；Resource Allocation；Inference Systems
+
+摘要
+Language-model applications can combine several models to answer one request. In this Mixture of Models (MoM) setting, workflows connect parallel and sequential model calls through their intermediate outputs. Stage transitions shift key--value (KV) cache demand, but overlapping requests keep earlier-stage engines busy. A downstream model can therefore have its inputs ready yet wait for capacity that those engines repeatedly reuse, delaying the complete answer. Fixed partitions strand capacity; lending idle memory alone cannot recover pages from busy borrowers. The challenge is to serve the next stage without interrupting existing uses. We present KVLease, a KV-memory sharing system designed for MoM workflows. It couples lending and per-model allocation guarantees with targeted return: selected borrowed pages stop accepting new allocations, then return after existing references and GPU accesses finish. Capacity is shared per GPU, and the same contract extends to tensor-parallel models that span GPUs; model-specific KV contents stay private. Our analysis characterizes how workflow stages correlate memory demand, separates partition imbalance from temporal sharing, and establishes conditional return bounds. Replicated evaluations across heterogeneous GPU platforms, serving engines (e.g., vLLM and SGLang), and diverse MoM workloads show 28--53\% lower end-to-end p95 latency than equal-token fixed allocations at the reported memory-constrained operating points, over 50\% higher completed-request throughput, and up to 35 percentage points higher service-level objective (SLO) attainment. Against kvcached at matched capacity, p95 falls a further 24--31\% at high load. With 70B and 120B tensor-parallel models on a production trace, KVLease with per-GPU pools finishes 80\% of workflows within 60 s, against 29\% for a profiled static split and 53\% for periodic re-profiling. These gains preserve model computation, with identical outputs in paired correctness checks.
+
+论文链接　https://openreview.net/forum?id=ws9A4dwlOj
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=ws9A4dwlOj&noteId=tZbH3nAsZH
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

@@ -1,0 +1,16 @@
+﻿题目　$\lambda$-Controlled GRPO: Turning Flow-Matching Ratio Instability into a Budgeted Resource
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　GRPO；Flow-matching；Image Generation
+
+摘要
+Reinforcement learning is increasingly used to align image generators with reward signals, and Flow-GRPO recently extended this paradigm to flow-matching models by treating the denoising sampler as a stochastic policy that can be optimized from reward feedback. Training in this setting is unstable in a way specific to multi-step denoising: the policy update changes systematically across denoising steps, with importance ratios drifting below one, becoming increasingly dispersed, clipping at different rates, and leaving fewer usable samples late in training. Prior work traces the downward shift of these ratios to the Gaussian transition kernel and removes it analytically, but leaves their spread, and the allocation of update effort across denoising steps, to hand-tuned clip radii and schedule-based reweighting. We show that all of these effects are governed by a single per-step quantity, which we call path variance, and that the mean-reduced log-probabilities used in practice split it into a centering scale and a variance scale that differ by the latent dimension. This quantity is determined exactly by the sampler's Gaussian transition kernel and can be estimated cheaply during training. This reframes instability as a resource that can be measured and budgeted rather than a collection of symptoms to repair. Our method, $\lambda$-Controlled GRPO, calibrates the variance of the importance ratio from this predicted law, which restores the meaning of the PPO clip radius, and allocates gradient effort across denoising steps according to their predicted cost. The two scales governing the update are fixed by standard policy choices rather than introduced as free tuning parameters. We compare the method with the ratio normalization of GRPO-Guard and with Flow-GRPO on a text-to-image model under two reward settings, matching human preferences scored by a preference model and rendering difficult target text scored by optical character recognition, with three independent training runs per method. On preference reward the method attains the highest mean of the three methods and the smallest spread across runs. On the sparse text-rendering reward it matches the ratio normalization of GRPO-Guard while Flow-GRPO leads. A matched ablation confirms that the calibration is what makes the clip radius act.
+
+论文链接　https://openreview.net/forum?id=gwk3EQeQte
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=gwk3EQeQte&noteId=KQ72p9vxmf
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

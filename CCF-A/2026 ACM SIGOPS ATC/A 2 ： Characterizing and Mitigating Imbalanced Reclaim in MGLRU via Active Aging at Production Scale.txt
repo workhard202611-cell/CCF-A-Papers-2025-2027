@@ -1,0 +1,14 @@
+﻿题目　A 2 : Characterizing and Mitigating Imbalanced Reclaim in MGLRU via Active Aging at Production Scale
+会议　2026 ACM SIGOPS ATC
+展示形式　【Oral】
+论文类别　主会正式论文集
+
+关键词（自动提取自题目和摘要）　MGLRU；Active Aging；Mitigating Imbalanced Reclaim；Production Scale；aging gate
+
+摘要
+Multi-generational LRU (MGLRU) has been adopted by some major smartphone manufacturers to replace the dual-list LRU, delivering lower kswapd CPU consumption, fewer low-memory kills, and reduced rendering latency under memory pressure. However, our production deployment revealed a regression: cold anonymous pages are shielded from reclaim by MGLRU’s aging gate, forcing hot file pages to be evicted first; swappiness, the canonical parameter for balancing anonymous and file reclaim, is thereby bypassed. The root cause is an asymmetry: anonymous pages must age through multiple generations before becoming reclaimable, yet at default priority, aging is deferred; file pages are reclaimed from the oldest generation immediately. We propose an Active Aging mechanism, \(\mathtt {A^2}\) , which decouples aging from reclaim by triggering it when pages turn cold. On Android, the foreground-to-background transition provides this moment: userspace invokes the kernel’s existing page-table scan, opening the aging gate before reclaim runs. The approach is not Android-specific; servers running MGLRU can apply the same aging primitive via a BPF hook to correct the generational imbalance. \(\mathtt {A^2}\) deployed across 300 users over 30K device-hours, \(\mathtt {A^2}\) improves Android keep-alive by 15.4%, and input method editor (IME) dismiss latency by 47.2%. In server workload measurements, it improves fio random-read bandwidth by 31.83%. Code and benchmark specifications are available at https://github.com/ccfeiker/mglru-active-aging .
+
+论文链接　https://doi.org/10.1145/3828523.3857058
+录用依据　Crossref 出版登记 · Proceedings of the 2026 ACM SIGOPS Annual Technical Conference · 660-674
+核对链接　https://atc.sigops.org/2026/schedule.html
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W7229214953

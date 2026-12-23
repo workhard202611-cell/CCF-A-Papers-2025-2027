@@ -1,0 +1,16 @@
+﻿题目　Scaling Laws for LLM Memory Sparsity
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　scaling；scalinglaws；MoE；memory；PKM；STEM
+
+摘要
+Sparse memory architectures offer a route to expanding language-model capacity while accessing only a small fraction of parameters per token. Their finer access granularity promises greater sparsity than conventional mixture-of-experts (MoE), but how memory capacity should scale with active computation and training data remains insufficiently understood. We introduce and validate scaling laws for Product Key Memory (PKM) that capture how active parameters, memory capacity, and training tokens jointly determine loss. Our analysis spans 421 measured training endpoints from 44 configurations of dense Transformers, PKM, STEM, and MoE, with total parameter capacities reaching 21.9B and training budgets reaching 128B tokens. A joint PKM$-$MoE fit with shared coefficients worsens held-out MoE predictions, motivating separate scaling relationships for the two architectures. Using these architecture-specific fits, we find that optimal memory allocation depends on the balance between capacity and compute: increasing capacity at fixed compute favors greater sparsity, whereas increasing compute at fixed capacity favors more active parameters. Among the studied variants, predicted loss favors PKM when capacity is abundant relative to compute, MoE in an intermediate regime, and dense Transformers when compute is abundant relative to capacity. A complementary roofline analysis estimates a $6.7\times$ PKM throughput advantage over MoE in the modeled mobile inference setting, where selective retrieval reduces flash-memory traffic. Together, these findings identify when sparse memory offers advantages in predictive performance and execution efficiency.
+
+论文链接　https://openreview.net/forum?id=8KntSQM84T
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=8KntSQM84T&noteId=VZUDobAej2
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

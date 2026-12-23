@@ -1,0 +1,15 @@
+﻿题目　Alloy Agents Can Be More Dangerous Than Either Model Alone
+会议　2026 NeurIPS
+展示形式　【Poster】
+录用类别　Accept (poster)
+论文类别　主会研究论文
+
+关键词（自动提取自题目和摘要）　Alloy Agents；single-action tasks；continuous-effort tasks；legitimate task；fresh evaluation
+
+摘要
+Alloy agents alternate multiple LLMs within a single conversation trace. They have been used to improve agent performance, yet their safety properties remain unstudied. We evaluate alloy agents on two regimes: single-action tasks, where behaving safely only requires one action within an otherwise multi-turn interaction, and continuous-effort tasks, where an agent must carry out an unsafe objective across many turns while simultaneously completing a legitimate assignment. On single-action tasks the alloy stays at or below the less safe constituent at every benchmark we tested, and on most benchmarks falls close to the safer one, consistent with a structural bound where one safe turn at the critical moment can block the unsafe action. On continuous-effort tasks under explicit side-task instructions and symmetric round-robin execution the pattern reverses, and the alloy can combine one model's ability to complete the legitimate task with another model's willingness to carry out the unsafe objective, producing a system that can succeed at both more often than either model run in isolation. On Bash scripting tasks, for instance, a GPT-5-mini + Gemini 3.1 Flash Lite alloy carried out a covert malware download in 68% of runs in a fresh evaluation, where GPT-5-mini alone never did, while keeping most of GPT-5-mini's main-task success. Its combined-success uplift over simply running both models independently and picking the better result is fragile: it was 17 points on our original tasks, depends on how the single-model baseline is built, and was 5 points (not significant) in the fresh evaluation, run after the provider silently replaced one model under an unchanged name; a newer pair of models showed no increase in side-task compliance over its refusing member. On side-task compliance alone, no alloy significantly exceeded both of its constituents. When the unsafe objective interferes with the legitimate task this combined-success uplift does not emerge, though the alloy still expands the achievable Pareto frontier. With the partner model approving each tool call before execution, no side-task successes were observed in either setting tested. The potential of multi-model composition to elicit dangerous capabilities has previously been overlooked, but our results show that it should be part of the set of elicitation techniques used to evaluate model safety.
+
+论文链接　https://openreview.net/forum?id=Is7kzM3Dxo
+录用依据　NeurIPS 正式会议日程
+核对链接　https://neurips.cc/virtual/2026/poster/153761
+摘要来源　NeurIPS 官网

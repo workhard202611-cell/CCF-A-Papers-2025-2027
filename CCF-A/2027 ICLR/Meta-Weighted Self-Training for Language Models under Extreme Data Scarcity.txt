@@ -1,0 +1,16 @@
+﻿题目　Meta-Weighted Self-Training for Language Models under Extreme Data Scarcity
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　self-training；meta-learning；data reweighting；meta-gradients；low-resource adaptation；synthetic data
+
+摘要
+Adapting language models from only a small set of prompt--completion pairs is challenging: direct fine-tuning overfits, while self-training on model-generated data can reinforce errors. We propose $\textbf{MWeiST}$, a meta-weighted self-training framework for extreme data scarcity that assigns each synthetic example a weight reflecting its $\textit{long-term training utility}$: examples are upweighted if imitating them leads, after several adaptation steps, to the largest likelihood improvement on the real demonstrations. The weights therefore assign credit over future training dynamics rather than ranking examples by current sample quality. Starting from a frozen pretrained backbone with LoRA adapters, MWeiST generates synthetic completions and optimises these weights via a meta-objective on the held-out real demonstrations. To make this tractable at scale, we introduce $\textbf{GradAlign}$, a first-order approximation that replaces backpropagation through the inner optimisation with gradient alignment between per-example updates and the meta-loss; a double-gradient implementation recovers all alignments in two backward passes per step, independent of batch size. Working from as few as 80 real demonstrations, we adapt five backbones spanning 270M to 4B parameters on three summarisation benchmarks. MWeiST attains the lowest held-out perplexity in every model--dataset cell and improves completion cross-entropy over all five baselines in the large majority of paired comparisons. GradAlign tracks the exact BPTT meta-gradient closely while admitting substantially larger inner batches at the same memory budget. Learning which synthetic examples to train on is therefore practical at scales where exact meta-gradients are not.
+
+论文链接　https://openreview.net/forum?id=j5npRx7uFz
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=j5npRx7uFz&noteId=EghWDrntkV
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

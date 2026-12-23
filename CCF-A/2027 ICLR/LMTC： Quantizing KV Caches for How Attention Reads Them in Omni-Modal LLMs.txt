@@ -1,0 +1,16 @@
+﻿题目　LMTC: Quantizing KV Caches for How Attention Reads Them in Omni-Modal LLMs
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　KV cache quantization；omni-modal large language models
+
+摘要
+Omni-modal Large Language Models (OmniLLMs) unify the understanding of video, audio, and text, yet their continuous streaming inputs generate an overwhelming volume of tokens, making the Key-Value (KV) cache a major memory bottleneck. Existing KV cache quantization methods are suboptimal for OmniLLMs because they either minimize simple reconstruction error or rely on query activations that are unavailable when streaming tokens are cached, ignoring both the attention reading mechanism and cross-modal heterogeneity. To address these challenges, we propose Logit-Metric Transform Coding (LMTC), a training-free and query-free KV cache quantization framework that minimizes the expected attention error using only the query projection weights. Specifically, LMTC quantizes Keys using a Modality-Conditioned Transform Coder guided by a Query-Free Logit Metric derived directly from query projection weights, thereby encoding each modality in its own basis and allocating precision via reverse water-filling to the directions attention reads. Simultaneously, LMTC handles Values through Phase-Offset Rounding, a metadata-free mechanism that offsets the rounding grids of spatio-temporally adjacent visual tokens so that rounding errors cancel out during attention aggregation rather than accumulate. Extensive evaluations across three OmniLLMs on eight benchmarks show that LMTC is virtually lossless at 3 effective bits per scalar, retaining over 99\% of BF16 average accuracy. Compared to BF16 FlashDecoding-v2, LMTC achieves up to a $1.94\times$ decoding speedup, a $5.28\times$ KV cache memory reduction, and a $2.08\times$ throughput boost.
+
+论文链接　https://openreview.net/forum?id=vwsfTsPMgw
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=vwsfTsPMgw&noteId=rMy0hEidG6
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

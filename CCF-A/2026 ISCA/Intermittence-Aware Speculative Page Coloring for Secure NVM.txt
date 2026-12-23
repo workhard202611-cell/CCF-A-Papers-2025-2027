@@ -1,0 +1,15 @@
+﻿题目　Intermittence-Aware Speculative Page Coloring for Secure NVM
+会议　2026 ISCA
+展示形式　【Oral】
+论文类别　主会论文
+
+关键词（自动提取自题目和摘要）　EHS；Manatee；Secure NVM；Intermittence-Aware Speculative Page Coloring；SPM
+
+摘要
+This paper revisits volatile scratchpad memory (SPM) for data confidentiality in an energy harvesting system (EHS) that suffers frequent power outages and thus features nonvolatile memory (NVM). Our insight is that low-cost data confidentiality can be achieved by using on-chip SPM as main memory and off-chip NVM as secondary storage. This strategic design naturally provides EHS with secure main memory (as SPM data vanish on an outage), encrypting them only when persistent in NVM. To realize this in a purely software manner, we introduce Manatee, a compiler-directed memory management scheme that logically structures NVM pages and preallocates them in SPM. A key innovation of Manatee is its intermittenceaware speculative page coloring that is explicitly designed taking into account frequent power outages. This design limits the requirement for page conflict resolution to the typically brief poweron period of EHS, providing greater flexibility in page coloring. If the period is longer than usual, two pages that would have been separated by an outage may instead be accessed within the same cycle, competing for the same SPM frame. To handle such a page miss (misspeculation), Manatee devises page manager runtime that evicts the old SPM frame, encrypting and persisting it, and fetches the new NVM page decrypting it upon retrieval. Our evaluation shows that the page miss rate is not significant$(\approx 1 \%)$, and Manatee delivers a $2-3 \times$ speedup over the state-of-the-art work. These results demonstrate that Manatee enables practical and secure memory for EHS, providing data confidentiality with minimal performance overhead.
+
+论文链接　https://doi.org/10.1109/ISCA66397.2026.00088
+录用依据　DBLP 所列正式论文集 ISCA · 1134-1148
+核对链接　https://dblp.org/rec/conf/isca/ChoiPLSJJ26
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W7172442817
+备注　Oral 依据为会议官网的论文报告场次或报告时间表。 https://iscaconf.org/isca2026/program/

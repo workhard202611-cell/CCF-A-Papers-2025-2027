@@ -1,0 +1,16 @@
+﻿题目　CA-MFPD: Covariance-Aware Multi-Fidelity Posterior Distillation under Scarce High-Fidelity Data
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Multi-fidelity regression；Covariance-aware posterior distillation；Data augmentation；Gaussian processes；Neural surrogate models
+
+摘要
+Multi-fidelity regression uses cheap, biased low-fidelity data to reduce the need for expensive high-fidelity evaluations. Gaussian process (GP) models provide joint predictive distributions, but repeated GP inference can be costly. We propose covariance-aware multi-fidelity posterior distillation (CA-MFPD), a posterior-transfer method for multi-fidelity regression with scarce HF observations. It trains a neural surrogate to reproduce the calibrated joint predictive distribution of a residual multi-fidelity GP teacher. We use a residual multi-fidelity GP to predict high-fidelity outputs at sampled inputs, then adjust predictive uncertainty using leave-one-out (LOO) errors on high-fidelity data. During training, a joint Gaussian KL loss brings the student's predictive mean and covariance closer to the teacher's. The student represents its covariance as a low-rank term plus a diagonal term. The off-diagonal entries represent correlations between inputs. We also compute the student's mean error at observed high-fidelity points and include it in the training objective. Our analysis shows that joint KL compares correlations between inputs, which pointwise comparison omits. We bound batch KL error in terms of mean and covariance approximation errors, and show that a lower expected batch KL gives a tighter bound on average pairwise covariance error. Numerical results show that CA-MFPD has lower overall prediction and coverage errors and faster repeated inference than standard co-kriging, with competitive results against nonlinear GP and neural multi-fidelity baselines. A controlled comparison with marginal Gaussian KL across six benchmarks and three HF budgets per benchmark evaluates predictive quality and held-out cross-input dependence. Joint KL more consistently reduces covariance and correlation errors, while pointwise predictive metrics vary across tasks and budgets. A reconstructed perforated-plate stress-field example further illustrates the method on a spatial prediction task.
+
+论文链接　https://openreview.net/forum?id=omzK4qwNb9
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=omzK4qwNb9&noteId=hos7vpU9a9
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

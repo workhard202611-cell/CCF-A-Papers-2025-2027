@@ -1,0 +1,14 @@
+﻿题目　MINES: Explainable Anomaly Detection through Web API Invariant Inference
+会议　2026 ICSE
+展示形式　【Oral】
+论文类别　主会论文
+
+关键词（自动提取自题目和摘要）　MINES；Explainable Anomaly Detection；Web API Invariant Inference；runtime logs；anomalies
+
+摘要
+Detecting the anomalies of web applications, important infrastructures for running modern companies and governments, is crucial for providing reliable web services. Many modern web applications operate on web APIs (e.g., RESTful, SOAP, and WebSockets), their exposure invites intended attacks or unintended illegal visits, causing abnormal system behaviors. However, such anomalies can share very similar logs (sometimes even identical logs) with normal logs, missing crucial information (which could be in database) for log discrimination. Further, log instances can be also noisy, which can further mislead the state-of-the-art log learning solutions to learn spurious correlation, resulting superficial models and rules for anomaly detection. In this work, we propose MINES which infers explainable API invariants for anomaly detection from the schema level instead of detailed raw log instances, which can (1) significantly discriminate noise in logs to identify precise normalities and (2) detect abnormal behaviors beyond the instrumented logs (e.g., regarding the database state or session state). Our learned invariants can capture API preconditions such as (1) what is the legitimate database state to initiate the call events? and (2) what are the constraints to satisfy between different API calls? Then we translate the invariants into executable Python code to verify its consistency with the runtime logs. Technically, MINES (1) converts API signatures into table schema to enhance the original database shema; and (2) infers the potential database constraints (such as reference constraint and check constraints) on the enhanced database schema to capture the potential relationships between APIs and database tables. MINES uses LLM for extracting potential relationship based on two given table structures; and use normal log instances to reject and accept LLM-generated invariants. Finally, MINES translates the inferred constraints into invariants to generate Python code for verifying the runtime logs. We extensively evaluate MINES on 76 types of web-tamper attacks on the benchmarks of Train-Ticket, NiceFish, Gitea, Mastodon, and NextCloud against baselines such as LogRobust, LogFormer, and WebNorm. The results show that MINES achieves high recall (more than 14% over LogRobust, LogFormer, and WebNorm) for the anomalies while introducing almost zero false positives, indicating a new state-of-the-art.
+
+论文链接　https://ieeexplore.ieee.org/document/11812448
+录用依据　DBLP 所列正式论文集 ICSE · 2211-2223
+核对链接　https://conf.researchr.org/track/icse-2026/icse-2026-research-track
+摘要来源　会议官网论文详情页　https://conf.researchr.org/details/icse-2026/icse-2026-research-track/118/MINES-Explainable-Anomaly-Detection-through-Web-API-Invariant-Inference

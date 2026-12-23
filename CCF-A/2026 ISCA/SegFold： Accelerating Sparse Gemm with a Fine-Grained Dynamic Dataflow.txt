@@ -1,0 +1,15 @@
+﻿题目　SegFold: Accelerating Sparse Gemm with a Fine-Grained Dynamic Dataflow
+会议　2026 ISCA
+展示形式　【Oral】
+论文类别　主会论文
+
+关键词（自动提取自题目和摘要）　SegFold；Accelerating Sparse Gemm；Fine-Grained Dynamic Dataflow；load balance
+
+摘要
+Generalized sparse matrix-matrix multiplication (SpGEMM) is critical in many domains. Existing CPUs and GPUs, as well as specialized accelerators, rely on static dataflows (e.g., inner product, outer product, Gustavson, etc.). Each static dataflow sacrifices some data reuse opportunities and imposes constraints on load balance. To address this inefficiency, we extend the typical SpGEMM dataflows by considering dynamism. Specifically, we add finegrained dynamic scheduling to optimize reuse and reduce resource contention. We also develop dynamic remapping of partially completed work to improve load balance and parallelism. These ideas are formalized into a specific dataflow called Segment. To demonstrate Segment, we codesign a SpGEMM accelerator called SegFold. SegFold includes a memory controller that identifies fine-grained reuse opportunities in a local window of the stationary input array and exploits them through dynamic work assignment. It also incorporates a merge network that routes inputs to appropriate processing elements (PEs) for computation while dynamically remapping the work assigned to each PE to balance load. Across diverse densities and matrix sizes, SegFold achieves a geometric-mean 1.95× speedup over state-of-the-art SpGEMM accelerators and $5.3 \times$ over the best static dataflow configuration, demonstrating that adding dynamism to the dataflow design space unlocks reuse and load-balance gains that no static scheduling choice can achieve in isolation.
+
+论文链接　https://doi.org/10.1109/ISCA66397.2026.00130
+录用依据　DBLP 所列正式论文集 ISCA · 1797-1813
+核对链接　https://dblp.org/rec/conf/isca/WuWCN26
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W7172428443
+备注　Oral 依据为会议官网的论文报告场次或报告时间表。 https://iscaconf.org/isca2026/program/

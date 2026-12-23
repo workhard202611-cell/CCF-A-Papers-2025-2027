@@ -1,0 +1,16 @@
+﻿题目　What Best-of-$N$ Hides:\\ Auditing Multimodal Process Reward Models
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　process reward models；multimodal reasoning；vision-language models；best-of-N；reinforcement learning with verifiable rewards；GRPO；step-level verification；reward calibration
+
+摘要
+A process reward model (PRM) scores the intermediate steps of a reasoning trace, and multimodal PRMs are judged almost entirely by one number: how much Best-of-N (BoN) selection improves over the baseline. That number turns out not to identify what it is meant to measure. Whenever a verifier’s scores vary little within a problem, PRM-weighted majority just returns the plain majority answer and PRM-min returns a uniformly random completion, so the reported delta tracks score dispersion, not ranking quality—a pattern we confirm by recomputing within-problem ranking on 9 scored cells of a released artifact, our own earlier submission among them: 7 scorers over 4 benchmarks, every cell in [0.4795, 0.5425], and 2 of the published cells outright scoring failures whose completions all tie. The obvious fix, within- problem step AUC, fails for a different reason: label one chain per problem, as this literature does, and a step-index baseline alone reaches 0.6694 against the verifier’s own 0.7903 [0.5759, 0.9180], because the within-problem contrast is quietly a positional one. Repairing the deployed three-valued verdict readout, which puts 4346 held-out steps on just 2 distinct values, recovers +0.2581 once training has fixed the objective, but only −0.0605 before it has. The one level that escapes both problems is the trajectory, where a problem’s completions are exchangeable and neither objection applies—and there, the repaired verifier ranks at 0.5069–0.5749, no better than a reranker that just counts words. This is, in the end, a negative-results paper: what follows is not a verifier that works, but an account of what it takes to find out whether one does.
+
+论文链接　https://openreview.net/forum?id=PfhSe4a0GY
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=PfhSe4a0GY&noteId=T2fzLUegyU
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

@@ -1,0 +1,15 @@
+﻿题目　Bridging Coverage and Confidence: Reliable Static False Alarm Elimination via Input-Agnosticity
+会议　2026 PLDI
+展示形式　【未排期】
+论文类别　主会论文
+
+关键词（自动提取自题目和摘要）　Bridging Coverage；Input-Agnosticity；Static False Alarm Elimination；Static analysis；dynamic testing
+
+摘要
+Static analysis is a foundational technique for detecting software defects, yet it notoriously suffers from high false positive rates. Prior efforts to reduce false positives via model checking, symbolic execution, dynamic analysis, testing, or machine learning either fail to scale or mistakenly eliminate real defects. This paper presents Rican, a novel approach that leverages dynamic testing to reliably eliminate false alarms in static analysis. The key insight behind Rican is the concept of input-agnosticity: if the validity of an alarm is independent of program inputs along each execution path, then once all such paths from the program entry to the alarm site have been exercised by tests without triggering the alarmed bug, the alarm can be soundly classified as a false positive. To realize this insight, Rican uses a conservative input-agnosticity analysis based on data dependence to identify input-agnostic alarms among all reported alarms. However, validating even input-agnostic alarms requires exploring all feasible paths, which is generally infeasible. To address this, Rican computes a necessary set of paths by identifying only those branches and loops that may influence the alarm’s validity. Finally, Rican eliminates false alarms using existing dynamic testing and post-directed fuzzing to cover these critical paths. We evaluate Rican on six real-world open-source projects using a value-flow-based static analysis front-end. Our experiments show that Rican reliably eliminates 1,313 (45.09%) false positives out of 2,912 double-free, use-after-free, and null-pointer-dereference alarms, without eliminating any real alarms in our evaluation. In addition, Rican incurs negligible overhead beyond the data dependence computed by the underlying analysis. Our user studies further demonstrate that Rican reduces the manual effort required for alarm inspection by over 70% on average and helps programmers find bugs more quickly and accurately, highlighting its practical usefulness in real-world static analysis.
+
+论文链接　https://doi.org/10.1145/3808301
+录用依据　DBLP 所列正式论文集 Proc. ACM Program. Lang. · 10-PLDI · 1356-1382
+核对链接　https://dblp.org/rec/journals/pacmpl/WangWWW26
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W7163889444
+备注　会议记录列为 Talk，时间栏为 Not scheduled，未计为已安排的口头报告。 https://conf.researchr.org/track/pldi-2026/pldi-2026-papers

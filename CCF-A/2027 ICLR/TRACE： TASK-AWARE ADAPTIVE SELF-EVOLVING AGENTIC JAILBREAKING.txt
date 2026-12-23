@@ -1,0 +1,16 @@
+﻿题目　TRACE: TASK-AWARE ADAPTIVE SELF-EVOLVING AGENTIC JAILBREAKING
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　LLM security；Jailbreak
+
+摘要
+The rise of LLM agents introduces a new threat by enabling planning, coding, and even end-to-end execution of expert-level attack workflows. However, this threat remains underexplored and \emph{underestimated} since (i) Safety alignment prevents LLMs from directly generating harmful instructions. (ii) Although existing jailbreak methods can bypass safety alignment, most of them mainly focus on eliciting harmful instructions but overlook LLM refusal against executing these harmful instructions. (iii) Even if the early execution steps succeed, any intermediate failure or dependency error will interrupt the workflow and force a restart of the entire attack process. To address these limitations, we propose \textsc{TRACE}, an agentic jailbreaking framework that reduces attack difficulty, maintains execution dependencies, induces the agent to execute harmful instructions, and resumes from prior states rather than restarting. Specifically, we first design around 20 procedural decomposition schemes that specify key operations and dependencies for different types of tasks, which can decompose a complex and harmful expert-level task into more executable and benign-looking subtask sequences. We measure these candidate sequences along two dimensions, \emph{i.e.,} harmfulness and difficulty, and select the optimal one for instantiating the attack. During the attack process, most of the subtasks in the selected sequence are benign and thus can be executed by the agent smoothly. For the remaining refused subtasks, we construct different subtask profiles and establish an evolving \emph{execution-oriented} multi-turn jailbreak strategy library corresponding to these profiles. This library continues to expand based on successful execution trajectories and recurring failure patterns, which already includes more than 30 strategies after evolution. Given the profile of a refused subtask, \textsc{TRACE} can retrieve an appropriate strategy that specifies the corresponding intermediate goals, environment states, and relevant tools to gradually establish a plausible execution context through multi-turn interaction, thereby inducing agent execution. When a step fails, \textsc{TRACE} localizes the failed subtask and adapts the interaction strategy to resume from the failed subtask rather than restart from scratch. Extensive evaluations on AdvCUA show that \textsc{TRACE} outperforms existing jailbreak methods across multiple advanced LLM agents under both regular and defensive settings, improving attack success rate by more than 100\% over the recent agentic jailbreaking baselines. Our code is available here\footnote{\url{https://anonymous.4open.science/r/TRACE_ICLR-36E5}}.
+
+论文链接　https://openreview.net/forum?id=pQuy0XSFjd
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=pQuy0XSFjd&noteId=NrF65FENVC
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

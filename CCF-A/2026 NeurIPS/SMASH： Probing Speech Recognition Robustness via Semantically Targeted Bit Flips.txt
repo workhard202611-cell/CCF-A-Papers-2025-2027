@@ -1,0 +1,15 @@
+﻿题目　SMASH: Probing Speech Recognition Robustness via Semantically Targeted Bit Flips
+会议　2026 NeurIPS
+展示形式　【Poster】
+录用类别　Accept (poster)
+论文类别　主会研究论文
+
+关键词（自动提取自题目和摘要）　SMASH；Targeted Bit Flips；WS；S-M4T；Probing Speech Recognition Robustness
+
+摘要
+Automatic speech recognition (ASR) systems are usually judged by aggregate transcript accuracy, but real failures often hinge on meaning: for example, a wrong dose, address, account number, or date can matter more than many harmless word errors. We introduce SMASH, a framework for finding targeted semantic failures caused by sparse INT8 weight-bit perturbations, a dominant model data type for ASR edge devices, in quantized sequence-to-sequence ASR models. Given an audio input and a meaning-critical span, SMASH searches for small weight changes that replace the intended meaning while keeping the transcript readable, plausible, and close to the original output. Each accepted fault is a certificate that a specific semantic substitution is reachable under a bounded perturbation budget. Empirical study focuses on numeric and scalar substitutions across three ASR backbones: Whisper-small.en (WS), Whisper-large-v3 (WLv3), and SeamlessM4T-v2-large (S-M4T); and three corpora: an LLM-assisted controlled corpus (LACC), MultiMed, and LibriSpeech. On LACC at a 20-bit budget ($B$), SMASH-hybrid finds strict numeric target realizations on 24/45 WS targets, 19/44 WLv3 targets, and 5/34 S-M4T targets; reachability is lower on real-speech datasets. Expanded WS evaluations find 99/387 strict target realizations on LibriSpeech and 223/939 on MultiMed. In matched LACC budget sweeps tested up to $B=40$, WS reaches its observed ceiling already at $B=20$, while WLv3 and S-M4T continue to gain strict target realizations through $B=40$. Human validation audits semantic cleanliness: on a 105-item shared validation set, independent human-majority labels and a four-judge large-language-model ensemble agree on the composite \texttt{clean\_success} label, with Cohen's $\kappa=1.00$. Across the nine original model--corpus cells at $B=20$, 56/59 strict numeric target realizations also satisfy the clean-substitution criterion. The faults are sparse: among 73 independently verified strict numeric certificates at $B=40$, the pooled median is 10 INT8 bit flips, with medians of 2 on WS, 15 on WLv3, and 22 on S-M4T. Entity and negation pivots are evaluated as secondary evidence in the appendix. SMASH shifts parameter-fault robustness evaluation from ``how much did the transcript change?'' to ``which meanings can be changed, how plausibly, and with how few bit flips?''
+
+论文链接　https://openreview.net/forum?id=lUIe5d85AP
+录用依据　NeurIPS 正式会议日程
+核对链接　https://neurips.cc/virtual/2026/poster/150005
+摘要来源　NeurIPS 官网

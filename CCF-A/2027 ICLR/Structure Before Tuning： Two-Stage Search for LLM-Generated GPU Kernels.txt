@@ -1,0 +1,16 @@
+﻿题目　Structure Before Tuning: Two-Stage Search for LLM-Generated GPU Kernels
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　GPU Kernel Optimization；Large Language Models；Agentic Code Generation；Triton；Structural Search；Local Optimization
+
+摘要
+GPU kernels form the computational foundation of modern artificial intelligence systems, and their execution efficiency directly affects training and inference latency, throughput, and deployment cost. Large language models can generate kernel code and iteratively optimize it using compilation and runtime feedback, offering a new way to reduce the cost of manual tuning. However, LLM-generated kernels often fall short of the desired performance: reaching a high-performance implementation typically consumes substantial model tokens and evaluation budget, and the resulting optimization is unstable. Existing methods commonly search over complete kernel programs through a unified generate--compile--benchmark--revise loop that alternates between structural decisions and local implementation tuning. Structural decisions determine how computation is decomposed and coordinated, whereas local optimization refines implementation details within a given structure. When the search moves to a new structure, local refinements made for the previous structure often cannot be reused, reducing the value of the budget already spent and potentially causing candidates to be compared or discarded before they are sufficiently optimized. We introduce \method{}, a two-stage framework that decouples structural search from local optimization. In the first stage, an agent selects and composes actions from a predefined structural action library to construct abstract structural blueprints, which are then instantiated as executable domain-specific-language (DSL) implementations to explore alternative computation organizations. After structural exploration, promising structures are selected based on the search outcomes, and each retained structure becomes an independent starting point for the second stage. For each structure, an agent independently performs local implementation search under its corresponding structural contract. By exploring structures first and then optimizing each retained structure within its own trajectory, \method{} avoids repeatedly switching between structural search and local tuning and enables different structures to be compared after a controlled degree of implementation refinement. On FlashInfer-Bench and Sol-ExecBench kernel workloads running on NVIDIA A800 and H100 GPUs, we compare \method{} with mixed search, structure-only search, and local-only optimization. \tbd{Insert final experimental results.}
+
+论文链接　https://openreview.net/forum?id=zUPEDRs09x
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=zUPEDRs09x&noteId=fpaazdSFU4
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

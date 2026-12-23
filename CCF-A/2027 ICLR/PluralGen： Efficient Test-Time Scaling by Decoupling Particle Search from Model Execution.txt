@@ -1,0 +1,16 @@
+﻿题目　PluralGen: Efficient Test-Time Scaling by Decoupling Particle Search from Model Execution
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　test-time scaling；particle-based inference；resampling；state reuse；LLM serving
+
+摘要
+Particle search gives compact language models a way to improve reasoning at test time when deployment constraints rule out a larger model. Resampling directs a fixed population toward promising paths but often leaves many particles at the same complete state. Sequence runtimes nevertheless decode every particle separately. Prefix-aware KV sharing preserves inherited history but repeats the current Transformer pass and vocabulary projection, so execution remains proportional to particle count even as the search concentrates. We present PluralGen, which keeps particles as the unit of search while advancing each distinct complete state once. It stores each repeated state with its multiplicity, draws an independent continuation for every particle, and carries the grouping through model execution, resampling, and KV ownership. PluralGen reaches 3.2× end-to-end speedup, reduces KV allocation by 88.1%, supports 4× larger populations, and improves serving throughput by 2.9× on the evaluated workloads.
+
+论文链接　https://openreview.net/forum?id=FJ5FCggkhG
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=FJ5FCggkhG&noteId=d3TuH2U0QO
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

@@ -1,0 +1,16 @@
+﻿题目　Neural Context Compiler: Learning KV Caches for Long-Context LLMs
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　long-context language models；learned KV caches；context distillation；factual recall；knowledge distillation
+
+摘要
+Documents that are queried many times can be compiled once into a compact key–value (KV) cache that a frozen language model reads at every query. We study this setting for hybrid long-context models, which interleave linear-recurrent and attention layers. Neural Context Compiler (NCC) starts from an Attention Matching (AM) cache and refines its keys and values by distilling the full-context model on teacher-forced continuations of the document's own text; this refinement needs no generated questions and decodes no text. With the hybrid Qwen3.6-27B on 64 held-out papers, NCC raises Qasper F1 over AM from 38.1 to 44.2 and constrained recall of masked source numbers from 62.3% to 79.8%; it also improves on AM on four LongBench tasks and on 34K–97K-token documents, where it retains 74–84% of full-context QA F1 at 11–30× compression. Self-study, the leading learned method, first generates questions and answers for every document; on single papers NCC is statistically indistinguishable from a self-study control, and on long documents, given as many updates as a self-study control that covers the whole document, it is on par in number recall at 512 KV entries per KV head and ahead at 2048. The gain over AM persists when the document's recurrent state is replaced by that of an empty document, a generation-free pipeline compiles 34K–97K-token documents in a median of about 10 to 16 minutes, and the gain carries over to query-focused summarization of meetings. The recall gain replicates on four of five hybrid models; on the one pure-attention model tested, refinement does not improve on AM.
+
+论文链接　https://openreview.net/forum?id=wpLxpObES1
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=wpLxpObES1&noteId=gi3wUaR0jU
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

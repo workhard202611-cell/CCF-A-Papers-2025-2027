@@ -1,0 +1,16 @@
+﻿题目　$\mathrm{AIR}^{2}$: Repairing Only What Misleads the Policy from Sparse Outcomes
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Reinforcement Learning；Reward Learning
+
+摘要
+Dense rewards guide learning well but are often misspecified, leading to reward hacking. Sparse trajectory outcomes are reliable but provide weak guidance. Existing methods either learn a new reward from feedback or restrict how far the policy departs from reference behavior. We take a different route and repair the dense proxy itself, using sparse outcomes to correct the errors that cause hacking while keeping its guidance. The difficulty is that an outcome only measures the total reward of a trajectory, so a correction can fit every outcome and still favor the wrong policy. We quantify this ambiguity with an ambiguity modulus and use it to bound the regret of the repaired policy. The analysis shows that the ambiguity arises in two ways: errors can cancel out within a trajectory, or lie on behavior the data never covers. Fitting the outcomes more accurately fixes neither. We therefore propose Adaptive Identification for Reward Repair ($\mathrm{AIR}^{2}$), which queries outcomes on trajectory prefixes to catch errors that cancel, and collects outcomes from an exploration policy to cover what the data missed. $\mathrm{AIR}^{2}$ also estimates a potential function alongside the correction, so that harmless shaping in the proxy is not mistaken for error. The final correction is frozen and passed to a standard RL learner. On 22 continuous control tasks with constructed reward misspecification, $\mathrm{AIR}^{2}$ instantiated with BAC achieves the highest aggregate normalized recovery score among the evaluated methods. We further apply $\mathrm{AIR}^{2}$ with PPO to three published benchmarks and observe substantial improvements over the baseline methods in both experimental settings.
+
+论文链接　https://openreview.net/forum?id=GoPHJpAQE7
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=GoPHJpAQE7&noteId=xszmFbS4YQ
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

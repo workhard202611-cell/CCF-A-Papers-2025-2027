@@ -1,0 +1,15 @@
+﻿题目　FQ-PETR: Fully Quantized Position Embedding Transformation for Multi-View 3D Object Detection
+会议　2026 AAAI
+展示形式　【Poster】
+论文类别　Technical Track
+
+关键词（自动提取自题目和摘要）　FQ-PETR；Quantized Position Embedding Transformation；Multi-View 3D Object Detection；image features；Quantization
+
+摘要
+Camera-based multi-view 3D detection is crucial for autonomous driving. PETR and its variants (PETRs) excel in benchmarks but face deployment challenges due to high computational cost and memory footprint. Quantization is an effective technique for compressing deep neural networks by reducing the bit width of weights and activations. However, directly applying existing quantization methods to PETRs leads to severe accuracy degradation. This issue primarily arises from two key challenges: (1) significant magnitude disparity between multi-modal features—specifically, image features and camera-ray positional embeddings (PE), and (2) the inefficiency and approximation error of quantizing non-linear operators, which commonly rely on hardware-unfriendly computations. In this paper, we propose FQ-PETR, a fully quantized framework for PETRs, featuring three key innovations: (1) Quantization-Friendly LiDAR-ray Position Embedding (QFPE): Replacing multi-point sampling with LiDAR-prior-guided single-point sampling and anchor-based embedding eliminates problematic non-linearities (e.g., inverse-sigmoid) and aligns PE scale with image features, preserving accuracy. (2) Dual-Lookup Table (DULUT): This algorithm approximates complex non-linear functions using two cascaded linear LUTs, achieving high fidelity with minimal entries and no specialized hardware. (3) Quantization After Numerical Stabilization (QANS): Performing quantization after softmax numerical stabilization mitigates attention distortion from large inputs. On PETRs (e.g., PETR, StreamPETR, PETRv2, MV2d), FQ-PETR under W8A8 achieves near-floating-point accuracy (<1% degradation) while reducing latency by up to 75%, significantly outperforming existing PTQ and QAT baselines.
+
+论文链接　https://doi.org/10.1609/aaai.v40i14.38204
+录用依据　Proceedings of the AAAI Conference on Artificial Intelligence, Vol. 40 No. 14
+核对链接　https://ojs.aaai.org/index.php/AAAI/article/view/38204
+摘要来源　AAAI 官方论文页　https://ojs.aaai.org/index.php/AAAI/article/view/38204
+备注　Poster 日程　https://aaai.org/wp-content/uploads/2026/01/Main-track-poster-presentations-1.pdf#page=99

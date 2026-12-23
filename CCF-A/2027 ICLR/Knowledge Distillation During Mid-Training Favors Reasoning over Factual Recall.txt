@@ -1,0 +1,16 @@
+﻿题目　Knowledge Distillation During Mid-Training Favors Reasoning over Factual Recall
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　knowledge distillation；mid-training；data-efficient learning
+
+摘要
+Logit-based knowledge distillation (KD) is a popular technique used to train smaller, more capable language models (LMs) via supervision from stronger teachers. It remains unclear, however, whether its benefits are consistent across training stages. Through controlled experiments, we find that forward Kullback-Leibler (KL) distillation--the standard KD formulation--with post-trained teachers behaves fundamentally differently during mid-training, an intermediate phase of self-supervised learning on curated corpora. Surprisingly, while forward KD simultaneously improves reasoning and factual recall during pre-training relative to standard next-token prediction (NTP), it instead slows factual recall acquisition during mid-training despite continued reasoning gains. We trace this stage dependence to an asymmetry in teacher confidence across data domains and the student’s evolving knowledge state: teachers are more confident on procedural than knowledge-intensive data, while students acquire low-entropy factual knowledge earlier in training. To mitigate this imbalance, we propose Switch Distillation, a simple mid-training objective that distills on tokens where the teacher is confident, using teacher predictive entropy as a lightweight routing signal, and otherwise falls back to cross-entropy. Switch Distillation consistently outperforms existing distillation objectives across teacher sizes. Relative to standard NTP, it achieves 1.61–1.71x the reasoning performance and 1.13–1.19x the knowledge and commonsense performance while preserving 96.7-96.8% of factual recall. Crucially, these benefits persist after post-training: Switch Distillation closes the factual recall gap while maintaining 1.25–1.32x and 1.13–1.20x gains in reasoning and knowledge and commonsense, respectively. Our results demonstrate that stage-aware knowledge distillation extracts substantially more useful supervision per token under a fixed data budget.
+
+论文链接　https://openreview.net/forum?id=oUgyEOMOLU
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=oUgyEOMOLU&noteId=1FugR6CWEf
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

@@ -1,0 +1,15 @@
+﻿题目　Do We Really Need Diffusion for Generative Object Detection? A Minimal Prototype Perspective
+会议　2026 NeurIPS
+展示形式　【Poster】
+录用类别　Accept (poster)
+论文类别　主会研究论文
+
+关键词（自动提取自题目和摘要）　Generative Object Detection；Minimal Prototype Perspective；Diffusion；accuracy
+
+摘要
+Generative object detection, exemplified by DiffusionDet, combines two appealing properties: (P1) data-independent random-box initialization with a learned noise-to-data transport, and (P2) test-time scaling (TTS), the ability to trade inference compute for accuracy at a fixed checkpoint by adjusting the number of proposals or refinement steps. This paper asks: \emph{How can we preserve both properties with a minimal conceptual design?} We dissect DiffusionDet component by component and find that, in our controlled interventions, the diffusion schedule, the initial noise distribution, and DDIM sampling stochasticity have only a small effect on inference results. In contrast, detection performance is more sensitive to the denoising head, iterative refinement, and proposal coverage. Based on these diagnostic results, we propose \textbf{LinearDet}, a compact generative detection prototype: \emph{linear noising at training, linear denoising at inference}---no diffusion-specific schedule, no diffusion ODE/SDE solver, only a symmetric pair of linear mixtures. LinearDet matches DiffusionDet under standard COCO settings, achieves higher overall AP under a very limited proposal budget, improves mAP in zero-shot CrowdHuman transfer, and produces smoother refinement trajectories that admit clean heatmap visualization. The same linear replacement also preserves accuracy in a DINO-based generative detector and in diffusion-based semantic segmentation. More broadly, we hope this diagnosis and compact prototype offer the object detection community a cleaner baseline for studying generative detection.
+
+论文链接　https://openreview.net/forum?id=M42HRdwz6B
+录用依据　NeurIPS 正式会议日程
+核对链接　https://neurips.cc/virtual/2026/poster/153340
+摘要来源　NeurIPS 官网

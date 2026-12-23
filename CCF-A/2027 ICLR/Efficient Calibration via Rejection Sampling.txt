@@ -1,0 +1,16 @@
+﻿题目　Efficient Calibration via Rejection Sampling
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Calibration；Entropy Calibration；Rejection Sampling
+
+摘要
+Exponential Tilting (ET) is a classical technique for model calibration, alignment and reward maximization. For a given statistic (reward) function $f$, ET transforms a base model distribution $Q$ via the multiplicative update rule $Q^\alpha \propto Q\cdot \exp(\alpha \cdot f)$. Braverman et al. (ICML 2020) showed that fitting $\alpha$ to minimize cross-entropy loss against some reference distribution, ensures the tilted model does not lose quality, while maximizing the \emph{average} value of $f$. Unfortunately, ET has a prohibitive computational cost of computing the normalizing partition function, requiring multiple forward passes to evaluate $f$ on the full support of tokens, which renders this technique impractical in the auto-regressive LLM setup. We propose a natural, highly efficient algorithm for implicitly sampling from the tilted distribution via rejection-sampling, which dramatically reduces the query access to the tilted model and avoids computing the normalizing partition function altogether. We demonstrate the efficiency of our technique in theory and practice, by analyzing the expected query count and upper bounding it in terms of the cross-entropy distance to the base model and the ``variance" of $f$. We then corroborate our bounds on small-size LLMs (Qwen2.5, Qwen3 and SmolLM3), applying our approach to the substantive case study of \emph{entropy calibration} of LLMs (Cao et al., NeurIPS 2025). Our experiments show improvement in entropy miscalibration in base models, while incurring 10--30\% additional sampling attempts due to rejections. Our bounds predict that this overhead decreases as models become more capable.
+
+论文链接　https://openreview.net/forum?id=o1lQx8CVTn
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=o1lQx8CVTn&noteId=Qxlob92JXL
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

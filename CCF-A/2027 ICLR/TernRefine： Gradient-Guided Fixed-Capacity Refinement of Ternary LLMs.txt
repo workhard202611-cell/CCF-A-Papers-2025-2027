@@ -1,0 +1,16 @@
+﻿题目　TernRefine: Gradient-Guided Fixed-Capacity Refinement of Ternary LLMs
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　large language models；model quantization；ternary quantization；post-training quantization；model compression；discrete optimization；task-aware refinement
+
+摘要
+Post-training ternarization produces a compact discrete model, but the resulting ternary assignment need not be optimal for the target task. We introduce TernRefine, a refinement method that reallocates side-state occupancy after quantization while preserving the ternary codebook and the exact number of side states in every quantization group. TernRefine computes a single task gradient at the deployed quantized model, uses the first-order score −⟨G, ∆Q⟩ to rank legal relocations, and selects how many relocations to apply using a separate validation split. We find that the point at which the gradient is evaluated matters substantially. In a controlled study over five fitting offsets, gradients computed at the quantized model and at the corresponding full-precision model produce patches with less than 2% Jaccard overlap and lead to opposite average outcomes on held-out data. Ranking with the quantized model gradient improves WikiText-2 in all five runs, whereas ranking with the full-precision gradient degrades it on average. TernRefine also improves WikiText-2 and C4 on OPT-350M, Llama-2-7B, and Qwen3-8B after affine ternarization. Starting from PT2 models, all three fitted patches improve both datasets on Llama-2-7B and Qwen3-8B, and the selected models show positive average transfer on standard zero-shot tasks. Overall, these results show that ternary models can retain useful task structure after quantization and that gradients evaluated at the deployed discrete state provide an effective signal for refining that structure.
+
+论文链接　https://openreview.net/forum?id=onh0OoRi1h
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=onh0OoRi1h&noteId=ppmsEhXsgD
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

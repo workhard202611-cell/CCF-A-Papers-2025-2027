@@ -1,0 +1,16 @@
+﻿题目　Complete the Scene, Cover the Video: Recurrent Token Compression for Video LLMs
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　video understanding；vision-language models；visual token compression；efficient inference；training-free methods
+
+摘要
+Visual token compression aims to reduce inference costs in Video Large Language Models while preserving information for video understanding. Existing compressors often build on independent frame-wise selection of important tokens. However, such selection may repeatedly retain content already well represented in earlier outputs while overlooking information not yet preserved, limiting coverage of content unfolding throughout the video. Motivated by representation gaps revealed in our video-level feature coverage analysis, we propose C²V, a training-free, before-LLM method using the preceding frame’s compressed representation as a visual state. It greedily selects anchors that complement the state in representing the current scene. Candidate sets are evaluated by Maximum Mean Discrepancy (MMD) between the attention-weighted scene distribution and an optimal convex mixture of the state and candidate anchor distributions. Mass-preserving aggregation incorporates unselected tokens’ features and probability mass into the anchors, producing LLM input features and the anchor distribution used as the next visual state. We evaluate C²V on five benchmarks spanning short clips to long videos, using Qwen3-VL-8B, InternVideo3-8B, and Qwen2.5-VL-7B at four retention ratios (10–25%). C²V achieves the highest five-benchmark average accuracy among evaluated compressors in all 12 model–retention settings. It also outperforms competing methods in video-level feature coverage at matched token budgets, indicating better collective representation of source features.
+
+论文链接　https://openreview.net/forum?id=ydtrHbIcrw
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=ydtrHbIcrw&noteId=upKci1SLqo
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

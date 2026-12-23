@@ -1,0 +1,16 @@
+﻿题目　Are You Sure Your LLM Is Sure? Repairing and Auditing Confidence
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　LLM confidence；Confidence calibration；prediction-powered inference；Kernel residual auditing
+
+摘要
+Confidence scores determine whether an LLM answer is accepted, reviewed, or regenerated, yet scalar recalibration can only correct errors that are visible through the score itself. Under shift (a new domain, harder questions), a confidence of 0.8 no longer means 80% correct, and target labels do not exist yet. We introduce RADAR (Repair, Adopt, and Diagnose After Recalibration), a reliability framework that separates confidence repair from deciding whether the repair should be deployed and auditing the errors that remain. Under squared loss, we decompose prediction risk into outcome noise, information hidden by the score, and mapping error, the only part recalibration can remove; restricting repair to order-preserving maps additionally introduces a pooling gap. For repair, we propose Probe-Anchored Isotonic Calibration (PAIC), which learns a monotone map from correctness-probe predictions on unlabeled target prompts. We show that PAIC's excess risk depends on the probe's score-conditional bias, its average error at each score, and fitting error, rather than on its overall prediction accuracy. For adoption, no label-free rule can tell a repair that helps from one that harms, so we derive a paired test on a few held-out labels with finite-sample control of false improvements. For auditing, we develop a prompt-clustered kernel test that detects feature-aligned residual errors while accounting for dependent answers from the same prompt. Across multiple LLM checkpoints, benchmarks, and distribution shifts, we find that richer predictors can improve confidence estimation, but projecting their information back to a scalar score can lose these gains; a lower prediction risk is exactly a lower cost of accept-or-review decisions on average over review costs. Our theory also predicts when a label-free repair pays off and by how much, and held-out labels confirm it across 42 shift experiments. With PAIC maps as the only candidates, paired betting adopts a repair in 33 of them and never adopts a worse one. With no target label, PAIC closes a median 87% of the gap to recalibration on 250 target labels over six shifts. Code and data will be released upon acceptance.
+
+论文链接　https://openreview.net/forum?id=CnxNSiXmUS
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=CnxNSiXmUS&noteId=XfqQXwopnq
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

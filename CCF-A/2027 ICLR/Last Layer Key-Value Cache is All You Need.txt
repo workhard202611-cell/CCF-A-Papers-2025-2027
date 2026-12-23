@@ -1,0 +1,16 @@
+﻿题目　Last Layer Key-Value Cache is All You Need
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　KV cache；long-context language modeling
+
+摘要
+The key-value (KV) cache of an auto-regressive transformer grows with both sequence length and network depth: every layer stores its own keys and values. Cross-layer KV cache sharing lets several layers read one layer's cache, but existing designs share only among a few layers, each reading a cache from a lower layer. We want the opposite: every layer reading the last layer's KV. Done at every token, this would break exact parallel training, so \method{} shares at chunk boundaries instead, as a chunk recurrence. Each chunk runs as a standard per-layer-KV Transformer and, once complete, writes only its last-layer KV cache, which every layer of every later chunk reads through ordinary attention. Within a chunk, training keeps a standard Transformer's parallelism. Only the most recent chunk keeps every layer's KV; every older chunk keeps only the last layer's. The remaining question is: can auto-regressive Transformers actually work from one shared last-layer cache? Across language modeling, novel view synthesis, and autoregressive video generation, experiments show that task quality holds or improves: \method{} lowers language-model validation loss and stays competitive on RULER retrieval, raises novel-view PSNR for 3D reconstruction, and maintains VBench scores for video generation. Continued pretraining converts standard Transformer weights into \method{}, which applies wherever an autoregressive model must carry long-context memory.
+
+论文链接　https://openreview.net/forum?id=HkC21QUD8D
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=HkC21QUD8D&noteId=mWl83SAbZp
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

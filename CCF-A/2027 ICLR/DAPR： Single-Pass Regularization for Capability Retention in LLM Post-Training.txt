@@ -1,0 +1,16 @@
+﻿题目　DAPR: Single-Pass Regularization for Capability Retention in LLM Post-Training
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Alignment Tax；Optimization
+
+摘要
+Continued post-training of large language models via instruction fine-tuning or preference optimization can degrade previously acquired general capabilities when optimization overfits or drifts from the pre-trained basin. Prior work links this catastrophic forgetting to loss-landscape sharpness and shows that Sharpness-Aware Minimization (SAM) improves retention, but at the cost of two forward--backward passes per step. To intervene within a single pass without modifying the training objective, we propose \textbf{Descent-Anchored Projected Regularization (DAPR)}, which restructures the internal update process of Adam-family optimizers. Rather than adjusting the scalar loss like Flooding, which injects alternating gradient signs into Adam's moment recurrence and applies unprojected ascent directly against task adaptation, DAPR preserves unmodified task gradients inside Adam's moment estimators while injecting an external state-dependent correction governed by a moving loss center (or dynamic threshold) $c_t$, defined as an exponential moving average (EMA) of the batch loss minus an EMA of recent positive loss decrease. Above $c_t$, DAPR reinforces preconditioned descent alongside the Adam update; at or below $c_t$, it retains the primary Adam descent direction while applying a preconditioned ascent correction strictly on the gradient component orthogonal (or transverse) to the Adam update, paired with decoupled parameter anchoring. We characterize the variational geometry and two-step projected decomposition of this internal Adam intervention under realistic non-zero parallel gradients and state drift, and instrument full training trajectories to verify its operating regime. Across 10K-step SFT and DPO on four models from 4B to 14B, DAPR suppresses pure-\texttt{float32} directional gradient curvature by $2.3\times$--$4.9\times$ relative to AdamW at single-pass cost ($1.07\times$--$1.23\times$ AdamW runtime versus $1.87\times$--$2.02\times$ for two-pass SAM). While benign single-pass SFT and KL-regularized DPO ($\beta=0.10$) preserve capabilities under AdamW, DAPR maintains benign parity on 8B--14B and improves retention when the regime induces sharp-basin over-optimization at fixed adapter capacity and step size by lifting GSM8K by $+4.63$ pp ($49.36\%$ vs.\ $44.73\%$) and ARC by $+3.83$ pp over AdamW in Gemma-3-4B stress DPO ($\beta=0.01, \eta=2\times 10^{-5}$, matching two-pass SAM's $50.11\%$) and gaining $+1.06$ pp GSM8K in 5-epoch Llama-3-8B LIMA SFT, while over-regularizing when conservative step sizes and smaller relative adapter fractions keep 12B/14B basins flat. Finally, \textbf{LA-DAPR} tracks per-language moving centers across 8 languages, equalizing below-center residency ($25.6\%$--$31.4\%$).
+
+论文链接　https://openreview.net/forum?id=yma0wdovEV
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=yma0wdovEV&noteId=4QFkyurlaK
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

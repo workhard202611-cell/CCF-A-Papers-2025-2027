@@ -1,0 +1,15 @@
+﻿题目　DAGent: Evaluate-then-Grow Planning for Deep Research Agents
+会议　2026 NeurIPS
+展示形式　【Poster】
+录用类别　Accept (poster)
+论文类别　主会研究论文
+
+关键词（自动提取自题目和摘要）　DAGent；Evaluate-then-Grow Planning；Deep Research Agents；DAGRPO；evidence
+
+摘要
+Deep research tasks require agents to navigate large knowledge spaces, synthesize evidence across many sources, and adapt their plans as intermediate findings emerge. Directed acyclic graph (DAG)-based multi-agent systems are well suited to this setting because they support parallel execution and isolate each sub-task within a focused dependency context. Yet existing DAG-based agents typically instantiate a task-level plan before execution and then patch that plan during execution. This Plan-then-Patch strategy is brittle for deep research: the system commits most strongly when its evidence is weakest, and often wastes computation on branches that should not have been planned in the first place. To address this brittleness, we propose DAGent, a DAG-based multi-agent framework that introduces Evaluate-then-Grow incremental planning. Instead of committing to a full DAG upfront, an Orchestrator grows the task graph one batch at a time, conditioning each subsequent expansion on confidence and uncertainty signals from completed nodes. To support long-horizon evidence use without overloading each sub-task, DAGent maintains a hierarchical context layer that propagates compact QueryDocs by default while preserving full execution traces for on-demand recall. The recorded DAG topology in turn admits structural RL signals that an outcome-only objective cannot define; we instantiate this with DAGRPO, a GRPO adaptation that augments the objective with a topology-conditioned credit on Executor rollouts and a structural compliance regularization on Orchestrator plans. Across BrowseComp-Plus, GAIA, and xbench-DeepSearch, DAGent surpasses the strongest training-free baseline by 5.3 / 5.8 / 2.0 points at the Qwen3-235B-A22B scale, with the lead replicating across four open-source backbones from four vendors and extending to GPT-5 at 327K context. At the Qwen3-8B scale, DAGRPO further improves over a same-budget outcome-only GRPO baseline by 3.0 average Pass@1 points. A same-architecture comparison shows that incremental, evidence-conditioned planning reaches higher accuracy at lower per-task token, tool-call, and step footprints than its Plan-then-Patch counterpart, so its accuracy gain comes from more targeted evidence expansion rather than additional computation. Code is available at https://github.com/hanwenliu6825/DAGent.
+
+论文链接　https://openreview.net/forum?id=gNnU6UhVDm
+录用依据　NeurIPS 正式会议日程
+核对链接　https://neurips.cc/virtual/2026/poster/150664
+摘要来源　NeurIPS 官网

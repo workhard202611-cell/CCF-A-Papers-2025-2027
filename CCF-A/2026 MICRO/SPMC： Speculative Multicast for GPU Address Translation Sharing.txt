@@ -1,0 +1,14 @@
+﻿题目　SPMC: Speculative Multicast for GPU Address Translation Sharing
+会议　2026 MICRO
+展示形式　【Oral】
+论文类别　Session 7A: Memory & Pipeline Efficiency Techniques for GPU
+
+关键词（自动提取自题目和摘要）　SPMC；Speculative Multicast；GPU Address Translation Sharing；L2 TLB
+
+摘要
+Address virtualization is a fundamental feature of modern GPUs, as it simplifies programming and enables flexible resource management. However, the L1 Translation Lookaside Buffer (TLB) remains a major performance bottleneck in address translation due to its high miss penalty and high miss rate. Our analysis shows that most L1 TLB misses are repeated misses, where the same page misses in multiple SMs because of page sharing. As prior techniques overlook the page sharing behavior, they are ineffective at reducing repeated misses and thus deliver only limited benefits. Based on these observations, we propose SPMC, a sharing-aware SPeculative MultiCast mechanism. SPMC predicts which SMs share a page in the L2 TLB and speculatively multicasts the translation result to them, reducing repeated TLB misses across SMs. It introduces a multi-level page sharer predictor operating at the context, kernel, and instruction granularities, respectively, where higher-level predictors achieve broad coverage through superior generalization, and lower-level predictors ensure high accuracy. SPMC also incorporates a multicast-aware replacement policy and a traffic filter to mitigate interference and congestion caused by the explosive growth of multicast traffic. Experimental results demonstrate that SPMC delivers an average performance improvement of 1.34x on the NVIDIA Ampere architecture. Moreover, when integrated with advanced TLB Probing and L1, L2 TLB Prefetch techniques, the improvement increases to 1.49x, 1.55x, and 1.39x, respectively.
+
+论文链接　https://www.microarch.org/micro59/program/#:~:text=SPMC%3A%20Speculative%20Multicast%20for%20GPU%20Address%20Translation%20Sharing
+录用依据　会议官网录用名单、论文集或正式日程
+核对链接　https://www.microarch.org/micro59/program/
+摘要来源　PaperHub 整理库所列英文摘要（按 MICRO 2026 报告场次和题名比对，可能与最终版有差异） https://xuanway.github.io/paperhub/MICRO/2026/Session-7A/spmc-speculative-multicast-for-gpu-address-translation-sharing/

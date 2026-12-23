@@ -1,0 +1,16 @@
+﻿题目　SparseEngine: Sparse-First Inference Engine
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Inference Engine；Infrastructure；Sparse Attention；KV Compression
+
+摘要
+Long-context LLM agents accumulate tool outputs and reasoning traces across turns, increasing KV-cache memory, limiting concurrency, and slowing decoding. Sparse inference reduces these costs, but engines tied to specific layouts or workflows struggle to support heterogeneous cache representations, metadata, and update rules. The central challenge is to accommodate this diversity while preserving shared scheduling, capacity management, and cache reuse. We introduce **SparseEngine**, a ground-up, sparse-first inference engine whose shared lifecycle contract combines fine-grained hooks and method-owned cache management to preserve control over KV representations, computation, and state transitions within shared serving infrastructure. It supports 15 cache methods spanning dynamic sparsity, KV eviction, compression, and quantization across diverse architectures, including hybrid attention models. The contract also enables cross-request management: **Chain Cache** resumes eviction-based methods across turns from compacted KV and method metadata without prefix reconstruction; **Prefix Cache Pruning** reclaims KV from application-selected regions while preserving logical-prefix matching. Evaluations show that SparseEngine closely preserves reference-method quality. On 128K-token inputs, it delivers **9.8–12.1×** vanilla vLLM's aggregate decode throughput with KV eviction at each configuration's largest successfully tested batch and **over 2.5×** with dynamic sparsity at matched concurrency. Multi-turn agent replay achieves up to **2.24×** end-to-end speedup over full attention. The code is available at [https://anonymous.4open.science/r/SparseEngine](https://anonymous.4open.science/r/SparseEngine?utm_source=chatgpt.com).
+
+论文链接　https://openreview.net/forum?id=vMGUOWgGQJ
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=vMGUOWgGQJ&noteId=pb2TL1jdI2
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

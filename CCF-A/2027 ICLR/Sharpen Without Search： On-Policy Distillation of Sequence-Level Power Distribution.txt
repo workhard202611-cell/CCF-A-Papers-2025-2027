@@ -1,0 +1,16 @@
+﻿题目　Sharpen Without Search: On-Policy Distillation of Sequence-Level Power Distribution
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Power Distribution；LLMs；On-policy Distillation
+
+摘要
+A language model can give a correct answer more probability than any single incorrect answer and still usually sample an incorrect one, because the incorrect answers together hold more probability. The _power distribution_ assigns each complete answer a probability proportional to the model's probability of that answer raised to a power greater than one, which moves probability toward the answers the model considers most likely. We call this sharpening. Sampling from the power distribution improves reasoning accuracy without changing the model's parameters, but it requires generating and scoring many candidate answers per query. We show that a model can instead be trained once to produce such answers in one ordinary generation. Our method, on-policy power distillation (OPPD), runs a sequential Monte Carlo sampler in which the model being trained generates candidate answers and a frozen teacher's power distribution weights them. The same teacher probabilities give each complete answer a training weight for weighted maximum likelihood. On Qwen2.5-Math-7B, training raises single-generation accuracy by $21.7$ points on MATH500 and $26.5$ on GSM8K over the untrained model at the same temperature, and one generation of the trained model scores $3.3$ points above published power sampling with $64$ candidates on both benchmarks, and on MATH500 $3.8$ points above our sampler run with $16$ candidates on the untrained model. To place the size of this gain in context, we also train GRPO, a reinforcement-learning method that rewards answers verified as correct, from the same checkpoint with the same budget: OPPD, averaged over three training seeds, scores $3.3$ and $3.8$ points higher on MATH500 and GSM8K while using no reference answers. The two methods use different information and are complementary rather than alternatives: applied after GRPO, OPPD adds a further $10.7$ points on MATH500 and $12.2$ on GSM8K. Although it trains only on mathematics questions, OPPD raises HumanEval code accuracy by up to $6.9$ points. We measure the sharpening a model absorbs as an exponent fitted between its token probabilities and those of the untrained model. One loss coefficient moves this exponent between $1.11$ and $1.50$, against $1.09$ for ordinary on-policy distillation, and it rises more on the answers the model writes itself. The gains hold across model families and sizes up to $14$B parameters, including a model already trained with verified rewards, to which OPPD adds $3.2$ points on MATH500.
+
+论文链接　https://openreview.net/forum?id=jRJJKlciJo
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=jRJJKlciJo&noteId=zsRftaLPSO
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

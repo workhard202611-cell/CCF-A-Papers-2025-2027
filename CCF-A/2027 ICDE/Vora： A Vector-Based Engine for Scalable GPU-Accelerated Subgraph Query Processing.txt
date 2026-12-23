@@ -1,0 +1,15 @@
+﻿题目　Vora: A Vector-Based Engine for Scalable GPU-Accelerated Subgraph Query Processing
+会议　2027 ICDE
+展示形式　未核实具体展示形式
+论文类别　Research Papers · 已公布批次
+
+关键词（论文首页关键词）　graph；GPU；query processing
+
+摘要
+Subgraph matching is a core primitive in graph analytics and graph DBMSs, but remains expensive on large graphs due to its large search space and irregular memory accesses. GPUs provide massive parallelism and high memory bandwidth, yet existing GPU-based approaches still face limitations in performance, system integration, and scalability. Warp/block-centric approaches implement irregular control flow in hand-written CUDA kernels and are often specialized for count-only execution, making them difficult to integrate into DBMS query pipelines. Tensor-based approaches improve performance and programmability and can produce columnar matching results, but they repeatedly materialize large intermediate tensors and typically require both graph data and intermediate results to fit in GPU memory. We present VORA, a GPU-accelerated subgraph query engine for large data graphs on a single GPU. To achieve high performance and facilitate DBMS integration without relying on heavyweight tensor frameworks, VORA adopts vector-based execution and introduces VECTORFLUX, a lightweight GPU vector library whose data-parallel operators support programmer-controllable fusion to reduce intermediate materialization and global-memory traffic. To scale beyond GPU memory, VORA decomposes a monolithic subgraph query workload into local tasks whose input shard data satisfies an explicit GPU memory constraint. It searches for an efficient decomposition plan using CPU–GPU transfer volume as a heuristic objective. This enables out-of-core subgraph matching for both count-only evaluation and columnar result provision. Experiments show that VORA achieves up to 12× speedup over optimized CPU systems and up to 7× over the best GPU baseline, while scaling to graphs that exceed GPU memory capacity by orders of magnitude.
+
+论文链接　https://icde2027.github.io/accepted-papers.html#:~:text=Vora%3A%20A%20Vector-Based%20Engine%20for%20Scalable%20GPU-Accelerated%20Subgraph%20Query%20Processing
+录用依据　会议官网录用名单、论文集或正式日程
+核对链接　https://icde2027.github.io/accepted-papers.html
+摘要来源　作者或机构公开的论文首页，可能与最终版不同 https://gh8li.github.io/assets/pdf/vora.pdf
+备注　ICDE 2027 官网录用页标题及链接标注 2027，列表内小标题仍作 2026。这批题目与 2026 年官网研究论文名单无重合。

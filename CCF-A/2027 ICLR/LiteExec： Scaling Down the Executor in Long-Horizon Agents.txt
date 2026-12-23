@@ -1,0 +1,16 @@
+﻿题目　LiteExec: Scaling Down the Executor in Long-Horizon Agents
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Large Language Models；Agents
+
+摘要
+Long-horizon tasks involve different capability requirements, from high-level planning and task decomposition to direct execution and tool interaction. Monolithic agents apply a single model throughout, potentially misallocating model capacity and increasing inference costs. In this work, we investigate whether these differences can be exploited by pairing a large-model planner with a smaller executor. With this role separation, we find that scaling down model size for the executor under a large-model planner leads to a smaller performance drop than scaling down a monolithic agent, suggesting that execution is more amenable to scaling down. Additionally, the planner consumes less than $4\%$ of total tokens, leaving most token usage to smaller executors. However, off-the-shelf executors remain limited in performance and token efficiency due to ineffective collaboration with the planner. To address these limitations, we propose Executor GRPO, a simple yet effective reinforcement learning approach that trains a small executor using end-to-end task rewards with a frozen planner. The resulting model, LiteExec, exhibits emergent collaborative behaviors during training, including more informative feedback and more frequent reporting of execution difficulties. Experimental results demonstrate that pairing large-model planners with LiteExec improves performance and substantially reduces estimated inference costs relative to off-the-shelf executors, with improvements generalizing across planners and from coding to search tasks. Compared with the corresponding monolithic large-model agents, large-model planners paired with LiteExec-9B achieve competitive scores of $70.0$ (vs.\ $73.0$) on SWE-bench Verified and $76.0$ (vs.\ $78.7$) on SWE-bench Multilingual, while reducing large-model token usage by approximately $88\%$ and $90\%$ and estimated total inference costs by $24\%$ and $71\%$, respectively.
+
+论文链接　https://openreview.net/forum?id=siS4HcQE12
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=siS4HcQE12&noteId=qJnvxXGoeI
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

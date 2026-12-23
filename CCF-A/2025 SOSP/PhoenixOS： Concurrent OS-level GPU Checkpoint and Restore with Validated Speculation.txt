@@ -1,0 +1,14 @@
+﻿题目　PhoenixOS: Concurrent OS-level GPU Checkpoint and Restore with Validated Speculation
+会议　2025 SOSP
+展示形式　【Oral】
+论文类别　主会论文
+
+关键词（自动提取自题目和摘要）　Validated Speculation；Restore；Concurrent OS-level GPU Checkpoint；PhoenixOS；C/R
+
+摘要
+PhoenixOS (PhOS) is the first OS service that can concurrently checkpoint and restore (C/R) GPU processes—a fundamental capability for critical tasks such as fault tolerance, process migration, and fast startup. While concurrent C/R is well-established on CPUs, it poses unique challenges on GPUs due to their lack of essential features for efficiently tracing concurrent memory reads and writes, such as specific hardware capabilities (e.g., dirty bits) and OS-mediated data paths (e.g., copy-on-write). To ensure correct concurrent C/R, PhOS proactively detects GPU memory reads and writes through a two-step process: first, it speculates about GPU memory accesses based on the arguments used when launching GPU kernels; then, it validates these accesses efficiently at runtime using binary instrumentation. With this validated speculation, PhOS retrofits CPU-based concurrent C/R for GPUs through software-based approaches, including soft copy-on-write, soft recopy, and soft on-demand restore. PhOS further proposes several GPU-aware techniques for efficient GPU C/R, including coordinated checkpoint data transfer and execution context pool. For downstream tasks that use C/R for tolerating failures, migrating processes between machines, and accelerating cold starts in serverless computing, PhOS achieves orders of magnitude higher performance than state-of-the-art OS-level GPU C/R systems like NVIDIA cuda-checkpoint.
+
+论文链接　https://doi.org/10.1145/3731569.3764813
+录用依据　DBLP 所列正式论文集 SOSP · 996-1013
+核对链接　https://sigops.org/s/conferences/sosp/2025/schedule.html
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W4414735816

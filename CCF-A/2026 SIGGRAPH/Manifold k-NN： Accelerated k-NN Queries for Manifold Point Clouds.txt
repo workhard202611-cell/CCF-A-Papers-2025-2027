@@ -1,0 +1,15 @@
+﻿题目　Manifold k-NN: Accelerated k-NN Queries for Manifold Point Clouds
+会议　2026 SIGGRAPH
+展示形式　【Oral】
+论文类别　Technical Papers · ACM TOG
+
+关键词（自动提取自题目和摘要）　nearest neighbor；Manifold k-NN；Accelerated k-NN Queries；Manifold Point Clouds；manifold-aligned data
+
+摘要
+k -nearest neighbor (k -NN) search is a fundamental primitive in geometry processing and computer graphics. While spatial partitioning structures such as kd -trees are standard, they are often manifold-blind, failing to exploit the intrinsic low-dimensional structure of points sampled from 2-manifolds. Recent advances in dynamic programming-based nearest neighbor search (DP-NNS) leverage incrementally constructed Voronoi diagrams to accelerate queries, where each site p maintains a list of successors that progressively refine its Voronoi cell. However, DP-NNS is restricted to single nearest neighbor (k = 1) searches, precluding their adoption in applications that require local neighborhood statistics. In this paper, we generalize the DP-NNS framework to support arbitrary k -NN queries for manifold-aligned data. Our approach is founded on the geometric observation that if p i is the nearest neighbor of a query q in P, then the second nearest neighbor of q must reside either within the prefix set P 1: i -1 = [p 1, ..., p i-1 } or within p i 's successor list. By recursively extending this principle, we introduce Manifold k -NN, a recursive algorithmic scheme that significantly outperforms conventional kd -trees for manifold-aligned data. Our method achieves a 1×-10× speedup in volume-to-surface query scenarios and inherently supports dynamic prefix queries—enabling k -NN searches within any subset P 1: m (m ≤ n) with zero overhead. Furthermore, we extend the framework to support point deletion via local Delaunay updates, providing a complete suite of dynamic operations for point set modification. Comprehensive experiments on diverse geometric datasets demonstrate the efficiency and broad applicability of our approach for modern graphics pipelines. Source code is available at https://github.com/sssomeone/manifold-knn.
+
+论文链接　https://doi.org/10.1145/3811271
+录用依据　DBLP 所列正式论文集 ACM Trans. Graph. · 45-4 · 49:1-49:12
+核对链接　https://dblp.org/rec/journals/tog/WangGZXCTW26
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W7167251010
+备注　Oral 依据为会议日程的逐篇报告时间。 https://s2026.conference-schedule.org/?post_type=page&p=15&id=papers_101&sess=sess120

@@ -1,0 +1,15 @@
+﻿题目　TierKV: Long-Context On-Device LLMs via Predictive Multi-Tier KV Caching
+会议　2027 EuroSys
+展示形式　未核实具体展示形式
+录用类别　作者或所属机构公开说明已录用，未计入主目录统计
+论文类别　录用公告未细分或未核实轨道
+
+关键词（自动提取自题目和摘要）　TierKV；Long-Context On-Device LLMs；Predictive Multi-Tier KV Caching；PMCO
+
+摘要
+Large language models (LLMs) are moving onto mobile devices for increasingly diverse workloads over text, images, video, and audio. These applications often require long contexts, making the Key-Value (KV) cache a dominant memory bottleneck because it grows linearly with sequence length and is accessed at every decoding step. Prior work reduces KV-cache footprint through low-rank compression, token eviction, or flash offloading, but the resulting reconstruction overhead, irreversible token loss, or I/O stalls can offset the benefit of saving memory. We present TierKV, a mobile LLM inference framework built on Predictive Multi-Tier Cache Optimization (PMCO). Before decoding starts, PMCO predicts future cache demand from prefill hidden states and jointly assigns tokens to exact, low-rank, and flash-offloaded tiers under the device memory and accuracy budgets. This formulation retains access to the full context, removes the circular dependency of reactive eviction, and admits a closed-form solver that selects tier boundaries and per-layer ranks at runtime. Across eight text, vision, and audio models on three mobile SoCs, TierKV improves prefill throughput by up to 17.6x over existing mobile LLM frameworks, reduces RAM-resident KV cache by 12.5-34%, thereby enabling substantially longer contexts under the same memory budget, while incurring only minor accuracy degradation.
+
+论文链接　https://arxiv.org/abs/2609.21172
+录用依据　作者、实验室或所在高校公开的录用说明
+核对链接　https://jessica-hujie.github.io/
+摘要来源　同题预印本，可能与会议最终版本不同　https://arxiv.org/abs/2609.21172

@@ -1,0 +1,16 @@
+﻿题目　Beats and Aliases Can Break Rotary Length Extrapolation
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　rotary position embedding；RoPE；length extrapolation；long context；positional encoding；transformers；super-resolution；spectral analysis；Chinese remainder theorem；language modeling
+
+摘要
+Rotary position encodings degrade beyond their training length, and a common account blames planes whose period exceeds the training window. We show that a spectrum whose every period is below 13 tokens can still collapse: what is missing is not another frequency but a difference of frequencies. For fixed content a rotary logit is a trigonometric polynomial of the offset, and classical super-resolution bounds say that gaps above about $1/L$ let the training offsets determine it stably, while a gap $\varepsilon$ with $\varepsilon L\le1/2$ can raise the worst-case error near the half-beat offset by a factor $1/(\varepsilon L)$. In a 0.46M-parameter character-level model, twelve pairs detuned by $1/2048$ cycles per token make training on 512 tokens collapse after position 1,024; across a sweep of eight beat periods the onset tracks the beat, and wherever a model has failed, stretching only the gaps at inference removes 52-86% of the damage while an equal shift that keeps them removes at most 9%. Capping each beat envelope at its trained maximum, which changes no logit inside the window, removes all excess over a beat-free control at the 2,048-token and slower beats and 31-79% at faster ones. The collapse and the gap repair recur at 3.3M parameters, after ten times longer training and on a second corpus, though earlier than the beat predicts in the first two. In spectra of harmonics of coprime periods, 59% of the strongest out-of-window attention weights fall where the Chinese remainder theorem predicts (base rate 4%), and rounding RoPE's wavelengths to integers, which moves no period by half a token, raises the far loss in ten of ten paired seeds as far attention moves to the predicted offsets, a cost YaRN hides. For RoPE's own geometric spectrum gaps and periods rank the planes alike, and a beat-specific prediction fails. Spectral arithmetic is an additional diagnostic for rotary extrapolation, computable before training.
+
+论文链接　https://openreview.net/forum?id=m9YLwQz1CG
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=m9YLwQz1CG&noteId=Im4oqS737b
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

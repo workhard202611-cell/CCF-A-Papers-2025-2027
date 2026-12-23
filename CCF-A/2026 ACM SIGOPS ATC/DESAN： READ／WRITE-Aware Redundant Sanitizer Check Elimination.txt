@@ -1,0 +1,14 @@
+﻿题目　DESAN: READ/WRITE-Aware Redundant Sanitizer Check Elimination
+会议　2026 ACM SIGOPS ATC
+展示形式　【Oral】
+论文类别　主会正式论文集
+
+关键词（自动提取自题目和摘要）　DESAN；Redundant Sanitizer Check Elimination；covered READ checks；ASan；WRITE
+
+摘要
+Sanitizers such as ASan, UBSan, and MSan are widely used to detect memory-related errors and undefined behavior. However, their high runtime overhead makes continuous use difficult in testing and production-like executions. A major source of this overhead is redundant sanitizer instrumentation: compiler-inserted checks often validate the same variable repeatedly along the same control-flow paths. Reducing sanitizer checks requires reasoning about the property each check validates and the program state on which it depends. We explore a conservative policy that eliminates only covered READ checks and retains WRITE checks and those whose semantics remain unresolved. This paper presents DeSan, an LLVM IR-level framework that reduces redundant sanitizer checks while preserving sanitizer semantics. DeSan identifies high-impact core checks and recovers the checked variable for each check through backward IR tracing. It then classifies checks as READ, WRITE, or UNKNOWN and builds per-variable check graphs to find covered READ checks. DeSan preserves all WRITE and UNKNOWN checks. When safe, it removes redundant READ checks along with their sanitizer-only IR slices, including shadow computation, comparisons, branches, and isolated report paths. We evaluate DeSan on SPEC CPU2006, SPEC CPU2017, and 20 open-source projects. Across 163 valid sanitizer configurations, core checks cover a median of 96.62% of inserted checks, and DeSan removes a median of 51.48% of all checks while preserving evaluated bug-detection capability. Compared with ASAN− − for ASan and SanRazor for UBSan, DeSan achieves competitive or stronger overhead reduction.
+
+论文链接　https://doi.org/10.1145/3828523.3857029
+录用依据　Crossref 出版登记 · Proceedings of the 2026 ACM SIGOPS Annual Technical Conference · 1327-1340
+核对链接　https://atc.sigops.org/2026/schedule.html
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W7232641897

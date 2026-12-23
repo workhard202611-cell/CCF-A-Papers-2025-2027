@@ -1,0 +1,14 @@
+﻿题目　Amora: Communication-Efficient Private Approximate Nearest Neighbors Search
+会议　2027 SIGMOD
+展示形式　未核实具体展示形式
+论文类别　SIGMOD Research Papers · Round 2
+
+关键词（自动提取自题目和摘要）　PIR query；Private Approximate Nearest Neighbors；sysname；Amora；vertices
+
+摘要
+Approximate nearest neighbors search (ANNS) over cloud-hosted vector databases raises a critical privacy concern: the query vector, which often encodes sensitive user intent, is exposed to the server. Private ANNS (PANNS) allows a client to retrieve nearest neighbors without revealing its query. The state-of-the-art single-server scheme, Pacmann (ICLR'25), achieves high accuracy via graph-based search with private information retrieval (PIR), but incurs substantial communication overhead because each PIR query retrieves only a single vertex. We present \sysname, a communication-efficient PANNS system that applies SimplePIR to a partitioned graph index so that one PIR query is amortized over many vertices. To retrieve as much of the distance and neighbor information the search needs under a limited communication budget, \sysname adopts a dual-PIR split layout with two heterogeneous PIR matrices that stay balanced in dimension: \vecpir retrieves inner products for an entire partition of vertices as their distance at once, while \nbrpir retrieves necessary neighbor lists at subgroup granularity for graph traversal. This layout shifts the cost model of PIR query from per-vertex to per-partition, which significantly reduces the communication overhead. To further improve efficiency by reducing the number of scans and query rounds in the PIR database, \sysname introduces batch PIR to pack multiple queries into one matrix multiplication, centroid-based pruning to filter unpromising partitions, and TopCand exploration that seeds jump-style graph navigation with the closest vertices from each retrieved partition. We evaluate \sysname on five datasets spanning 96 to 1024 dimensions and up to 10 million vectors. Compared to Pacmann, \sysname reduces online communication by 93--99% while achieving higher search accuracy.
+
+论文链接　https://doi.org/10.1145/3856317
+录用依据　SIGMOD 2027 研究论文录用名单与 PACMMOD 第 4 卷第 6 期出版记录
+核对链接　https://2027.sigmod.org/sigmod_papers.shtml
+摘要来源　ACM 在 Crossref 登记的正式摘要　https://api.crossref.org/works/10.1145/3856317

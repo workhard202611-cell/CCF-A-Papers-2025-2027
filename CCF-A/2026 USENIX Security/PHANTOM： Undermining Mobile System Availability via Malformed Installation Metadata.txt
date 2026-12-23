@@ -1,0 +1,15 @@
+﻿题目　PHANTOM: Undermining Mobile System Availability via Malformed Installation Metadata
+会议　2026 USENIX Security
+展示形式　【Oral】
+论文类别　主会论文
+
+关键词（自动提取自题目和摘要）　Malformed Installation Metadata；PHANTOM；Undermining Mobile System Availability；package metadata；boot
+
+摘要
+Modern mobile operating systems rely on package metadata to manage application lifecycles, permissions, and system integration. While these platforms enforce stringent code signing and sandboxing to prevent malicious code execution, they implicitly treat package metadata as benign configuration. We challenge this assumption by introducing PHANTOM (P ackage-based Harmful Attack via No-code Triggered OS Malfunction), a new class of attacks that weaponizes malformed installation metadata to undermine mobile system availability without executing any code. Our key insight is that package metadata crosses privilege boundaries and is parsed by highly privileged system services during installation and boot, yet lacks systematic validation and robust bounds checking. PHANTOM leverages four attack primitives—long string injection, repetitive tag construction, signature chain inflation, and indirect resource references—to trigger resource exhaustion, inter-process communication (IPC) buffer overflows, and unhandled exceptions in critical system components. Crucially, PHANTOM requires no code execution: the attack activates as soon as a crafted package reaches a valid installation path, and severe effects can recur at boot when static metadata is re-parsed. We systematically evaluate PHANTOM across Android and iOS, testing 979 configuration fields through a two-phase methodology combining documentation-driven and source-code-driven analysis. We identify 65 exploitable attack vectors (33 in Android and 32 in iOS) capable of causing impacts ranging from partial service disruption to persistent boot loops requiring factory reset or Device Firmware Update (DFU) reflashing with complete data loss. Notably, on iOS, an enterprise-signed iPhone Application Archive (IPA) delivered through a valid installation channel such as AirDrop can trigger metadata parsing before application launch or execution trust, creating a proximal persistent denial-of-service (DoS) risk. We responsibly disclosed our findings to Google and Apple, resulting in five CVE assignments. Several of our proposed mitigations have been integrated into production systems.
+
+论文链接　https://www.usenix.org/conference/usenixsecurity26/presentation/zhang-bo
+录用依据　USENIX 主会技术日程
+核对链接　https://www.usenix.org/conference/usenixsecurity26/technical-sessions
+摘要来源　USENIX 会议官网
+备注　Oral 依据为USENIX 技术日程中该文所在的论文报告场次。

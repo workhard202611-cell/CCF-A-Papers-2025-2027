@@ -1,0 +1,14 @@
+﻿题目　HeadFlow: Scaling Long-Context Training with Head-Group Activation Residency
+会议　2026 ACM SIGOPS ATC
+展示形式　【Oral】
+论文类别　主会正式论文集
+
+关键词（自动提取自题目和摘要）　HeadFlow；Scaling Long-Context Training；Head-Group Activation Residency；GPU；CPU
+
+摘要
+Training generative models on long contexts is increasingly bottlenecked by attention activation GPU residency: activations must be on GPU when they are produced and later reused, yet keeping all of them resident limits context length. This paper presents HeadFlow , a runtime system that recasts attention activation management as a head-group lifetime planning problem. HeadFlow exploits a long-context asymmetry: attention compute grows rapidly with sequence length, while each head group’s activation state grows much more slowly, creating windows that can hide movement. It names semantic activation slots, places them across CPU pinned memory, direct GPU–SSD storage, staged GPU–CPU–SSD paths, or recomputation, and executes the resulting plan with asynchronous save, staged prefetch, and load. We implement HeadFlow by extending FlashAttention-compatible operators with plan-aware asynchronous activation movement, and evaluate it across long-context language and multimodal generative training. On text workloads, HeadFlow trains with 512K–1M-token contexts. Its throughput is 1.33 × –1.67 × that of state-of-the-art sequence- and context-parallel baselines. To our knowledge, HeadFlow is the first system to train a 24B model with full parameters at 1M context on only eight 96GB H20 GPUs. On image and video workloads, the same runtime extends the maximum trainable effective tokens by 4.0 × and achieves a 1.32 × speedup. Loss and attention-gradient checks confirm that these gains come from exact activation management rather than approximate attention or lossy execution.
+
+论文链接　https://doi.org/10.1145/3828523.3857140
+录用依据　Crossref 出版登记 · Proceedings of the 2026 ACM SIGOPS Annual Technical Conference · 519-533
+核对链接　https://atc.sigops.org/2026/schedule.html
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W7231379181

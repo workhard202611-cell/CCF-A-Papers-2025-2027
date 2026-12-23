@@ -1,0 +1,14 @@
+﻿题目　SuperCollider: Scalable and Effective Data Race Detection for CUDA
+会议　2026 PLDI
+展示形式　【Oral】
+论文类别　主会论文
+
+关键词（自动提取自题目和摘要）　Data races；CUDA；SuperCollider；false positives；threads
+
+摘要
+Data races, which occur when two or more threads incorrectly access the same memory location without appropriate synchronization, cause CUDA programmers considerable pain. Even experts struggle to reason about extreme parallelism, multiple memory spaces and scopes, and diverse synchronization mechanisms. Races can manifest as subtle data corruption, deadlock, or livelock, which are difficult to reproduce in a debugging environment. To date, there is no generally reliable tool for identifying races in GPU programs at scale. State-of-the-art dynamic GPU race detectors attempt to detect data races by faithfully tracking the memory operations, barriers, and memory fences executed by tens of thousands of threads. While this complexity enables the detection of subtle races, it comes with a cost: existing tools incur substantial memoryfootprint overheads (e.g., greater than 9×) and/or runtime overheads (e.g., 1000×), and tend to report false positives. This paper introduces SuperCollider, a simple race detector for CUDA that tracks only threadlevel state, is agnostic to synchronization protocols, introduces no memory-footprint overhead, seamlessly handles shared, global, and tensor memory spaces, does not produce false positives, and is relatively fast. Although SuperCollider cannot detect all races, we demonstrate that it effectively catches many data races in professionally authored CUDA programs, including races that prior art cannot. Our approach exposed over 90 data races across libraries and CUDA benchmarks, and even found a race in the CUDA Programming Guide. Unlike prior art, SuperCollider can operate at the extreme scales required by modern GPU workloads.
+
+论文链接　https://doi.org/10.1145/3808339
+录用依据　DBLP 所列正式论文集 Proc. ACM Program. Lang. · 10-PLDI · 2303-2327
+核对链接　https://conf.researchr.org/track/pldi-2026/pldi-2026-papers
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W7163924955

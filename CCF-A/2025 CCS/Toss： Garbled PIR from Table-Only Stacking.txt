@@ -1,0 +1,15 @@
+﻿题目　Toss: Garbled PIR from Table-Only Stacking
+会议　2025 CCS
+展示形式　【Oral】
+论文类别　Main Conference Papers
+
+关键词（自动提取自题目和摘要）　Toss；logrow；Garbled PIR；Table-Only Stacking；GPIR
+
+摘要
+Garbled Circuits (GC) is a foundational primitive for secure two-party computation (2PC). Garbled Private Information Retrieval (GPIR) is a GC technique for looking up a public array or database (DB) on a private index unknown to either player. GPIR immediately implies GC evaluation of functions implemented as a publicly known look-up table (LUT). GPIR is costly: it can be obtained by a linear scan, adapting Garbled RAM, stacking GC branches implementing access to table elements, and, most recently, from the GC look-up table ''logrow'' (Heath et al., Eurocrypt 2024). For a database of N rows with m-bit entries, logrow's computation is approximately O(NmΚ), and its communication is O(m·(log N·Κ + N)). Logrow thus can be effectively used on tables of size up to about 2 15 . We propose Toss, a new efficient GPIR with dramatically reduced bandwidth consumption (a scarce resource in MPC!), both asymptotically and concretely. Our communication cost is O(m(N·m·Κ)), with a small constant, sublinear in both N and the security parameter Κ. Our computation cost is O(N·m·Κ + (√(N/Κ)·m + N)·c Κ )), where c Κ is the cost of hash evaluation. This matches or slightly improves on logrow's computational cost. In concrete terms, for a 2 20 -row LUT of 8-bit items, we improve over logrow by a factor of >31× in communication. On a laptop over a 100 Mbps channel, throughput rises from ≈10.6 lookups/s to ≈81 lookups/s (>7.5× improvement); on a 10 Mbps channel, Toss is >28× faster. Communication improvement grows with N—for N = 2 25 , m = 32, the gain exceeds 512×. Toss builds on stacked garbling (SGC) and logrow with multiple low-level optimizations, requiring reworking of their internals and interfaces. We emphasize that constructing GPIR directly from SGC incurs logarithmic computational overhead, which actually reduces throughput in typical ''laptop + LAN'' testbeds. We implement our construction and report its performance.
+
+论文链接　https://doi.org/10.1145/3719027.3744831
+录用依据　DBLP 所列正式论文集 CCS · 4634-4648
+核对链接　https://dblp.org/rec/conf/ccs/NgK25
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W4416549542
+备注　Oral 依据为ACM CCS 官网的分场报告时间表。 https://www.sigsac.org/ccs/CCS2025/schedule/

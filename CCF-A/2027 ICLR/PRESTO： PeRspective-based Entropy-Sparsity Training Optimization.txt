@@ -1,0 +1,16 @@
+﻿题目　PRESTO: PeRspective-based Entropy-Sparsity Training Optimization
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Neural Network Compression；Lagrangian Relaxation；Quantization-Aware Training；Convex Optimization；Pruning；Entropy Coding；Perspective Reformulation
+
+摘要
+Pruning and quantization make a neural network smaller, and when the goal is storage size, a lossless compressor is eventually applied (Han et al., 2016) to a model that is usually not trained to be compressible. We introduce PRESTO, a quantization-aware training method that adds to the loss a proxy for the compressed size of the weights, leaving the activations in floating point. This proxy is the value of a convex inner problem over the quantization grid learned by LSQ (Esser et al., 2020), written in perspective form, i.e. the tightest convex relaxation of the decision to keep a weight. A Lagrangian relaxation makes that problem separable, and an envelope argument gives a (sub)gradient of its value. PRESTO balances sparsity and the codebook symbol distribution arising from quantization within a single convex inner problem, rather than through separate terms that act independently, as in HEMP+LOBSTER (Tartaglione et al., 2021) and LilNetX (Girish et al., 2023). On ImageNet, with sizes measured on the whole checkpoint after lossless coding, PRESTO reaches $20.4\times$ on ResNet-18, $19.5\times$ on ResNet-50, $22.6\times$ on ViT-B/16, $11.0\times$ on DeiT-Small and $9.9\times$ on EfficientNet-B0 (about $9\times$ as a file), above full-precision accuracy on the two ResNets and up to about $0.8$ accuracy points below it on the other three; on five of the six networks, we hold an operating point that no published method we compare against betters on both axes. On AlexNet, prune-first methods remain ahead, a deficit whose cause we could not attribute.
+
+论文链接　https://openreview.net/forum?id=hmcSnEcYXB
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=hmcSnEcYXB&noteId=smNtRBfZRR
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

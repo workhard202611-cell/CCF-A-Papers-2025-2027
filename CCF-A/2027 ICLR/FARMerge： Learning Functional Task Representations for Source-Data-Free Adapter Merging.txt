@@ -1,0 +1,16 @@
+﻿题目　FARMerge: Learning Functional Task Representations for Source-Data-Free Adapter Merging
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Deep Learning；Large Language Model (LLM)；Low-Rank Adaptation (LoRA)；Parameter-Efficient Fine-Tuning；Multi-Adapter Merging
+
+摘要
+Low-Rank Adaptation (LoRA) enables modular task adaptation for Large Language Models (LLMs), yet composing multiple task-specific adapters into a unified model remains challenging. Existing merging methods operate predominantly in parameter space using heuristics such as sign consensus or magnitude pruning. In our experiments, parameter similarity does not reliably track functional activation-space compatibility or downstream interference. We introduce FARMerge (Functional Adapter Representation Merge), an amortized representation-learning framework for multi-adapter merging. During a one-time offline phase per base architecture (32.8 GPU-hours, released as an open checkpoint), a layer-aware set encoder maps multi-layer probe activations into a metric space predictive of empirical pairwise interference. At merge time, FARMerge is source-data-free: requiring only that probe sequences span the adapters' broad domains, novel adapters are merged in no merge-time training and 18.4 seconds (at $K = 12$ on LLaMA-3-8B) using predicted interactions and an interpretable linear gate over rank-1 SVD components before fixed-rank synthesis. Across four LLM families (LLaMA-3-8B, Mistral-7B, Qwen3.5-4B, OLMo-2-7B) and 12 downstream tasks, FARMerge averages 98.69% single-task-oracle retention on LLaMA-3-8B and 98.39% across all four model families, gaining +3.72/+1.24/+1.61/+4.85 points over DARE-TIES/TaDA-inspired/CT-Merging/LoraHub on LLaMA-3-8B (+4.01/+1.95/+2.31/+5.00 across families). Pairwise interference prediction tracks empirical retention drops at $r = 0.912$ on held-out Super-NI pairs and reliably ranks zero-shot primary-task pairs ($r = 0.692$, Spearman $\rho = 0.708$) where parameter metrics fail ($r = -0.161$). Anonymized code and reproduction scripts are available at https://anonymous.4open.science/r/FARMERGE-LEARNING-FUNCTIONAL-TASK-REPRESENTATIONS-FOR-SOURCE-DATA-FREE-ADAPTER-MERGING-3120.
+
+论文链接　https://openreview.net/forum?id=Urbr8CilRa
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=Urbr8CilRa&noteId=X8W3AVg3cU
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

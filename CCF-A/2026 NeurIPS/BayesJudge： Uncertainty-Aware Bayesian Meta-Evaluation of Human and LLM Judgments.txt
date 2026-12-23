@@ -1,0 +1,15 @@
+﻿题目　BayesJudge: Uncertainty-Aware Bayesian Meta-Evaluation of Human and LLM Judgments
+会议　2026 NeurIPS
+展示形式　【Poster】
+录用类别　Accept (poster)
+论文类别　Evaluations and Datasets Track
+
+关键词（自动提取自题目和摘要）　LLM Judgments；BayesJudge；Uncertainty-Aware Bayesian Meta-Evaluation；LLM judges；hard label
+
+摘要
+AI evaluation pipelines often produce conflicting judgments rather than clean labels. Yet existing methods largely sidestep this conflict by collapsing disagreement into a single hard label. As a result, item ambiguity, rater biases, and the position preferences of LLM judges are erased together: evaluation outcomes appear deterministic while concealing the underlying uncertainty, and may even systematically favor one response. This conflict is especially acute in pairwise LLM evaluation, where disagreement arises from ambiguous items, heterogeneous raters, and order-sensitive LLM judges. We propose BayesJudge, an online Bayesian meta-evaluation layer for conflicting human-LLM judgment streams. BayesJudge treats the latent preference of each item as a latent variable and jointly models two sources of evaluator bias: rater-specific confusion matrices for human annotation bias, and an explicit order parameter for the position preference of LLM judges, thereby separating response quality from evaluator bias. We derive an exact online posterior recursion and adopt a scalable Rao-Blackwellized assumed-density sequential Monte Carlo (SMC) approximation for streaming inference. Consequently, each comparison yields not a single hard label but a posterior distribution over each response winning (as well as a tie or ambiguity state), together with posterior estimates of the bias parameters, making evaluation uncertainty explicit and quantifiable. On synthetic data, BayesJudge accurately recovers human annotation biases and LLM position biases online, and strictly outperforms variants that freeze either bias channel in held-out predictive log-likelihood. On the real-world SummEval dataset, BayesJudge detects systematic order effects in LLM judgments, distinguishes the behavioral signatures of experts and crowdworkers without rater metadata, and yields posterior uncertainty that reflects genuine human disagreement. Our code is available at https://github.com/Killerofthecard/BayesJudge.git.
+
+论文链接　https://openreview.net/forum?id=wxiKp62nSu
+录用依据　NeurIPS 正式会议日程
+核对链接　https://neurips.cc/virtual/2026/poster/138918
+摘要来源　NeurIPS 官网

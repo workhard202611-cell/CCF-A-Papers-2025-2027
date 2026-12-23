@@ -1,0 +1,16 @@
+﻿题目　Ambient integration rules for Riemannian manifold Hamiltonian Monte Carlo
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　RMHMC；implicit midpoint；RATTLE；generalized leapfrog；geometric integration
+
+摘要
+Riemannian manifold Hamiltonian Monte Carlo (RMHMC) adapts the metric of Hamiltonian Monte Carlo to the local geometry of the posterior, but every integration step requires the solution of an implicit system that contains derivatives of the metric. We consider target posterior distributions $\text{pdf}(q\mid x)$ of hierarchical models, where the joint is given by a diffeomorphic map $\xi \to (q,x)$, where $\xi$ is a standard multivariate normal distributed random variable. We use the fact that conditioning on $x$ restricts $\xi$ to a submanifold with chart $q$ to derive integrators of RMHMC that take paths along secants through ambient space. To do this we consider variational integration methods and rephrase their kinetic term in ambient coordinates which makes them invariant under reparameterisation of the manifold. We show that each implicit integration method allows for an analogous secant version. We show that within our framework the solution of the implicit RATTLE integrator can be derived as a special case and is identical to the Generalized Leapfrog integrator in ambient space. We compare eight solvers for \newword{six} implicit integrators, including the different solvers for RATTLE, on four test problems, including Neal's funnel, a supernova dust emission model and a hierarchical Gaussian process. Our experiments show that ambient secant formulations are superior in both robustness to the chosen step size as well as solver cost, where we observe that ambient formulations can allow for a 10x larger step-size. \newword{On the end-to-end sampling task, where all samplers are tuned to about 99\% acceptance, the implicit midpoint integrator of previous work still needs up to 4.5 times as many integration steps as our secant formulation, which reaches 3 to 11 times its effective sample size per second.} We then compare the resulting implicit MCMC schemes to the explicit LMC scheme and find that when matched for trajectory length, secant based methods can be competitive and can even improve over LMC especially for higher dimensional problems, even when using an efficient implementation of LMC that makes use of the geometric structure.
+
+论文链接　https://openreview.net/forum?id=osWlOiWQDI
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=osWlOiWQDI&noteId=qq348kqKU9
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

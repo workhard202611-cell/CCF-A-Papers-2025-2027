@@ -1,0 +1,16 @@
+﻿题目　LightDraft: Accelerating Masked Diffusion Image Editing with Look-Ahead Guidance
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Masked Diffusion；Image Editing；training free accelerate
+
+摘要
+Masked diffusion models support instruction-guided image editing through parallel token prediction. However, their reliance on bidirectional attention requires repeated full-sequence computation throughout sampling, while a fixed sampling schedule assigns the same refinement budget to edits with very different spatial extent and convergence behavior. To address this problem, we investigate whether intermediate predictions can reveal where computation is needed and how long refinement should continue. We observe that the spatial support of an edit often stabilizes before its visual appearance is fully refined. Based on this observation, we propose LightDraft, a training-free acceleration method that adapts both feature computation and sampling length to each edit. LightDraft decodes intermediate complete token predictions into look-ahead images, exposing the developing edit before sampling is complete. Differences from the reference image are used to progressively localize the edit region and guide a two-stage regional caching strategy, allowing most features outside the region to be reused. Meanwhile, changes between successive look-ahead images guide the sampling budget, reducing unnecessary refinement when predictions have largely stabilized. Experiments on ImgEdit and PIE-Bench show that LightDraft achieves an 8.02× speedup while maintaining instruction-following capability and editing quality.
+
+论文链接　https://openreview.net/forum?id=XzlNiYoA7t
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=XzlNiYoA7t&noteId=qQmzCLAWCA
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

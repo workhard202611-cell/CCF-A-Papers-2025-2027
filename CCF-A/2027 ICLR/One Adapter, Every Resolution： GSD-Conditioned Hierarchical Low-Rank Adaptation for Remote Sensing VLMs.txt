@@ -1,0 +1,16 @@
+﻿题目　One Adapter, Every Resolution: GSD-Conditioned Hierarchical Low-Rank Adaptation for Remote Sensing VLMs
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Remote sensing；VLM；Efficient AI
+
+摘要
+Remote sensing imagery spans ground sampling distances (GSDs) from centimeters to tens of meters, so both the visual evidence for a geographic concept and the questions it can support change with scale. Existing remote sensing vision-language models (RS-VLMs) either ignore GSD or encode it as a text token. We show that GSD is decodable from frozen visual features, but exploiting it requires scale dependent adaptation. We introduce ScaleEarth, a GSD-conditioned hierarchical adaptation framework built on the continuous scalar $s=\log_{10}(\mathrm{GSD})$. Its core module, CS-HLoRA, gates the rank dimensions of a single shared LoRA with nested sigmoid functions of $s$ whose thresholds are initialized at object, structure, and semantic scales, a hierarchy motivated by spatial sampling rather than derived from it. The gates route gradients by scale during training and select the active rank dimensions at inference, with the backbone frozen. When metadata is unavailable, a heteroscedastic head, SSE-U, estimates $s$ with calibrated uncertainty. To align supervision with this mechanism, we build GeoScale-VQA, 1.5M QA pairs that each carry a resolved GSD. With an 8B backbone, ScaleEarth scores 59.4 on XLRS-Bench (+5.2 over the strongest RS specialist) and 40.71 on OmniEarth-Bench (+7.45 over the strongest open-source baseline). From the same Stage-1 checkpoint and Stage-2 corpus, it reaches 40.71 against 31.98 for standard LoRA and 37.89 for GSD-bucketed LoRA experts, and controlled interventions on image resolution and on the rank groups support the design. A 4-bit variant runs on a single 40 GB GPU and retains 57.4 on XLRS-Bench.
+
+论文链接　https://openreview.net/forum?id=Tq9jZdZ0rt
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=Tq9jZdZ0rt&noteId=v6NZoly217
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

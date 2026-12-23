@@ -1,0 +1,16 @@
+﻿题目　SnapCache: Accelerating Flow Matching via Trajectory Pruning and Compensation
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Flow Matching；Model Acceleration；Training-Free Acceleration；Caching
+
+摘要
+Flow matching generates samples by numerically integrating a learned velocity field, requiring repeated velocity-field evaluations along the sampling trajectory. Step skipping reduces this cost by reusing cached velocities, but the resulting errors accumulate through the solver. Model compression addresses a related problem by compensating for removed parameters through retained ones. We apply this principle to sampling with SnapCache, a solver-aware step-skipping method that retains the original integration grid. At the next retained sampling step, a velocity residual reveals information about the error accumulated during the skipped interval without an additional model evaluation. Optimal Brain Trajectory Compensation(OBTC) estimates this error and applies a minimum-change correction to the refreshed velocity or multistep history. A causal scheduler selects the next skipped interval by comparing its predicted residual error with the solver's truncation-error scale. The method supports Euler integration and UniPC with one dimensionless tolerance. We study the same compensation mechanism in image and video sampling and illustrate its use in action sampling. On FLUX.1-dev, Krea-2-Raw, and Wan2.2, SnapCache improves sample-fidelity trade-offs over the compared caching baselines at approximately $2\times$--$4\times$ fewer network forward passes. A qualitative LIBERO rollout complements these quantitative results by illustrating successful task completion under accelerated action sampling.
+
+论文链接　https://openreview.net/forum?id=2pWNraq7cA
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=2pWNraq7cA&noteId=BfRhciYKYt
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

@@ -1,0 +1,16 @@
+﻿题目　Learning Where to Constrain: Meta-Learned Trust Allocation for Language-Model Reasoning
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　reinforcement learning；mathematical reasoning；large language models；meta-learning；policy optimization；trust-region methods；long-horizon reasoning；training stability
+
+摘要
+In autoregressive reasoning, a change early in a response alters the context of every later decision, so how far a policy update may move each token matters. CPPO-style trust regions capture this with position-dependent local constraints and a budget on the divergence accumulated along the prefix, but their allocation is set by hand. Meta-TA (Meta-learned Trust Allocation) learns this allocation from feedback: it applies a temporary policy update on support prompts and differentiates the reward of the updated policy on disjoint query prompts with respect to the allocation. At the rollout policy this signal vanishes, because the masks are inactive there and a one-step update does not depend on any parameter that acts only through them, including clipping ranges. A detached warm-up step followed by a differentiated soft-masked update restores it. After selection, we freeze the allocation and train a fresh policy from the initial checkpoint with a reset optimizer. On Qwen3-8B-Base, the frozen allocation improves three-year AIME Avg@16 over CPPO by 2.9 points under matched policy-training budgets, with smaller gains on MATH-500 and OlympiadBench. Counting all selection work at equal total compute, meta-gradient selection scores higher on AIME than Bayesian optimization over the same two parameters in every selection block while using 2.8 times fewer query episodes. Flat constraints matched to the learned rule's KL or to its rate of active tokens do worse. In the studied mathematical-reasoning setting, learning position- and prefix-dependent constraints yields an allocation that improves fresh policy training beyond the tested flat controls and that can be reused without reselection on a held-out subject mixture and a smaller model.
+
+论文链接　https://openreview.net/forum?id=6msTAVTIHe
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=6msTAVTIHe&noteId=sxJxagMlXg
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

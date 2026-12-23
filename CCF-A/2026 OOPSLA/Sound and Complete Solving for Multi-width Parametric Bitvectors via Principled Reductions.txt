@@ -1,0 +1,15 @@
+﻿题目　Sound and Complete Solving for Multi-width Parametric Bitvectors via Principled Reductions
+会议　2026 OOPSLA
+展示形式　【未排期】
+论文类别　主会正式论文集
+
+关键词（自动提取自题目和摘要）　PBV；Complete Solving；Multi-width Parametric Bitvectors；Principled Reductions；Sound
+
+摘要
+Bitvectors are foundational for automated reasoning about programs, and fixed-width bitvector solvers (QF_BV) are fast and ubiquitous. However, the theory of parametric bitvectors (PBV), where widths are symbolic, is much less well understood. The theory of multi-width PBV, where expressions may involve n distinct symbolic widths (PBV n), is particularly challenging. The only existing complete approach for bounded PBV (where all widths have a concrete upper bound) is exhaustive enumeration, requiring one call to a QF _ BV solver for each of the exponentially many possible width assignments. This is a significant bottleneck in tools, such as Alive2 and Hydra, that formally reason about compiler optimizations. To address this problem, we first prove that any PBV n formula can be reduced to an equisatisfiable mono-width (PBV 1) formula with only a linear increase in formula size. The key idea is to encode symbolic widths as bitmasks. This reduction lets us create two solvers for flavors of multi-width PBV. (1) A sound and complete bounded PBV solver, which instantiates the width variable in the PBV 1 formula to a concrete bound, and therefore requires only a single QF_BV solver call. In practice, this solver proves LLVM rewrites in seconds that enumeration fails to prove in hours. (2) By composing our reduction with existing automata-theoretic decision procedures for PBV 1, we obtain a new sound and complete decision procedure for a fragment of PBV n with parametric widths. This new decidable fragment subsumes the prior state-of-the-art fragment of linear and bitwise operations, by adding support for zero and sign extension. All our solvers are implemented in Lean, with mechanized proofs of soundness and completeness for the unbounded solver. Empirically, we find that our equisatisfiable reduction from PBV n to PBV 1 turns exponential enumeration into a single QF_BV query that nearly saturates standard PBV benchmarks (506 of 528 problems across all datasets), while our unbounded solvers solve 1.5 × as many problems as the state of the art CVC5-based solver for all bitwidths.
+
+论文链接　https://doi.org/10.1145/3839511
+录用依据　Crossref 出版登记 · Proceedings of the ACM on Programming Languages · 1794-1819
+核对链接　https://conf.researchr.org/track/splash-2026/oopsla-2026
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W7170157689
+备注　会议记录列为 Talk，时间栏为 Not scheduled，未计为已安排的口头报告。

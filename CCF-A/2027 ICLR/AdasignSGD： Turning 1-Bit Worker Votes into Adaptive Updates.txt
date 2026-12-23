@@ -1,0 +1,16 @@
+﻿题目　AdasignSGD: Turning 1-Bit Worker Votes into Adaptive Updates
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Distributed optimization；1-bit optimization；LLM pretraining；Communication-efficient training
+
+摘要
+Momentum-sign methods reduce synchronization traffic in distributed AI training by transmitting each worker’s local momentum with one bit per coordinate. However, these methods discard local momentum magnitudes and often fail to match the optimization quality of full-precision methods. We introduce AdasignSGD, which uses the majority sign to determine the update direction and the vote margin to set the update magnitude, taking larger steps on coordinates with stronger worker agreement. In C4 language-model pretraining, AdasignSGD outperforms all evaluated 1-bit worker-sign baselines in validation perplexity across 13 model and training-budget settings from 60M to 1B parameters. Its gap to dense AdamW narrows with model scale. At 1B, AdasignSGD closely matches AdamW in validation perplexity while delivering a $1.46\times$ complete-step speedup over fused AdamW on 32 H200 GPUs. AdasignSGD uses one model-sized momentum state while incurring only 14.1% of FP32 dense-DDP model-sized traffic at 128 workers. On 128 P100 GPUs, AdasignSGD delivers a $4.39\times$ complete-step speedup over AdamW for the 350M model. Together, these results show that one-bit worker votes can be turned into adaptive updates that combine strong optimization quality with a smaller memory footprint and faster distributed training steps at scale.
+
+论文链接　https://openreview.net/forum?id=rlj9KWzi9l
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=rlj9KWzi9l&noteId=fhVvMwFwbP
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

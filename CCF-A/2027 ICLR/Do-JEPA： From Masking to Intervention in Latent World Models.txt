@@ -1,0 +1,16 @@
+﻿题目　Do-JEPA: From Masking to Intervention in Latent World Models
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　world models；JEPA；paired interventions；action-effect learning；causal propagation；context invariance
+
+摘要
+Latent world models are trained to predict what happens next, so nothing in their objective separates what an action caused from what merely co-occurred with it. Object-masking models such as C-JEPA intervene on what the predictor can see; we intervene on what physically happens. From one saved simulator state we run the dynamics under an action $a$ and under a reference action $\anull$, and train the model to predict the difference $\Delta z=z^{a}-z^{\anull}$ between the two latent futures. The resulting objective, Do-JEPA, has an effect loss, a support loss (where the action enters), a propagation loss (where its effect travels) and invariance losses (what must not change). In a synthetic system with object-aligned variables, support supervision finds the directly intervened object in $99.95\%$ of test cases, where a sparse action mask sends the action to a nuisance slot in every case, and response-onset supervision recovers the ring-shaped propagation graph (edge AUROC $0.975$ vs.\ $0.624$). From pixels, the effect loss beats a control trained on exactly the same data: it lowers latent effect error by $28.4\%$ on an end-to-end LeWM model ($3/3$ seeds) and physical effect error by $13.5\%$ when trained and tested on natural action sequences, and on three independently generated CausalWorld benchmarks it lowers responsive effect error by about $20\%$ under physics shifts and the latent context sensitivity of predicted effects by $66\%$. Trained from scratch it costs factual accuracy; fine-tuning an existing model with it removes this cost. Together, these results show that intervening on the world, rather than on what the model sees, helps latent world models predict what their actions cause.
+
+论文链接　https://openreview.net/forum?id=jA6DsjW60P
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=jA6DsjW60P&noteId=iNFd1eNCH2
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

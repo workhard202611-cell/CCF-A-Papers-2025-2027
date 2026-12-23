@@ -1,0 +1,16 @@
+﻿题目　SemantEq: Faithful Bidirectional Equivalence of Formal Statements
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Autoformalization；Formalization Evaluation；Automated Theorem Proving；Lean4；Semantic Equivalence
+
+摘要
+Statement autoformalization translates mathematics from natural language into a proof assistant such as Lean 4, and models now do it at scale. As provers get stronger, the burden of correctness shifts from the proof to the statement, that is, to whether the formal statement faithfully translates its source. We study the reference-based form of this question: given a trusted reference formalization, decide whether a candidate statement makes the same claim as the reference. The natural test is logical equivalence, and it proves too much. P ↔ Q holds trivially for any two statements P and Q that the library proves, because a prover can prove each separately and pass through P ↔ True ↔ Q. The stronger the prover, the more unrelated pairs pass. Earlier methods restrict the prover and check that each proof names the other statement. We introduce SemantEq, a more principled relation that instead requires each statement to turn into the other only through a chain of allowed steps, such as logical rearrangement and rewriting with the library's own equations. Our programs judge a proof by the proof term Lean checks, not by its tactic script. SemantEq-Eval, a search without a model, reaches 100% precision and 65.6% recall on the ProofNetVerif test split under our adjudicated labels, against 95.8% and 61.8% for BEq+, and an 8.9-fold increase in its CPU time adds at most three pairs. A language model finds more proofs, but on the full test split only 48% to 65% of the pairs it proves in both directions are equivalent. SemantEq-ProofAudit audits each model-written proof under a policy derived from the relation, which raises this precision to between 90% and 96% at a recall between 77.5% and 82.9%, against 65.6% for SemantEq-Eval, depending on the prompt. Separating the generation of equivalence proofs from their acceptance lets a stronger prover raise recall without changing what an acceptance means. We also build SemantEq-Verif, a benchmark of 226 labelled pairs on IMO, Putnam and Erdős problems, on which SemantEq-Eval again accepts no non-equivalent pair. We release code and data at: https://anonymous.4open.science/r/SemantEq-2FBF/
+
+论文链接　https://openreview.net/forum?id=Cb53xcJeBc
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=Cb53xcJeBc&noteId=2U1KNPKodn
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

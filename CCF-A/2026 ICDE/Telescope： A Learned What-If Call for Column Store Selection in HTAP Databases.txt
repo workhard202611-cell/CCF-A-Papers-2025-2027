@@ -1,0 +1,14 @@
+﻿题目　Telescope: A Learned What-If Call for Column Store Selection in HTAP Databases
+会议　2026 ICDE
+展示形式　【Oral】
+论文类别　Research Papers
+
+关键词（自动提取自题目和摘要）　HTAP Databases；Learned What-If Call；Column Store Selection；query cost；Telescope
+
+摘要
+Recently, we have witnessed that various HTAP databases have integrated the primary row store with an inmemory column store to benefit from both storage engines, i.e., row store for OLTP and column store for OLAP. Nevertheless, existing systems cannot evaluate the true benefit of the column store on query processing without actually loading them into the storage. Furthermore, even though the columns could be loaded with manual effort, the existing what-if estimators fail to provide satisfactory performance as their cost models cannot well capture the impact of the transactional workloads. Such drawbacks hinder the efficient query processing in HTAP databases. In this paper, we propose Telescope, a learned what-if call for column store selection in HTAP databases. Given an SQL query and a candidate column set, the goal is to estimate the query cost accurately in the context of HTAP. Solving such a problem poses two key challenges: (1) generating the true query plan without loading the columns on-the-fly, and (2) estimating the query cost efficiently and effectively under both static and dynamic scenarios. Telescope addresses these challenges through priority-based plan generation and learned cost estimation. First, it assigns a priority to the candidate column set based on its join order for different query templates. Such a method just requires examining a subset of candidate column sets, thereby pruning unnecessary loading overhead. Second, it provides a learned model, called HtapFormer, that can accurately predict the query cost with the consideration of transactional impact based on the attention model. Extensive experimental results show that our approach outperforms the baselines significantly, reducing up to 42% of plan generation error and 68% cost estimation error. Additionally, integrating our method into column selection can significantly improve the column recommendation quality.
+
+论文链接　https://doi.org/10.1109/ICDE65706.2026.00197
+录用依据　DBLP 所列正式论文集 ICDE · 2641-2653
+核对链接　https://icde2026.github.io/program_details.html
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W7202300663

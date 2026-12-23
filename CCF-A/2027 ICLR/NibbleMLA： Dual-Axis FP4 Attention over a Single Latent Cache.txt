@@ -1,0 +1,16 @@
+﻿题目　NibbleMLA: Dual-Axis FP4 Attention over a Single Latent Cache
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Multi-head Latent Attention；FP4 attention；KV cache compression；paged attention；long-context inference；low-precision inference
+
+摘要
+Multi-head latent attention (MLA) reduces the key-value cache to a single latent per token that serves as both key and value. What remains is numeric: how many bits store that latent, and in what precision the two attention GEMMs read it. FP4 latent caches already exist, but they dequantize to BF16 before attention. We show that this is forced by a structural mismatch rather than by accuracy: block-scaled FP4 tensor cores accept scale factors only along the contraction dimension, whereas the shared latent is contracted along channels by QK and along tokens by PV. We prove that a scale written once per token can be consumed by both GEMMs only if it is a per-token scalar times a static channel vector—precisely the layout that suits raw latents worst, because their channel magnitudes are highly uneven. NibbleMLA resolves this tension by changing the basis instead of the scale: a fixed $512$-dimensional Hadamard co-rotation, which costs no storage, equalizes the channels so that one E4M3 scalar per token suffices. The resulting $257$-byte-per-token cache ($0.44\times$ FP8) feeds both attention GEMMs on FP4 tensor cores without dequantization. On DeepSeek-V4-Flash, FP4 attention matches BF16 attention computed on the same cache (output cosine $\ge 0.9999$ in all $43$ layers); end-task accuracy is statistically indistinguishable from the FP8 cache on GSM8K, AIME, and LongBench-v2 and within $0.7$ points on $13$-task RULER at $128$K; and the decode-attention kernel is $1.10$–$1.27\times$ faster than the FP8 kernel and, on average, faster than the official FP4 kernel, which dequantizes.
+
+论文链接　https://openreview.net/forum?id=iFMhFS2r1E
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=iFMhFS2r1E&noteId=WHOT21pL06
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

@@ -1,0 +1,14 @@
+﻿题目　P-PLUS: Prefetch Profiling with Lightweight Unified Sampling
+会议　2026 MICRO
+展示形式　【Oral】
+论文类别　Session 3B: Design Methodology: Simulation & Performance Modeling
+
+关键词（自动提取自题目和摘要）　Prefetch Profiling；Lightweight Unified Sampling；P-PLUS；AMD IBS
+
+摘要
+Prefetching dominates data movement in modern memory hierarchies, yet it remains a critical blind spot for precise profilers. Hardware prefetch requests are autonomous: they carry no program counter and bypass instruction retirement, making them invisible to every existing instruction-centric precise sampling mechanism (e.g., Intel PEBS, AMD IBS, Arm SPE). Without this observability, developers can neither attribute cache behavior to specific prefetch actions nor obtain the fine-grained feedback needed for software-hardware cooperative prefetch optimization. In this paper, we introduce P-PLUS (Prefetch Profiling with Lightweight Unified Sampling), the first prefetch-centric precise profiler that makes prefetch behavior directly observable and attributable. P-PLUS unifies all prefetch streams at the memory subsystem backend, probabilistically sampling requests and tracking them through their full lifecycle. Each sample captures both static context (prefetch source, triggering PC, target address) for fine-grained behavioral classification, and precise lifecycle timestamps (issue, fill, use/eviction) for quantitative evaluation of prefetch utility. P-PLUS requires only 68B of on-chip storage in its minimal configuration and scales gracefully with additional PTR entries to sustain high tracking coverage even under aggressive sampling rates. Each compact 24~B sample keeps runtime data overhead negligible. On SPECint2017, a utility evaluation model built on P-PLUS profiling data eliminates roughly 70% of low-quality prefetch requests, lifting performance speedup from 0.02% to 8.08% for an unmanaged multi-prefetcher and from 2.24% to 7.90% for Alecto. In software prefetch distance tuning, P-PLUS derives the optimal distance in a single pass, matching the speedups of RPG^2's 8-12 iteration search on the CRONO benchmark suite. These results demonstrate that lightweight prefetch-centric profiling can unlock substantial, previously untapped optimization opportunities.
+
+论文链接　https://www.microarch.org/micro59/program/#:~:text=P-PLUS%3A%20Prefetch%20Profiling%20with%20Lightweight%20Unified%20Sampling
+录用依据　会议官网录用名单、论文集或正式日程
+核对链接　https://www.microarch.org/micro59/program/
+摘要来源　PaperHub 整理库所列英文摘要（按 MICRO 2026 报告场次和题名比对，可能与最终版有差异） https://xuanway.github.io/paperhub/MICRO/2026/Session-3B/p-plus-prefetch-profiling-with-lightweight-unified-sampling/

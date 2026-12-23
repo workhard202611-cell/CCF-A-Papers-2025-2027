@@ -1,0 +1,16 @@
+﻿题目　QueryLens: Lightweight Query Recalibration for Reused KV Caches
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　KV cache reuse；long-context language models；query calibration；attention alignment；cache recomputation；low-rank adaptation
+
+摘要
+Long-context language model serving increasingly relies on key–value (KV) cache reuse to avoid repeated prefill computation over recurring documents. Yet caches compiled independently and assembled under a new request cannot fully reproduce the contextual interactions of joint prefill and require correction. Existing approaches typically operate on the cache side through selective token recomputation, aiming to make reused caches more consistent with their full-context counterparts. However, cache-side repair can increase time to first token (TTFT) as the recomputation budget grows, while the native query may remain mismatched with the realized cache. To address this issue, we propose **QueryLens**, a query-correction method that introduces a new query-side perspective on KV cache reuse. It learns a lightweight, shared transformation of queries to improve how reused KV states are read. Moreover, QueryLens supports token-level and attention-head-level calibration and can be combined with existing KV cache methods to further improve performance; its statically folded head-level variant incurs negligible measured TTFT overhead. Experiments show that adding QueryLens to A3 at $10\%$ recomputation raises the three-task macro-F1 on Llama-3.1-8B-Instruct from $26.5$ to $69.1$.
+
+论文链接　https://openreview.net/forum?id=GQpzASXYUm
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=GQpzASXYUm&noteId=Anm2qNir8g
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

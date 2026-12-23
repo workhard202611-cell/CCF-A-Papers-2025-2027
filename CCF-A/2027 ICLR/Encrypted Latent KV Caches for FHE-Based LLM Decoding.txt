@@ -1,0 +1,16 @@
+﻿题目　Encrypted Latent KV Caches for FHE-Based LLM Decoding
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　fully homomorphic encryption；private LLM inference；KV cache compression；RNS-CKKS；multi-head latent attention；encrypted KV cache；long-context decoding
+
+摘要
+Fully homomorphic encryption (FHE) enables LLM inference over encrypted inputs without exposing plaintext prompts. Applying FHE to autoregressive LLM decoding, however, requires maintaining and repeatedly accessing a growing encrypted KV cache. KV cache compression is a natural way to reduce such state in plaintext serving, but we show that under RNS-CKKS, plaintext compression ratios do not directly predict encrypted capacity or latency. Page geometry determines the cache page count, while execution layout and scheduling also determine runtime and workspace requirements. We present Encrypted Latent Attention (ELA), to our knowledge the first system to realize and evaluate latent KV cache compression for per-step non-interactive LLM decoding under RNS-CKKS. ELA maps shared latent KV states to encrypted pages without reconstructing full keys or values. Page-bucket rank fitting raises latent rank without increasing page count. Head-Diagonal Packing reduces repeated per-head computation on the shared latent. PageFold aggregates aligned page states before applying shared reduction, masking, and refresh. On an RTX A6000, $8\times$ KV compression expands the measured layer-local resident encrypted cache capacity of a 1.7B model by $7.61\times$. At a logical context length of 8k tokens, ELA achieves an approximately $18.1\times$ speedup over page-wise native full-KV in the measured encrypted attention core. We validate the encrypted implementation against a plaintext reference. These results show that effective encrypted KV compression depends on co-designing latent representations, ciphertext layout, and execution scheduling.
+
+论文链接　https://openreview.net/forum?id=zjlfGqiSUW
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=zjlfGqiSUW&noteId=2N2bcAdGpc
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

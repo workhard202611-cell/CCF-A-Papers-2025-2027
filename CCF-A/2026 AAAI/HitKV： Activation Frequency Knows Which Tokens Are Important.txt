@@ -1,0 +1,15 @@
+﻿题目　HitKV: Activation Frequency Knows Which Tokens Are Important
+会议　2026 AAAI
+展示形式　【Oral】 【Poster】
+论文类别　Technical Track
+
+关键词（自动提取自题目和摘要）　Activation Frequency；HitKV；Tokens；KV cache；layers
+
+摘要
+The demand for long-context processing in large language models (LLMs) continues to escalate alongside rapid advancements in their capabilities. However, the intermediate attention keys and values (KV cache) employed to avoid re-computations, also grow linearly with sequence length, far exceeding the memory capacity of consumer-grade GPUs. Consequently, many studies have proposed KV cache compression methods that evict unimportant tokens based on variant attention scoring strategies. These methods typically retain the KV pairs of the top-k scoring tokens under a fixed memory budget. However, they still face several limitations. First, they disregard the activation frequency of tokens, specifically the count of times tokens achieve top-k scores in the attention distribution of following tokens. The methods based on variant attention scores may incorrectly evict some high-activation-frequency yet low final-scoring tokens. Second, the activation frequency exhibits different distribution patterns across layers and tasks. Neglecting these differences negatively impacts model performance and task adaptability. Our analysis of the actual token activation frequency and its unique characteristics across layers and task types reveals potential opportunities to address these issues. In this paper, we propose HitKV, which employs hit rates to directly characterize token activation frequencies, enabling adaptive layer-aware and task-aware KV cache eviction under the uniform memory allocation strategies. Also, HitKV can be easily integrated into layer-specific memory allocation methods. Experimental results demonstrate that HitKV maintains model performance with preserving only 3% of the KV cache, achieves high-quality generation outputs in long-text generation tasks, and delivers 4× throughput improvement over baselines.
+
+论文链接　https://doi.org/10.1609/aaai.v40i34.40105
+录用依据　Proceedings of the AAAI Conference on Artificial Intelligence, Vol. 40 No. 34
+核对链接　https://ojs.aaai.org/index.php/AAAI/article/view/40105
+摘要来源　AAAI 在 Crossref 登记的摘要
+备注　Oral 日程　https://aaai.org/wp-content/uploads/2026/01/Main-track-oral-talks.pdf#page=9　Poster 日程　https://aaai.org/wp-content/uploads/2026/01/Main-track-poster-presentations-1.pdf#page=20

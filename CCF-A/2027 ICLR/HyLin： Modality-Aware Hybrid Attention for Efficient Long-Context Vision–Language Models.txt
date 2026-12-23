@@ -1,0 +1,16 @@
+﻿题目　HyLin: Modality-Aware Hybrid Attention for Efficient Long-Context Vision–Language Models
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　hybrid attention；linear attention；vision-language models；long-context modeling；video generation
+
+摘要
+While large vision-language models scale to ultra-long sequences, the quadratic complexity of softmax attention becomes a severe bottleneck for both multimodal understanding and video generation. Existing inter-layer hybrids retain expensive full-attention layers, uniform intra-layer hybrids ignore modality-specific structure, and sparse video methods often preserve the full KV cache. We argue that efficient attention must combine \emph{global context compression} with \emph{fine-grained local retrieval}. Our teacher-attention analysis reveals substantial heterogeneity across modalities, heads, and depth: visual rows are often diffuse and compressible, whereas text rows favor local retrieval, and heterogeneous cross-modal mass makes universal replacement unsafe. We therefore propose \model, a \textbf{Hy}brid \textbf{Lin}ear architecture centered on Hybrid Linear-coupled Window Attention (HLWA). In replaceable VLM layers, HLWA routes visual queries through a constant-state global Linear Attention stream and applies Sliding Window Attention (SWA) directly to the original text queries, keys, and values before restoring multimodal row order. Theory-guided calibration and downstream sensitivity identify high-risk layers, with 25\% retained as full attention. A four-stage curriculum performs operator alignment, layer selection, vision-language distillation, and supervised fine-tuning. For video DiTs, we instantiate the same global-linear/local-exact principle with a distinct bidirectional operator. On the reported benchmarks, \model-7B closely tracks its full-attention teacher while delivering $2.1\times$ prefill and $3.6\times$ decode speedup together with $3.4\times$ memory reduction at 64K tokens; the video-DiT variant accelerates HunyuanVideo-13B by $1.94\times$ with competitive VBench quality.
+
+论文链接　https://openreview.net/forum?id=OAX2QPoTJg
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=OAX2QPoTJg&noteId=cA3eN0vVu4
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

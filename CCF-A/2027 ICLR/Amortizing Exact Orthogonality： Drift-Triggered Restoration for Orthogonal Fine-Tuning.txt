@@ -1,0 +1,16 @@
+﻿题目　Amortizing Exact Orthogonality: Drift-Triggered Restoration for Orthogonal Fine-Tuning
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　parameter-efficient fine-tuning；orthogonal fine-tuning；constrained optimization；manifold optimization；orthogonality；efficient training
+
+摘要
+Orthogonal finetuning (OFT) preserves the geometry of pretrained weights, but existing methods construct an exact or approximate orthogonal transform at every optimization step. We show that the construction parameter used for this purpose does not reliably control the orthogonality realized during training: under fixed truncation settings, checkpoints from the reference OFTv2 implementation exhibit defects spanning five orders of magnitude. We introduce Restarted Tangent Orthogonal Finetuning (RTOFT), which replaces the per-step orthogonal construction with the tangent update $W(I+S)$, where $S^\top=-S$, and restores exact orthogonality only when the measured drift reaches a tolerance $\tau$. For this update, $\delta(I+S)=\|S\|_2^2$ exactly, so monitoring $\|S\|_2$ and restoring before the next forward pass guarantees $\delta\le\tau^2$ independently of the loss, data, model, or optimizer; exact orthogonality is therefore guaranteed at the returned model, while every forward pass remains within the prescribed defect budget. Across block-diagonal, subspace, and butterfly parameterizations, RTOFT reduces training time from 1.10--1.58$\times$ LoRA's wall-clock to 0.97--1.12$\times$. The block variant runs at 0.97$\times$ LoRA's wall-clock while exceeding LoRA by $1.98\pm0.39$ points on the six-task GLUE average over five shared seeds. The same drift tolerance transfers across DeBERTaV3, Qwen, and diffusion models, whereas a fixed restoration period realizes substantially different geometry. Matched controls further show that restoration along the optimization path matters, while restoring at every step provides no measurable benefit over less frequent restoration. RTOFT therefore makes realized geometric drift, rather than elapsed optimization steps, the criterion for restoring exact orthogonality.
+
+论文链接　https://openreview.net/forum?id=fGez0hx1gX
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=fGez0hx1gX&noteId=4FS11pZryc
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

@@ -1,0 +1,15 @@
+﻿题目　DiaLSM: Towards Write-Stall-Free Performance via Shard-based LSM-tree
+会议　2027 ICDE
+展示形式　未核实具体展示形式
+论文类别　Research Papers · 已公布批次
+
+关键词（自动提取自题目和摘要）　DiaLSM；Write-Stall-Free Performance；write stalls；flush
+
+摘要
+Log-Structured Merge-tree (LSM) aims to achieve high write throughput, but is known to experience the write stall problems when subjected to sustained write pressure. We quantify the occurrence probability and average duration of write stalls in LSM using a queuing model in the write--flush--compaction pipeline, moving beyond existing empirical analysis. The proposed model demonstrates that a monolithic LSM with a single pipeline cannot eliminate write stalls, revealing that internal sharding within the LSM offers an opportunity for fundamental write stall mitigation. To break this structural bottleneck, we propose DiaLSM, an internally shard-based LSM architecture. Instead of forcing all writes through one pipeline, DiaLSM splits the write--flush--compaction path into multiple independent shards and employs dynamic fallback redirection, allowing writes to proceed even when some shards stall. Implemented on RocksDB, DiaLSM achieves up to 2.4x higher throughput, 94% lower stalls, and significantly lower latency than state-of-the-art methods ADOC and Sub-Compaction, as demonstrated by db_bench, YCSB, and Sysbench OLTP evaluations.
+
+论文链接　https://icde2027.github.io/accepted-papers.html#:~:text=DiaLSM%3A%20Towards%20Write-Stall-Free%20Performance%20via%20Shard-based%20LSM-tree
+录用依据　会议官网录用名单、论文集或正式日程
+核对链接　https://icde2027.github.io/accepted-papers.html
+摘要来源　同题预印本，可能与最终版不同　https://arxiv.org/abs/2609.14370
+备注　ICDE 2027 官网录用页标题及链接标注 2027，列表内小标题仍作 2026。这批题目与 2026 年官网研究论文名单无重合。

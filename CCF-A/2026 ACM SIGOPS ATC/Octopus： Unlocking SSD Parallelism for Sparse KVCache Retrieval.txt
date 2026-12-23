@@ -1,0 +1,14 @@
+﻿题目　Octopus: Unlocking SSD Parallelism for Sparse KVCache Retrieval
+会议　2026 ACM SIGOPS ATC
+展示形式　【Oral】
+论文类别　主会正式论文集
+
+关键词（自动提取自题目和摘要）　Octopus；Unlocking SSD Parallelism；Sparse KVCache Retrieval；CPU DRAM
+
+摘要
+The key-value (KV) cache has become the dominant contributor to memory consumption in large language model (LLM) inference. Although offloading KVCache from GPU high-bandwidth memory (HBM) to CPU DRAM alleviates device memory pressure, DRAM remains capacity-limited and costly for large, persistent workloads. Solid-state drives (SSDs) provide a cost-effective alternative, but naive SSD-based paging is fundamentally bandwidth-bound due to limited PCIe throughput and per-device bandwidth constraints. In this paper, we observe that KVCache activations in real-world workloads exhibit strong and stable correlations. We term this phenomenon KVCache Co-Activation , where accessing a KV entry is often accompanied by a recurring set of other KV entries. Leveraging this property, we present Octopus , an SSD-based KVCache offloading system that converts bandwidth-bound single-device access into parallel I/O across multiple SSDs. Specifically, Octopus clusters co-activated KV entries offline and distributes the resulting clusters across SSDs using graph-based placement with selective replication to maximize parallel bandwidth. At runtime, Octopus performs load-balanced cluster retrieval and dynamically adapts clustering and caching decisions to sustain high bandwidth utilization under evolving access patterns. Evaluations show that Octopus improves serving throughput by 1.42 × and effective bandwidth utilization by 2.67 ×. The code is available at https://github.com/omnimind-ai/Octopus.
+
+论文链接　https://doi.org/10.1145/3828523.3857061
+录用依据　Crossref 出版登记 · Proceedings of the 2026 ACM SIGOPS Annual Technical Conference · 1959-1973
+核对链接　https://atc.sigops.org/2026/schedule.html
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W7226401186

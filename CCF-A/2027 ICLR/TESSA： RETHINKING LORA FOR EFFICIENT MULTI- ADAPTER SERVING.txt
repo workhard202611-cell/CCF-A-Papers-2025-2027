@@ -1,0 +1,16 @@
+﻿题目　TESSA: RETHINKING LORA FOR EFFICIENT MULTI- ADAPTER SERVING
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Parameter-efficient fine-tuning；Low-Rank Adaptation；Multi-adapter serving；Efficient LLM inference；Tensor parallelism；Large language models
+
+摘要
+Low-Rank Adaptation (LoRA) enables parameter-efficient fine-tuning by learning small, task-specific updates. Serving requests with different LoRA adapters on a shared base LLM requires executing adapter-specific low-rank computations during inference, enabling efficient heterogeneous-adapter batching. Although theoretically lightweight, these computations incur substantial practical overhead from two sequential, GPU-unfriendly matrix multiplications and additional inter-GPU communication under tensor parallelism. Partial-weight adaptation improves this GPU-unfriendly computation by directly updating selected rows or columns of pretrained weights, reducing each adapter computation to a single matrix product. While these methods have demonstrated training and inference efficiency benefits, optimized execution for end-to-end multi-adapter serving, particularly under tensor parallelism, remains less explored. We present Tensor-parallel Shard-aligned Slice Adaptation (TESSA), a partial-weight adaptation method that co-designs weight selection and execution for efficient multi-adapter serving. TESSA trains only shard-aligned suffixes of pretrained weight matrices and stores their weight deltas as adapters, retaining the efficient adapter computation of existing partial-weight methods while further eliminating additional adapter-specific communication under tensor parallelism. TESSA also introduces an execution strategy that packs base and adapter computations into a single unified GEMM, trading redundant computation for better GPU utilization, with workload-aware dispatch selecting between unified and separate execution based on profile-based latency predictions. TESSA maintains adaptation quality comparable to LoRA across diverse tasks at approximately matched adapter parameter budgets, while our vLLM implementation achieves up to 3.46× the throughput of S-LoRA across diverse serving workloads.
+
+论文链接　https://openreview.net/forum?id=NM7KnMSNsn
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=NM7KnMSNsn&noteId=XBmdm1THFD
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

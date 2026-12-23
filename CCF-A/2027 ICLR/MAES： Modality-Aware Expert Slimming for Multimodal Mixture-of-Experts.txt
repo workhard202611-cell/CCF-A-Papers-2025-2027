@@ -1,0 +1,16 @@
+﻿题目　MAES: Modality-Aware Expert Slimming for Multimodal Mixture-of-Experts
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　MoE Compression；Mixture of experts；Expert parallelism；Model pruning；Sparsification
+
+摘要
+The rapid adoption of Mixture-of-Experts (MoE) in multimodal large language models has enabled remarkable capabilities, yet at the cost of critical bottlenecks in storage, memory, and inference speed. Structural pruning offers fine-grained compression that permanently reduces memory and computation, but existing methods treat all tokens uniformly and ignore the fundamental heterogeneity between modalities. Through systematic analysis, we uncover two key phenomena in multimodal MoEs: (i) experts exhibit pronounced modality affinity, inducing modality-specific redundancy; and (ii) different modalities exhibit different activation magnitude distributions, rendering modality-agnostic channel scoring unreliable. These findings motivate our **Modality-Aware Expert Slimming (MAES)**, a training-free structural pruning and inference framework that proposes Expert Modality Affinity (EMA)-guided budget allocation according to each modality's contribution. To rank expert redundancy, we further introduce an accurate second-order expert-importance criterion, replacing the unstable proxies used in prior work. For deployment, we rearrange experts jointly across layers to balance weight-memory load across GPUs. This integrates directly with modern inference frameworks and preserves efficient expert parallelism. Across 12 image and video benchmarks and 3 model families, MAES consistently outperforms existing MoE pruning methods, retaining about 98% of original performance at 30% channel pruning while attaining lower memory usage and higher throughput, achieving the state-of-the-art accuracy-efficiency trade-off. Our code is released at https://anonymous.4open.science/r/MAES.
+
+论文链接　https://openreview.net/forum?id=lGzi1cbIqz
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=lGzi1cbIqz&noteId=VhVEEqQdNh
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

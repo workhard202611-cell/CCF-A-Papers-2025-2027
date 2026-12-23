@@ -1,0 +1,16 @@
+﻿题目　Machine Learning Force Fields Without Precomputed Labels: Variational Kohn-Sham Training
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　machine learning force fields；variational training；Kohn-Sham density functional theory
+
+摘要
+Molecular dynamics at the accuracy of density functional theory (DFT) is limited by the cost of a self-consistent field (SCF) calculation at every step. Machine learning force fields (MLFFs) remove that cost from the simulation by regressing energies and forces onto reference DFT calculations, but move it to the dataset: every training label is itself a converged SCF calculation, and a new system, level of theory or range of conditions requires a new set of them. We merge labelling and training into a single optimisation. Because the Kohn–Sham energy is a variational functional of the electronic density, a network predicting the electronic state of a molecule can be trained by minimising the Kohn–Sham energy of its own prediction, averaged over geometries taken from an inexpensive empirical force field trajectory; the physics supplies the training signal and no labelled dataset is precomputed. The network emits a matrix in the atomic-orbital basis whose eigendecomposition yields an admissible density, energies follow from the functional and forces from the standard analytic nuclear gradient at that density, so inference requires no SCF iteration. Across ten drug-like and small organic molecules the model reaches a mean force error of 0.98 meV/Å against converged DFT, and on the 3BPA temperature-extrapolation benchmark, trained on geometries sampled at the baselines’ own 300 K, it reaches a force RMSE of 20.8 meV/Å at 1200 K against 62.0 for the strongest supervised baseline. Against supervised training of the same network on the same geometries it is as accurate or better at a comparable end-to-end cost, and it drives stable molecular dynamics at a third of the cost per step of DFT.
+
+论文链接　https://openreview.net/forum?id=0fqzhOkEtI
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=0fqzhOkEtI&noteId=T6hETiyOby
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

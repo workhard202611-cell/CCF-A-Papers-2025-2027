@@ -1,0 +1,16 @@
+﻿题目　Adapt Part of the Way: Class Text as a Prior for Few-Shot Self-Supervised Vision Models
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　few-shot classification；vision-language alignment；flow matching；self-supervised vision encoders；frozen encoders；orthogonal Procrustes；distribution shift；DINOv3
+
+摘要
+Few-shot classification with vision-language models is dominated by jointly trained encoder pairs such as CLIP, whose shared image-text space allows an image to be compared directly with text. Self-supervised vision encoders such as DINOv3 now give stronger visual representations than the CLIP image tower, but they have no text tower: they are adapted from the support images alone and ignore the class name, a prior about the class that does not depend on which, or how many, support images are available. We introduce TAP (Text-Anchored Partial transport), which supplies this prior to a self-supervised encoder using only few-shot supervision. TAP aligns the class-name embeddings of an independently pre-trained text encoder to the visual space with a closed-form orthogonal alignment estimated from the support prototypes, trains a lightweight residual map from support images onto their aligned class names, and applies the map only part of the way at inference: the query moves a fraction of the way toward the map's output while each class name moves the complementary fraction toward its support mean. Adapting part of the way is what makes the learned map useful. We evaluate TAP at 1 to 16 shots against linear probes and few-shot adapters developed for CLIP, on several self-supervised image encoders and several text encoders. On ImageNet, its distribution-shifted variants and the standard 11-dataset few-shot benchmark, TAP outperforms a linear probe, by 8.4 points at 1 shot on ImageNet, with the largest gains in the low-shot regime and under distribution shift, and it does so with frozen encoders, a single short training run and no validation labels. Text-only encoders also supply this prior, which on ImageNet strengthens with their size, while text encoders trained with images, such as CLIP and SigLIP2, provide the strongest prior at low shot. A stronger text encoder improves TAP with the vision model frozen. Class names, which self-supervised adaptation has so far discarded, are thus a valuable source of accuracy, and TAP delivers it at negligible inference cost.
+
+论文链接　https://openreview.net/forum?id=IVEPFLXio7
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=IVEPFLXio7&noteId=I9odrgeGcI
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

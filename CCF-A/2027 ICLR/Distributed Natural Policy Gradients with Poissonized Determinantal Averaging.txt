@@ -1,0 +1,16 @@
+﻿题目　Distributed Natural Policy Gradients with Poissonized Determinantal Averaging
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Natural Policy Gradient；Reinforcement Learning；Distributed Optimization
+
+摘要
+Natural Policy Gradients (NPG) can exploit the low-rank structure of the empirical Fisher via the Woodbury identity, replacing a parameter-space solve with a sample-space system. While computationally attractive, this formulation incurs $\mathcal{O}(Bd)$ memory for $B$ samples and $d$ parameters. Data parallelism can reduce this cost, but naively averaging local empirical NPG directions does not recover the pooled-batch estimator due to finite-sample bias from Fisher inversion and Fisher–gradient coupling. We propose Poissonized Determinantal Averaging (PDA), a communication-efficient distributed NPG method based on Poissonized local sampling and determinant-weighted aggregation. PDA communicates only one parameter-sized direction and one scalar per worker. We show that, for any fixed number of workers $N$, PDA matches the full $1/(NB)$ leading-order bias term of pooled Poissonized NPG as the expected local batch size $B$ grows, leaving an $\mathcal{O}_N(B^{-2})$ gap in expectation. For fixed $B$, PDA also converges to the population damped NPG direction as $N\to\infty$. Across eight MuJoCo and Procgen tasks, PDA more closely matches pooled NPG than uniform averaging while retaining favorable compute and memory scaling.
+
+论文链接　https://openreview.net/forum?id=AASBoc1f7o
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=AASBoc1f7o&noteId=lR1qYdD6hL
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

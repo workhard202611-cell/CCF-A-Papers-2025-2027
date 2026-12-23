@@ -1,0 +1,16 @@
+﻿题目　The Convex Corridor: Learning Attention–Laplacian Mixtures Helps Pretraining
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Transformers；attention mechanisms；graph Laplacians；language model pretraining
+
+摘要
+Attention computes input-dependent weighted averages of token vectors through the softmax probability matrix $P$. Recently proposed Laplacian heads instead use $I - P$, where $I$ is the identity matrix, to compute the deviation of each token vector from its corresponding average. Although using both Laplacian and attention heads in transformers has been shown to improve performance on many tasks, how to best combine the two operators is still unclear. We address this problem by parameterizing each head's operator as $\delta(\gamma I + P)$, where $\gamma, \delta \in \mathbb{R}$ are learnable parameters. This modification consistently leads to lower validation loss in causal language modelling pretraining across tested model scales. To understand why, we examine the evolution of $\gamma$ and $\delta$ throughout training, and find that most heads beyond the first layer learn $\gamma \in (-1, 0)$, an interval we call the \textit{convex corridor}. When $\gamma$ falls within this corridor, $\delta(\gamma I + P)= \delta(|\gamma| (P - I) + (1 - |\gamma|)P)$, so each head's operator becomes a scaled convex combination of attention $P$ and the negative Laplacian $P-I$, with $\gamma$ controlling the weights of the two operators and $\delta$ controlling the size of the head's output. This pattern emerges across different initializations and alternative parameterizations of the operator such as $\alpha_0 I + \alpha_1 P$ and $\alpha P + \beta (I - P)$, which also improve pretraining. We perform a series of controlled experiments to show that $\gamma$ being in the convex corridor contributes to the improvements in pretraining: restricting $\gamma \geq 0$ increases loss, while fixing $\gamma$ to be some value within the convex corridor already improves upon standard attention even with $\delta$ fixed to 1. Together, these findings suggest that attention should be viewed as one endpoint of the convex corridor, and that exploring the corridor’s interior is a promising direction for future transformer architectures.
+
+论文链接　https://openreview.net/forum?id=XNWznBITkl
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=XNWznBITkl&noteId=2ixuANRyJs
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

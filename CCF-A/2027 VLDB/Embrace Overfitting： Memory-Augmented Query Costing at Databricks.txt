@@ -1,0 +1,14 @@
+﻿题目　Embrace Overfitting: Memory-Augmented Query Costing at Databricks
+会议　2027 VLDB
+展示形式　未核实具体展示形式
+论文类别　PVLDB Vol. 20 No. 3（至少 8 页）
+
+关键词（自动提取自题目和摘要）　Embrace Overfitting；Memory-Augmented Query Costing；Databricks；queries；STM
+
+摘要
+Query runtime prediction is critical for workload management in serverless data warehouses, enabling intelligent admission control and queue scheduling. Although machine learning typically emphasizes generalization, production query workloads are highly repetitive: 60% of queries are exact reruns, 80% share templates, and 95%+ have similar logical-plan shapes. We therefore argue that query costing is better built as a memory than a generalizer: for most queries, memorizing past runtimes is more reliable than generalizing. We present MEMO, a memory-augmented costing system deployed at Databricks consisting of: (1) Short-Term Memory (STM), a distributed, eventually consistent tiered runtime cache tracking hot queries with exponential moving average (EMA)-based statistics, and (2) Long-Term Memory (LTM), a boosted tree model deliberately overfit to historical runtime patterns. LTM’s weights encode distilled historical patterns, while its learned gate combines STM’s real-time signals with those patterns; every query passes through both components. Production A/B tests show that STM eliminates unnecessary queuing for 15.8% of affected short queries, reducing their P99 queuing latency from 270 to 4 seconds (66×) and fleet-wide mean short-query queuing latency by 11.6%. Completing MEMO with LTM further reduces affected queries by 21.9% and raises longquery classification accuracy from 0.936 to 0.947, with gains remaining for new customers. MEMO serves all DBSQL Serverless trafÏc.
+
+论文链接　https://www.vldb.org/pvldb/vol20/p826-zhang.pdf
+录用依据　会议官网录用名单、论文集或正式日程
+核对链接　https://www.vldb.org/pvldb/volumes/20/
+摘要来源　PVLDB 论文首页，按双栏提取　https://www.vldb.org/pvldb/vol20/p826-zhang.pdf

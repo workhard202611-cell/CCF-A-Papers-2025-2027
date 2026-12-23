@@ -1,0 +1,15 @@
+﻿题目　FrontSpec: Uncovering and Characterizing Frontend Memory Predictors on Apple M4 Processors
+会议　2026 CCS
+展示形式　【Oral】
+论文类别　主会正式论文集
+
+关键词（自动提取自题目和摘要）　Apple M4 Processors；Characterizing Frontend Memory Predictors；FrontSpec；eLVP
+
+摘要
+Apple Silicon accelerates memory loads using aggressive frontend predictors that speculate on addresses, values, or dependencies before backend validation. Unlike Intel's predominantly backend-centric approach, Apple pushes data speculation deep into the frontend, creating a poorly understood attack surface. While prior work has touched upon isolated prediction mechanisms, these studies ignore their complex interactive relationships and leave the broader, cumulative security impact unexplored. We characterize three frontend load-acceleration mechanisms and their interactions. First, we identify Load-Store Dependency Predictor (LSDP), in which loads are mapped early to store-producer physical registers beyond conventional backend store-to-load forwarding. Second, we show that Load Address Predictor (LAP) on M4 is constrained by 64-byte fetch-group boundaries due to its interaction with frontend dependency prediction, reviving SLAP [9] under code layout control. Finally, we uncover zero-extended Load Value Predictor (eLVP), in which 64-bit loads are predicted when their upper 32 bits are zero. Building on these findings, we show that eLVP can target JavaScriptCore bounds-check metadata, yielding approximately 37× higher channel capacity than prior work. We further introduce constant-LAP (cLAP), strengthen FLOP [8] using insights from LSDP/LAP, and demonstrate that Data Synchronization Barrier (DSB) barriers and Large System Extension (LSE) atomics fail to preclude frontend bypasses. Collectively, these discoveries advance the fundamental understanding of Apple's proprietary microarchitecture and redefine the research frontier for transient execution security.
+
+论文链接　https://doi.org/10.1145/3830454.3846602
+录用依据　Crossref 出版登记 · Proceedings of the 2026 ACM SIGSAC Conference on Computer and Communications Security · 392-406
+核对链接　https://sigsac.org/ccs/CCS2026/program/accepted-papers.html
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W7225868682
+备注　Oral 依据为会议官网的论文报告场次或报告时间表。 https://www.sigsac.org/ccs/CCS2026/program/schedule.html

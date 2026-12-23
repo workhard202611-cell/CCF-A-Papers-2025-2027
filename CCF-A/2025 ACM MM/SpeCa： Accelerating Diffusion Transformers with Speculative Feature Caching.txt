@@ -1,0 +1,15 @@
+﻿题目　SpeCa: Accelerating Diffusion Transformers with Speculative Feature Caching
+会议　2025 ACM MM
+展示形式　【Virtual】
+论文类别　Regular Papers
+
+关键词（自动提取自题目和摘要）　SpeCa；Accelerating Diffusion Transformers；Speculative Feature Caching；Diffusion models
+
+摘要
+Diffusion models have revolutionized high-fidelity image and video synthesis, yet their computational demands remain prohibitive for real-time applications. These models face two fundamental challenges: strict temporal dependencies preventing parallelization, and computationally intensive forward passes required at each denoising step. Drawing inspiration from speculative decoding in large language models, we present SpeCa, a novel '' Forecast-then-verify '' acceleration framework that effectively addresses both limitations. SpeCa 's core innovation lies in introducing Speculative Sampling to diffusion models, predicting intermediate features for subsequent timesteps based on fully computed reference timesteps. Our approach implements a parameter-free verification mechanism that efficiently evaluates prediction reliability, enabling real-time decisions to accept or reject each prediction while incurring negligible computational overhead. Furthermore, SpeCa introduces sample-adaptive computation allocation that dynamically modulates resources based on generation complexity-allocating reduced computation for simpler samples while preserving intensive processing for complex instances. Experiments demonstrate 6.34X acceleration on FLUX with minimal quality degradation (5.5% drop), 7.3× speedup on DiT while preserving generation fidelity, and 79.84% VBench score at 6.1X acceleration for HunyuanVideo. The verification mechanism incurs minimal overhead (1.67%-3.5% of full inference costs), establishing a new paradigm for efficient diffusion model inference while maintaining generation quality even at aggressive acceleration ratios. Our codes have been released in Github: https://github.com/Shenyi-Z/Cache4Diffusion/
+
+论文链接　https://doi.org/10.1145/3746027.3755331
+录用依据　会议官网录用名单、论文集或正式日程
+核对链接　https://acmmm2025.org/accepted-regular-papers/
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W4415088691
+备注　Virtual Contributions 线上条目，标为 No Talk。会议报告说明 https://acmmm2025.org/information-for-presenters/ 日程 https://acmmm2025.org/acm-mm25-conference-agends/

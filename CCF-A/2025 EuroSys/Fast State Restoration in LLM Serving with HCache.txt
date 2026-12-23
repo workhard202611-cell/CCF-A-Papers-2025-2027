@@ -1,0 +1,15 @@
+﻿题目　Fast State Restoration in LLM Serving with HCache
+会议　2025 EuroSys
+展示形式　【Oral】
+论文类别　主会论文
+
+关键词（自动提取自题目和摘要）　HCache；LLM Serving；KV cache；Restoration；TTFT
+
+摘要
+The growing complexity of LLM usage today, e.g., multi-round conversation and retrieval-augmented generation (RAG), makes contextual states (i.e., KV cache) reusable across user requests. Given the capacity constraints of GPU memory, only a limited number of contexts can be cached on GPU for reusing. Existing inference systems typically evict part of the KV cache and restore it by recomputing it from the original tokens or offloading it to host storage for later retrieval, both of which introduce substantial computational or I/O overheads. We propose HCache, a novel LLM state restoration method. Its key idea is to restore LLM states from intermediate activations and thus utilize computational and I/O resources with low overhead. We enhance HCache with two techniques, including i) a bubble-free restoration scheduler that integrates resource-complementary methods to optimize the balance between computation and IO tasks; and ii) a chunk-based storage manager to address the layout mismatch issue (i.e., layer-before-token saving versus token-before-layer restoration). Our evaluations, conducted using real-world tasks, show that HCache reduces the TTFT by up to 1.93× compared to KV offload while consuming 1.92-2.40× less storage space; compared to token recomputation, HCache achieves up to 5.73× reduction in TTFT.
+
+论文链接　https://doi.org/10.1145/3689031.3696072
+录用依据　DBLP 所列正式论文集 EuroSys · 128-143
+核对链接　https://dblp.org/rec/conf/eurosys/GaoCS25
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W4408844835
+备注　Oral 依据为会议官网的论文报告场次或报告时间表。 https://2025.eurosys.org/preliminary-program.html

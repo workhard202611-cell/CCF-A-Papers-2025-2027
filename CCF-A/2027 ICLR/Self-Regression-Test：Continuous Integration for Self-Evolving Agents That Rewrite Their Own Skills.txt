@@ -1,0 +1,16 @@
+﻿题目　Self-Regression-Test:Continuous Integration for Self-Evolving Agents That Rewrite Their Own Skills
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　self-evolving agents；large language models；lifelong learning；capability erosion；regression testing；skill evolution
+
+摘要
+Self-evolving agents adapt to new tasks by rewriting reusable skills, and every such rewrite is a potential regression: a change that improves one use can silently break behaviors that other tasks still depend on. Aggregate safeguards—parameter regularization, replay, or diff-magnitude penalties—leave the specific behaviors each candidate edit puts at risk unspecified. We study capability preservation at the level of the skill artifact. Each skill carries a versioned regression suite whose predicates are deterministically executable on cached inputs and act as a test-backed, coverage-conditioned partial contract for future edits. Self-Regression-Test (SRT) realizes this contract in three steps. First, a synthesizer converts a skill's past successful and failed trajectories into a fixed suite of typed predicates: outcome, trace, and negative, each carrying a severity label. Semantic outcome checks use a five-vote LLM-judge ensemble whose fallibility is measured on an independent audit rather than assumed away. Second, an executor evaluates every candidate update against the current suite and returns predicate-level verdicts. Third, a controller turns those verdicts into one of three inspectable actions—commit, bounded repair, or rollback. SRT never touches the policy weights or the upstream evolution operator, and refreshes the suite periodically as usage drifts. Across four evolution operators and three lifelong benchmarks, SRT raises retained accuracy by 8.3–11.4 points at a 0.8–1.5-point adaptation cost, with matched paired confidence intervals that exclude zero in all twelve cells. At the default setting overhead is about 14%. A six-cell matched-budget attribution separates the effect from rejection alone or extra computation, and a clean $2\times 2$ study shows that, at equal verifier budget, persisting tests across versions lowers erosion by 1.6 points relative to regenerating them with the same repair loop; an independent 600-update audit reaches F1 0.90 (F1 0.85 on 150 naturally proposed updates), and hidden paraphrases pass at 90.3% versus 71.0% for snapshot exact match. The guarantee is scoped: it certifies preserved behavior only on inputs whose predicates deterministically cover, LLM-judge errors are audited empirically, and per-skill contracts do not compose across simultaneous multi-skill refactorings.
+
+论文链接　https://openreview.net/forum?id=OjV808LATw
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=OjV808LATw&noteId=DjZTgx7dea
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

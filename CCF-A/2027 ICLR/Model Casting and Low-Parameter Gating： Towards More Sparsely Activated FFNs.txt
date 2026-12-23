@@ -1,0 +1,16 @@
+﻿题目　Model Casting and Low-Parameter Gating: Towards More Sparsely Activated FFNs
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　large language models；activation functions；sparsity；feed forward network
+
+摘要
+This paper introduces model casting, a mid-training recipe that drastically sparsifies the activations within the Feed-Forward Network (FFN) layer. With this strategy, at inference time, we first compute the output of the gating matrix and, thanks to its high sparsity, we avoid computations with the two other matrices, reducing the FLOP count by up to 3×. While this theoretical speedup is an upper bound, model casting translates into significant speedups both on CPU and GPU. We then introduce LoPA Gating, a new FFN design that increases the maximum theoretical speedup. It is a low-FLOPs parameterization of the gating matrix that overcomes the 3× cap by allocating fewer FLOPs and parameters to the gating matrix, compared to the two other FFN matrices that are sparsely activated. We consider two cases: (i) we cast a pre-trained model with a sparsity inducing activation; (ii) we train with LoPA from scratch. In all settings, we significantly outperform existing pruning solutions and regular RELU-fication. For instance, at matched quality, we achieve a 3.2× FLOP speedup with LoPA Casting, against 1.6× at best for competing methods top-p and TEAL. Using dedicated kernels, we achieve an actual 3.31× speed-up on GPU at 90% sparsity, past the 3× ceiling of standard gating; RELU-fication, meanwhile, plateaus below 80% sparsity.
+
+论文链接　https://openreview.net/forum?id=WZb1NX97F0
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=WZb1NX97F0&noteId=Ni0Mjp17iR
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

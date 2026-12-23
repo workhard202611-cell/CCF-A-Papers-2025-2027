@@ -1,0 +1,16 @@
+﻿题目　When Does Multi-Agent RL Improve LLM Workflows? Workflow, Scale, and Policy-Sharing Tradeoffs
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Agentic RL；LLM Agent；Multi-agent System；Multi-agent Reinforcement Learning；LLM Workflows；Credit Assignment；Parameter Sharing；GRPO；Training Stability
+
+摘要
+Outcome-reward reinforcement learning (RL) can train every role of a multi-agent LLM workflow end to end. Its payoff is hard to predict, because the reward does not credit individual roles and a shared policy trades pooled data against specialization. We ask when this training improves a workflow over its base model and single-agent RL, and what each role learns. We train three workflows (Eval-Opt, Voting, Orch-Workers) with GRPO on math and code at three Qwen3 scales, with one policy shared by all roles (Shared-Policy, SP) or one per role type (Isolated-Policy, IP). RL lifts every workflow above its untrained version. The solving roles, which write candidate solutions, end no better than single-agent RL, so a workflow exceeds single-agent RL only through the structure above them, whose gain is set by the simple rule its decision role learns. Eval-Opt gains most because its revision loop gives truncated first attempts another turn, extending the token budget. IP learns faster and peaks higher than SP. Under SP, averaging each output's loss over its tokens lets a decision role with much shorter outputs take well over its uniform share of the shared gradient, and the solving roles learn slowly. Under IP, the adapter of a role run three times per episode can become unstable after the peak, and only that role's policy-ratio $\chi^2$ and perplexity rise. A stopping rule on training success fires only after the peak but can return a checkpoint near it, and SP runs decline little.
+
+论文链接　https://openreview.net/forum?id=0GNVXa2YUA
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=0GNVXa2YUA&noteId=Y6Z3q1YWot
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

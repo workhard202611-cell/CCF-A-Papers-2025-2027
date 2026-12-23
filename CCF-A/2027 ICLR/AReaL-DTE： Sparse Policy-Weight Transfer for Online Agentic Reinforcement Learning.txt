@@ -1,0 +1,16 @@
+﻿题目　AReaL-DTE: Sparse Policy-Weight Transfer for Online Agentic Reinforcement Learning
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　online reinforcement learning；distributed RL systems；sparse weight synchronization；machine learning systems
+
+摘要
+Online agentic reinforcement learning implemented with micro-services separates policy model training from rollout generation, improving scalability and modularity while potentially making frequent policy-weight synchronization a critical systems overhead. Shared storage can naturally connect these services across clusters, but vanilla dense policy-weight synchronization could be communication-intensive. Sparse synchronization reduces transferred data, yet checkpoint-oriented approaches can still retain a previous model and materialize complete intermediates to connect heterogeneous training and inference layouts. We present AReaL-DTE, a snapshot-free Delta Transfer Engine that turns inference-visible weight sparsity into end-to-end system efficiency. Across our evaluated workloads, fewer than 2% of BF16 weight elements change between consecutive policy versions. AReaL-DTE reconstructs overwritten weights on demand by inverting AdamW updates, streams reconstructed and current parameters through converter-aligned BF16 change detection, and remaps changed elements directly into receiver-local coordinates. AReaL-DTE supports manifest-committed sparse transfer through shared storage across clusters and a deadlock-safe two-round protocol within a cluster, followed by direct application to inference shards. We evaluate AReaL-DTE on Qwen3-8B and Qwen3-30B-A3B across four online RL workloads. AReaL-DTE achieves speedups of up to $19.9\\times$ over ByteCheckpoint and $3.2\\times$ over PULSE across clusters, and up to $7.6\\times$ and $7.4\\times$, respectively, within a cluster. In the same-cluster Qwen3-30B-A3B experiments, it reduces peak GPU memory by approximately 41% and peak CPU memory by at least 87%.
+
+论文链接　https://openreview.net/forum?id=M0yUyqrDka
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=M0yUyqrDka&noteId=mLWca32meR
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

@@ -1,0 +1,16 @@
+﻿题目　CertiJoin: Certified Early Termination for Compound LLM Programs
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　large language models；efficient inference；compound LLM programs；runtime verification；certified early termination
+
+摘要
+LLM systems combine many model calls to vote on answers, search for solutions, and coordinate agents, yet their final output is often settled long before the last call returns. We introduce CertiJoin, a runtime verification framework that stops computation the moment it can no longer affect the program's declared output. Adapters declare the output rule and the possible results of each call, and a shared checking core determines when nested decisions and shared dependencies permit cancellation. Certificates bind this evidence to the current program and state. We prove exact output preservation for four join types and for local pruning in composed programs, with no probability calibration, and show that no exact stopping rule can stop earlier than CertiJoin. In online nested code validation, the core cuts mean latency by 37.6% and tokens by 32.6% against full execution, preserves every paired success/failure outcome, and matches hand-written short-circuit logic to within 0.27%. In majority voting, CertiJoin preserves all 2,000 paired answers while finishing 84.5% of requests early, and in live serving it cuts mean latency by 27.6% with all 200 answers matching their reconstructed full-run references, and on long chain-of-thought reasoning with Qwen3-8B it cuts per-request latency by up to 26.7%. CertiJoin also makes published stopping policies exact: AC and ESC thresholds that change no GSM8K answer alter up to 7.5% and 11.5% of MATH500 answers in recorded order, and when runner-up votes arrive first, they change up to 21.13% of answers, while their certified versions change none.
+
+论文链接　https://openreview.net/forum?id=n1OLNd3zAC
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=n1OLNd3zAC&noteId=dTj2XX5AIm
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

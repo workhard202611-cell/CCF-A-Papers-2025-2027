@@ -1,0 +1,15 @@
+﻿题目　Progressive Signal Calibration for Medical Image Segmentation: Diagnosing and Correcting Structural Misalignment in Training Signals
+会议　2026 NeurIPS
+展示形式　【Poster】
+录用类别　Accept (poster)
+论文类别　主会研究论文
+
+关键词（自动提取自题目和摘要）　Progressive Signal Calibration；Medical Image Segmentation；Training Signals；PSC；Correcting Structural Misalignment
+
+摘要
+Training-signal imbalance in medical image segmentation is commonly diagnosed as a data-distribution problem and addressed through reweighting, sampling, or domain adaptation. We argue that this diagnosis is incomplete: a more fundamental source is structural misalignment between supervision targets and segmentation objectives. We identify two operative mechanisms: gradient-mass dilution, where dominant classes consume gradient capacity needed for foreground discrimination, and inter-class supervision noise, where weak subtype boundaries generate unreliable optimization signals. On a private renal pathology dataset, four standard segmentation architectures trained under conventional four-class supervision underperform a foreground-focused (FG3) supervision regime (a one-line modification of the loss) by 3.85-11.79 fg-mIoU points when both arms are scored under the same foreground-restricted protocol, with all 95% intervals excluding zero. The effect replicates on a public histopathology dataset and on external cardiac MRI and echocardiography data, and exceeds matched inverse-frequency reweighting on the private and both external datasets. Building on this observation, we propose Progressive Signal Calibration (PSC), which calibrates training signals at three levels: it redefines the supervision target as foreground-focused or binary supervision, adds boundary-aware feature gating for structure-sensitive aggregation, and applies uncertainty- and ratio-aware constraints that prevent late-stage class-proportion drift. Importantly, PSC satisfies a conditional gain monotonicity property: its regularization terms contribute no gradient when inactive, and their gradient magnitude is bounded by the misalignment statistics when active. Across 18 public histopathology benchmarks under fixed binary supervision, PSC achieves statistically significant improvement on six datasets with no statistically significant regression on any benchmark. On the private renal pathology dataset, PSC reaches 96.0 fg-mIoU, exceeding the strongest matched-backbone baseline by +2.56 points under identical FG3 supervision (+2.42 in an independent three-seed comparison), a substantial gain over an FG3 baseline already above 93 fg-mIoU.
+
+论文链接　https://openreview.net/forum?id=lClsEZgoUW
+录用依据　NeurIPS 正式会议日程
+核对链接　https://neurips.cc/virtual/2026/poster/150045
+摘要来源　NeurIPS 官网

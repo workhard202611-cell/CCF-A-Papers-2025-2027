@@ -1,0 +1,16 @@
+﻿题目　Gap-Aware Predictive Memory for Test Time Training
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　LLM；Test Time Training
+
+摘要
+Test-Time Training (TTT) expands recurrent sequence modeling by treating hidden states or KV-Binding as input-adaptive fast weights that continuously learn during inference. Existing TTT frameworks typically optimize these weights using self-supervised next-token prediction or full-state reconstruction. We argue that fitting fast memory directly to raw future representations is fundamentally redundant: a substantial portion of the target state is already explained by the frozen model’s pretrained predictive prior. Under bounded memory budgets, this redundancy forces fast weights to expend limited capacity on static, task-invariant dynamics rather than novel, context-specific interactions. To address this limitation, we introduce **GAP-TTT** (**G**ap-**A**ware **P**redictive Memory), a TTT framework that explicitly decomposes sequence prediction into a pretrained slow prior and an adaptive fast correction. Instead of modeling full target representations, **GAP-TTT** trains fast memory exclusively on the predictive gap, the semantic residual unaccounted for by the frozen backbone. Specifically, a lightweight semantic predictor exposes the slow model’s future latent expectations, and temporal consistency maps the resulting prediction error into both the memory write target and transition-aware key features. This unifies what to memorize and how to index it without requiring auxiliary inner-loop objectives. GAP-TTT updates these weights via online causal ridge regression, enabling hardware-efficient parallel prefix computation during inference, eliminating test-time backpropagation and iterative gradient descent. In the RULER and LongBench-v2 tests, GAP-TTT consistently outperforms other TTT baseline models while requiring only 25\% of their training parameters, validating our argument that fast memory should focus on local contextual residuals.
+
+论文链接　https://openreview.net/forum?id=efYt84hV53
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=efYt84hV53&noteId=C0q5tmHBFf
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

@@ -1,0 +1,16 @@
+﻿题目　Repeatable but Not Replicable: Evaluator State as a Hidden Facet in Self-Evolving Agents
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Self-evolving agents；LLM agents；agent evaluation；causal inference；exchangeability；evaluation harnesses
+
+摘要
+Self-evolving agents improve by proposing new versions of their prompts or code and keeping the versions that score higher on a set of tasks. Such comparisons are often checked by rerunning them exactly. However, an evaluator also writes strings such as run directories and identifiers into the model's input, and an exact rerun repeats these strings, so it cannot reveal their effect. We call these strings the evaluator state and ask whether they change which version is kept. In an agent harness that writes such an identifier itself, on the BIRD text-to-SQL benchmark, exact reruns reproduce every keep-or-reject decision. A fresh identifier leaves decisions on 100 tasks unchanged within each experiment, but it changes a median of 13 percent of decisions replayed on ten tasks. Giving both versions the same identifier did not measurably reduce this disagreement, because the two versions rarely change on the same task. We then add the harness's path lines to GEPA and OPRO-style prompt-optimization loops, so that the model sees its run directory. With a database clock fixed, a rerun in the same directory repeats every step, but another directory keeps a different prompt. In our small loops the added lines also lower the score a new prompt must beat, and most loops then keep a prompt that is worse on held-out tasks. This harm depends on the added lines and the small validation set: rescored without the lines, it largely disappears at 100 validation tasks. We recommend rerunning comparisons under fresh evaluator states.
+
+论文链接　https://openreview.net/forum?id=GX4ucmiKZa
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=GX4ucmiKZa&noteId=5gb3urJMRf
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

@@ -1,0 +1,15 @@
+﻿题目　How Far Should a VLM Rely on the Query? Calibrating the Reliability of Query Relevance for Visual Token Pruning
+会议　2027 AAAI
+展示形式　未核实具体展示形式
+录用类别　作者明确声明已录用，未计入主目录统计
+论文类别　作者说明未细分或未核实轨道
+
+关键词（自动提取自题目和摘要）　Query Relevance；Visual Token Pruning；Reliability；ReCaP；VLM
+
+摘要
+As Vision-Language Models (VLMs) scale to handle higher resolutions and longer contexts, visual tokens increasingly dominate their prefill computational cost. Recent training-free pruning methods reduce this cost by selecting tokens according to their relevance to the input query, typically measured in a lightweight vision-text embedding space. However, we show that this query-relevance-based selection can inadvertently preserve misleading visual evidence. In particular, query relevance is highly effective when the queried content is visually present, but becomes harmful when it is absent, as the pruning mechanism may overemphasize spurious visual cues that merely resemble the query. Our analysis further reveals that the reliability of query relevance cannot be determined from selection-time signals for individual inputs. We instead calibrate how strongly each model should rely on it on average. Based on this insight, we introduce ReCaP, a training-free framework that integrates query relevance with query-agnostic visual saliency according to an empirically calibrated reliability score. Using a small unlabeled calibration set, ReCaP estimates a model-specific score that reflects how reliably query relevance identifies prediction-influential visual tokens. ReCaP then uses this score to geometrically fuse query relevance with saliency, mitigating spurious query-aligned signals while preserving visually important evidence. A conditional determinantal point process (DPP) selects a diverse subset under a fixed token budget. ReCaP consistently outperforms the existing methods across diverse VLM backbones and budgets, reducing prefill FLOPs by 2.9x on Qwen3-VL-8B while retaining up to 92.0% of its original performance.
+
+论文链接　https://arxiv.org/abs/2612.10361
+录用依据　arXiv 作者提交的公开说明，记录更新于 2026-12-08
+摘要来源　作者预印本，可能与会议最终版本不同
+备注　录用说明原文或节选　Accepted to AAAI 2027 (extended version with appendix)

@@ -1,0 +1,15 @@
+﻿题目　Laminar: A Scalable Asynchronous RL Post-Training Framework
+会议　2026 EuroSys
+展示形式　【Oral】
+论文类别　主会论文
+
+关键词（自动提取自题目和摘要）　Laminar；Asynchronous RL Post-Training Framework；Reinforcement learning；actor
+
+摘要
+Reinforcement learning (RL) post-training for Large Language Models (LLMs) is now scaling to large clusters and running for extended durations to enhance model reasoning performance. However, the scalability of existing RL frameworks is limited, as extreme long-tail skewness in RL trajectory generation causes severe GPU underutilization. Current asynchronous RL systems attempt to mitigate this, but they rely on global weight synchronization between the actor and all rollouts, which creates a rigid model update schedule. This global synchronization is ill-suited for the highly skewed and evolving distribution of trajectory generation latency in RL training, crippling training efficiency. Our key insight is that efficient scaling requires breaking this lockstep through trajectory-level asynchrony, which generates and consumes each trajectory independently. We propose Laminar, a scalable and robust RL post-training system built on a fully decoupled architecture. First, we replace global updates with a tier of relay workers acting as a distributed parameter service. This enables asynchronous and fine-grained weight synchronization, allowing rollouts to pull the latest weight anytime without stalling the actor's training loop. Second, a dynamic repack mechanism consolidates long-tail trajectories onto a few dedicated rollouts, maximizing generation throughput. The fully decoupled design also isolates failures, ensuring robustness for long-running jobs. Our evaluation on a 1024–GPU cluster shows that Laminar achieves up to 5.48X training throughput speedup over state-of-the-art systems, while reducing model convergence time.
+
+论文链接　https://doi.org/10.1145/3767295.3803580
+录用依据　DBLP 所列正式论文集 EuroSys · 400-422
+核对链接　https://dblp.org/rec/conf/eurosys/ShengTWZJWWLZPL26
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W4415270764
+备注　Oral 依据为EuroSys 官网的初步报告日程，场次可能调整。 https://2026.eurosys.org/preliminary-program.html

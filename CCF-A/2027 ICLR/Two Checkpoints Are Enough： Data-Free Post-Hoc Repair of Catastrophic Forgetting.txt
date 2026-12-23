@@ -1,0 +1,16 @@
+﻿题目　Two Checkpoints Are Enough: Data-Free Post-Hoc Repair of Catastrophic Forgetting
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　catastrophic forgetting；LLMs；LoRA；finetuning；continual learning
+
+摘要
+Fine-tuning a language model for a target task degrades capabilities that the training data never explicitly threatened, yet it also improves other held-out skills as a useful side effect. Low-rank fine-tuning methods limit the forgetting but forfeit these incidental gains. Furthermore, recovering the damaged capabilities usually requires the data the model was originally trained on, which practitioners who fine-tune open-weight models rarely have. We study post-hoc repair of this catastrophic forgetting using only the pre-fine-tuned checkpoint $W_{\mathrm{base}}$ and its fine-tuned descendant $W_{\mathrm{ft}}$. The goal is to recover the damaged capabilities while preserving the target-task gains and incidental held-out improvements that reversion toward the base discards. We show that a single fine-tuning update separates in singular-value space into a small set of task-aligned spikes and a broad bulk that matches the Marchenko-Pastur prediction for an IID noise matrix. DG-Hard applies the Gavish-Donoho optimal hard singular-value threshold to each weight-delta matrix, keeps the spikes, and reverts the bulk. The cutoff is closed-form, so the repair needs no further training, gradients, data, or hyperparameters. To evaluate such methods, we also introduce a partition-conditional metric that separately tracks healing, preservation, non-damage, and target-task retention. Across nine held-out benchmarks, DG-Hard attains both the highest combined score and the highest mean held-out accuracy among non-spectral training-time and post-hoc baselines. We show that the retained signal carries the incidental held-out gains, and a model rebuilt from the discarded bulk alone keeps only a third of the incidental held-out gains. Alternative truncation rules such as fixed-rank and fixed-energy truncation reach or exceed DG-Hard only when their retained fraction is tuned against old-task performance, while DG-Hard's closed-form cutoff needs no tuning. The same repair also recovers most of the safety alignment eroded by benign fine-tuning, without alignment data. The code is available at https://anonymous.4open.science/r/dghard-repair-2D84/.
+
+论文链接　https://openreview.net/forum?id=hIjDO9q4uH
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=hIjDO9q4uH&noteId=ugWOMtANwK
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

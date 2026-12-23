@@ -1,0 +1,16 @@
+﻿题目　Protean:Binding Code, Authority, and Recovery Across Updates in Agent Runtimes
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　LLM agents；runtime enforcement；capability systems；dynamic software updating；crash recovery
+
+摘要
+Long-running LLM agents execute through tools whose implementations and permissions may change while calls are in flight. Yet existing runtimes typically treat code updates, authorization, and crash recovery as separate concerns. This separation creates invocation-level races: a call may be checked against one revision but dispatched to another, rollback may revive revoked authority, and retry after a crash may duplicate an external effect. To eliminate these races, PROTEAN maintains code and authority as independent version histories, yet binds each admitted invocation to one immutable code revision, authority epoch, and recovery identity. This prevents code rollback from resurrecting revoked authority while ensuring that admission, dispatch, and recovery refer to the same invocation. \textsc{Protean} realizes these invariants through a trusted Kernel that (i) admits heterogeneous operations through a fail-closed capability contract, (ii) enforces epoch-scoped authority at every invocation, and (iii) pins execution and journals effects for safe replacement, rollback, and recovery. On AgentDojo, mixed HTTP/MCP/Python execution matches native-tool utility (95.3\% vs.\ 93.7\%). Across 1,146 out-of-grant requests, none produces an out-of-envelope effect at the Kernel-mediated boundary under Assumption~A1. Across 60,000-request replacement and rollback workloads and adversarial interleavings, PROTEAN loses no requests and exhibits none of six constructed lifecycle violations.
+
+论文链接　https://openreview.net/forum?id=uVd9M8vCJy
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=uVd9M8vCJy&noteId=uyu8k6Qy4x
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

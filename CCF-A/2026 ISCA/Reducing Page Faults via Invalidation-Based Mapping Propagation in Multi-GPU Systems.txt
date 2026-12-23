@@ -1,0 +1,15 @@
+﻿题目　Reducing Page Faults via Invalidation-Based Mapping Propagation in Multi-GPU Systems
+会议　2026 ISCA
+展示形式　【Oral】
+论文类别　主会论文
+
+关键词（自动提取自题目和摘要）　Multi-GPU Systems；new mapping；Reducing Page Faults；Invalidation-Based Mapping Propagation；ShadowUpdate
+
+摘要
+Unified Virtual Memory in multi-GPU systems provides scalable hardware resources with simplified memory management to users. However, its performance is often restricted by high-latency page faults. When a page migrates, the migration mechanism invalidates old mappings on all GPUs but updates the new mapping only on the destination GPU. This leaves other GPUs' page table entries invalid, generating subsequent page faults when the non-destination GPUs attempt to access the migrated page. Additionally, we observe that naively updating all GPUs' entries incurs extra page table walks, resulting in significant latency overhead. To address this, we propose ShadowUpdate, a redesign of the migration handling mechanism to reduce page faults by leveraging the invalidation phase. ShadowUpdate exploits the existing invalidation broadcast to proactively propagate the new mapping simultaneously. By combining invalidation and mapping updates, this approach eliminates redundant page faults and the associated page table walks, accelerating the overall migration process. To ensure correctness, ShadowUpdate also includes a lightweight in-flight migration tracker that holds translation requests during migration, records the new mapping at invalidation, and releases the requests once the page copy completes to prevent invalid accesses. ShadowUpdate improves overall performance by ${1. 4 0} \times$ on average over a baseline UVM design across 14 representative multi-GPU UVM workloads.
+
+论文链接　https://doi.org/10.1109/ISCA66397.2026.00110
+录用依据　DBLP 所列正式论文集 ISCA · 1480-1494
+核对链接　https://dblp.org/rec/conf/isca/KimHKCKDR26
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W7172409435
+备注　Oral 依据为会议官网的论文报告场次或报告时间表。 https://iscaconf.org/isca2026/program/

@@ -1,0 +1,15 @@
+﻿题目　KVO-LLM: Boosting Long-Context Generation Throughput for Batched LLM Inference
+会议　2025 DAC
+展示形式　【Oral】
+论文类别　Research Manuscript
+
+关键词（自动提取自题目和摘要）　KVO-LLM；Batched LLM Inference；KV cache；Boosting Long-Context Generation Throughput；LLM accelerators
+
+摘要
+With the widespread deployment of long-context large language models (LLMs), efficient and high-quality generation is becoming increasingly important. Modern LLMs employ batching and key-value (KV) cache to improve generation throughput and quality. However, as the context length and batch size rise drastically, the KV cache incurs extreme external memory access (EMA) issues. Recent LLM accelerators face substantial processing element (PE) under-utilization due to the low arithmetic intensity of attention with KV cache, while existing KV cache compression algorithms struggle with hardware inefficiency or significant accuracy degradation. To address these issues, an algorithm-architecture co-optimization, KVO-LLM, is proposed for long-context batched LLM generation. At the algorithm level, we propose a KV cache quantization-aware pruning method that first adopts salient-token-aware quantization and then prunes KV channels and tokens by attention guided pruning based on salient tokens identified during quantization. Achieving substantial savings on hardware overhead, our algorithm reduces the EMA of KV cache over 91% with significant accuracy advantages compared to previous KV cache compression algorithms. At the architecture level, we propose a multi-core jointly optimized accelerator that adopts operator fusion and cross-batch interleaving strategy, maximizing PE and DRAM bandwidth utilization. Compared to the state-of-the-art LLM accelerators, KVO-LLM improves generation throughput by up to $7.32 \times$, and attains $5.52 \sim 8.38 \times$ better energy efficiency.
+
+论文链接　https://doi.org/10.1109/DAC63849.2025.11132542
+录用依据　DBLP 所列正式论文集 DAC · 1-7
+核对链接　https://dblp.org/rec/conf/dac/LiLWCCLJSH25
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W4414198863
+备注　Oral 依据为会议日程的逐篇报告时间。 https://62dac.conference-program.com/?post_type=page&p=15&id=RESEARCH274&sess=sess108

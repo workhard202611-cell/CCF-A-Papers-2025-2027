@@ -1,0 +1,15 @@
+﻿题目　Recovering Evolving User Preference State via Adaptive Interaction-aware Representation Correction
+会议　2026 NeurIPS
+展示形式　【Poster】
+录用类别　Accept (poster)
+论文类别　主会研究论文
+
+关键词（自动提取自题目和摘要）　REPAIR；Evolving User Preference State；Adaptive Interaction-aware Representation Correction；highest-scoring frozen host；4.41 MRR
+
+摘要
+Personalization systems encode long-horizon, evolving user trajectories into compressed preference states that downstream task heads consume for prediction or generation. This compression is difficult because preference trajectories contain stable long-term interests, transient short-term shifts, and episodic bursty interests. We argue that a practical route is to correct the under-expressed compressed state before the downstream task head consumes it, rather than design another task-specific encoder or incur costly host-encoder finetuning. We propose $\texttt{REPAIR}$ as a selective *pre-head state-repair method* for frozen personalization encoders. It plugs into frozen hosts, uses timestep-level event representations from the same trajectory, and avoids a second history-encoding pass. $\texttt{REPAIR}$ compares the compressed state with per-timestep event representations, estimates state-relative corrective evidence, resolves it through long-term, short-term, and episodic temporal regimes, and retains only the most corrective signals to form a compact correction. We evaluate $\texttt{REPAIR}$ across recommendation and generation personalization settings using MovieLens, MIND, PENS, and Amazon Reviews 2023. Across recommendation tasks, full $\texttt{REPAIR}$ improves the evaluated frozen hosts. On MovieLens, it improves the highest-scoring frozen host in our instantiated baseline suite by +1.27/+1.54 MRR/nDCG@5; on MIND, it improves the highest-scoring frozen host by +4.41 MRR; and on Amazon product recommendation, it improves two SOTA baselines by +15.33 and +17.91 MRR. Additionally, with both the task-trained encoder and original task head frozen, training only $\texttt{REPAIR}$ still improves the evaluated recommendation hosts, while task head fine-tuning yields smaller gains. For example, Mamba4Rec improves by +3.96 MRR with frozen-head $\texttt{REPAIR}$, compared with +0.19 from head-only fine-tuning. $\texttt{REPAIR}$ also outperforms protocol-matched post-head correctors, and the full long-, short-, and episodic repair remains the strongest temporal variant. On PENS personalized headline generation, $\texttt{REPAIR}$ improves subjectivity-sensitive generation most when the decoder is preference-coupled, with average PerSEval gains of +14.62% and +22.19% for two representative preference-coupled decoders. Relative to frozen predictive encoders, deployment overhead is 31--34% memory and 38--44% latency.
+
+论文链接　https://openreview.net/forum?id=wVWF5MK9yv
+录用依据　NeurIPS 正式会议日程
+核对链接　https://neurips.cc/virtual/2026/poster/148603
+摘要来源　NeurIPS 官网

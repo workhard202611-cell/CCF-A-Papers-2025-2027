@@ -1,0 +1,15 @@
+﻿题目　AquaPipe: A Quality-Aware Pipeline for Knowledge Retrieval and Large Language Models
+会议　2025 SIGMOD
+展示形式　【Poster】
+论文类别　SIGMOD Research Papers · Round 3
+
+关键词（自动提取自题目和摘要）　Knowledge Retrieval；Large Language Models；AquaPipe；Quality-Aware Pipeline；ANNS
+
+摘要
+The knowledge retrieval methods such as Approximate Nearest Neighbor Search (ANNS) significantly enhance the generation quality of Large Language Models (LLMs) by introducing external knowledge, and this method is called Retrieval-augmented generation (RAG). However, due to the rapid growth of data size, ANNS tends to store large-scale data on disk, which greatly increases the response time of RAG systems. This paper presents AquaPipe, which pipelines the execution of disk-based ANNS and the LLM prefill phase in an RAG system, effectively overlapping the latency of knowledge retrieval and model inference to enhance the overall performance, while guaranteeing data quality. First, ANNS's recall-aware prefetching strategy enables the early return of partial text with acceptable accuracy so the prefill phase can launch before getting the full results. Then, we adaptively choose the remove-after-prefill or re-prefill strategies based on the LLM cost model to effectively correct disturbed pipelines caused by wrong early returns. Finally, the pipelined prefill dynamically changes the granularity of chunk size to balance the overlap efficiency and GPU efficiency, adjusting to ANNS tasks that converge at different speeds. Our experiments have demonstrated the effectiveness of AquaPipe. It successfully masks the latency of disk-based ANNS by 56% to 99%, resulting in a 1.3× to 2.6× reduction of the response time of the RAG, while the extra recall loss caused by prefetching is limited to approximately 1%.
+
+论文链接　https://doi.org/10.1145/3709661
+录用依据　会议官网录用名单、论文集或正式日程
+核对链接　https://2025.sigmod.org/sigmod_papers.shtml
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W4407357331
+备注　Poster 依据为大会逐篇海报分配表。 https://2025.sigmod.org/program_full_detail.shtml

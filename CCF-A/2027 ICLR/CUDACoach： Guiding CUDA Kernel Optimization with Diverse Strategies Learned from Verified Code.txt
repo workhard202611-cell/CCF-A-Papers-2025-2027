@@ -1,0 +1,16 @@
+﻿题目　CUDACoach: Guiding CUDA Kernel Optimization with Diverse Strategies Learned from Verified Code
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　CUDA kernel optimization；Large language models；Reinforcement learning；Verified strategy mining；Diversity reward
+
+摘要
+Optimizing CUDA kernels is critical for high-performance deep learning systems. Recently, multi-role iterative frameworks powered by large language models have advanced this optimization process by establishing an automated ``planning-generation-execution'' pipeline, which effectively enhances kernel correctness and performance. However, improving strategy planning within these frameworks requires addressing two challenges: (a) Off-the-shelf planners repeat generic strategies across kernels with different performance profiles, limiting the search for faster implementations. (b) Supervised training to improve these recommendations requires reliable strategy demonstrations, but successful kernel implementations alone do not provide explicit modification guidance. We introduce CUDACoach, a framework for learning repair and optimization strategies to guide a frozen coder. (a) To obtain reliable demonstrations for supervised initialization, we propose verified strategy mining, which reconstructs strategies from successful kernel edits and validates them through implementation by the code model. (b) To counter repetitive optimization strategies, we use a two-level diversity reward during reinforcement learning to encourage distinct technique combinations among candidates and downweight techniques frequently used across training. We evaluate CUDACoach on all 250 KernelBench tasks with three downstream coders. With Qwen3-Coder-Plus as the coder, our method achieves 60.4% correctness and produces correct kernels faster than PyTorch on 19.2% of tasks, compared with 44.8% and 13.2% for single-stage iterative refinement and 42.4% and 13.6% when the coder also serves as the planner. Ablations confirm the benefits of diversity-reward training and the multi-kernel context for kernel correctness and optimization.
+
+论文链接　https://openreview.net/forum?id=QiCosML9uw
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=QiCosML9uw&noteId=0d9XtPH7iJ
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

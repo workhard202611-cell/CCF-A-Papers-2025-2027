@@ -1,0 +1,15 @@
+﻿题目　TawPipe: Topology-Aware Weight Pipeline Parallelism for Accelerating Long-Context Large Models Training
+会议　2026 AAAI
+展示形式　【Poster】
+论文类别　Technical Track
+
+关键词（自动提取自题目和摘要）　TawPipe；Topology-Aware Weight Pipeline Parallelism；Long-Context Large Models Training；communication
+
+摘要
+Training large language models (LLMs) is fundamentally constrained by limited device memory and costly inter-device communication. Although pipeline parallelism alleviates memory pressure by partitioning models across devices, it incurs activation communication overhead that scales linearly with sequence length, limiting efficiency in long-context training. Recent weight-passing approaches (e.g., WeiPipe) mitigate this by transmitting model weights instead of activations, but suffer from redundant peer-to-peer (P2P) transfers and underutilized intra-node bandwidth. We propose TawPipe—topology-aware weight pipeline parallelism, which exploits hierarchical bandwidth in distributed clusters for improved communication efficiency. TawPipe: (i) groups devices based on topology to optimize intra-node collective and inter-node P2P communication; (ii) assigns each device a fixed shard of model weights and gradients, avoiding redundant transfers; and (iii) overlaps communication with computation to hide latency. Unlike global collective operations used in fully sharded data parallelism (FSDP), TawPipe confines most communication within node boundaries, significantly reducing cross-node traffic. Extensive experiments on up to 24 GPUs with LLaMA‑style models show that TawPipe achieves superior throughput and scalability compared to state-of-the-art baselines.
+
+论文链接　https://doi.org/10.1609/aaai.v40i32.39901
+录用依据　Proceedings of the AAAI Conference on Artificial Intelligence, Vol. 40 No. 32
+核对链接　https://ojs.aaai.org/index.php/AAAI/article/view/39901
+摘要来源　AAAI 在 Crossref 登记的摘要
+备注　Poster 日程　https://aaai.org/wp-content/uploads/2026/01/Main-track-poster-presentations-1.pdf#page=98

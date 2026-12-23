@@ -1,0 +1,14 @@
+﻿题目　FexMo: Enabling Fuse Execution Mode for Multi-task CGRAs
+会议　2025 MICRO
+展示形式　【Oral】
+论文类别　主会论文
+
+关键词（自动提取自题目和摘要）　Fuse Execution Mode；FexMo；load misses；Multi-task CGRAs；modulo cycles
+
+摘要
+Conventional CGRA multi-task resource allocation predominantly employs spatial partition, resulting in low temporal utilization of tiles. Our study reveals that fusing multiple tasks to share the whole CGRA can improve temporal utilization of tiles and introduce superior task throughput. However, this fuse execution mode brings two challenges: as nodes from multiple tasks’ DFGs multiplex the same tiles, load misses from any task will block the execution of other tasks. Besides, existing CGRA mappers fail to constrain the scheduling when fuse mapping multiple tasks’ DFGs collaboratively, which results in an imbalanced distribution of nodes along different modulo cycles. Both challenges hinder the full exploitation of the utilization and throughput advantages inherent to the fuse execution mode. To address these challenges, we propose FexMo, a novel framework supporting fused execution mode for multi-task CGRA. Architecturally, FexMo introduces checkpoints with clock-gating mechanisms. The contexts of any tasks that encounter load misses are checkpointed to preserve progress without blocking other tasks, and will be resumed for retrying every time at the same modulo cycle. During load misses, tasks execute NOPs on the clock-gated tiles, preventing errors and saving power. For fuse mapping, FexMo proposes inter-DFGs co-scheduling strategy, which evenly distributes nodes from all tasks across modulo cycles, maximizing temporal utilization of tiles and fully leveraging the throughput benefits of fuse execution mode. Extensive experiments demonstrate that FexMo achieves an average utilization gain of 36.9% and a 1.99× throughput improvement over the conventional partition execution mode. FexMo-Mapper completes mapping within one minute, delivering solutions with 2.72× higher quality than conventional mappers on average. Implementation using the ASAP7 PDK flow shows FexMo achieves 434MHz clock frequency with negligible area overhead. Despite inducing additional power consumption, FexMo maintains 1.22× higher energy efficiency than the baseline on average.
+
+论文链接　https://doi.org/10.1145/3725843.3756019
+录用依据　DBLP 所列正式论文集 MICRO · 1236-1249
+核对链接　https://www.microarch.org/micro58/program/
+摘要来源　PaperHub 所列英文摘要（按题名或完整首段与论文核对，可能与出版版有差异）　https://xuanway.github.io/paperhub/MICRO/2025/Session-6D/fexmo-enabling-fuse-execution-mode-for-multi-task-cgras/

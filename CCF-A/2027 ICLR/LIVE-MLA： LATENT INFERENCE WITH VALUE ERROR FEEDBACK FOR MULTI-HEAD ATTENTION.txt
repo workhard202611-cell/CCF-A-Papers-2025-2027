@@ -1,0 +1,16 @@
+﻿题目　LIVE-MLA: LATENT INFERENCE WITH VALUE ERROR FEEDBACK FOR MULTI-HEAD ATTENTION
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Multi-Head Latent Attention；Large Language Model
+
+摘要
+Most pretrained models use Multi-Head Attention (MHA) or Grouped-Query Attention (GQA). Recent methods convert these models to Multi-Head Latent Attention (MLA) through low-rank decomposition, reducing KV-cache storage without training comparable MLA models from scratch. The resulting low-dimensional bottleneck leaves reconstruction residuals that fixed low-rank mappings cannot adapt to during inference. We consider both how to correct these residuals during decoding and how to account for their effect when fitting the low-rank mappings. First, when a token leaves a small exact recent region, its latent representation and value residual are available together and can guide corrections for older compressed tokens. Second, KV reconstruction error alone is insufficient to assess compression, since keys and values matter through the attention outputs they produce. These observations lead to LIVE-MLA, which combines Residual Feedback with attention-weighted conversion. Residual Feedback fits sequence-specific value corrections from the observed pairs in closed form. Attention-weighted conversion weights each token's joint key-value reconstruction objective by the attention mass it receives. All persistent states are included in the same fixed cache budget. Experiments show that LIVE-MLA narrows the perplexity gap left by training-free conversion. Shorter recovery training further narrows the gap to the original model while using $4\times$ to $60\times$ fewer recovery-training tokens than the evaluated baseline adaptations.
+
+论文链接　https://openreview.net/forum?id=n5HOLyOBdb
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=n5HOLyOBdb&noteId=RrGBsVTFmG
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

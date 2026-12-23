@@ -1,0 +1,16 @@
+﻿题目　SiftKV: Verifier State Reuse across Search Rounds for Efficient Test-Time Scaling
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　test-time scaling；LLM reasoning；process reward models；tree search；KV reuse
+
+摘要
+Verifier-guided test-time scaling improves reasoning by expanding several candidate paths and retaining the most promising ones for further search. The selected paths return as the starting points of the next round, so the same reasoning histories continue across rounds. However, conventional process reward model (PRM) serving scores every extension as a new, complete request. It repeatedly reconstructs the histories of surviving paths and materializes KV for candidates that selection immediately removes. As the tree grows, an increasing share of verifier work repeats past computation instead of advancing the search. We introduce SiftKV, a PRM serving system that carries verifier state with the selected paths across rounds. Each surviving path resumes from a token-consistent continuation that preserves its causal KV and accumulated step rewards. New suffix state remains provisional until selection, after which only the selected suffixes join a tree that stores shared ancestry once. Verification can then extend the surviving paths without reconstructing their histories. Across reasoning workloads, search policies, and generator–verifier pairs, SiftKV delivers up to 50% lower end-to-end latency and 69% lower verifier time, together with up to 104% higher Precise Goodput.
+
+论文链接　https://openreview.net/forum?id=jftJSgj4pU
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=jftJSgj4pU&noteId=tKafMLt97p
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

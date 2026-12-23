@@ -1,0 +1,16 @@
+﻿题目　SkillVigil: Evidence-Supervised Guardrails Against Skill Injection in LLM Agents
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　agent security；prompt injection；LLM agents；guardrail models；agent skills
+
+摘要
+Coding agents now install third-party skills: bundles of instructions and executable scripts that enter the agent’s context and run with its privileges. A poisoned bundle does not act on its own but recruits the agent that loads it, and it is reloaded every time the skill is used. The guardrails deployed for this surface check a bundle before it is loaded and stop there. Runtime monitoring is a separate line that watches the execution, rarely attributing it to the bundle that introduced it. Either way the operator learns at most that something is wrong, not which step is implicated or what text implicates it. Scored the same way on the same inputs, three of six general-purpose guardrails fall within 0.05 of chance on skill bundles: a bundle reads as ordinary documentation until one line invokes a bundled script. We train a single stage-conditioned adapter that screens the bundle before execution and audits the resulting trace afterwards, supervised to return a citation and an explicit abstention alongside the verdict. It reaches 0.891 AUC on MalSkillBench, where the best of those six reaches 0.714, and 0.859 against 0.632 on bundles from a second attack generator, margins that reflect in-domain training rather than evidence supervision alone. At the execution stage, on attacks from one construction procedure, it names the implicated call on 0.998 of windows and quotes it on 0.995, against 0.865 for a rule matching the attack’s invocation, and names it on 0.995 of a 200-window subset where the strongest few-shot frontier prompt reaches 0.640. Adding the channels one at a time under a fixed budget moves verdict AUC by at most 0.011 in paired estimates, while an explicit no-evidence target narrows correct abstention from 0.000–0.893 across backbones to 0.861–0.989. Localization succeeds where the answer can be copied from the input and degrades where it must be counted to, so the evidence worth requesting is a reference the input already contains. Deployed as agent hooks on four tasks, screening the bundle and blocking proposed calls reduce observed successful attacks from 7/8 to 1/8, with no benign run blocked.
+
+论文链接　https://openreview.net/forum?id=pzCUvyTTsN
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=pzCUvyTTsN&noteId=QzMhgjUlOi
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

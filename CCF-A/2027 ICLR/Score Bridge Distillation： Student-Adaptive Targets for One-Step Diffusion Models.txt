@@ -1,0 +1,16 @@
+﻿题目　Score Bridge Distillation: Student-Adaptive Targets for One-Step Diffusion Models
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　distribution matching distillation；diffusion distillation；score matching；one-step generation；diffusion models；generative models
+
+摘要
+Distribution matching distillation accelerates diffusion model sampling by training a few-step or one-step student with the score difference between the teacher and student distributions, without requiring sample-wise correspondence between their generated outputs. However, the score differences evaluated at different noise levels can induce conflicting update directions for the student, causing them to partially cancel and thereby slowing convergence and limiting the final generation quality. Existing progressive distillation methods rely on a sequence of interme- diate distributions fixed before distillation; as the student evolves, this predefined path can become increasingly misaligned with its current distribution. To address this limitation, we propose Score Bridge Distillation (SBD), which periodically reconstructs teacher-guided bridge targets from the current student score estimate, thereby recalibrating the intermediate target as the student evolves while contin- uously guiding it toward the teacher distribution. SBD alternates between two stages: Bridge Score Adaptation and Bridge Distribution Matching. Bridge Score Adaptation constructs a bridge by adapting the current student score toward the teacher. Bridge Distribution Matching then trains the student to approximate this distribution. As the student distribution evolves, SBD repeatedly reconstructs the bridge distribution so that the training target at each stage remains adapted to the student’s current state. This progressive matching process reduces gradient conflicts across noise levels, enabling the student to approach the teacher distribution more effectively. Extensive experiments show that SBD achieves faster convergence and better generation quality than existing distillation methods.
+
+论文链接　https://openreview.net/forum?id=J1RUFSFUsk
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=J1RUFSFUsk&noteId=E72xGI3HAS
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

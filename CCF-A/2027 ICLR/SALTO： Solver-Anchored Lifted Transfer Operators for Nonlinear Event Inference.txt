@@ -1,0 +1,16 @@
+﻿题目　SALTO: Solver-Anchored Lifted Transfer Operators for Nonlinear Event Inference
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Koopman operator；sensitivity analysis；source inference；scientific machine learning
+
+摘要
+Learned dynamical models can accurately predict trajectories while producing unreliable sensitivities when differentiated or transposed, limiting their use in inverse problems and scientific decision-making. Classical adjoints provide exact local derivatives, but a single adjoint cannot represent the nonlinear response of a system to a family of finite-amplitude perturbations. We introduce \textsc{SALTO} (\emph{Solver-Anchored Lifted Transfer Operators}), a Koopman-based framework for inferring finite-amplitude sources. In the lifted space, the nonlinear dynamics are approximated by a linear propagator, and its transpose carries each sensor backward in a single solve. The result is a reusable lifted adjoint that predicts the measurement produced by any candidate localized event, such as a source of given position and amplitude, with one encoder pass and an inner product, so that the search needs no repeated nonlinear simulation. To give the model the simulator's exact local behavior, \textsc{SALTO} imposes three structural constraints: it anchors the physical-state dynamics to the simulator's linearized propagator, centers the learned observables so that they vanish to second order at the reference state, and uses a block-triangular lifted propagator. These constraints guarantee that the model reduces to the simulator's tangent dynamics and classical adjoint as the amplitude vanishes, while the learned observables carry only the finite-amplitude correction. On three nonlinear PDE systems, \textsc{SALTO} predicts the measurements of finite-amplitude sources to within $2$--$8\%$ where the classical adjoint is in error by $41$--$165\%$, recovers the position and intensity of a single source from sparse sensors nearly as accurately as inversion through the solver at the resolution of the candidate lattice, and samples the joint posterior of two interacting sources, matching the solver's posterior on reaction--diffusion at a sixteenth of its cost. One trained model serves new sensor layouts and measurement times with a single backward solve, and its exact local structure keeps both measurements and their gradients correct as the amplitude vanishes, where unconstrained Koopman models do not. Enforcing exact local structure thus makes the transpose of a learned lift usable for nonlinear sensitivity and inference.
+
+论文链接　https://openreview.net/forum?id=hAPFozji2E
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=hAPFozji2E&noteId=nBjfB5AlBu
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

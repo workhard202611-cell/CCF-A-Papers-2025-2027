@@ -1,0 +1,14 @@
+﻿题目　MBCheck: Practical Static Analysis Framework for Detecting Memory Ordering Violations under WMM
+会议　2026 ACM SIGOPS ATC
+展示形式　【Oral】
+论文类别　主会正式论文集
+
+关键词（自动提取自题目和摘要）　litmus test；MBCheck；Static Analysis Framework；WMM；Detecting Memory Ordering Violations
+
+摘要
+Memory-ordering violations in lock-free kernel code, where threads share data without locks, are a high-impact source of faults that are hard to detect and debug. On architectures with a weak memory model (WMM), such as AArch64 and RISC-V, a missing release, a misplaced fence, or an ordinary load in place of an acquire can allow other CPUs to observe partially constructed memory objects. The Linux Kernel Memory Model (LKMM), evaluated with the herd7 tool, is the definitive reference for deciding whether such an outcome is allowed. However, herd7 only decides this for a small multi-threaded program, a litmus test , that a developer writes by hand. As a result, the model covers only a fraction of the millions of cross-function interactions in the kernel. MBCheck addresses this gap. It is an extensible static analysis framework that transforms a complete kernel build into a collection of automatically synthesized litmus tests and evaluates them with herd7 . MBCheck reduces each function to the shared accesses around its memory-ordering instructions, discards function pairs that cannot run concurrently, and synthesizes a litmus test for every remaining pair, together with the outcome that a missing ordering would allow. A runtime verifier checks that each litmus test is faithful to the kernel code. For a complete kernel build, MBCheck synthesizes and evaluates about 30,000 litmus tests in under an hour. On Linux v7.3-rc4, we report 47 memory-ordering violations and have submitted 41 patches to the kernel maintainers. Five of the violations have been confirmed so far, and two fixes have been accepted.
+
+论文链接　https://doi.org/10.1145/3828523.3857079
+录用依据　Crossref 出版登记 · Proceedings of the 2026 ACM SIGOPS Annual Technical Conference · 1707-1721
+核对链接　https://atc.sigops.org/2026/schedule.html
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W7230136790

@@ -1,0 +1,13 @@
+﻿题目　FaultMesh: Characterizing and Taming GPU UVM Page Faults
+会议　2027 ASPLOS
+展示形式　未核实具体展示形式
+论文类别　Volume 1
+
+关键词（自动提取自题目和摘要）　fault handling effectiveness；fault locality；FaultMesh；GPU UVM Page Faults；stale faults
+
+摘要
+Modern GPUs are increasingly used for data-intensive workloads such as scientific computing, graph analytics, and LLM training and inference, but their limited memory capacity makes oversubscription unavoidable (i.e., application memory demand exceeding available GPU memory). GPU Unified Virtual Memory (UVM) supports transparently migrating pages between CPU and GPU memory on demand. However, the page fault handling overhead remains a major bottleneck. To amortize fault-handling overhead, UVM groups multiple GPU fault records and processes them together as a fault batch. We characterize UVM fault handling in two dimensions: fault batch effectiveness, which means how many useful faults are contained in each batch, and fault handling effectiveness, which means how efficiently the CPU services those faults. We find that existing UVM fault batches often contain many redundant entries, including duplicate and stale faults. We further propose fault locality, which describes how concentrated the faults in a batch are, as another key factor that affects fault handling effectiveness: when faults are scattered across many virtual address blocks, this leads to low fault locality and degrades fault handling effectiveness. In addition, we observe a severe GPU–CPU parallelism mismatch: thousands of GPU threads can generate page faults concurrently, but existing UVM designs largely process them using a single CPU worker thread. We present FaultMesh, a cross-layer UVM page fault handling engine that improves both fault batch effectiveness and fault handling effectiveness. On the GPU side, FaultMesh reduces duplicate and stale faults before they enter the fault buffer. Furthermore, it clusters and dispatches memory accesses by virtual address block to improve fault locality. On the CPU side, FaultMesh continues filtering stale faults and parallelizes fault handling across multiple CPU cores. We show that FaultMesh improves microbenchmark and GPGPU application performance by up to 2.8× and 3.3×, respectively, while accelerating real-world applications including ANN search by 1.63× and Llama 70B by 1.23×.
+
+论文链接　https://doi.org/10.1145/3845814.3850032
+录用依据　Crossref 出版登记 · Proceedings of the 32nd ACM International Conference on Architectural Support for Programming Languages and Operating Systems, Volume 1 · 348-363
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W7225261624

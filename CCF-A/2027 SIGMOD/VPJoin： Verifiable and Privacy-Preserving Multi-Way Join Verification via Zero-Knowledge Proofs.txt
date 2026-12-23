@@ -1,0 +1,14 @@
+﻿题目　VPJoin: Verifiable and Privacy-Preserving Multi-Way Join Verification via Zero-Knowledge Proofs
+会议　2027 SIGMOD
+展示形式　未核实具体展示形式
+论文类别　SIGMOD Research Papers · Round 2
+
+关键词（自动提取自题目和摘要）　OUT；VPJoin；Zero-Knowledge Proofs；Privacy-Preserving Multi-Way Join Verification；intermediate join results
+
+摘要
+Modern applications increasingly demand both data confidentiality and query integrity. Zero-knowledge (ZK) proofs address this by allowing a prover to demonstrate the correct execution of SQL queries on private data without revealing the data itself. However, efficiently proving multi-way joins poses a fundamental challenge rooted in a seemingly irreconcilable tension: existing solutions need to materialize all intermediate results and use that to do the verification. Since intermediate join results are data-dependent and thus privacy-sensitive, such solutions require further padding every intermediate to the worst-case size. As a result, for the join query involving 𝅘 relations, their verification requires executing a circuit with the size of O ( IN ^{𝅘} ), where IN is the total input size, rendering even modest multi-way joins (e.g., 𝅘 ≥ 3) computationally infeasible. To address this issue, we present VPJoin, which resolves this tension through a paradigm shift from proving-by-re-execution to proving-by-correctness-verification: rather than materializing all intermediate join results, the prover supplies a more compact witness, while the verification is done through lightweight structural checks. For acyclic joins, we introduce the Oblivious Join Gate (OBJ), which verifies semijoin-based reductions along a join tree and achieves O ( IN + OUT ) complexity, where OUT is the join result size. OBJ also supports join-aggregate queries at cost O(IN + OUT), where OUT denotes the final aggregated output, by propagating tuple multiplicities without materializing the full join. For cyclic joins, we develop the Tree-Decomposed Join Gate (TDJ), which confines materialization to small clusters via tree decomposition while remaining fully oblivious; optionally, applying DP-guided padding on top further reduces the intra-cluster padding cost in exchange for a quantified (𝜖,𝛿) leakage of intra-cluster capacities. Experiments on TPC-H and graph-pattern benchmarks show that VPJoin outperforms the state-of-the-art by 5–18 orders of magnitude in proving time.
+
+论文链接　https://doi.org/10.1145/3856381
+录用依据　SIGMOD 2027 研究论文录用名单与 PACMMOD 第 4 卷第 6 期出版记录
+核对链接　https://2027.sigmod.org/sigmod_papers.shtml
+摘要来源　ACM 在 Crossref 登记的正式摘要　https://api.crossref.org/works/10.1145/3856381

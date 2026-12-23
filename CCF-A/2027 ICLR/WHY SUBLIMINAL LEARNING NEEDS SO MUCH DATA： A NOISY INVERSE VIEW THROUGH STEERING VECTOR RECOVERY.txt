@@ -1,0 +1,16 @@
+﻿题目　WHY SUBLIMINAL LEARNING NEEDS SO MUCH DATA: A NOISY INVERSE VIEW THROUGH STEERING VECTOR RECOVERY
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　subliminal learning；statistical models；steering vectors
+
+摘要
+Subliminal learning allows a student model to inherit a teacher’s behavioral trait from semantically unrelated generated data, but existing demonstrations often require tens of thousands of independent carrier examples. We ask whether this scale is needed because small datasets fail to cover the trait signal, or because sampled tokens are hard labels and provide a noisy representation of that signal. Using subliminal steering as a controlled testbed, we represent the teacher trait by a known vector \(\Delta_T\), recover a student vector \(\Delta_S\), and calculate their cosine similarity to measure subliminal transfer effect. To isolate the effect of hard-label noise, we compare token-level NLL supervision with full-distribution KL supervision on matched carrier prefixes. The results create a two-sided contradiction for the two candidate explanations. With sufficiently many carriers, the hard- and soft-supervised mean gradients are nearly collinear and have the same low alignment with $\Delta_T$. From this gradient analysis, hard-label noise appears to be readily averaged out and therefore should not affect the final subliminal transfer. Under iterative optimization, however, soft supervision recovers $\Delta_T$ almost perfectly from only hundreds of examples, whereas hard supervision remains substantially limited even with tens of thousands. The large gap between their endpoints shows that hard-label noise is not average out, and nevertheless decisive for final recovery. At the same time, the success of small-data soft supervision rules out insufficient carrier coverage as the primary reason that hard-label learning requires large datasets. Thus noise appears negligible in the local gradient but consequential over optimization, while the carrier already contains enough information for recovery at a much smaller scale. We explain this discrepancy by formulating subliminal learning as a noisy inverse problem. Locally, the carrier task Fisher matrix $F$ transforms the teacher trait direction, and the carrier learning gradient for $\Delta_S$ becomes: \(F(\Delta_T-\Delta_S)\), causing hard and soft gradients to share the same distorted direction, which explains the poor alignment with $\Delta_T$ regardless of carrier data size. Iterative optimization progressively inverts this transformation, allowing soft supervision to recover the teacher, but simultaneously amplifying the small residual error in hard supervision. Thus large carrier datasets are not primarily required to fully catch the trait signal; they reduce discretization error amplified by Fisher inversion.
+
+论文链接　https://openreview.net/forum?id=tUqugeSeJV
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=tUqugeSeJV&noteId=r8xifFe4SV
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

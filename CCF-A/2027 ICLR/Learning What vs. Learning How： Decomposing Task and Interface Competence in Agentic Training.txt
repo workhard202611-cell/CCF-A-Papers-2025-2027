@@ -1,0 +1,16 @@
+﻿题目　Learning What vs. Learning How: Decomposing Task and Interface Competence in Agentic Training
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　LLM Agents；Agent Harness；Harness-Conditioned Training；Multi-Harness Training；Agent Failure；Distillation；Supervised Finetuning；Reinforcement Learning
+
+摘要
+LLM agents operate through harnesses that define system prompts, action formats, feedback loops, and resource constraints. A model may possess the knowledge needed to solve a task yet fail to express it through a particular harness. This raises basic questions: when a policy fails under a given harness, is it missing task knowledge, or the competence to operate the interface? Can harness-conditioned training improve one while degrading the other? To address these, we formulate a two-component view of agentic competence: task competence, the knowledge and reasoning required to solve a task, and interface competence, the ability to act on that knowledge through a given harness. Across four reasoning and agentic benchmarks, we show that harness-conditioned training yields vastly different outcomes depending on how the two interact. Multi-harness distillation aggregates task knowledge from trajectories collected through different harnesses into a shared policy, but that knowledge is only realised if training preserves or improves interface competence for the inference-time harness. Otherwise, single-harness training can induce interference in interface competence, sometimes catastrophically collapsing performance on a held-out harness despite improvements in underlying task knowledge. To disentangle the effects of task and interface supervision, we introduce harness rehearsal: distillation on traces that carry minimal task knowledge while operating the target harness's interface. Task supervision from other harnesses or interface supervision through rehearsal yields little gain on its own, but their combination yields gains far larger than either. For instance, on BFCL V3 multi-turn with Qwen3-4B, cross-harness task supervision reaches 8.5%, rehearsal 32.5%, and their combination 58.8%. We also find that on-policy reinforcement learning (RL) is more robust to single-harness training than distillation: single-harness RL does not substantially degrade performance on other harnesses, and the interface competence acquired through multi-harness distillation is carried through the subsequent RL stage.
+
+论文链接　https://openreview.net/forum?id=CGTftOZFpV
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=CGTftOZFpV&noteId=RJhutNjxkH
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

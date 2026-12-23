@@ -1,0 +1,14 @@
+﻿题目　Mind the Gap: Cross-RFC Formal Analysis Exposes DNSSEC's Hidden Vulnerabilities
+会议　2026 CCS
+展示形式　未核实具体展示形式
+论文类别　主会正式论文集
+
+关键词（自动提取自题目和摘要）　Cross-RFC Formal Analysis；DNSSEC；Gap
+
+摘要
+The security of the Domain Name System Security Extensions (DNSSEC) relies on the composition of multiple specifications governing cryptographic signatures, hierarchical trust chains, negative proofs, and stateful resolver caching. Prior formal analyses examine these mechanisms in isolation, omit cryptographic reasoning, or formalize only plaintext resolution, leaving cross-RFC interactions unverified. This paper presents a cross-RFC formal analysis of DNSSEC using SAPIC+ models compiled to ProVerif and Tamarin. Our formalization spans ten RFCs, capturing stateful cache transitions and both lexicographic (NSEC) and hashed (NSEC3) denial orderings. We systematically formalize and evaluate 23 security properties covering cache correctness, data authenticity, integrity, chain of trust, authenticated denial of existence, and cross-RFC interactions. Automated verification proves that 17 properties hold under modeled assumptions, while falsifying six properties across RFC interactions. The resulting counterexamples expose three novel cross-RFC vulnerabilities: an integrity flaw (Cross-Zone Wildcard Cache Poisoning ) that enables child zones to forge authenticated records for some domains outside their authority with the Authenticated Data (AD) bit set, alongside two availability flaws involving validation bypass persistence and denial-mechanism coexistence. Our models also rediscover three known attack classes. We validate our findings across six major recursive resolvers, with all four affected vendors releasing security patches, and propose updates to four RFCs with the IETF DNSOP working group.
+
+论文链接　https://doi.org/10.1145/3830454.3846592
+录用依据　Crossref 出版登记 · Proceedings of the 2026 ACM SIGSAC Conference on Computer and Communications Security · 451-465
+核对链接　https://sigsac.org/ccs/CCS2026/program/accepted-papers.html
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W7225919267

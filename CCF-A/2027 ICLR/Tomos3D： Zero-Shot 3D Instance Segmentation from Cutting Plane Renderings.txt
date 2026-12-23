@@ -1,0 +1,16 @@
+﻿题目　Tomos3D: Zero-Shot 3D Instance Segmentation from Cutting Plane Renderings
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　3d instance segmentation
+
+摘要
+We present Tomos3D, a zero-shot method for instance segmentation in 3D scenes. Existing approaches segment input images and then match partial, noisy masks from different viewpoints, which is the central challenge dominating their design. Instead, we take a textured mesh as input and render multiple cutting plane views of it. Their number is independent of the number of input frames. Every rendered pixel maps to a 3D triangle. Each view is segmented independently and its masks lifted directly onto the mesh. The per-view SAM 2 segmentations are then stitched into one coherent global decomposition purely by mask overlap on the mesh, with no cross-view matching. To classify the objects, we propose MaskProbe that adapts the final attention pooling of a frozen vision-language model using projected instance masks. Multiple instances thus share one image-encoder pass per image, with pooling performed separately for each instance. For evaluation, we report the fraction of ground-truth instances recovered. Tomos3D outperforms state-of-the-art training-free methods by a large margin, 51.9 against 43.1 on ScanNet, and comes within 2.4 points of the supervised ESAM-E on its training domain. The same setting transfers without adaptation to 3RScan and SceneNN, where Tomos3D outperforms even the supervised approaches (with a score of 70.9 versus 59.0 for the best prior method). The MaskProbe recognition head improves open-vocabulary recall, outperforming even MLLM-based methods, while reducing labeling time. The code will be made publicly available.
+
+论文链接　https://openreview.net/forum?id=pr8jovmOI4
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=pr8jovmOI4&noteId=tdgipwXPPy
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

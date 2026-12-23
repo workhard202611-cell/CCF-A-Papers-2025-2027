@@ -1,0 +1,14 @@
+﻿题目　Breaking the Barrier: Post-Barrier Spectre Attacks
+会议　2025 S&P
+展示形式　【Oral】
+论文类别　主会论文
+
+关键词（自动提取自题目和摘要）　IBPB；Post-Barrier Spectre Attacks；Linux kernel；Breaking；software
+
+摘要
+The effectiveness of transient execution defenses rests on obscure model-specific operations that must be correctly implemented in microcode and applied by software. In this paper, we study branch predictor invalidation through Indirect Branch Predictor Barrier (IBPB) for x86 processors, which is a cornerstone defense against cross-context and cross-privilege Spectre attacks, and discover new vulnerabilities in both its microcode implementation and application by software. Concretely, we demonstrate two new post-barrier speculative return target hijacks on Intel and AMD CPUs. First, we show an end-to-end cross-process attack that leaks the hash of the root password from a suid process. This attack works despite IBPB on recent generations of Intel processors due to a microcode implementation flaw. Second, we show that an unprivileged attacker can leak privileged memory on AMD Zen 1(+)/2 processors despite the deployed IBPB mitigation, due to how IBPB is applied by the Linux kernel. We propose using a chicken bit to disable exploitable return predictions on affected Intel CPUs and a software patch for the Linux kernel to safely use IBPB on affected AMD CPUs.
+
+论文链接　https://doi.org/10.1109/SP61157.2025.00089
+录用依据　DBLP 所列正式论文集 SP · 3516-3533
+核对链接　https://www.ieee-security.org/TC/SP2025/program.html
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W4411337367

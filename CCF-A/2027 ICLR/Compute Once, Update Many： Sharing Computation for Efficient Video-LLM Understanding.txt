@@ -1,0 +1,16 @@
+﻿题目　Compute Once, Update Many: Sharing Computation for Efficient Video-LLM Understanding
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Vision-Language Models；Efficient Inference；Computation Sharing
+
+摘要
+Video-language models spend substantial computation repeatedly processing visual tokens during language decoder prefill. Existing acceleration methods often reduce this cost by removing or merging tokens, but retaining a token's individual representation need not require computing its update independently. We introduce a carrier--receiver computation sharing method that reduces repeated computation while updating each visual token's own hidden state. Selected visual carriers compute Attention and feed-forward network (FFN) updates, which receivers add to their own residual states. All token positions and key/value entries are retained, and non-visual tokens are processed normally. Input-dependent assignments identify which tokens share updates, while calibrated layer-wise ratios control the amount of sharing. Across three model families, our method maintains accuracy close to dense inference on MVBench, VideoMME, and LongVideoBench, while delivering measured decoder prefill speedups of $1.38$--$1.51\times$ at 32 frames and consistent acceleration from 8 to 64 frames. Beyond standalone acceleration, our method consistently outperforms further token reduction alone when combined with four visual token reduction methods, improving accuracy by up to $10.13$ percentage points at matched decoder prefill FLOPs across the three benchmarks. These results show that sharing updates offers an effective way to reduce decoder computation while keeping visual tokens available for subsequent attention.
+
+论文链接　https://openreview.net/forum?id=iq8z5BcT61
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=iq8z5BcT61&noteId=HmLuwwLTy0
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

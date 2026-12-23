@@ -1,0 +1,16 @@
+﻿题目　Two Momenta: A Training-Dynamics View of the EMA Teacher
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Self-Knowledge Distillation；Koopman；Dynamics
+
+摘要
+Self-distillation trains a student against a teacher that is an exponential moving average (EMA) of the student’s weights. Weight averaging is commonly interpreted as a filter: slow changes pass to the teacher largely intact, whereas fast changes are attenuated by an amount determined by the EMA momentum. In self-distillation, however, the filtered weight trajectory feeds back into the optimization process that generates it. We therefore analyze the EMA teacher explicitly as a filter and ask what it attenuates at each frequency. We answer that question on the network’s output rather than weights, from frequency-domain measurements of what both networks compute on a fixed set of images at every step. The student’s output trajectory contains a dominant narrow oscillation, one to two orders of magnitude faster than anything the averaging can follow, so the teacher accumulates the student rather than averaging recent copies of it. That oscillation is a resonance of the student’s other momentum, the optimizer’s: a curvature fitted at one momentum captures the direction and scale of the shift, and the two momenta are coupled through the attenuation of this mode. Removing optimizer momentum at a matched effective step eliminates the identifiable resonance and sharply reduces the teacher’s benefit. On CIFAR-100, removing the teacher costs 11.5 linear-probe points at the standard momentum and 0.7 without optimizer momentum. This reduction persists across three additional datasets, including ImageNet-1k, at twice the training budget, and under AdamW. Removing the teacher also halves the model’s forward FLOPs per training step. We offer this as an account of what the EMA teacher does rather than a recipe to adopt.
+
+论文链接　https://openreview.net/forum?id=2obd58gdsy
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=2obd58gdsy&noteId=nhKw8peuDI
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

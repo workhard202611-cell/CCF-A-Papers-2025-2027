@@ -1,0 +1,15 @@
+﻿题目　DORA: A Scalable Asynchronous Reinforcement Learning System for Language Model Training
+会议　2026 NeurIPS
+展示形式　【Poster】
+录用类别　Accept (poster)
+论文类别　主会研究论文
+
+关键词（自动提取自题目和摘要）　DORA；Language Model Training；Asynchronous Reinforcement Learning System
+
+摘要
+Reinforcement learning (RL) has become a critical paradigm for large-scale post-training \textcolor{black}{of LLMs} in industrial settings, yet it faces a structural *long-tail dilemma*: rollout efficiency is bottlenecked by \textcolor{black}{the longest trajectories, which are often the most valuable for RL training.} Existing approaches alleviate this dilemma at the cost of either system overhead (e.g., re-prefill in partial-rollout methods) or algorithmic compromises (e.g., discarded long trajectories in replication-based methods). Both approaches implicitly assume that all rollout instances must synchronize around a single policy version, creating an unavoidable batch barrier. We propose **DORA** (**D**ynamic **OR**chestration for **A**synchronous Rollout), which breaks this assumption by maintaining multiple policy versions concurrently within the rollout cluster to solve the skewed generation problem without \textcolor{black}{algorithmic} compromise. DORA combines three mechanisms: *multi-version streaming training* that decouples trajectory completion from batch barrier, a centralized \emph{load-balancing orchestrator} that re-partitions resources across versions, and nearly *zero-re-prefill migration* that transfers KV-Cache directly across same-version instances. Experiments on open-source benchmarks show that DORA achieves up to $2.12\times$ end-to-end throughput improvement and $8.2\times$ rollout-stage acceleration over synchronous training while preserving convergence parity. **In real-world production deployment** with thousands of accelerators, DORA achieves up to $6.2\times$ rollout speedup, training a 560B-parameter MoE model (i.e., **LongCat-Flash-Thinking**) competitive with state-of-the-art open-source LLMs.
+
+论文链接　https://openreview.net/forum?id=DXbHLaGcFU
+录用依据　NeurIPS 正式会议日程
+核对链接　https://neurips.cc/virtual/2026/poster/154440
+摘要来源　NeurIPS 官网

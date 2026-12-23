@@ -1,0 +1,14 @@
+﻿题目　SagePTE: Co-Locating Guest and Host PTEs to Accelerate Virtual Memory Translation
+会议　2026 MICRO
+展示形式　【Oral】
+论文类别　Session 2C: Distinguished Papers I -- Memory Systems & Microarchitecture
+
+关键词（自动提取自题目和摘要）　SagePTE；Co-Locating Guest；Host PTEs；Virtual Memory Translation；guest page table
+
+摘要
+Hardware-assisted virtualization relies on two-dimensional (2D) nested address translation, trading the crippling software traps of Shadow Page Tables for severe access-time latency. This overhead is heavily concentrated at the leaf of the page walk: the final host page-table traversal required to resolve the data page. To eliminate this bottleneck, we introduce SagePTE, a hardware-software co-design that bridges the gap between nested and shadow paging by shadowing only the leaf PTEs, directly in-place within the guest page table. By expanding the guest page table layout on-demand in host memory, SagePTE co-locates guest and host mappings into a unified 128-bit extended entry. To maintain strict isolation while guaranteeing trap-free leaf synchronization, our design seamlessly repurposes existing silicon primitives, such as 128-bit compare-and-swap logic. Zero-delay hardware access mediation within the core's memory execution path safely masks guest reads and upgrades guest writes, triggering automatic hardware synchronization. This allows the page walker to fetch both translations simultaneously and bypass the final host walk entirely. SagePTE operates purely beneath the virtualization boundary, supporting unmodified guests without para-virtualization. We formally verify SagePTE's isolation guarantees using Alloy and evaluate it on ARM, demonstrating average end-to-end speedups over nested translation of 1.30x with 4 KB pages and 1.22x with Transparent Huge Pages (THP).
+
+论文链接　https://www.microarch.org/micro59/program/#:~:text=SagePTE%3A%20Co-Locating%20Guest%20and%20Host%20PTEs%20to%20Accelerate%20Virtual%20Memory%20Translation
+录用依据　会议官网录用名单、论文集或正式日程
+核对链接　https://www.microarch.org/micro59/program/
+摘要来源　PaperHub 整理库所列英文摘要（按 MICRO 2026 报告场次和题名比对，可能与最终版有差异） https://xuanway.github.io/paperhub/MICRO/2026/Session-2C/sagepte-co-locating-guest-and-host-ptes-to-accelerate-virtual-memory-translation/

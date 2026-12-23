@@ -1,0 +1,16 @@
+﻿题目　RETHINKING WORKSPACE CONTROL FOR OPEN-ENDED DIFFUSION LANGUAGE MODELS
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　diffusion language models；efficient decoding；variable-length generation；masked diffusion
+
+摘要
+Masked diffusion language models (dLLMs) generate text by resolving masked positions in parallel, but open-ended generation remains challenging because the final output length is unknown in advance. Existing methods typically rely on model-derived signals such as EOS statistics, confidence, or prediction density to dynamically adjust the workspace, introducing additional estimation and control complexity. We find that, with the decoding state fixed and these control signals bypassed, directly changing future \texttt{[MASK]} exposure can substantially alter current decoding decisions. This suggests a simpler principle: rather than repeatedly estimating workspace demand from model outputs, future workspace can be organized directly around decoding progress. We therefore introduce \textbf{MaskHorizon}, a framework for open-ended dLLM decoding. MaskHorizon maintains a local horizon of future \texttt{[MASK]} positions that advances with block-level decoding progress. Each forward pass predicts over the workspace up to this horizon, while commitment remains restricted to the active block. Experiments on LLaDA and Dream across reasoning and code-generation tasks show that MaskHorizon substantially reduces decoding computation while retaining competitive generation quality. The code for MaskHorizon is available at \url{https://anonymous.4open.science/r/MaskHorizon/}.
+
+论文链接　https://openreview.net/forum?id=odltECWrHs
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=odltECWrHs&noteId=SqaX5F1y0n
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

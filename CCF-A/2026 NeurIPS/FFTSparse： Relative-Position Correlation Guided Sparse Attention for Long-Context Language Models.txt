@@ -1,0 +1,15 @@
+﻿题目　FFTSparse: Relative-Position Correlation Guided Sparse Attention for Long-Context Language Models
+会议　2026 NeurIPS
+展示形式　【Poster】
+录用类别　Accept (poster)
+论文类别　主会研究论文
+
+关键词（自动提取自题目和摘要）　Sparse Attention；Relative-Position Correlation；Long-Context Language Models；FFTSparse；Llama-3.1-8B-Instruct
+
+摘要
+The quadratic cost of attention limits the efficiency of long-context language model prefilling. We observe that attention logits in the evaluated models often exhibit diagonal stripes: query--key pairs separated by particular relative distances have consistently high correlation. We introduce FFTSparse, a training-free hybrid block-sparse attention framework that exploits this structure. FFTSparse formulates dominant-lag extraction as cross-correlation and computes it using the Fast Fourier Transform in $O(DN\log N)$ time per head, where $N$ is the number of blocks and $D$ is the head dimension. A sampled head classifier routes diagonal-dominant heads to lag-based masks and diffuse heads to block-affinity masks, with structural priors preserving local and boundary interactions. The complete mask-construction pipeline also includes quadratic block-level mask writes and affinity scoring. Evaluations on Llama-3.1-8B-Instruct and Qwen2.5-7B-Instruct demonstrate a competitive accuracy--efficiency trade-off on LongBench. Direct measurements across all 32 layers of Llama-3.1-8B-Instruct yield up to an $8.37\times$ attention-module speedup at 128K tokens with a correlation threshold of $0.90$. These results support frequency-domain lag extraction as an efficient way to select structured long-range interactions.
+
+论文链接　https://openreview.net/forum?id=pbAu7eSrEE
+录用依据　NeurIPS 正式会议日程
+核对链接　https://neurips.cc/virtual/2026/poster/149510
+摘要来源　NeurIPS 官网

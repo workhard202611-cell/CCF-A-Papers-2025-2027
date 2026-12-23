@@ -1,0 +1,15 @@
+﻿题目　DD-CAM: Minimal Sufficient Explanations for Vision Models Using Delta Debugging
+会议　2026 NeurIPS
+展示形式　【Oral】 【Poster】
+录用类别　Accept (oral)
+论文类别　主会研究论文
+
+关键词（自动提取自题目和摘要）　Delta Debugging；DD-CAM；Vision Models；Minimal Sufficient Explanations；units
+
+摘要
+Class Activation Mapping (CAM) and related saliency techniques are widely used to explain predictions of deep vision models, producing post-hoc saliency maps that highlight image regions a model relied on. However, existing CAM methods aggregate weighted contributions over the full set of internal units, including units whose contribution may be incidental. The resulting saliency maps are often diffuse and obscure which units are actually sufficient to preserve the prediction. We reframe visual explanation as the selection of a 1-minimal sufficient subset of internal representational units, feature maps in CNNs and patch tokens in ViTs, whose joint activation preserves the model's prediction. A subset is 1-minimal sufficient if removing any single unit changes the prediction. We propose DD-CAM, a gradient-free procedure adapted from delta debugging in software engineering that instantiates this formulation. DD-CAM exploits classifier-head structure with two algorithms: iterative single-unit removal for non-interacting heads (GAP+FC), and recursive partition-and-reduce for interacting heads (multi-layer FC stacks and ViT self-attention). On 2,000 ImageNet validation images across eight CNN and ViT architectures, DD-CAM is the strongest method on 13 of 18 faithfulness metric-group cells against CAM-based and non-CAM baselines. On the NIH ChestX-ray14 bounding-box set, DD-CAM improves IoU by 45% and F1 by 22% over the strongest baseline while producing single-region saliency maps. These results suggest that necessity-grounded internal-unit selection can produce more focused and faithful explanations than weighted aggregation over all units, with particular promise for safety-critical settings such as medical imaging.
+
+论文链接　https://openreview.net/forum?id=a30XWAYlaJ
+录用依据　NeurIPS 正式会议日程
+核对链接　https://neurips.cc/virtual/2026/poster/151520
+摘要来源　NeurIPS 官网

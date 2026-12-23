@@ -1,0 +1,14 @@
+﻿题目　IBTpoline: Flexible, Robust, and Intel IBT-compliant System Call Hooking
+会议　2026 ACM SIGOPS ATC
+展示形式　【Oral】
+论文类别　主会正式论文集
+
+关键词（自动提取自题目和摘要）　IBTpoline；IBT-compliant System Call Hooking；indirect branches
+
+摘要
+System call interposition underpins essential systems tooling, from tracers and sandboxes to compatibility layers. While binary rewriting-based approaches offer state-of-the-art performance by transforming syscall instructions into indirect branches that target a zero-page trampoline, this design is fundamentally incompatible with modern, hardware-assisted protection. Specifically, Intel IBT—an increasingly deployed hardware-based forward-edge CFI mechanism—requires all indirect branches to target valid endbr64 landing pads, causing existing zero-page trampolines to fault. Consequently, the fastest interposition mechanisms are currently broken on modern, IBT-enabled platforms. We present IBTpoline : a lightweight, high-performance syscall interposition framework that is IBT-compliant by construction. Rather than relying on a zero-page mapping, IBTpoline rewrites both the syscall and its preceding number-loading instruction, seamlessly redirecting execution to a localized, IBT-compliant trampoline stub. This eliminates the security risks of mapping page zero while flexibly supporting pre-syscall, post-syscall, and replacement hooks. Furthermore, IBTpoline introduces a hardware-backed lockdown mode, uniquely combining seccomp-bpf with Intel CET shadow stacks to guarantee that installed hooks cannot be bypassed, even by an attacker with arbitrary read/write capabilities. Evaluated on IBT-enabled hardware, IBTpoline incurs just 1.49% overhead on a worst-case microbenchmark (compared to 10.69% for state-of-the-art approaches) and sub-1.5% overhead across SQLite, Redis, and Nginx.
+
+论文链接　https://doi.org/10.1145/3828523.3857066
+录用依据　Crossref 出版登记 · Proceedings of the 2026 ACM SIGOPS Annual Technical Conference · 1682-1699
+核对链接　https://atc.sigops.org/2026/schedule.html
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W7230943268

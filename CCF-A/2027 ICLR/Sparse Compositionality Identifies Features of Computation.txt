@@ -1,0 +1,16 @@
+﻿题目　Sparse Compositionality Identifies Features of Computation
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Interpretability；Compositionality
+
+摘要
+Does a reconstruction objective recover the features that participate in a network's computation, or a basis that merely reconstructs its activations? The distinction matters if, as a growing body of work suggests, learners generalize through compositional sparsity. The features that explain such a network are then the intermediate functions it composes, and nothing guarantees that a featurizer trained to reconstruct will single them out. In this work, we make the distinction measurable by planting a ground-truth feature DAG, whose intermediate features and compositional relations are known, inside a transformer through per-layer supervision. Reconstruction-based featurizers, including sparse autoencoders, do not reliably identify these intermediate features as individual latents, although the same architectures recover them with direct supervision. This suggests that reconstruction alone cannot identify the planted basis even when the featurizer has the capacity to represent it, isolating a critical identifiability failure. We address this by constraining the featurizer dictionary to represent features relevant to downstream computation by pressuring the features to align with the Jacobian. On the synthetic model, this featurizer identifies the ground-truth basis to reveal the planted compositional hierarchy where baselines could not. We then apply this approach to DINOv3, where no intermediate ground-truth is available. Without any supervision, the resulting attribution graphs yield part-to-whole object circuits: features for a rabbit’s eye, nose, snout, and chest funnel into a downstream rabbit feature. Intervening on targeted upstream features changes the responses of connected downstream features, supporting the functional relevance of these links. For instance, patching a stripe concept on the horse body shifts a frozen ImageNet readout toward the zebra. Together, our results show that grounding features in downstream gradients addresses shortcomings of optimizing reconstruction alone, providing a path from featurizing representations to featurizing computation.
+
+论文链接　https://openreview.net/forum?id=AYe8Ec8oAo
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=AYe8Ec8oAo&noteId=y9KyjgdIXY
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

@@ -1,0 +1,15 @@
+﻿题目　Quantile-Coupled Flow Matching for Distributional Reinforcement Learning
+会议　2026 NeurIPS
+展示形式　【Poster】
+录用类别　Accept (poster)
+论文类别　主会研究论文
+
+关键词（自动提取自题目和摘要）　Distributional Reinforcement Learning；Quantile-Coupled Flow Matching；Bellman target；Wasserstein distance；FlowIQN
+
+摘要
+Distributional Reinforcement Learning (DRL) models the full return distribution, making it well-suited to uncertainty-aware and risk-sensitive decision-making. Conditional Flow Matching (CFM) critics are increasingly adopted in DRL, offering dense velocity supervision and a natural axis for scaling critic computation. Yet they carry a hidden \textbf{metric mismatch}: the distributional Bellman operator is a contraction in the Wasserstein distance, but CFM critics pair source and Bellman target samples arbitrarily, so their loss does not control the Wasserstein distance to the Bellman target. We show that this mismatch can be fixed with a single sorting operation. Our method, \textbf{FlowIQN}, sorts source and target samples within each mini-batch so that each source quantile is transported to its matching target quantile, approximating the monotone optimal transport coupling. We prove that this \textbf{quantile coupling} makes the CFM loss upper-bound, up to a constant, the squared 2-Wasserstein projection error. To our knowledge, this makes FlowIQN the first flow-matching critic whose training is an approximate Wasserstein projection of the Bellman target, and the guarantee extends to shortcut models for few-step inference. Empirically, the quantile coupling recovers multi-modal returns more accurately than an otherwise identical uncoupled flow with as few as two integration steps. FlowIQN improves substantially on the flow critic Value Flows in a fixed-policy diagnostic and is competitive on offline RL benchmarks across multiple policy extraction methods, identifying the coupling as a central design axis for flow-based critics. Code: \url{https://github.com/ori-goals/flowIQN}.
+
+论文链接　https://openreview.net/forum?id=okya6hL4Uh
+录用依据　NeurIPS 正式会议日程
+核对链接　https://neurips.cc/virtual/2026/poster/149618
+摘要来源　NeurIPS 官网

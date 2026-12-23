@@ -1,0 +1,15 @@
+﻿题目　TiRex-2: Generalizing TiRex to Multivariate Data and Streaming
+会议　2026 NeurIPS
+展示形式　【Oral】 【Poster】
+录用类别　Accept (oral)
+论文类别　主会研究论文
+
+关键词（自动提取自题目和摘要）　TiRex-2；Generalizing TiRex；Streaming；time series foundation model
+
+摘要
+We introduce TiRex-2, a recurrent xLSTM-based time series foundation model that generalizes the univariate TiRex to multivariate forecasting with both past and future covariates. Real-world forecasting is inherently sequential: observations arrive continuously, variables evolve jointly, and a subset of covariates is known ahead of time. Existing Transformer-based time series foundation models capture cross-variate dependencies, but the cost of ingesting each new observation grows at least linearly with context length, even with KV caching. TiRex-2 addresses these limitations with a memory-centric recurrent design built around an asymmetric group-attention variate mixer: paired with a bidirectional time mixer, it integrates future-known covariates while keeping target variables strictly causal. To our knowledge no other time series foundation model does both, and it is what makes streaming at constant per-patch cost possible. For scalable multivariate pretraining, we propose a synthetic coupling pipeline that composes multivariate samples on the fly from large univariate corpora. On GIFT-Eval, TiRex-2 improves on the zero-shot Chronos-2-Synth on all four statistics, and on Chronos-2 under a matched corpus. On fev-bench Chronos-2 stays ahead on skill score at $2.2\times$ the mean active parameters. TiRex-2 uses 38.4M active parameters in univariate mode, plus 44.1M for multivariate forecasting. Code is available at [github.com/NX-AI/tirex-2](https://github.com/NX-AI/tirex-2).
+
+论文链接　https://openreview.net/forum?id=YgN3LimhOJ
+录用依据　NeurIPS 正式会议日程
+核对链接　https://neurips.cc/virtual/2026/poster/151700
+摘要来源　NeurIPS 官网

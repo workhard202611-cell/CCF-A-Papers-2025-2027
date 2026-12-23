@@ -1,0 +1,16 @@
+﻿题目　Stout: Structured Order-Aware Quantization Training for Large Language Models
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Large+Language+Model；Weight+Quantization；Quantization-aware+Training
+
+摘要
+Layerwise quantization-aware training (QAT) reduces the training cost of large language models by optimizing one layer at a time. However, a fixed input-to-output order assigns adaptation by depth, without considering which layers can best recover from errors introduced by other layers. It can therefore leave layers with limited adaptation ability to handle errors after more capable layers have been frozen. We introduce Oats, Order-aware Adaptation Score, which estimates a layer’s potential recovery from other layers’ quantization errors. Our local analysis explains this recovery, and experiments show that Oats predicts it more effectively than own-layer sensitivity. Based on Oats, we propose Stout, Structured Order-Aware Quantization Training, a two-stage framework for efficient QAT. The first stage computes Oats through shared measurements and trains layers with the model’s output loss in ascending score order, preserving stronger adaptation opportunities for later. The second stage trains scales with fixed quantized weights using ScaleKernel, a fused backward kernel that avoids dense weight-gradient intermediates in global memory. On Qwen3.6-35B-A3B at 2bit, Stout improves LiveCodeBench pass@1 and the BFCL aggregate score by 0.87% and 2.68% over the development-selected ordering baseline. Compared with a matched compiled or fused baseline, ScaleKernel lowers second-stage peak alloated GPU memory by 14.47%, respectively. Our code is available at https://anonymous.4open.science/r/stout-613D
+
+论文链接　https://openreview.net/forum?id=WANnDuFpxf
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=WANnDuFpxf&noteId=X5pWBbXyXD
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

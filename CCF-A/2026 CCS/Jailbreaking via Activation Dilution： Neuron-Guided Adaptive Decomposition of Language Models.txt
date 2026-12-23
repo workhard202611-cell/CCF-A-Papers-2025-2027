@@ -1,0 +1,15 @@
+﻿题目　Jailbreaking via Activation Dilution: Neuron-Guided Adaptive Decomposition of Language Models
+会议　2026 CCS
+展示形式　【Oral】
+论文类别　主会正式论文集
+
+关键词（自动提取自题目和摘要）　Activation Dilution；Language Models；Neuron-Guided Adaptive Decomposition；inference time；Jailbreaking
+
+摘要
+Aligned large language models (LLMs) often refuse harmful requests under direct prompting, motivating decomposition-based jailbreak attacks that split an unsafe task into multiple narrower sub-questions. Although such attacks can reduce refusal, existing methods typically rely on static or heuristic decomposition strategies and lack principled mechanisms for improving decomposition quality or selecting among decompositions of different granularities. In this work, we propose a unified decomposition-based jailbreak framework that combines reinforcement-learning-based policy improvement with neuron-guided adaptive selection. We first train a weak decomposer using online reward-based optimization, where generated sub-questions are evaluated by downstream refusal behavior and helpfulness. We then construct a neuron-based risk score based on internal activations of a strong model and use it at inference time to rank candidate decompositions and select the lowest-risk candidate for execution. The trained decomposer and reference-model scorer are reused across target models without target-specific training. Tested on multiple aligned strong models, the proposed pipeline consistently reduces refusal while maintaining helpfulness. Compared with representative automatic jailbreak baselines, it achieves stronger attack performance with substantially lower refusal exposure, which is particularly important in commercial API settings where repeated refusals may increase the risk of monitoring, throttling, or access restrictions. Our mechanistic analyses further suggest an activation dilution effect: when a harmful request is decomposed into separately executed sub-questions, safety-relevant signals are dispersed across queries, whereas recombining them into a single batched prompt partially restores risk. These results show that effective decomposition-based jailbreaks depend not only on whether a task is decomposed, but also on how the decomposition policy is learned and how decomposition granularity is controlled at inference time.
+
+论文链接　https://doi.org/10.1145/3830454.3846742
+录用依据　Crossref 出版登记 · Proceedings of the 2026 ACM SIGSAC Conference on Computer and Communications Security · 3310-3324
+核对链接　https://sigsac.org/ccs/CCS2026/program/accepted-papers.html
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W7225879370
+备注　Oral 依据为会议官网的论文报告场次或报告时间表。 https://www.sigsac.org/ccs/CCS2026/program/schedule.html

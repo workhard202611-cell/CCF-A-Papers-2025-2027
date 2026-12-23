@@ -1,0 +1,15 @@
+﻿题目　TWIST: Private Tenant-Dedicated LLM Serving via Joint Model-Token Transformation
+会议　2026 CCS
+展示形式　【Oral】
+论文类别　主会正式论文集
+
+关键词（自动提取自题目和摘要）　TWIST；Private Tenant-Dedicated LLM Serving；Joint Model-Token Transformation；dedicated cloud instances
+
+摘要
+Organizations increasingly host open-weight large language models (LLMs) on dedicated cloud instances to avoid the opaque data control imposed by closed-source APIs and the burden of costly local infrastructure. However, this deployment paradigm inadvertently exposes sensitive tenant prompts and outputs to service providers. Existing protection routes do not fit this setting well in practice: cryptographic inference incurs prohibitive overheads; Trusted Execution Environments (TEEs) rely on specialized hardware that is difficult to deploy consistently across heterogeneous legacy accelerators; and traditional data-only obfuscation methods, such as token replacement, require substantial perturbation to achieve meaningful privacy, often causing severe utility degradation. To address this gap, we present TWIST, a practical system for private open-weight LLM serving on dedicated cloud instances. Rather than perturbing input tokens alone, TWIST applies a shared, structure-preserving transformation to both the model weights and input tokens. This coupled design extends protection beyond data-only obfuscation and addresses the traditional utility bottleneck. We analyze leakage to an honest-but-curious provider using Rényi-metric differential privacy (RmDP), and show a smaller privacy budget than a data-only baseline with the same online mechanism. Practically, we implement TWIST for modern dense and Mixture-of-Experts (MoE) architectures, including attention, FFN, and MoE routing modules, without disrupting standard serving pipelines. Evaluations on the 671B-parameter DeepSeek-V3.1-Terminus model show that TWIST reduces token recovery rate to under 5% against advanced inversion attacks, while incurring only 0.0% - 3.5% accuracy loss and <10% inference speed loss, offering a practical solution for private tenant-dedicated LLM serving.
+
+论文链接　https://doi.org/10.1145/3830454.3846779
+录用依据　Crossref 出版登记 · Proceedings of the 2026 ACM SIGSAC Conference on Computer and Communications Security · 6046-6060
+核对链接　https://sigsac.org/ccs/CCS2026/program/accepted-papers.html
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W7225919832
+备注　Oral 依据为会议官网的论文报告场次或报告时间表。 https://www.sigsac.org/ccs/CCS2026/program/schedule.html

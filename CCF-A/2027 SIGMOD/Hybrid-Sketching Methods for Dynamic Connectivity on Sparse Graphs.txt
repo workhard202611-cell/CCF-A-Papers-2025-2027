@@ -1,0 +1,14 @@
+﻿题目　Hybrid-Sketching Methods for Dynamic Connectivity on Sparse Graphs
+会议　2027 SIGMOD
+展示形式　未核实具体展示形式
+论文类别　SIGMOD Research Papers · Round 2
+
+关键词（自动提取自题目和摘要）　Dynamic Connectivity；Sparse Graphs；real-world graphs；less space；average degree
+
+摘要
+Dynamic connectivity is arguably the most basic and fundamental dynamic graph problem, and recent algorithmic breakthroughs on dynamic graph sketching have reshaped what is theoretically possible for the problem: by encoding the graph as per-vertex linear sketches, these algorithms solve dynamic connectivity in only Θ(V log ^{2} V) space, independent of the number of edges, with an asymptotic advantage over lossless Θ(V+E)-space structures that grow as the graph becomes denser. Prior to this work, no practical dynamic connectivity algorithm has been able to translate these theoretical breakthroughs into space savings on real-world graphs. The main obstacle is that per-vertex sketches cost thousands of bytes per vertex, so sketching only pays off once the graph becomes extremely dense. Our starting observation is that real-world graphs that are sparse on average are often not uniformly sparse-these graphs can contain dense cores on a small subset of the vertices that accounts for a large fraction of the edges. We exploit this structure via hybrid sketching : sketch only the dense core, and store the sparse periphery losslessly. On the theoretical side, we design new hybrid algorithms for both fully-dynamic and semi-streaming connectivity with space O(min{V+E, V log V log(2+E/V)}) w.h.p., simultaneously matching the lossless bound on sparse graphs, the sketching bound on dense graphs, and improving on both in an intermediate regime. A key technical ingredient is BalloonSketch , a new ℓ _{0} -sampler that reduces per-vertex sketch sizes by up to 8x on real-world graphs. We give a practical C++ implementation of our new algorithms in HybridSCALE , a modular system that treats the lossless and sketch-based components as subroutines. To our knowledge, HybridSCALE is the first sketch-based dynamic connectivity system to save space on commonly studied real-world graphs. Compared to the state-of-the-art lossless baseline, HybridSCALE uses up to 21% less space on sparse real-world graphs (average degree < 100), up to 92% less space on intermediate density graphs (average degree ? 100-1000), and up to 97% less space on synthetic dense graphs (average degree > 1000).
+
+论文链接　https://doi.org/10.1145/3856353
+录用依据　SIGMOD 2027 研究论文录用名单与 PACMMOD 第 4 卷第 6 期出版记录
+核对链接　https://2027.sigmod.org/sigmod_papers.shtml
+摘要来源　ACM 在 Crossref 登记的正式摘要　https://api.crossref.org/works/10.1145/3856353

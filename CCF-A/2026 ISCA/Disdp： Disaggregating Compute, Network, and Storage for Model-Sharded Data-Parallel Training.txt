@@ -1,0 +1,15 @@
+﻿题目　Disdp: Disaggregating Compute, Network, and Storage for Model-Sharded Data-Parallel Training
+会议　2026 ISCA
+展示形式　【Oral】
+论文类别　主会论文
+
+关键词（自动提取自题目和摘要）　Network；Storage；Disdp；Disaggregating Compute；Model-Sharded Data-Parallel Training
+
+摘要
+Model-sharded data parallelism (MSDP), e.g., ZeRO, evenly shards the model states across all GPUs, and thus has been widely adopted by LLM pre-training, such as Llama and DeepSeek, due to its low GPU memory capacity requirement. However, MSDP introduces severe overhead from additional network communication collectives (i.e., AllGather and ReduceScatter). Although the collectives themselves only occupy fewer than 10% of GPU SMs, their execution time increases by 41% due to the serial execution of aggregated CPU/GPUmanaged compute (i.e., GEMM), network (i.e., NCCL), and storage (i.e., optimizer states). To this end, we present DisDP, a fully disaggregated distributed data-parallel architecture that first fully disaggregates compute, network, and storage for MSDP, such that GPUs only focus on the computing part, and thus the GPU utilization is maximized. The key idea is 1) fully offloading collectives to SmartNICs and SmartSwitch to avoid interference between GEMM kernels and collective kernels, and 2) fully offloading storage to a SmartSwitch-enhanced parameter server that allows a single PS to serve massive workers with linear scalability. DisDP on 8 distributed GPUs outperforms the stateof-the-art training systems by 3.98× when training on a 175B model, validating the efficiency of disaggregation.
+
+论文链接　https://doi.org/10.1109/ISCA66397.2026.00171
+录用依据　DBLP 所列正式论文集 ISCA · 2442-2458
+核对链接　https://dblp.org/rec/conf/isca/SunYLLZCWW26
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W4402954205
+备注　Oral 依据为会议官网的论文报告场次或报告时间表。 https://iscaconf.org/isca2026/program/

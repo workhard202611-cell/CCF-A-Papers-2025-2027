@@ -1,0 +1,16 @@
+﻿题目　MessageFlow: Proactive Message-Aware Execution for Efficient On-Device Multi-Agent Systems
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　LLM-based Multi-Agent Systems；Efficient Inference；Edge AI；Runtime Systems
+
+摘要
+On-device multi-agent systems (MAS) powered by large language models (LLMs) face substantial response latency from chains of dependent LLM inference and tool calls. Agent-centric execution defers prompt processing until an agent is invoked, even when parts of its input are available earlier. We observe that evolving workflow messages can form stable, contiguous prompt prefixes that are ready for computation before control-flow dependencies are satisfied. Meanwhile, tool waits and autoregressive decoding often leave GPU resources underutilized, creating opportunities to overlap this early computation with ongoing execution. We present MessageFlow, a proactive message-aware execution framework that exploits these opportunities while preserving topology-defined agent invocation semantics. MessageFlow combines message update semantics, producer–consumer dependencies, and prompt ordering to identify reusable prefixes. Its runtime incrementally maintains and prioritizes the resulting prefill workloads, while an opportunity-aware GPU scheduler executes them during idle and decode-only periods and adapts to foreground demands to limit contention. The resulting key–value states are reused at invocation, moving part of prompt processing off the critical path. Implemented on LangGraph and SGLang, MessageFlow is evaluated on three representative workflows, four locally deployed LLMs, and three GPU platforms. Compared with state-of-the-art MAS execution systems, MessageFlow achieves up to 1.60× MAS time to first token (TTFT) speedup (1.32× on average), while increasing average GPU utilization from 57.8\% to 89.6\%.
+
+论文链接　https://openreview.net/forum?id=Ad1LFpbkZk
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=Ad1LFpbkZk&noteId=XfTkGp4arf
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

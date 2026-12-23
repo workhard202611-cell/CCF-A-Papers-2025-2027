@@ -1,0 +1,16 @@
+﻿题目　Depth-Conditioned looped Transformers for Adaptive ASR Inference
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Test-time compute scaling；Looped Transformers；Automatic speech recognition；Iterative refinement；Depth conditioning；Connectionist temporal classification
+
+摘要
+End-to-end automatic speech recognition (ASR) systems use fixed-depth encoders, so each accuracy--compute budget typically requires its own trained model. We ask whether a single compact encoder can instead make its inference budget a deployment-time choice. A natural approach is to reuse a shared Transformer block recurrently, but we find that naive looping does not fully exploit the additional recurrent compute. We introduce LARM, a depth-conditioned looped Transformer that combines sparse connectionist temporal classification (CTC) checkpoints, supervision-clock embeddings, FiLM depth conditioning, and soft-posterior feedback. These components structure the loop into recognition checkpoints separated by latent refinement phases and let shared weights specialize across recurrent steps. A single trained model can thus stop at any checkpoint within its trained loop budget $K$. On LibriSpeech, LARM improves WER as more loops are executed within this budget, and in a common pipeline it achieves lower WER than closely related self-conditioning and recurrent CTC methods. The design also transfers to a Conformer backbone. Compared with deeper unshared encoders in the same pipeline, LARM reaches equal or better WER with far fewer parameters and less peak memory, making it well suited to memory-constrained deployment.
+
+论文链接　https://openreview.net/forum?id=EWlhtIywvZ
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=EWlhtIywvZ&noteId=GOxXaFfR2Q
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

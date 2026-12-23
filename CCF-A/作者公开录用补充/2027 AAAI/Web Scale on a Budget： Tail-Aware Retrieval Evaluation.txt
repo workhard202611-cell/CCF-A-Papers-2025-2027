@@ -1,0 +1,15 @@
+﻿题目　Web Scale on a Budget: Tail-Aware Retrieval Evaluation
+会议　2027 AAAI
+展示形式　未核实具体展示形式
+录用类别　作者明确声明已录用，未计入主目录统计
+论文类别　作者说明未细分或未核实轨道
+
+关键词（自动提取自题目和摘要）　Web Scale；Tail-Aware Retrieval Evaluation；ILIAS；instance retrieval；gallery size
+
+摘要
+A common practice in instance retrieval is to grow the gallery size to improve a benchmark's discrimination capability. One prominent example is ILIAS, which adds up to 100 million distractor images. Indexing all 100M images through the backbone is treated as the unavoidable price of a comparable number: hundreds of GPU-hours and about 200 GB of descriptors per model, paid again for every method or ablation. We show the web-scale indexing price is largely avoidable: evaluation itself obeys a scaling law. The number of distractors that outrank a positive is Binomial in the gallery size. We define the per-query retrieval hardness, a gallery-scale agnostic quantity that yields a retrieval metric at any scale, and demonstrate it can be derived from a small random sample. The sampled-rank machinery behind this is long established in recommender-system and biometric evaluation but was never made per-query and estimable for instance retrieval at web scale; we do so and validate it at true 100M scale on ILIAS and INSTRE and on the full 759k-distractor Google Landmarks v2 pool. A tail-aware (EVT) estimate from a fixed 5% sample, a flat 20x less indexing, recovers the large-scale mAP to within about 0.01 for every backbone (mean error 0.005-0.008; worst case 0.010 on the paper's sample, 0.015 over 20 disjoint samples), across five backbones, three benchmarks and two distractor pools, with a computable uncertainty interval; the recommender-systems count baseline over-predicts on every benchmark (+0.035 to +0.065 on ILIAS, +0.008 on INSTRE), and reporting the metric on the subset itself is an order of magnitude worse (+0.08 to +0.13). We release code and the per-query hardness to facilitate faster, cheaper, and greener retrieval evaluation.
+
+论文链接　https://arxiv.org/abs/2610.17986
+录用依据　arXiv 作者提交的公开说明，记录更新于 2026-12-15
+摘要来源　作者预印本，可能与会议最终版本不同
+备注　录用说明原文或节选　Accepted at AAAI-27. Extended version with Appendices A-F. Code: https://github.com/bmeivar/webscale-eval

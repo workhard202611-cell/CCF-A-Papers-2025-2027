@@ -1,0 +1,16 @@
+﻿题目　BRIDGE: Robustness as Dynamic Generalization without Parameter Updates
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　In-context Learning；Generalization；Robustness；Max-min Optimization；Reinforcement Learning；In-context RL
+
+摘要
+Robust reinforcement learning (RL) uses max-min optimization to withstand worst-case disturbances, often sacrificing nominal performance even when the encountered environment admits a less conservative policy. We introduce *BRIDGE* (Bridging Robustness and In-context Decision GEneralization), which provides an alternative perspective on robustness as dynamic generalization to infer the disturbance from context and *activate a tailored policy without parameter updates*. In-context RL (ICRL) provides a natural implementation, but requires pretraining experience that teaches how disturbances affect the environment and how to counteract them. Our key insight is that the max-min training of canonical robust RL already generates this experience through a curriculum of adversaries and specialized intermediate policies. Motivated by this, we propose the *CORE* pretraining pipeline to distill these experts into an ICRL model and use the final robust controller to collect its initial deployment context. These initial interactions preserve the robust baseline's behavior with minimal risk while providing context for tailored control. Having used ICRL to reduce conservatism around a single nominal task, we take BRIDGE one step further: using adversarial experience to strengthen ICRL's own generalization to unseen tasks under deployment disturbances. This introduces a critical challenge that the context must now reveal both what a new task requires and how its execution is disturbed. To support this joint inference, we propose the *ADAPT* architecture for policy transformers to learn to disentangle task and disturbance information from CORE curricula across training tasks. Our analysis quantifies when contextual specialization improves worst-case return over a conventional robust policy, including on unseen nominal tasks. Experiments on Dark Room, Meta-World, and 11 continuous-control tasks demonstrate improved robust control and unseen-task generalization, with and without disturbances.
+
+论文链接　https://openreview.net/forum?id=t09qJcvW7h
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=t09qJcvW7h&noteId=avgS2Xtxwc
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

@@ -1,0 +1,16 @@
+﻿题目　Keep the Lineages Alive: Diversity-Preserving Resampling for Diffusion LLM Decoding
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　diffusion language models；inference-time scaling；sequential Monte Carlo；resampling；diversity preservation；process reward models；decoding
+
+摘要
+Inference-time sequential Monte Carlo (SMC) decoding can improve the reasoning accuracy of masked diffusion language models (diffusion LLMs) without post-training by resampling a population of partial generations according to a reward. Its effectiveness therefore depends on the resampling step, which must concentrate computation on promising candidates while retaining enough diversity to explore alternative reasoning paths. The reward can be internal, the decoder’s own confidence on the committed prefix, or external, a process reward model scoring that prefix. Under either reward, multinomial resampling can disrupt this balance by duplicating high-weight particles and discarding lineages that may still reach a correct solution. The effective sample size (ESS) does not register this loss: multinomial resampling resets it to its maximum even as distinct lineages disappear. To retain such lineages, we introduce lineage-preserving SMC (LP-SMC), which changes only the population-management step by combining Chopthin resampling with an input weight floor. Chopthin bounds the ratio between the largest and smallest weights it returns and carries the unequal weights forward. The floor limits how far below the maximum a weight may fall before resampling, so that lineages with low early weight keep a chance to recover. Across mathematical-reasoning and code-generation benchmarks on two base models, LP-SMC increases oracle coverage relative to multinomial resampling in all twelve settings, by 2.0 to 25.6 percentage points. Under a common reward-model selector, its accuracy is higher in eleven of twelve settings, by up to 7.9 points on LLaDA-1.5 and 18.3 points on Dream-7B. The coverage gain also holds under external reward-model guidance.
+
+论文链接　https://openreview.net/forum?id=mhJjOeX7oY
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=mhJjOeX7oY&noteId=X9qbk2cB8J
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

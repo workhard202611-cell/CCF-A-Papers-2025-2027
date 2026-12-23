@@ -1,0 +1,16 @@
+﻿题目　ReCAT: Recurrent Composable Activation Transition for Test-Time Scaling of Diffusion Models
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Diffusion Models；Text to Image Synthesis；Test Time Scaling
+
+摘要
+Diffusion test-time scaling typically spends additional compute on generating, evaluating, or revising multiple candidates. We introduce ReCAT, a sequential scaling method that instead refines a single evolving internal state within one sampling trajectory. At a fixed intervention point, the frozen generator computes an intermediate activation once; a lightweight prompt- and state-conditioned controller then recurrently applies the same learned transition for a number of steps chosen at inference before generation resumes. Each additional refinement step requires only one controller call and no online reward queries. Reward-Ascent Matching (RAM) learns this transition from black-box rewards by fitting reward changes to activation displacements within sample groups and distilling the resulting secant directions across prompts. The resulting controller can be used directly; an optional second stage, Reward-Flow Calibration (RFC), further calibrates it on states reached by the controller's own updates using antithetic continuation probes. Neither stage backpropagates through the generator or reward model. Across three diffusion backbones and four target rewards, RAM alone yields consistent reward improvements, RFC provides additional gains, and reward gains increase with the number of refinement steps throughout the calibrated range. ReCAT also composes with search-based test-time scaling methods, improving Best-of-N search and gradient-based noise search.
+
+论文链接　https://openreview.net/forum?id=Wgqx6XoFe1
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=Wgqx6XoFe1&noteId=8E1bFUEGGR
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

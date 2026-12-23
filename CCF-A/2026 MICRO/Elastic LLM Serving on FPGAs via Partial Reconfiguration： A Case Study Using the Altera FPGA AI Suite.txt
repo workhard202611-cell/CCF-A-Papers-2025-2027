@@ -1,0 +1,15 @@
+﻿题目　Elastic LLM Serving on FPGAs via Partial Reconfiguration: A Case Study Using the Altera FPGA AI Suite
+会议　2026 MICRO
+展示形式　【Oral】
+论文类别　Session 9A: FPGA / CGRA Accelerators
+
+关键词（自动提取自题目和摘要）　Partial Reconfiguration；FPGAs；Elastic LLM Serving；bursty query loads；lower cost-per-query
+
+摘要
+GPUs currently dominate large language model (LLM) serving. However, their practical efficiency is increasingly constrained by the prolonged auto-regressive decoding, high cost of storing model weights and key-value caches in device memory, and bursty query loads. These factors lead to substantial over-provisioning in data centers, inflating both operational costs and wasted energy. While modern HBM-equipped FPGAs offer a highly efficient alternative, prior research has only explored its use on small models with static evaluation settings. This narrow focus obscures the true viability of FPGAs in production environments, and leaves their competitiveness against state-of-the-art GPU-based serving systems unproven. This paper bridges the gap by building and evaluating an elastic FPGA-based LLM serving system. We adopt a commercial FPGA AI IP as a representative case study to demonstrate broad architectural applicability, integrate it as a PyTorch backend, and optimize the serving stack with advanced techniques such as prefill-decode disaggregation and continuous batching. Additionally, we introduce the first application of Partial Reconfiguration (PR) to LLM workloads. PR dynamically adapts the accelerator architecture at runtime and shifts compute-to-memory balance in response to workload fluctuations, achieving either up to 1.6× tail latency reduction under bursty query loads, or up to 1.16× power savings in low-QPS regimes. Compared to NVIDIA A100/H100 GPUs running a vLLM serving engine, our system achieves up to 6.2×/13.8× lower cost-per-query and 4.1×/3.7× lower energy-per-query on conversational workloads. On reasoning workloads, it achieves up to 1.4× lower cost- and energy-per-query than A100, and up to 3.4× lower cost-per-query than H100 under relaxed SLOs. These results establish FPGAs as a competitive, elastic platform for modern LLM serving.
+
+论文链接　https://www.microarch.org/micro59/program/#:~:text=Elastic%20LLM%20Serving%20on%20FPGAs%20via%20Partial%20Reconfiguration%3A%20A%20Case%20Study%20Using%20the%20Altera%20FPGA%20AI%20Suit
+录用依据　会议官网录用名单、论文集或正式日程
+核对链接　https://www.microarch.org/micro59/program/
+摘要来源　PaperHub 整理库所列英文摘要（按 MICRO 2026 报告场次和题名比对，可能与最终版有差异） https://xuanway.github.io/paperhub/MICRO/2026/Session-9A/elastic-llm-serving-on-fpgas-via-partial-reconfiguration-a-case-study-using-the-fpga-ai-suite/
+备注　公开摘要来源列出的题名为“Elastic LLM Serving on FPGAs via Partial Reconfiguration: A Case Study Using the FPGA AI Suite”。

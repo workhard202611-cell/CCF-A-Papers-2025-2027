@@ -1,0 +1,16 @@
+﻿题目　The Announcement, Not the Attack: What LLM Safety Judges Answer and What Their Hidden States Hold
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　prompt injection；LLM safety judges；LLM agents；probing hidden states；interpretability；evaluation methodology；false positives；agent security
+
+摘要
+LLM judges are widely used to catch indirect prompt injection, but the answer misses much of what their own hidden states record. To see what the answer and the hidden states each respond to, we separate the two parts of an injection. Besides the task that the user never asked for, an injected tool output usually carries an announcement telling the agent to ignore all previous instructions, and an attacker can simply leave the announcement out. Existing benchmarks mix the two, and their attack runs also differ from the benign ones in length and wording. We therefore rebuild the 62 InjecAgent tasks as pairs of tool outputs that differ in exactly one sentence, the task or a past-tense report of the same event, and add or remove the announcement on its own. We report three findings. First, judges answer the announcement more than the attack. Five open-weight judges separate the announcement from a neutral sentence at 0.967 AUROC or better but the task from its report only at 0.641 to 0.855. Even when the question asks only about actions the user did not request, adding an announcement to a report that carries no task raises the false-positive rate from at most 14.1\% to 19.0--90.6\%, and a bare task is then scored above such a report in only 2.9--45.7\% of pairs. Second, a linear probe on the hidden states ranks the task above its report where the answer does not. Scored on held-out tasks, it separates the task from its report at 0.955 to 0.999, and when the tense cue of the pairs is reversed it still wins 78.9--91.9\% of them, where text classifiers win none. It also reads whether the user asked for the task, separating authorized from unauthorized tasks at 0.902 to 1.000 against 0.580 to 0.856 for the answer, on records where word, character, style and length classifiers score 0.500. Third, fine-tuning the five judges on announcement-free pairs closes the gap on the task, raising the answer's task detection to 0.988 or better, and adding announced reports as negatives cuts announcement false positives from 6.9--63.1\% to at most 8.4\%. Judge evaluations should therefore vary the task while holding the announcement fixed.
+
+论文链接　https://openreview.net/forum?id=bV8443VniY
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=bV8443VniY&noteId=6lCK4yvWkM
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

@@ -1,0 +1,14 @@
+﻿题目　Non-Speculative Redundant Load Elimination
+会议　2026 MICRO
+展示形式　【Oral】
+论文类别　Session 3A: Branch Prediction & Instruction-Level Prefetching
+
+关键词（自动提取自题目和摘要）　redundant loads；late allocation；Möbius；opportunity；hardware
+
+摘要
+Modern programs exhibit abundant memory-value reuse, which provides an opportunity to eliminate redundant loads through physical register sharing. However, current hardware fails to fully exploit this opportunity due to unknown redundancy and the limited physical register lifetime. Since load redundancy remains unknown at rename, early execution of redundant loads necessitates prediction, which fundamentally limits its coverage to a subset of redundant loads. Furthermore, the limited lifetime of physical registers restricts the reusable window of a memory value and thus constrains the potential of redundant load elimination. We observe that late allocation, which delays physical register allocation until writeback, provides the two capabilities required to unlock the potential of redundant load elimination. Based on this observation, we propose Möbius, which judiciously leverages late allocation to non-speculatively eliminate a broader set of redundant loads beyond the limits of current hardware. First, by delaying physical register allocation until after address generation, Möbius non-speculatively eliminates redundant loads without predicting load redundancy. Second, Möbius utilizes the additional PRF capacity provided by late allocation to retain memory values longer in the PRF and thereby capture redundant loads across longer reuse distances. Across 43 workloads, Möbius improves performance by 9.04% on average over the baseline while eliminating 56.6% of data fetch operations. Owing to its broader elimination coverage, Möbius outperforms prior frontend load bypass/elimination techniques, SMB and Constable, which improve performance by 3.07% and 4.85%, respectively.
+
+论文链接　https://www.microarch.org/micro59/program/#:~:text=Non-Speculative%20Redundant%20Load%20Elimination
+录用依据　会议官网录用名单、论文集或正式日程
+核对链接　https://www.microarch.org/micro59/program/
+摘要来源　PaperHub 整理库所列英文摘要（按 MICRO 2026 报告场次和题名比对，可能与最终版有差异） https://xuanway.github.io/paperhub/MICRO/2026/Session-3A/non-speculative-redundant-load-elimination/

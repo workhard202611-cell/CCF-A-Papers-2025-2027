@@ -1,0 +1,15 @@
+﻿题目　PRECISE: SDE-Consistent Stochastic Sampling for RL Post-Training of Flow-Matching Models
+会议　2026 NeurIPS
+展示形式　【Poster】
+录用类别　Accept (poster)
+论文类别　主会研究论文
+
+关键词（自动提取自题目和摘要）　PRECISE；SDE-Consistent Stochastic Sampling；RL Post-Training；Flow-Matching Models；Reinforcement learning
+
+摘要
+Reinforcement learning (RL) has become an effective way to improve prompt alignment and perceptual quality in diffusion and flow-matching generators. A critical step for applying online RL to flow matching is turning the deterministic sampling trajectory into a stochastic policy, typically by replacing the reverse-time Ordinary Differential Equation (ODE) with a Stochastic Differential Equation (SDE). The stochastic sampler, controlling the exploration behavior and denoising dynamics, is thus part of the policy, and its design can significantly affect the reward optimization performance. We break down the sampler design into two interdependent components: choosing the right amount of stochastic exploration, and discretizing the resulting SDE faithfully at the small step counts used in RL. To address the first component, we analyze the inherent tension between exploration and stability in denoising and derive an SDE schedule that balances the two. Turning to the discretization challenge, we use a toy example to show that existing samplers can deviate from the flow-matching process, either by introducing excessive discretization noise or by relying on heuristic rules that do not guarantee convergence to the data distribution. To address these issues, we propose \textsc{Precise}, a new stochastic sampler that balances effective exploration with stability. Crucially, \textsc{Precise} keeps the denoising trajectory SDE-consistent through a novel approximation that freezes the clean-latent posterior mean, resolving the excess noise issue in standard samplers. Extensive experiments demonstrate that this formulation leads to significantly faster reward optimization via reinforcement learning, achieving state-of-the-art scores on the optimized rewards (e.g., PickScore, HPSv2.1) while requiring 13.1--53.2\% less wall-clock training time to match the best in-domain performance of prior samplers.
+
+论文链接　https://openreview.net/forum?id=GDousLQnYE
+录用依据　NeurIPS 正式会议日程
+核对链接　https://neurips.cc/virtual/2026/poster/154105
+摘要来源　NeurIPS 官网

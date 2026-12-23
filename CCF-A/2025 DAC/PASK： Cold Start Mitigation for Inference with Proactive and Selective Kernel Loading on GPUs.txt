@@ -1,0 +1,15 @@
+﻿题目　PASK: Cold Start Mitigation for Inference with Proactive and Selective Kernel Loading on GPUs
+会议　2025 DAC
+展示形式　【Oral】
+论文类别　Research Manuscript
+
+关键词（自动提取自题目和摘要）　PASK；Cold Start Mitigation；Selective Kernel Loading；Inference；GPUs
+
+摘要
+Today, DNN inference is widely adopted, with numerous inference services being spawned from scratch across instances in scenarios such as spot serving, serverless scaling and edge computing, where frequent start-stops are required. In this work, we first delve into the inference workflow and uncover the origins of cold start when invoking a DNN model. Specifically, DNN execution is blocked by the kernel loading process to prepare the code object executing on GPU at the DL primitive library (e.g., cuDNN and MIOpen). To tackle this, we propose PASK, a kernel loading and reusing middleware to mitigate the widespread cold start issue. Unlike the reactive kernel scheduling policy used by existing frameworks, PASK adopts a proactive strategy to interleave code loading, kernel issuing and GPU computation to achieve higher hardware utilization. To further reduce the loading overhead, PASK recycles existing loaded kernels to accomplish the DNN operator, rather than introducing new kernels for every layer. Meanwhile, PASK categorically organizes the cached kernels to efficiently find the applicable kernel for reuse and thus minimize incurred runtime overhead. We implement and evaluate PASK atop of open source DNN inference engine and primitive library on off-the-shelf GPUs. Experiments demonstrate PASK is capable of alleviating the cold start overhead of popular DNN models with $5.62 \times$ speedup on average.
+
+论文链接　https://doi.org/10.1109/DAC63849.2025.11132809
+录用依据　DBLP 所列正式论文集 DAC · 1-7
+核对链接　https://dblp.org/rec/conf/dac/HuangDXZ25
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W4414197073
+备注　Oral 依据为会议日程的逐篇报告时间。 https://62dac.conference-program.com/?post_type=page&p=15&id=RESEARCH429&sess=sess114

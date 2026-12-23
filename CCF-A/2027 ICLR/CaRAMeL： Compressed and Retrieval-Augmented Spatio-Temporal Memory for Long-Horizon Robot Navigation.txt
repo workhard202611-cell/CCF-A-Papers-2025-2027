@@ -1,0 +1,16 @@
+﻿题目　CaRAMeL: Compressed and Retrieval-Augmented Spatio-Temporal Memory for Long-Horizon Robot Navigation
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　robot navigation；spatio-temporal memory；visual token compression；vision-language models；on-device inference
+
+摘要
+Caption-based spatio-temporal memory lets a robot answer where and when something happened over hours of operation, but two costs keep it off the robot: the captioner's visual-token budget and a reasoning LLM that such systems assume to be a frontier API model. Consecutive frames from a moving camera repeat the same scene, consecutive captions repeat whenever the robot is stationary or revisits a place, and the quantitative answers the memory is queried for are anchored to the pose and timestamp stored with each entry rather than to its caption; a local reasoner declines to transcribe those fields on close to half of the quantitative questions, so its dependence on an API model is one of coverage rather than accuracy. CaRAMeL acts on each observation without training. Evidence-grounded decoding grounds quantitative fields in the retrieved metadata. Chimera token compression transplants the group-of-pictures structure of video codecs into the vision encoder, keeping one reference frame per group intact and carrying only the changed regions in a second frame, so that no token pools across observations. Caption compression merges consecutive captions only while the robot's odometry keeps it within a bounded radius, and every segment's pose and timestamp remain in the store. On NaVQA, an 8B local reasoner on two-thirds of the visual tokens and a 40% smaller store is statistically indistinguishable from the same memory driven by a frontier API model (40.1 against 37.4 m), and on OC-NaVQA, which grades object positions, the memory improves on prior caption memory by 8–11 m with the same API reasoner. Unlike token merging, chimera leaves captions uncorrupted, and on a Jetson AGX Orin it raises captioning throughput 1.39× under the device's memory limit.
+
+论文链接　https://openreview.net/forum?id=8bxrbbOHsv
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=8bxrbbOHsv&noteId=g2f5VUa42L
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

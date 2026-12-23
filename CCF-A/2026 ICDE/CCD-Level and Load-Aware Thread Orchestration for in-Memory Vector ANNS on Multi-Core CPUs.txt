@@ -1,0 +1,14 @@
+﻿题目　CCD-Level and Load-Aware Thread Orchestration for in-Memory Vector ANNS on Multi-Core CPUs
+会议　2026 ICDE
+展示形式　【Oral】
+论文类别　Industry & Applications (I&A) Papers
+
+关键词（自动提取自题目和摘要）　Multi-Core CPUs；Load-Aware Thread Orchestration；in-Memory Vector ANNS；advertising services；advances
+
+摘要
+Vector approximate nearest neighbor search (ANNS) underpins search engines, recommendation systems, and advertising services. Recent advances in ANNS indexes make CPU a cost-effective choice for serving million-scale, in-memory vector search, yet per-core throughput remains constrained by memoryaccess latency of vector reading and the compute intensity of distance evaluations in production deployments. With the growing scale of the business and advances in hardware, modern CCD-based multi-core CPUs have been widely deployed for high throughput in our services. However, we find that simply increasing core counts does not yield optimal performance scaling. To improve the efficiency of more cores from the CCD-based architecture, we analyze the distributions of real-world requests in our production environments. We observe high access locality in vector search in our online services and low cache utilization, resulting from overlooking the multi-chiplet nature of CCDbased CPUs. Hence, we propose a workload- and hardware-aware thread orchestration framework at CCD-level that (i) provides a uniform interface for both inter-query parallel HNSW search and intra-query parallel IVF search, (ii) achieves cache-friendly and workload-adaptive mapping of task dispatching, and (iii) employs CCD-aware task stealing to address load imbalance. Applied to real production workloads from search, recommendation, and advertising services of Xiaohongshu (RedNote), our approach delivers up to $\mathbf{3. 7} \times$ higher throughput and$\mathbf{3 0 - 9 0 \%}$reductions in P50 and P999 latency. In detail, compared with the original framework, the cache-miss ratio decreases by 6-30%, and the total CPU stall is reduced by$20-80 \%$.
+
+论文链接　https://doi.org/10.1109/ICDE65706.2026.00281
+录用依据　DBLP 所列正式论文集 ICDE · 3785-3798
+核对链接　https://icde2026.github.io/program_details.html
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W7160902987

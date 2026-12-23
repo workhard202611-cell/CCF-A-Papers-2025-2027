@@ -1,0 +1,15 @@
+﻿题目　PHMForge: Evaluating LLM Agents on Industrial Prognostics through MCP-Native, Algorithm-Grounded Tools
+会议　2026 NeurIPS
+展示形式　【Poster】
+录用类别　Accept (poster)
+论文类别　Evaluations and Datasets Track
+
+关键词（自动提取自题目和摘要）　LLM Agents；PHMForge；Industrial Prognostics；Algorithm-Grounded Tools
+
+摘要
+LLM agents are beginning to invoke industrial asset-management tools through the Model Context Protocol (MCP), yet whether they can act reliably on this substrate for safety-critical Prognostics and Health Management (PHM) is unanswered. Most prior benchmarks conflate protocol fluency with reasoning, instrumentation failures with agent failures, and tool use with tool retrieval. We introduce PHMForge, an evaluation environment that closes each conflation. PHMForge ships 99 SME-authored scenarios across eight industrial asset classes spanning rotating equipment, aero-engines, and lithium-ion battery cells, on real public datasets including NASA PCoE. The benchmark is served through 39 MCP-native tools that wrap published PHM algorithms (e.g., C-MAPSS, ISO 10816, Arrhenius capacity-fade models, and time-series foundation models for sequence forecasting). Krippendorff's α is 0.75 pooled (0.58–0.86 by dimension) on a 30-scenario stratified rotating-equipment/aero-engine sample; the 24 lithium-ion battery scenarios were scored by a separate annotator pair ($\alpha = 0.82$ pooled) and are reported separately. Across three agentic frameworks and six LLM backbones, the strongest configuration reaches 80.8% pass@1 on the full 99-scenario set, with the residual gap concentrated in orchestration and tool-sequencing errors. Crucially, an architectural ablation reveals that replacing MCP tool execution with text-based Retrieval-Augmented Generation (RAG) over telemetry-equivalent evidence collapses Remaining Useful Life (RUL) prediction pass-all-3 from 100% to 20% (5/5 vs. 1/5 scenarios) on the lithium-ion battery class, exposing the structural limits of static retrieval for prognostic computation. Trajectory-level decomposition shows orchestration errors dominate failures across backbones, while schema-invalid tool calls are concentrated in smaller open-weight models and rare in frontier configurations. Frontier LLMs are stronger at calling tools than at planning when to call them. The scenarios, ground truth, and a datasheet are publicly released at https://huggingface.co/datasets/ibm-research/PHMForge. A full-suite evaluation costs approximately USD 20–50 in API spend, depending on backbone.
+
+论文链接　https://openreview.net/forum?id=cCEnSuNLxJ
+录用依据　NeurIPS 正式会议日程
+核对链接　https://neurips.cc/virtual/2026/poster/139250
+摘要来源　NeurIPS 官网

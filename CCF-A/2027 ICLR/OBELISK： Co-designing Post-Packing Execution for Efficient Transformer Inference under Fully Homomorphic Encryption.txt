@@ -1,0 +1,16 @@
+﻿题目　OBELISK: Co-designing Post-Packing Execution for Efficient Transformer Inference under Fully Homomorphic Encryption
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　fully homomorphic encryption；CKKS；privacy-preserving machine learning；secure inference；transformer；bootstrapping；GPU acceleration；memory efficiency
+
+摘要
+Privacy-preserving Transformer inference under CKKS fully homomorphic encryption remains expensive in evaluation time and memory. Prior systems mainly optimize packing layouts and polynomial approximations of nonlinear operators. Packing fixes the logical dataflow, namely which values meet in which operations, but not how that dataflow is executed. Three post-packing decisions remain: the level budget, intermediate-ciphertext lifetime, and slot representation. To our knowledge, OBELISK is the first system to co-design all three for non-interactive secure Transformer inference on a commodity GPU, through budget–operator co-design, Process-in-Pieces (PiP), and Hybrid Real-Complex Representation (HRC). Budget–operator co-design shortens the nonlinear operators and lets a layer-level cost model choose the budget, cutting the layer's full-width bootstraps to two and reinvesting the freed modulus bits in cheaper key switching. PiP processes attention by head and the feed-forward network by chunk, avoiding full-width resident intermediates without a measured increase in evaluation time. HRC screens each operation through three criteria and runs it in the cheaper representation, real or complex, halving the work of the two full-width bootstraps and both ciphertext–ciphertext matmuls without adding a level. On fully encrypted 12-layer GLUE inference, OBELISK runs on a commodity 24 GiB GPU (an RTX 4090) that no evaluated baseline fits, and on the same H200 as the state of the art it reduces end-to-end evaluation time by 6.5× and peak memory by 5.8× (129.3 to 22.2 GiB), at most 0.36 pp below plaintext accuracy. We report directly measured peak memory for all compared systems, which no evaluated prior system reports.
+
+论文链接　https://openreview.net/forum?id=xvp4bV32jk
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=xvp4bV32jk&noteId=dLY6XIWTDT
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

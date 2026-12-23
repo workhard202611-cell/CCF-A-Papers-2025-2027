@@ -1,0 +1,14 @@
+﻿题目　SplineFS: Adaptive Learned Directory Indexing for Memory-Constrained Filesystems
+会议　2026 ACM SIGOPS ATC
+展示形式　【Oral】
+论文类别　主会正式论文集
+
+关键词（自动提取自题目和摘要）　SplineFS；Directory Indexing；Memory-Constrained Filesystems；directories
+
+摘要
+Local filesystems manage increasingly large namespaces under limited directory-index cache. When this working set no longer fits, namespace walks suffer repeated dcache misses and directory-index probes before reaching file data. A learned index can reduce this overhead by replacing explicit routing metadata with a compact model that maps a lookup key to a small candidate range. However, applying learned indexing to filesystem directories is non-trivial: mutations change the key-to-record mapping and can force model maintenance, while parent-scoped lookup fragments the namespace into small keysets that duplicate models and leave little search to save. We observe that namespace mutations cluster in space and operation order, so large, stable subtrees are the right unit of learned indexing. We present SplineFS , a filesystem that promotes a quiet subtree into one shared learned index, amortizing the model across its directories while avoiding frequent retraining. An append-only delta absorbs occasional mutations, and sustained churn triggers demotion to the conventional layout, so SplineFS does no harm where locality is absent. Implemented in ext4 , SplineFS reduces directory metadata by up to 19.7 × and improves cold-scan throughput by up to 3.6 × on real namespaces, and speeds real application stages by up to 2.1 ×.
+
+论文链接　https://doi.org/10.1145/3828523.3857115
+录用依据　Crossref 出版登记 · Proceedings of the 2026 ACM SIGOPS Annual Technical Conference · 458-473
+核对链接　https://atc.sigops.org/2026/schedule.html
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W7226449528

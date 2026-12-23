@@ -1,0 +1,16 @@
+﻿题目　RELAY: Momentum Drafting from Hidden Transitions for Speculative Decoding
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Momentum Drafting；Speculative Decoding；LLM Inference Acceleration；Large Language Models
+
+摘要
+Speculative decoding accelerates large language model inference by using a lightweight drafter to propose tokens for parallel verification. Recent feature-guided drafters improve draft quality by reusing hidden features from the target forward pass, but these features are typically treated as static endpoints, exposing what the target model has computed without explicitly modeling how its representations evolve toward prediction. This leaves the lightweight drafter to infer the missing transformation, making farther-ahead predictions harder to align with the target model. We instead observe that transitions between target-model stages provide a direct drafting signal, as they capture representation changes rather than merely their resulting states. Based on this, we propose RELAY, a lightweight drafter that performs momentum drafting from hidden transitions. RELAY decomposes the target forward pass into low-, mid-, and top-stage features, converts their stagewise differences into early and late momentum states, and recurrently refines these momenta with an Attention-MLP architecture during draft-time generation. By propagating hidden-transition momentum across draft steps, RELAY uses target-side computation as evolving guidance. Experiments across multiple backbones, benchmarks, and serving settings show consistent efficiency gains, achieving up to 31.3% higher speedup and 30.0% longer average acceptance length over EAGLE-3. Code is available at https://anonymous.4open.science/r/RELAY-8421/.
+
+论文链接　https://openreview.net/forum?id=3rRLnNk2BP
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=3rRLnNk2BP&noteId=SSHN1uG5Eo
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

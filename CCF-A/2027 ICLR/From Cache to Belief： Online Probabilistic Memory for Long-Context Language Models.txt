@@ -1,0 +1,16 @@
+﻿题目　From Cache to Belief: Online Probabilistic Memory for Long-Context Language Models
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Long-context language models；Probabilistic memory；Memory compression；Online belief updating；Uncertainty-aware retrieval；Parameter-efficient adaptation
+
+摘要
+Persistent agents, long dialogues, and multi-document reasoning need evidence that lies far outside a language model's attention window. Full attention keeps all of it at a cost that grows with the history, so the practical alternative pairs an exact local window with a compressed memory of older text. Such a memory must keep deciding where new evidence goes, what to overwrite, and how far to trust what it recalls, yet existing compressed memories store point estimates that say what a slot holds but not how much evidence supports it. A slot built from many consistent mentions then looks the same as one written by a single noisy passage, and every one of these decisions must be learned implicitly. We argue that bounded memory should maintain beliefs instead. BeliefMem keeps the history beyond the window of a frozen sliding-window model as Gaussian slot beliefs and derives the three decisions from them: one posterior responsibility routes each evidence block for both writing and reading, natural-parameter writes make well-supported slots resist overwriting, and a precision-weighted product of experts lets the read correct local evidence only as far as memory is more certain. The same view reveals the cost of accumulation, a plasticity that decays as slots grow certain, and supplies its remedy, forgetting in natural-parameter space. Trained on 600 examples in 27 minutes on one GPU with 0.11–0.23% of the backbone parameters, BeliefMem improves six-task LongBench over the local model by 2.72, 4.05, and 2.65 points on Qwen2.5-3B/7B/14B and outperforms every checkpoint of the Artificial Hippocampus Network at every scale, significantly when pooled across scales, while decoding 1.5–2.2× faster at 128k tokens. Its gains transfer to LongBench v2 and InfiniteBench, add to those of retrieval, and grow when the answer evidence lies beyond the window. With forgetting, the belief memory consistently beats a retrained point memory with the same interface, showing that the gains come from the beliefs themselves rather than from the interface.
+
+论文链接　https://openreview.net/forum?id=i3Cz8YLmVa
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=i3Cz8YLmVa&noteId=ljjuYFqQpd
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

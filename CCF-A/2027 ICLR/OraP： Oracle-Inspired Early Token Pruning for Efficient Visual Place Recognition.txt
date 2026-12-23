@@ -1,0 +1,16 @@
+﻿题目　OraP: Oracle-Inspired Early Token Pruning for Efficient Visual Place Recognition
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Visual Place Recognition；Token Pruning；Efficient Inference
+
+摘要
+Visual place recognition (VPR) has recently achieved remarkable performance with the emergence of powerful foundation models. Nonetheless, their high computational cost remains a major obstacle for efficient deployment. Token pruning offers a promising route to faster inference, yet aggressive early pruning, where the computational benefit is greatest, often causes substantial performance degradation. In this work, we uncover that token rankings induced by the final-block attention provide a highly reliable pruning signal. An oracle study further reveals that these rankings can guide early pruning with near-lossless performance. However, obtaining the oracle rankings requires an additional forward pass and therefore provides no practical acceleration. To bridge this gap, we propose OraP, an oracle-inspired early token pruning framework that anticipates late-emerging token rankings from early representations. Instead of reproducing exact attention values or distributions, OraP preserves only selection-relevant ranking relationships, enabling reliable early pruning in a single forward pass. The proposed OraP can be readily applied to accelerate various representative transformer-based VPR models. Experimental results show that OraP substantially outperforms existing token reduction methods under the same early pruning setting. By removing 50% of the patch tokens within the first transformer block, OraP reduces FLOPs by 48.9% and achieves 2.05× inference throughput with an average absolute R@1 degradation of only 0.8% across twelve benchmark datasets. On an NVIDIA Jetson Xavier NX, OraP achieves a 1.68× speedup in single-query inference, supporting its practicality for edge deployment. Code and models will be released.
+
+论文链接　https://openreview.net/forum?id=Ebl1OftZNY
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=Ebl1OftZNY&noteId=oMgFHtIr1g
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

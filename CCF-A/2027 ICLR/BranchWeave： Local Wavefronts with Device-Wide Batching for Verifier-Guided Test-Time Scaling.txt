@@ -1,0 +1,16 @@
+﻿题目　BranchWeave: Local Wavefronts with Device-Wide Batching for Verifier-Guided Test-Time Scaling
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Test-Time Scaling；Verifier-Guided Search；Local Wavefront Scheduling；Device-Wide Batching；LLM Inference Serving
+
+摘要
+Test-time scaling lets compact language models spend additional inference compute on difficult queries, extending reasoning under deployment constraints. Verifier-guided search converts this budget into candidate paths and scores, yet existing runtimes advance subtrees in global depth rounds. A completed subtree waits for unrelated work, while immediate dispatch produces small generator and verifier batches. We introduce BranchWeave, which separates the dependency scope of search from the batching scope of model execution. BranchWeave derives selection domains from reducer dependencies; once a domain receives its selection scores, its local wavefront advances. Stable node identities keep sampling decisions, scores, KV state, and speculative continuations attached to their owners as calls are reordered. Device-wide generator and verifier queues then pool ready calls across domains and depths, forming dense batches without delaying local progress. Together, local release and shared batching convert barrier time into scored reasoning before the response deadline. Across three generator–PRM pairs and five reasoning benchmarks, BranchWeave completes searches up to 2.42× faster and delivers up to 1.46× higher goodput relative to FastTTS. It also achieves up to 1.57× speedup over an asynchronous baseline with continuous batching (Async).
+
+论文链接　https://openreview.net/forum?id=BJf5pf9906
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=BJf5pf9906&noteId=JlUedDikom
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

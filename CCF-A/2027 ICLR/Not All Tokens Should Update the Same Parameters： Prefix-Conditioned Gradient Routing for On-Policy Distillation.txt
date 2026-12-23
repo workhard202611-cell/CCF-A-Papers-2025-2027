@@ -1,0 +1,16 @@
+﻿题目　Not All Tokens Should Update the Same Parameters: Prefix-Conditioned Gradient Routing for On-Policy Distillation
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　on-policy distillation；knowledge distillation；large language models；LLM post-training；gradient routing
+
+摘要
+On-policy distillation (OPD) trains a student on its own rollouts with token-level feedback from a stronger teacher. Because this feedback is issued on student-generated prefixes, it can also push the student away from behavior it already performs correctly, causing regressions on problems it previously solved. Existing remedies reweight tokens, but a scalar weight shrinks every parameter component of a token gradient together, so suppressing the part of an update that conflicts with previously successful behavior also discards the part that agrees with it. We propose \textbf{Prefix-Conditioned Gradient Routing (PCGR)}, which makes this choice per parameter block. Using the gradient of the student's own verified past successes as a reference, PCGR lets the accumulated teacher--student discrepancy of the prefix decide how much reference conflict an update may keep, and blockwise reference geometry decide where the rest is removed. The resulting convex problem has a closed-form gate rule that, at equal retained reference conflict, never distorts the OPD gradient more than the corresponding group-level scalar gate. In standard OPD, 71.2\% of token gradients mix reference-compatible and reference-conflicting blocks. Across four verifiable task families with Qwen3-1.7B and Qwen3-4B students, PCGR improves the macro score over OPD by 2.5 and 2.0 points and nearly halves the regression rate on previously solved problems (13.9\% to 7.7\%) without lowering the rate of new solutions.
+
+论文链接　https://openreview.net/forum?id=JPHtub1bRd
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=JPHtub1bRd&noteId=iUwnePuznV
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

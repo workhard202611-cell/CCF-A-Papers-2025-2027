@@ -1,0 +1,16 @@
+﻿题目　From Capability to Alignment: Repurposing MoE Routing for Safety
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Mixture-of-Experts；MoE；LLM；Security
+
+摘要
+Mixture-of-Experts (MoE) models route each input to a sparse subset of experts, realizing capability through per-input expert specialization. Can this input-dependent routing also be used to improve safety? On a given input, some experts contribute to unsafe behavior while others support safe responses, suggesting that suppressing the former could improve safety. Realizing this idea raises two challenges. First, the identity of risk-amplifying experts shifts across queries, so the experts to suppress must be identified per input. Second, queries vary in risk level, so suppression strength must also be calibrated per input. Risky inputs may require stronger intervention, while benign ones should remain largely unaffected. To address these challenges, we introduce PIRA (Per-Input Router Alignment), an alignment-enhancing technique that adapts both the experts suppressed and the suppression strength at inference time, without updating model weights. PIRA derives two complementary signals from the same input representation: gradients of an output-safety score with respect to router logits identify active experts that amplify risk for the current input, while an input-risk score controls intervention strength. For queries above a calibrated risk threshold, a single forward-backward probe computes a per-query negative router bias that remains fixed during generation; other queries receive no suppression. Across three MoE backbones and six selected PandaGuard JailbreakBench attacks, PIRA improves average safe-response rates by over 20 percentage points relative to the original models. XSTest answer rates decrease by at most 2 percentage points, and MMLU accuracy by at most 0.3 percentage points. PIRA also leads SteerMoE on four more models, its benchmarks, and multi-turn, multilingual, and adaptive jailbreaks. These results suggest that MoE's per-input routing mechanism can be repurposed to enhance safety.
+
+论文链接　https://openreview.net/forum?id=7Idfb1oBwM
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=7Idfb1oBwM&noteId=0shFKBBsI3
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

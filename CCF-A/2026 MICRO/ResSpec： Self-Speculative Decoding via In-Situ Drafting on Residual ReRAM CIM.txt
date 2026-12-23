@@ -1,0 +1,14 @@
+﻿题目　ResSpec: Self-Speculative Decoding via In-Situ Drafting on Residual ReRAM CIM
+会议　2026 MICRO
+展示形式　【Oral】
+论文类别　Session 5B: Emerging Technologies and Reliability
+
+关键词（自动提取自题目和摘要）　In-Situ Drafting；ResSpec；Residual ReRAM CIM；Self-Speculative Decoding；coarse array
+
+摘要
+ReRAM compute-in-memory eliminates the memory wall for LLM autoregressive decoding, but shifts the bottleneck to peripheral readout: ADC conversion across multiple residual arrays dominates per-token cost, and leakage energy grows with decode latency. Speculative decoding accelerates GPU inference but does not transfer to ReRAM CIM: batch verification requires shared digital hardware unavailable in analog arrays, and hosting a separate draft model consumes scarce array capacity. We observe that residual programming already embeds this draft–verifier structure; the coarse array approximates the full output cheaply while the full residual reconstruction provides the high-precision check. This paper presents ResSpec, a self-speculating residual ReRAM CIM architecture that repurposes this hierarchy for LLM decoding through in-situ drafting, requiring no separate draft model or extra array capacity. A burst-oriented verify pipeline overlaps consecutive verification steps, recovering speculative benefit without GPU-style batch parallelism. Drafting reads only the coarse array through a low-bit ADC path with greater parallelism than the verify side, keeping draft cost well below verification savings. ResSpec further introduces delta readout, a window-switching SAR technique that quantizes inter-token residues rather than absolute outputs, improving low-precision ADC fidelity. Across three LLM families and both WikiText continuation and MT-bench instruction prompts, ResSpec reaches up to 2.11× throughput over matched non-speculative ResSpec baselines. Against X-Former, ResSpec reaches up to 2.66× throughput.
+
+论文链接　https://www.microarch.org/micro59/program/#:~:text=ResSpec%3A%20Self-Speculative%20Decoding%20via%20In-Situ%20Drafting%20on%20Residual%20ReRAM%20CIM
+录用依据　会议官网录用名单、论文集或正式日程
+核对链接　https://www.microarch.org/micro59/program/
+摘要来源　PaperHub 整理库所列英文摘要（按 MICRO 2026 报告场次和题名比对，可能与最终版有差异） https://xuanway.github.io/paperhub/MICRO/2026/Session-5B/resspec-self-speculative-decoding-via-in-situ-drafting-on-residual-reram-cim/

@@ -1,0 +1,16 @@
+﻿题目　Reversible Memory Management for LLM Agents with Support for Token-Level Supervision
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Memory Management；KV Cache Reuse；Sparse Attention
+
+摘要
+Summarizing agent histories can discard details needed later, while recalling historical text repeats prefill computation. We introduce RETURN, a framework for reversible context management that keeps active context compact while retaining historical KV states. It restores selected turns with updated positions, without re-prefilling their text. An ephemeral probe selects history from turn digests, then rolls back its tokens and execution state to keep memory management outside the task trace. This enables supervision from a full-context teacher without management labels. Our backend offloads inactive KV to CPU, while path-aware parallel replay reconstructs recorded history selections and position mappings and propagates gradients through reused states. Across memory and agentic benchmarks, RETURN generally delivers stronger and more consistent performance than text-recall baselines without additional training. It also improves accuracy beyond the native context window. Despite probing overhead with short outputs, reduced GPU KV memory enables higher concurrency and improves serving throughput. On-policy distillation with parallel replay improves task performance, demonstrating compatibility with token-level supervision on formal assistant tokens.
+
+论文链接　https://openreview.net/forum?id=VTsuAUDmeN
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=VTsuAUDmeN&noteId=3MRrTE5kz9
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

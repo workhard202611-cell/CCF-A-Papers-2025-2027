@@ -1,0 +1,14 @@
+﻿题目　AppFlow: Memory Scheduling for Cold Launch of Large Apps on Mobile and Vehicle Systems
+会议　2026 MobiCom
+展示形式　【Oral】
+论文类别　主会正式论文集
+
+关键词（自动提取自题目和摘要）　Cold Launch；AppFlow；Large Apps；Memory Scheduling；Vehicle Systems
+
+摘要
+GB-scale large apps like on-device LLMs and rich media editors are becoming the next-generation trend, but their heavy memory and I/O demands, especially during multitasking, cause devices to reclaim or kill processes, turning warm apps into cold launches. The challenge lies not in storing them, but in fast, accurate launching. For users, 1s is the usability cliff, yet our measurements show 86.6% of GB-scale cold launches exceed it. Also, Android Vitals flags only ≥5s as slow, exposing a large satisfaction gap. Existing optimizations are designed in isolation and conflict. For example, preloading reduces I/O stalls but consumes scarce memory and is undone by reclamation, while reclamation and killing free memory but sacrifice background survivability, leading to repeated cold relaunches. Our key insight is that, although multitasking makes runtime behavior complex, each app's file access pattern remains predictable. The challenge lies in exploiting this predictability, i.e., preloading without exhausting memory, reclaiming without undoing gains, and killing selectively to preserve background survivability. We introduce AppFlow, a prediction-based system-wide scheduler that integrates a Selective File Preloader, an Adaptive Memory Reclaimer, and a Context-Aware Process Killer. Implemented across the Android framework and Linux kernel without app changes, AppFlow cuts GB-scale cold-launch latency by 66.5% (e.g., 2s→690ms) and sustains 95% of launches within 1s over a 100-day test, significantly improving responsiveness and multitasking experience.
+
+论文链接　https://doi.org/10.1145/3795866.3796690
+录用依据　Crossref 出版登记 · Proceedings of the 32nd Annual International Conference on Mobile Computing and Networking · 297-311
+核对链接　https://www.sigmobile.org/mobicom/2026/program.html
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W7139010471

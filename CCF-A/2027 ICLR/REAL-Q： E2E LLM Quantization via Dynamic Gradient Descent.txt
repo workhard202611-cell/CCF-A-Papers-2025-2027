@@ -1,0 +1,16 @@
+﻿题目　REAL-Q: E2E LLM Quantization via Dynamic Gradient Descent
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Large Language Models；Post-Training Quantization；Model Compression；Fisher Information；Gradient-Based Optimization
+
+摘要
+Post-training quantization (PTQ) is essential for deploying large language models (LLMs) under strict resource constraints. State-of-the-art PTQ methods quantize each layer with a single closed-form second-order solver: to remain analytically tractable, they heavily approximate the global loss (dropping cross-channel coupling, pooling output rows into groups), and they then freeze the resulting Hessian across the entire layer, with no way to refresh it as the loss landscape shifts column by column---a phenomenon we call \textit{information misalignment}. We propose \textbf{REAL-Q} (\textbf{R}eal-time \textbf{E}2E-loss \textbf{A}ligned \textbf{L}LM \textbf{Q}uantization), a novel PTQ paradigm that breaks this compromise: instead of diluting the objective for the sake of analytic tractability, REAL-Q targets an end-to-end-aligned surrogate of the global loss and refines it via fine-grained, dynamic Block-wise Gradient Descent applied after every column block (128 columns). By coupling this fine-grained correction with a sliding window mechanism for smooth cross-layer transitions, REAL-Q effectively mitigates error propagation across the network. Experiments on LLaMA-3.1-8B-Instruct and Qwen3-4B/8B/32B cover twelve weight-only and weight--activation settings, with REAL-Q achieving the lowest KL loss and ranking first on downstream tasks in most settings.
+
+论文链接　https://openreview.net/forum?id=UvUSTi1qjy
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=UvUSTi1qjy&noteId=GHyEB8NzXX
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

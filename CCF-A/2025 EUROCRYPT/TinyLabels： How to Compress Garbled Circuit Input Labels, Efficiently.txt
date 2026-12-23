@@ -1,0 +1,15 @@
+﻿题目　TinyLabels: How to Compress Garbled Circuit Input Labels, Efficiently
+会议　2025 EUROCRYPT
+展示形式　【Oral】
+论文类别　主会论文
+
+关键词（会议官网所列关键词）　Lattices；Secure multiparty computation；Homomorphic encryption；Efficient implementations；Public-key encryption
+
+摘要
+Garbled circuits are a foundational primitive in both theory and practice of cryptography. Given $(\hat C,K[x])$, where $\hat C$ is the garbling of a circuit C and $K[x] = {K[i,x_i]}$ are the input labels for an input x, anyone can recover C(x), but nothing else about input x. Most research efforts focus on minimizing the size of the garbled circuit $\hat C$. In contrast, the work by Applebaum, Ishai, Kushilevitz, and Waters (CRYPTO '13) initiated the study of minimizing the cost for transferring the input labels K[x]. Later improved in a follow-up by Applebaum et al. (STOC '23), the state-of-the-art techniques allow compressing the input labels to the optimal rate of 1 + o(1). That is, each input label can be transferred by essentially sending 1 bit. However, existing solutions are computationally expensive, requiring large numbers of public-key operations (such as RSA exponentiation). In this work, we present an efficient input label compression technique based on Ring-LWE. We achieve the same optimal rate of 1 + o(1), by making use of additional communication in an offline stage (before the input x becomes known), a paradigm that has already been explored in prior works. A novel feature of the offline communication in our scheme is that the information sent is either reusable or compressible using a random oracle, leading to small amortized offline cost o(|x|). We further demonstrate concrete efficiency through an implementation whose online latency outperforms the naive baseline (which sends all of K[x] in the online phase) in a realistic network with a bandwidth of up to 45Mbps. This break-even point could be pushed even further by leveraging the large potential for parallelization of computation. Finally, we apply our techniques to construct maliciously-secure two-party computation protocols with succinct online communication: The online phase starts once the circuit C becomes known, and requires exchanging only poly(lambda) bits (independent of |C|). After inputs x_A, x_B arrive, an additional |x_A|+|x_B|+poly(lambda) bits need to be sent.
+
+论文链接　https://doi.org/10.1007/978-3-031-91095-1_9
+录用依据　DBLP 所列正式论文集 EUROCRYPT (6) · 245-274
+核对链接　https://dblp.org/rec/conf/eurocrypt/DietzLL25
+摘要来源　IACR 会议官网　https://eurocrypt.iacr.org/2025/json/papers.json
+备注　Oral 依据为会议主日程的逐篇报告安排。 https://eurocrypt.iacr.org/2025/json/program.json

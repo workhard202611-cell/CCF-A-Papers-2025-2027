@@ -1,0 +1,15 @@
+﻿题目　MTEscape: Bypassing Asynchronous Kernel MTE via Conventional Memory Corruption Vulnerabilities
+会议　2026 CCS
+展示形式　【Oral】
+论文类别　主会正式论文集
+
+关键词（自动提取自题目和摘要）　MTEscape；Conventional Memory Corruption Vulnerabilities；Bypassing Asynchronous Kernel MTE；race window
+
+摘要
+ARM Memory Tagging Extension (MTE) employs hardware-enforced tagging to mitigate memory corruption vulnerabilities. By detecting prevalent vulnerabilities such as buffer overflows and use-after-free, MTE significantly enhances memory safety. Despite its deployment in modern kernels, security analysis of kernel MTE remains limited. While prior work has proposed bypass techniques, they are constrained to specialized primitives, leaving practical kernel MTE bypasses largely unexplored. In this paper, we present MTEscape, a novel technique that bypasses asynchronous kernel MTE by exploiting its design weakness. While MTE is intended to mitigate conventional memory corruption vulnerabilities, MTEscape leverages such vulnerabilities to construct reliable exploits. MTEscape exploits the race window in asynchronous kernel MTE, where tag checking is deferred until a context switch. Although this deferred checking is a known theoretical limitation, we are the first to demonstrate its exploitability in the Linux kernel. Within this race window, MTEscape corrupts the kill switch variables of MTE to disable tag fault handling. To overcome the tight temporal constraints, we leverage dereference-write objects for single-step vulnerability pivoting and employ race stabilization techniques to enhance exploit reliability. We evaluate MTEscape on synthetic vulnerabilities and 10 real-world kernel CVEs, successfully bypassing asynchronous MTE in all cases. We further propose a practical mitigation that prevents MTEscape with negligible performance overhead.
+
+论文链接　https://doi.org/10.1145/3830454.3846722
+录用依据　Crossref 出版登记 · Proceedings of the 2026 ACM SIGSAC Conference on Computer and Communications Security · 778-791
+核对链接　https://sigsac.org/ccs/CCS2026/program/accepted-papers.html
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W7225855689
+备注　Oral 依据为会议官网的论文报告场次或报告时间表。 https://www.sigsac.org/ccs/CCS2026/program/schedule.html

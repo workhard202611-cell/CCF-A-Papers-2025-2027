@@ -1,0 +1,15 @@
+﻿题目　Mitigating Min-Backup Bias in Bellman-Learned Heuristics via Double and Topology-Aware Backup
+会议　2027 AAAI
+展示形式　未核实具体展示形式
+录用类别　作者明确声明已录用，未计入主目录统计
+论文类别　作者说明未细分或未核实轨道
+
+关键词（自动提取自题目和摘要）　Mitigating Min-Backup Bias；Bellman-Learned Heuristics；Topology-Aware Backup；RL；MAME
+
+摘要
+Integrating reinforcement learning (RL) into heuristic search has produced state-of-the-art combinatorial solvers. These solvers learn a heuristic (an estimate of the minimum cost-to-go) via Bellman-based approximate dynamic programming. We show that, under unbiased successor estimates, the min backup has a non-positive expected selection bias, and that the bias is strictly downward exactly when a differential estimation error can overcome a true successor-cost gap. This is the cost-minimization mirror of the well-known overestimation induced by the max operator in RL. RL policies act through argmax, while deterministic search algorithms such as A* depend on the absolute magnitude of the heuristic because they expand every node whose f-value falls below the (weighted) solution cost. Downward bias, which vanishes at the goal and grows with distance from it, weakens pruning and broadens expansion. We characterize this bias and its effect on search theoretically and empirically, and introduce two search-native backup operators that mitigate it: Double Bellman (DoBell), which decouples successor selection from evaluation, and Minimum-Adjusted Mean Estimation (MAME), which exploits graph reversibility to bound expected underestimation by a topological constant--at most twice the edge cost, independent of error variance and sibling correlation--while provably preserving convergence to the optimal cost-to-go. On the Rubik's Cube, the Sliding Tile Puzzle, and Lights Out, both operators reduce measured underestimation, by 40% (DoBell) and 69% (MAME) on the Cube where exact costs are available, and converge faster: they reach a full solve rate with 20% of the training budget, versus 80% for standard Bellman, and generate 2.3X and 3.5X fewer nodes at equal solution quality. A sweep over search batch sizes and suboptimality weights confirms that Cube advantage holds at every operating point tested.
+
+论文链接　https://arxiv.org/abs/2612.20651
+录用依据　arXiv 作者提交的公开说明，记录更新于 2026-12-15
+摘要来源　作者预印本，可能与会议最终版本不同
+备注　录用说明原文或节选　Accepted to AAAI 2027

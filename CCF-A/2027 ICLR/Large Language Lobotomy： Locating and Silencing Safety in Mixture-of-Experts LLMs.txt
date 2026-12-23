@@ -1,0 +1,16 @@
+﻿题目　Large Language Lobotomy: Locating and Silencing Safety in Mixture-of-Experts LLMs
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Mixture-of-Experts；LLM safety；jailbreak attacks；expert routing；safety alignment；adversarial attacks；interpretability
+
+摘要
+Mixture-of-Experts (MoE) language models route each token through only a small subset of experts, so the computation a prompt uses is conditional on its content and need not represent refusal uniformly. Prior attacks on MoE safety largely identify safety-relevant components from static activation frequencies; we ask instead which information in the routing trace best locates the components whose suppression changes refusal. We introduce Large Language Lobotomy ($L^3$), a white-box inference-time framework that requires no target-model fine-tuning or parameter updates. $L^3$ records token-resolved routing trajectories for malicious prompts and minimally changed benign twins, trains a local-expert LSTM (LE-LSTM) to predict refusal, attributes the prediction back to individual local experts, and iteratively silences the highest-ranked ones. Across eight open-weight MoE LLMs, $L^3$ raises the average attack success rate (ASR) from $8.3$% to $78.0$%, reaching $86.3$%, while accuracy on five downstream benchmarks falls by $3.4$% on average at the most aggressive intervention we evaluate; it outperforms prior routing-based attacks that rely on static activation frequencies and matches F-SOUR, the strongest per-prompt routing search, but leverages one reusable expert ranking. With the silencing procedure held fixed, localization degrades when token order is destroyed and degrades further when routing is pooled across the prompt. The informative structure is the ordered path a prompt takes through the experts, which static usage counts discard. Token-resolved analyses further show that refusal evidence emerges at context-dependent positions before the end of the prompt. These results identify token-resolved routing trajectories as a strong signal for localizing intervention-relevant safety computation in MoE LLMs, and show that this signal suffices to jailbreak them without changing a single weight.
+
+论文链接　https://openreview.net/forum?id=bBTVxBNXJX
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=bBTVxBNXJX&noteId=MMRffB7wKG
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

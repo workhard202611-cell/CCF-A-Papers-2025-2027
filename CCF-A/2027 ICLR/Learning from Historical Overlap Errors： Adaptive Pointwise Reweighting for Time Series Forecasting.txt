@@ -1,0 +1,16 @@
+﻿题目　Learning from Historical Overlap Errors: Adaptive Pointwise Reweighting for Time Series Forecasting
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Time Series Forecasting
+
+摘要
+Long-term time series forecasting models are commonly trained with sliding windows, so nearby input windows predict many of the same future timestamps. Standard training does not explicitly use errors from preceding forecasts of the same target timestamp and variable to determine the optimization priority of the current prediction. We propose Historical Overlap Reliability Weighting (HORW), a model-agnostic method that compares each prediction point’s current error with a reference derived from the errors of preceding overlapping forecasts of the same timestamp and variable, and uses the resulting gap to adjust its relative optimization emphasis. Specifically, after each training epoch, HORW holds the epoch-end model parameters fixed during a gradient-free sequential pass over the training set to construct a historical error memory. For each prediction point in the next epoch, it uses the larger of the mean and median errors from preceding windows forecasting the same target timestamp and variable as a conservative reference. When the current error exceeds this reference, HORW maps the normalized gap to a point-wise loss weight. A single signed scalar coefficient specifies the response to this gap: its sign determines whether the corresponding point is relatively emphasized or attenuated, while its magnitude controls the response strength. \textcolor{blue}{HORW preserves the original model architecture, applies to diverse forecasting objectives, and adds no inference-time computation, at the expense of additional training computation and memory.} Experiments on seven datasets with three architecturally diverse forecasting models show improvements in the vast majority of evaluated settings, with additional gains when HORW is combined with auxiliary training objectives. \textcolor{blue}{Ablation studies further show that HORW achieves better overall performance than the ablated variants, supporting the effectiveness of the combined design. }
+
+论文链接　https://openreview.net/forum?id=KzW87to1Wm
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=KzW87to1Wm&noteId=OM6Dhxj1gl
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

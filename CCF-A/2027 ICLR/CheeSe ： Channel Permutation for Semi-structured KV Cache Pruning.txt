@@ -1,0 +1,16 @@
+﻿题目　CheeSe : Channel Permutation for Semi-structured KV Cache Pruning
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　KV cache compression；2:4 sparsity；semi-structured sparsity；N:M sparsity；channel permutation；efficient LLM inference
+
+摘要
+The KV cache is the memory-bandwidth bottleneck in long-context LLM inference. Element-wise unstructured pruning preserves quality best but obtains no compute acceleration, and its storage overhead keeps the effective compression ratio below the nominal one; structured methods accelerate computation but lose accuracy quickly as compression grows. 2:4 pruning offers both acceleration on sparse tensor cores and a high effective compression ratio, yet prior work rejected it for the KV cache because of its quality loss, and subsequent work accelerated it with dedicated kernels while leaving that loss in place. We propose CheeSe, which recovers this loss with two techniques. First, we show that the loss arises almost entirely on the key cache and stems from how channels are grouped rather than from which elements are removed: removing the same number of key elements costs $-0.25$ under unstructured pruning but $-2.14$ under 2:4, because important channels cluster within the same group. A sorting-based channel permutation, computed once during calibration and transferable across tasks, recovers most of this loss, whereas more elaborate permutation searches from the weight pruning literature cost up to four orders of magnitude more compute and bring almost no further gain. Second, output-aware selection, which is harmful for 2:4 alone, becomes beneficial once the permutation is in place. Across five models, CheeSe stays within 0.3 points of unstructured pruning and recovers more of the 2:4 loss than keeping sink tokens and the recent context dense, at no cost in compression. It improves the effective compression ratio by 9.2 percentage points and accelerates decode attention by $1.80\times$ with an existing 2:4 kernel at a runtime overhead of 1.5%, and it composes with token eviction and quantization.
+
+论文链接　https://openreview.net/forum?id=mhr6MQbs2E
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=mhr6MQbs2E&noteId=BwqksUYFG5
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

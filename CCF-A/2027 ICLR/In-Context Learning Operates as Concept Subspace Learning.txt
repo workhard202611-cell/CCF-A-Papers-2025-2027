@@ -1,0 +1,16 @@
+﻿题目　In-Context Learning Operates as Concept Subspace Learning
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　In-Context Learning；Concept Subspace Learning；Mechanistic Interpretability；Activation Patching；Intrinsic Dimensionality
+
+摘要
+Regression and Bayesian accounts of in-context learning (ICL) explain how demonstrations can induce predictors, while mechanistic analyses often identify compact activation directions that steer prompted behavior. However, it remains unclear whether structured demonstrations induce low-dimensional concept inference. We study this question through a concept-subspace view of ICL, in which tasks vary only along intrinsic concept coordinates, although inputs are observed in a high-dimensional ambient space. For ridge and least-squares ICL proxies, prediction decomposes exactly into concept-coordinate regression and off-subspace leakage. We show that an idealized single-layer linear attention head optimal for this task family instead stores the concept subspace in its weights and reads the prompt only through it, so patching its written subspace carries the head's entire pooled clean--corrupted effect. Testing this prediction in \mbox{Llama-3-8B} on CounterFact-derived multi-relation prompts, we find that a $73$-dimensional subspace of the $4096$-dimensional residual stream restores $78.8\%$ of the clean--corrupted accuracy gap\rev{ in a four-shot setting}, whereas patching the complementary subspace restores $0\%$. Concept swaps redirect predictions toward injected relations, while random and cross-task matched-rank controls are largely ineffective. \rev{When donor and recipient query different entities, an intermediate-layer subspace transfers the donor relation more often than it copies the donor answer, whereas late-layer subspaces also carry the answer.} Additional experiments on Qwen2.5-7B, a controlled cross-lingual rule task, context-defined nonce mappings, and two-step compositional rules show the same qualitative pattern. These results support concept subspaces as compact, task-aligned mediators of recoverable ICL behavior in structured task families, without implying full-circuit recovery. Our code is available at the following anonymous repository \url{https://anonymous.4open.science/r/ICL-Concept-Subspace}.
+
+论文链接　https://openreview.net/forum?id=y0xfo60SPB
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=y0xfo60SPB&noteId=Yjtw48nl98
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

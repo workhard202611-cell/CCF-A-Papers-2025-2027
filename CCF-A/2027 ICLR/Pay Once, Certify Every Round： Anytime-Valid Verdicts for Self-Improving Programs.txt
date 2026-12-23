@@ -1,0 +1,16 @@
+﻿题目　Pay Once, Certify Every Round: Anytime-Valid Verdicts for Self-Improving Programs
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　self-improving agents；anytime-valid inference；testing by betting；sampling without replacement；evaluation cost；control variates；candidate selection
+
+摘要
+A program that improves itself repeats a round in which it proposes a batch of edited copies of its own code as candidates, scores them on a fixed set of tasks, and keeps at most one. Each score costs a model call on one task, so scoring every candidate on every task makes a round expensive. Deciding from a small sample costs less and risks keeping the wrong program. To address this, we present BranchCert, a certificate that decides a round from part of its score table, returning Accept for a named candidate that improves on the parent program the loop is running, None Better when no candidate does, or Undecided when the budget runs out first. Specifically, the certificate reads every candidate and the shared parent along one random order of the tasks, so the tasks it has read form a uniform random sample. Based on this property, it stops as soon as the round is decided and bounds its error at any stopping time. Moreover, a second form reuses the paid history of the loop, the scores that earlier rounds already obtained on the same tasks, to predict the current batch and tests only the residual of the prediction. Experiments on public evaluation tables, recorded rounds of a running self-improvement loop, and live re-executions show that BranchCert decides each round from a fraction of its table with an error rate below the stated level, and that its mean cost falls as the loop accumulates paid history. At an equal evaluation budget, a loop that uses it completes more rounds and reaches higher test accuracy than a loop that scores every candidate on every task.
+
+论文链接　https://openreview.net/forum?id=HF7HXJsUGx
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=HF7HXJsUGx&noteId=tGjFltldc6
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

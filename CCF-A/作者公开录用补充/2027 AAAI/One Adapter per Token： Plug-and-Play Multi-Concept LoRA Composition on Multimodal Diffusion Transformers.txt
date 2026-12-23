@@ -1,0 +1,15 @@
+﻿题目　One Adapter per Token: Plug-and-Play Multi-Concept LoRA Composition on Multimodal Diffusion Transformers
+会议　2027 AAAI
+展示形式　未核实具体展示形式
+录用类别　作者明确声明已录用，未计入主目录统计
+论文类别　作者说明未细分或未核实轨道
+
+关键词（自动提取自题目和摘要）　adapters；Multimodal Diffusion Transformers；Plug-and-Play Multi-Concept LoRA Composition；Token；subject
+
+摘要
+A LoRA adapter teaches a text-to-image model one new subject from a few photos, then loads and unloads without a trace. Creators train and share such adapters across companies and open communities, so generating one learned subject is easy. Generating two or more learned subjects in one image still fails: traits leak, positions go wrong, and identities drift. On the strongest open backbones, blending the adapters at tuned ratios only rescales each subject's update. Every token still receives every adapter. We reframe composition from blending adapters to binding, assigning each prompt word and each image patch to at most one owning concept. Three findings ground the binding. First, two adapters' updates collide rather than mix when summed on the same token, and the collision grows with training. Second, no tested merge weight escapes: an update below its trained strength loses its subject. Third, in the tested settings the base model, not the adapters, sets where each subject stands, as routing moves a subject less than a new seed does. From these findings we propose Token-Wise Exclusive LoRA Routing (TWLR), a generation-time binding with no retraining and no user-drawn layout. We also enable plug-and-play over a loaded LoRA library through the same binding. The prompt alone picks which adapters act, and adapters it never names never touch the image. On the MMDiT backbone FLUX, TWLR outperforms or matches every training-free composition method we test, on Qwen-Image it beats merging, and its Random Split configuration delivers most of the gain at 1.26x merging's cost.
+
+论文链接　https://arxiv.org/abs/2612.21383
+录用依据　arXiv 作者提交的公开说明，记录更新于 2026-12-15
+摘要来源　作者预印本，可能与会议最终版本不同
+备注　录用说明原文或节选　Extended version, with appendix, of the paper accepted at AAAI 2027

@@ -1,0 +1,15 @@
+﻿题目　MambaOPU: An FPGA Overlay Processor for State-space-duality-based Mamba Models
+会议　2025 DAC
+展示形式　【Oral】
+论文类别　Research Manuscript
+
+关键词（自动提取自题目和摘要）　FPGA Overlay Processor；MambaOPU；State-space-duality-based Mamba Models；SSD；NVIDIA A100 GPU
+
+摘要
+State-space models (SSMs), such as Mamba, have emerged as a promising alternative to Transformers. However, the recently developed Mamba2, based on state space duality (SSD), is highly memorybound and suffers from limited computation efficiency. This inefficiency arises from its irregular broadcast element-wise multiplications and structured sparse computations. In this work, we propose MambaOPU, an FPGA overlay processor, to accelerate SSD. First, to reduce memory overhead, we introduce a software-hardware co-optimized operator fusion framework. Specifically, operator merging combines adjacent broadcast multiplication and summation operations into a single descriptor, while operator backward shifting embeds segment multiplication into subsequent operations. Both techniques shorten the computation path and improve computation efficiency. Second, to enhance sparse computation efficiency, we skip zero-region computations using a tensor-reorder-and-group algorithm combined with a sparse-predefined data fetcher. Additionally, since Mamba integrates linear operations with SSD, we develop a reconfigurable systolic array to improve data reuse across different computation modes. Extensive experiment results demonstrate that MambaOPU achieves up to $1812 \times$ and $880.79 \times$ higher normalized throughput and up to $12908 \times$ and $24.27 \times$ higher energy efficiency over Intel Xeon Gold 6348 CPU and NVIDIA A100 GPU, respectively.
+
+论文链接　https://doi.org/10.1109/DAC63849.2025.11132895
+录用依据　DBLP 所列正式论文集 DAC · 1-7
+核对链接　https://dblp.org/rec/conf/dac/LuYZMSWZLH25
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W4414198410
+备注　Oral 依据为会议日程的逐篇报告时间。 https://62dac.conference-program.com/?post_type=page&p=15&id=RESEARCH513&sess=sess113

@@ -1,0 +1,15 @@
+﻿题目　SpInfer: Leveraging Low-Level Sparsity for Efficient Large Language Model Inference on GPUs
+会议　2025 EuroSys
+展示形式　【Oral】
+论文类别　主会论文
+
+关键词（自动提取自题目和摘要）　SpInfer；Low-Level Sparsity；Large Language Model Inference；GPUs；LLM inference
+
+摘要
+Large Language Models (LLMs) have demonstrated remarkable capabilities, but their immense scale poses significant challenges in terms of both memory and computational costs. While unstructured pruning offers promising solutions by introducing sparsity to reduce resource requirements, realizing its benefits in LLM inference remains elusive. This is primarily due to the storage overhead of indexing non-zero elements and the inefficiency of sparse matrix multiplication (SpMM) kernels at low sparsity levels (around 50%). In this paper, we present SpInfer, a high-performance framework tailored for sparsified LLM inference on GPUs. SpInfer introduces Tensor-Core-Aware Bitmap Encoding (TCA-BME), a novel sparse format that minimizes indexing overhead by leveraging efficient bitmap-based indexing, optimized for GPU Tensor Core architectures. Furthermore, SpInfer integrates an optimized SpMM kernel with Shared Memory Bitmap Decoding (SMBD) and asynchronous pipeline design to enhance computational efficiency. Experimental results show that SpInfer significantly outperforms state-of-the-art SpMM implementations (up to 2.14× and 2.27× over Flash-LLM and SparTA, respectively) across a range of sparsity levels (30% to 70%), with substantial improvements in both memory efficiency and end-to-end inference speed (up to 1.58×). SpInfer outperforms highly optimized cuBLAS at sparsity levels as low as 30%, marking the first effective translation of unstructured pruning's theoretical advantages into practical performance gains for LLM inference.
+
+论文链接　https://doi.org/10.1145/3689031.3717481
+录用依据　DBLP 所列正式论文集 EuroSys · 243-260
+核对链接　https://dblp.org/rec/conf/eurosys/FanYDLGWW025
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W4408891420
+备注　Oral 依据为会议官网的论文报告场次或报告时间表。 https://2025.eurosys.org/preliminary-program.html

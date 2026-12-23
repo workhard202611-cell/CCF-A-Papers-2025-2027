@@ -1,0 +1,15 @@
+﻿题目　AdERA: Adaptive Exponent Reuse for Lossless Allgather in Sharded MoE Training
+会议　2026 NeurIPS
+展示形式　【Poster】
+录用类别　Accept (poster)
+论文类别　主会研究论文
+
+关键词（自动提取自题目和摘要）　Sharded MoE Training；AdERA；Adaptive Exponent Reuse；Lossless Allgather；16 GPUs
+
+摘要
+In training Mixture-of-Experts (MoE) models, sharded data parallelism partitions each expert’s parameters across GPUs, requiring an Allgather operation to recon- struct the full weight matrix before each layer executes. This communication often dominates iteration time. Prior work often reduces this overhead using lossy compression methods that sacrifice accuracy, while existing lossless methods do not exploit cross-iteration exponent stability. In this paper, we propose Adaptive Exponent Reuse Allgather (AdERA), a lossless, system-aware communication method for sharded MoE training. We observe that after a brief warmup phase, the exponent values of most weights remain unchanged across iterations. Based on this, we cache exponents locally and transmit only the sign and mantissa when exponents are unchanged. The receiver reconstructs the original weights exactly by combining the cached exponents with the received data. Since parameter matrices vary in shape across layers, compression is applied only when it yields net time savings. Moreover, the compression operation is overlapped with both Allgather communication and computation. Our real experiments show that on OLMoE-1B- 7B at 16 GPUs, AdERA achieves a 3.70× speedup over the lossless baseline and 3.68× over the lossy baseline at 16 GPUs, while preserving bitwise-exact parameter reconstruction in all evaluated runs. The source code is publicly available.
+
+论文链接　https://openreview.net/forum?id=U4htEskiXj
+录用依据　NeurIPS 正式会议日程
+核对链接　https://neurips.cc/virtual/2026/poster/152302
+摘要来源　NeurIPS 官网

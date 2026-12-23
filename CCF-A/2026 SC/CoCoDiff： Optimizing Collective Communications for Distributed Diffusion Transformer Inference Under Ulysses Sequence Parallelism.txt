@@ -1,0 +1,14 @@
+﻿题目　CoCoDiff: Optimizing Collective Communications for Distributed Diffusion Transformer Inference Under Ulysses Sequence Parallelism
+会议　2026 SC
+展示形式　【Oral】
+论文类别　Technical Papers
+
+关键词（自动提取自题目和摘要）　Ulysses Sequence Parallelism；CoCoDiff；Optimizing Collective Communications；Distributed Diffusion Transformer Inference；Q/K computation
+
+摘要
+Diffusion Transformers (DiTs) are increasingly adopted in scientific computing, yet growing model sizes and resolutions make distributed multi-GPU inference essential. Ulysses sequence parallelism scales DiT inference but introduces frequent all-to-all collectives that dominate latency. Overlapping these with computation is difficult due to tight data dependencies, large messages, and asymmetric interconnect bandwidths. We introduce CoCoDiff, a distributed DiT inference engine exploiting two observations: (1) V requires only linear projection while Q/K need additional normalization and RoPE, enabling overlap of V's communication with Q/K computation; (2) adjacent denoising steps produce similar tensors, yielding temporal redundancy. CoCoDiff introduces three mechanisms: Tile-Aware Parallel All-to-all (TAPA) decomposes collectives into topology-aligned phases; V-First scheduling hides V's communication behind Q/K computation; and V-Major selective communication transmits only active projections on slow interconnects. On Aurora with four DiT models across 1–8 nodes (up to 96 Intel GPU tiles), CoCoDiff achieves an average speedup of 3.6×, peaking at 8.4×.
+
+论文链接　https://sc26.supercomputing.org/proceedings/papers/paper_pages/pap144.html
+录用依据　会议官网录用名单、论文集或正式日程
+核对链接　https://sc26.supercomputing.org/proceedings/papers/index.html
+摘要来源　会议官网

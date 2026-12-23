@@ -1,0 +1,16 @@
+﻿题目　QReS: Quantizing Recurrent Language Models Is Easier Than You Think
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　language modeling；linear attention；quantization；efficiency
+
+摘要
+Linear recurrences are becoming an increasingly common building block in large language models, replacing the growing KV cache of softmax attention with a fixed-size state that enables efficient decoding. However, the quantization stack has largely been developed around softmax Transformers, whose numerical properties and inference state differ from those of recurrent models, motivating quantization schemes tailored to recurrent structure. We study how quantizing linear recurrences differs from quantizing softmax attention along two axes. First, extra-state quantization concerns weights and activations outside the recurrent state, whose distributions are shaped indirectly by the sequence mixer during training. In controlled 1.3B models, we find that decayed recurrences develop much weaker residual outlier channels than softmax attention and are therefore easier to quantize without incoherence processing. Second, intra-state quantization concerns the recurrent state itself during decode, where repeated updates and recurrent decay create a different numerical problem from KV cache quantization. We use these insights to develop QReS, a pipeline that combines value-axis scale grouping, decay-based mixed-precision allocation and stochastic rounding for recurrent state quantization. Across Qwen-3.5 9B, Nemotron-H 8B, and Kimi-Linear 48B-A3B, QReS supports robust 8-bit state quantization and lower effective precision on shorter decode horizons. We implement QReS in vLLM and demonstrate end-to-end decode speedups.
+
+论文链接　https://openreview.net/forum?id=Eg1GBLzKmB
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=Eg1GBLzKmB&noteId=3tLsvBGkoU
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

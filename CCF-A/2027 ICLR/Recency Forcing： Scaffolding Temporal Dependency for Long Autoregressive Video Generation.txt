@@ -1,0 +1,16 @@
+﻿题目　Recency Forcing: Scaffolding Temporal Dependency for Long Autoregressive Video Generation
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　video generation；autoregressive model
+
+摘要
+Autoregressive (AR) video generation is causal by construction, yet how a generated frame depends on individual past context frames remains poorly understood, especially across the denoising steps of few-step distilled models. We introduce the \textbf{positional response} $R(\Delta, t_{\mathrm{denoise}})$, a perturbation-based sensitivity measure quantifying how strongly predictions depend on a context frame at temporal distance $\Delta$ and denoising step $t_{\mathrm{denoise}}$. Measured across distilled AR video diffusion models, $R$ reveals a consistent two-axis structure: influence decays rapidly with distance, while later denoising steps draw on a broader temporal window than earlier ones. Motivated by this, we propose \textbf{Recency Forcing}, applying a timestep-dependent \textbf{Temporal Response Bias (TRB)} to attention logits that scaffolds attention to match the measured response. This also mitigates \textit{KV eviction mismatch}, where distant frames must be evicted from the KV cache during long-horizon inference despite being available in training: since TRB already drives their influence toward zero, eviction has little impact, letting short-clip-trained models generate substantially longer videos. We further introduce \textbf{Biased Attention Reparameterization (BAR)}, an exact reformulation compatible with FlashAttention at negligible overhead. Recency Forcing supports both \textit{training-free} and \textit{training-based} settings, and experiments on VBench and VBench-Long show consistent long-horizon quality improvements with negligible inference overhead.
+
+论文链接　https://openreview.net/forum?id=LRD2eaJN3r
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=LRD2eaJN3r&noteId=Qvv75T706H
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

@@ -1,0 +1,16 @@
+﻿题目　CachedSearch: Training-Free Cached Exploration for Test-Time Search in Video Diffusion
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　test-time scaling；test-time search；best-of-N sampling；video diffusion models；video generation；feature caching；inference acceleration；training-free；diffusion；transformer
+
+摘要
+Test-time search reliably improves a pretrained video diffusion model, sample N candidates,scorethemwithaverifier,andkeepthebest. Butitiswastefulasevery candidateisfullydenoised,whileallbutonearediscarded. Weobservethatsearch uses only the verifier’s ranking of discarded candidates, not their pixels. A cheap, lossy rollout that preserves this ranking can therefore replace full generation dur- ing search. Training-free feature caching provides such a rollout. On 7,552 seed- matched cached and full-compute Wan2.1-T2V-1.3B videos on VBench, caching that halves candidate cost preserves verifier rankings with a median per-prompt Spearman correlation of 0.905. Its errors occur mostly among nearly tied candi- dates, yielding zero median regret. Under a Gaussian-copula model, the fraction of search gain preserved under ranking noise equals the latent rank correlation for every N, so cheaper candidates can widen search without compounding er- ror. CachedSearch explores all candidates with aggressive caching, then regen- erates only the winner at full compute from its seed, always returning an exact full-compute sample. At N = 8, it retains 94% of best-of-8’s reward gain at 63% of its cost. For under 2% more cost than best-of-4, it searches six candidates and achieves 11% more gain on VBench; with candidate pruning, it explores candi- dates 3.12×more cheaply than best-of-8. CachedSearch requires no training and applies to any sample-and-rank search with a training-free cache and verifier. Asinglethreshold,calibratedon50prompts,retainsatleast85%ofthegainwith 1.8–2.4×cheaper candidates on five of six models across four families, ranging from 1.3B to14B parameters. Code willbereleased.
+
+论文链接　https://openreview.net/forum?id=ir6D54QOU0
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=ir6D54QOU0&noteId=X60KNM13P9
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

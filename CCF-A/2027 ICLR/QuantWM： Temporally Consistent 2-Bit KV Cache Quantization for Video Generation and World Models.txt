@@ -1,0 +1,16 @@
+﻿题目　QuantWM: Temporally Consistent 2-Bit KV Cache Quantization for Video Generation and World Models
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Model quantization；KV cache；world model；video generation
+
+摘要
+KV cache memory has become a major deployment bottleneck for video generation and world models, which motivates low-bit quantization study for efficiency. Existing 2-bit KV cache quantization methods can achieve nearly quantitatively lossless performance on video benchmarks such as VBench, however, we find that they still cause severe temporal flickering and visual degradation. Meanwhile, deeper investigates show that Key quantization produces smaller reconstruction errors than Value, but surprisingly leads to much larger output degradation. We trace this discrepancy to attention: Key perturbations can change the attention logits, \textit{i.e.}, \textit{QK$^\top$}, and shift the temporal-spatial tokens selected by Queries. These observations motivate us to explicitly preserve attention logits and temporal-spatial token selection during KV cache quantization to alleviate the visual degradation problem. To address this issue, we present \textbf{Quant\textit{WM}}, a training-free 2-bit KV cache quantization framework for video generation and world models. \textbf{Quant\textit{WM}} introduces two complementary techniques to mitigate the attention shifts. Firstly, \textit{quantization-sensitivity-aware clustering (QSAC)} jointly considers historical Query sensitivity and residual ranges to select INT2-friendly Key centroids, which reduces quantization errors in channels that are more critical to attention. In addition, \textit{principal-subspace attention compensation (PSAC)} restores the remaining Key errors along the dominant Query subspace using low-rank projections, which provides a direct and efficient correction to stabilize attention logits. Extensive experiments on LingBot-World-v2, HY-World 1.5, Matrix-Game-2, Longcat-Video and Causal-Forcing demonstrate that \textbf{Quant\textit{WM}} significantly improves visual quality and temporal consistency, while outperforming existing methods across image and video quality metrics with up to \(6.20\times\) KV cache memory compression and limited additional overhead. The project page will be released soon.
+
+论文链接　https://openreview.net/forum?id=B3TYCMjqzj
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=B3TYCMjqzj&noteId=N5jgiI2DcD
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

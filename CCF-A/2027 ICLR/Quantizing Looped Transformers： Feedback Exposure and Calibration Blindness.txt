@@ -1,0 +1,16 @@
+﻿题目　Quantizing Looped Transformers: Feedback Exposure and Calibration Blindness
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　looped transformers；post-training quantization；weight-only quantization；GPTQ；recurrent inference；low-bit inference；model compression
+
+摘要
+Looped transformers reuse weights across recurrence steps, making low-bit quantization especially attractive. We identify two distinct failure modes of standard post-training quantization. On Huginn-3.5B, per-channel INT4 fails primarily at the non-residual loop-entry adapter, while quantizing the residual core is much less damaging. We call this *feedback exposure*: a quantized layer perturbs the recurrent state without an identity path, and the resulting error is fed back at later steps. A similar asymmetry appears in R-Llama, and controlled experiments on linear filters and Mamba state-space models show that feedback exposure also occurs outside transformers. Grouped INT4 reveals a separate failure, *calibration blindness*: one-step GPTQ builds each shared layer's Hessian from step-0 activations only, as standard implementations do, leaving input directions used later in the recurrence nearly unweighted. Across nine checkpoints from seven looped architectures, one-step GPTQ is worse than round-to-nearest (RTN) on the primary task metric for six checkpoints, four of them without an adapter. Accumulating the GPTQ Hessian across recurrence steps outperforms both one-step GPTQ and RTN on all nine checkpoints and recovers bf16-level GSM8K accuracy on Huginn under strict exact match. These results separate two questions for PTQ on looped models: where quantization error enters the recurrence, and which states calibration sees.
+
+论文链接　https://openreview.net/forum?id=hsO0iX5XH3
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=hsO0iX5XH3&noteId=gIY5Ms73YQ
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

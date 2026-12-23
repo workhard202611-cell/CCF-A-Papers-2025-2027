@@ -1,0 +1,14 @@
+﻿题目　Demystifying the Performance of Kernel-Bypass TCP Stacks
+会议　2026 ACM SIGOPS ATC
+展示形式　【Oral】
+论文类别　主会正式论文集
+
+关键词（自动提取自题目和摘要）　Kernel-Bypass TCP Stacks；gap；Demystifying；kTCP；factors
+
+摘要
+Kernel-bypass TCP stacks (uTCPs) typically deliver several-fold higher throughput and an order of magnitude lower tail latency than in-kernel TCP (kTCP), yet their performance advantages still lack comprehensive and systematic explanation. Existing analyses with side-by-side benchmarking and profiling fail to identify and disentangle individual factors’ contributions, as stacks differ in many aspects simultaneously. This paper instead conducts an iterative ablation study that identifies performance factors from uTCPs and reproduces them in kTCP one by one to estimate their contributions. Focusing on small-message RPC scenarios, we identify 11 such factors that jointly close the 3.81 × per-request processing time gap between kTCP and the fastest uTCP to within 5%, while also achieving comparable latency. Our study reveals that uTCPs benefit most from feature specialization (closing 49% of the gap): they shed stack functionality such as security hardening and protocol completeness, resulting in reduced instruction count. Meanwhile, uTCPs apply architectural improvements (closing 35% of the gap) by achieving better data locality and scheduling for higher execution efficiency. The remaining implementation optimizations close the final 16% of the gap. Notably, kernel-bypass itself is neither sufficient nor necessary: eliminating syscall overhead accounts for only \({\sim }5\%\) of the gap, and all identified factors can be reproduced within the kernel. Overall, no single factor dominates the gap. Crucially, most contributors involve a deployment tradeoff: uTCPs gain speed by sacrificing generality, security, or resource sharing.
+
+论文链接　https://doi.org/10.1145/3828523.3857105
+录用依据　Crossref 出版登记 · Proceedings of the 2026 ACM SIGOPS Annual Technical Conference · 2069-2084
+核对链接　https://atc.sigops.org/2026/schedule.html
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W7227710470

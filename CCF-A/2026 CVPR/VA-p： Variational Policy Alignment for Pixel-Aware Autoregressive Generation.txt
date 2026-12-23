@@ -1,0 +1,15 @@
+﻿题目　VA-p: Variational Policy Alignment for Pixel-Aware Autoregressive Generation
+会议　2026 CVPR
+展示形式　【Poster】
+论文类别　主会论文
+
+关键词（自动提取自题目和摘要）　VA；Pixel-Aware Autoregressive Generation；AR generators；ELBO；tokenizers
+
+摘要
+Autoregressive (AR) visual generation relies on tokenizers to map images to and from discrete sequences. However, tokenizers are trained to reconstruct clean images from ground-truth tokens, while AR generators are optimized only for token likelihood. This misalignment leads to generated token sequences that may decode into low-quality images, without direct supervision from the pixel space. We propose VA-\boldsymbol \pi , a lightweight post-training framework that directly optimizes AR models with a principled pixel-space objective. VA-\pi formulates the generator-tokenizer alignment as a variational optimization, deriving an evidence lower bound (ELBO) that unifies pixel reconstruction and autoregressive modeling. To optimize under the discrete token space, VA-\pi introduces a reinforcement-based alignment strategy that treats the AR generator as a policy, uses pixel-space reconstruction quality as its intrinsic reward. The reward is measured by how well the predicted token sequences can reconstruct the original image under teacher forcing, giving the model direct pixel-level guidance without expensive free-running sampling.The regularization term of the ELBO serves as a natural regularizer, maintaining distributional consistency. VA-\pi enables rapid adaptation of existing AR generators, without neither tokenizer retraining nor external reward models. With only 1% ImageNet-1K data and 25 minutes of tuning, it reduces FID from 14.36 to 7.65 and improves IS from 86.55 to 116.70 on LlamaGen-XXL, while also yielding notable gains in the text-to-image task on GenEval for both visual generation model (LlamaGen: from 0.306 to 0.339) and unified multi-modal model (Janus-Pro: from 0.725 to 0.744).
+
+论文链接　https://openaccess.thecvf.com/content/CVPR2026/html/Liao_VA-p_Variational_Policy_Alignment_for_Pixel-Aware_Autoregressive_Generation_CVPR_2026_paper.html
+录用依据　CVF Open Access 主会论文集
+核对链接　https://cvpr.thecvf.com/virtual/2026/poster/39182
+摘要来源　CVF Open Access（ai-conferences 快照）
+备注　日程原题为 VA-π: Variational Policy Alignment for Pixel-Aware Autoregressive Generation。已通过日程页提供的 CVF 出版链接核实。

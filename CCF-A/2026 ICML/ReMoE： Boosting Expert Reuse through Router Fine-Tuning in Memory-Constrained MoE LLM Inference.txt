@@ -1,0 +1,15 @@
+﻿题目　ReMoE: Boosting Expert Reuse through Router Fine-Tuning in Memory-Constrained MoE LLM Inference
+会议　2026 ICML
+展示形式　【Poster】
+录用类别　Accept (regular)
+论文类别　主会研究论文
+
+关键词（作者关键词，OpenReview）　Mixture-of-Experts；On-Device Inference；Expert Offloading；Temporal Locality；Hardware-Aware Fine-Tuning；I/O Optimization；Fine-Grained MoE
+
+摘要
+Fine-grained Mixture-of-Experts (MoE) models sparsely activate only a subset of experts per token, reducing activated computation while maintaining high model capacity. However, in memory-constrained inference scenarios, only a small set of experts can be cached. Experts not in the cache must be fetched from slow external storage (e.g., UFS), leading to frequent evictions and substantial I/O overhead. We propose ReMoE, a router fine-tuning framework designed to boost token-wise expert reuse. ReMoE biases the router toward recently selected experts, producing temporally stable routing that better matches cache locality constraints. By increasing short-horizon expert reuse, ReMoE reduces expert fetches from storage without adding inference-time computation. Experiments on DeepSeek and Qwen models show that ReMoE improves expert reuse by 26\% while maintaining downstream task performance. Real-system evaluations further confirm these benefits, improving output throughput by 8.4\% under vLLM GPU--CPU expert offloading and reducing TPOT by 43.6-49.8\% under llama.cpp on Jetson Orin NX, corresponding to a 1.77-1.99$\times$ decode speedup across diverse workloads. Checkpoints and usage instructions are available at https://github.com/BUAA-OSCAR/ReMoE.
+
+论文链接　https://openreview.net/forum?id=ylAhgNb2ak
+录用依据　ICML 正式会议日程
+核对链接　https://icml.cc/virtual/2026/poster/60585
+摘要来源　ICML 官网

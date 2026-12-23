@@ -1,0 +1,16 @@
+﻿题目　Representation Distribution Matching for One-Step Visual Generation
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Image Generation；Few-step Generation；Distribution Matching
+
+摘要
+We study the design space of Representation Distribution Matching (RDM), our name for the paradigm that trains a one-step image generator by matching generated and reference feature distributions under frozen pretrained encoders. We identify two design axes, how the distributions are compared and the representations they are compared in, and controlled studies along them yield three findings. First, the classical MMD, which could not train convincing generators a decade ago, becomes a strong and scalable objective once estimated well. Second, the size of the generated batch then becomes the key variable in post-training, with an optimum above 2048, far beyond usual batch sizes. Third, any single representation can be gamed, driven below the real score while images stay visibly fake, so we match against a balanced battery of encoders and evaluate with SW₍r14₎, a Sliced-Wasserstein distance over 14 encoders that uses a different discrepancy from the training loss and that we check on held-out and family-disjoint encoders, three learned preference models, and a blinded comparison by GPT-6-Astra. Combining the preferred choices yields improved RDM (iRDM). It sets the one-step state of the art on ImageNet at SW₍r14₎ 1.30, corroborated by PickScore, a human-preference proxy our objective never optimizes, which prefers it over the prior best one-step generator on 71.2% of matched samples, as do HPSv2.1 and ImageReward. The same recipe post-trains the four-step FLUX.2 [klein] into a one-step generator by distilling a reference curated with PickScore and the GenEval detector, which accounts for its gain over the four-step version on GenEval (0.826 vs. 0.794 for the released checkpoint; two re-trained runs average 0.802) and, on COCO prompts, PickScore (22.76 vs. 22.58), in 90 H200 GPU-hours plus a one-time 96 H100 GPU-hour reference build. Code will be released.
+
+论文链接　https://openreview.net/forum?id=DCZbEQAfHw
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=DCZbEQAfHw&noteId=tt4WegHTH2
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

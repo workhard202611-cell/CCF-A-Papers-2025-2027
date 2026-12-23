@@ -1,0 +1,16 @@
+﻿题目　CoeF-SFL: Preserving Collaborative Server-Client Learning in Split Federated Learning with Enhanced Communication Efficiency
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Split learning；Federated learning；Split federated learning；Communication efficiency
+
+摘要
+Split Federated Learning (SFL) enables resource-constrained clients to participate in collaborative training, but vanilla SFL exchanges smashed data and gradients at every batch, which incurs significant communication overhead. Recent methods reduce this overhead with an auxiliary network at the client-side cut layer. However, we identify that this approach makes the client optimize a local objective that differs from the end-to-end objective, which fundamentally limits the collaborative training between the client and the server. We propose Compensated Feedback based SFL (CoeF-SFL), a communication-efficient framework that retains the end-to-end objective without any auxiliary network. In CoeF-SFL, the client and the server exchange the smashed data and the gradients once per round and reuse them during local training. Since this reuse makes the gradients stale on the client side, we compensate them with a curvature-based correction in the activation space and develop two variants. CoeF-D approximates the Hessian with a diagonal gradient outer product, while CoeF-J exploits the tractable Jacobian-based Hessian of a surrogate loss that upper-bounds the true loss. We show that this client-side staleness, rather than the model drift of local updates, causes the degradation, and that the compensation turns the local objective of the client into a Gauss--Newton-type model of the end-to-end loss, which CoeF-J minimizes by majorization--minimization, with an $O(1/\sqrt{T})$ convergence guarantee. Across vision and language tasks, model capacities, cut layers, and data distributions, CoeF-SFL significantly outperforms auxiliary-network-based methods under the same communication frequency, and the improvement is most substantial on vision tasks. Code is available at \url{https://anonymous.4open.science/r/CoeF-SFL-2686/README.md}
+
+论文链接　https://openreview.net/forum?id=MV1U3w5VXL
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=MV1U3w5VXL&noteId=XggHRFb2RJ
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

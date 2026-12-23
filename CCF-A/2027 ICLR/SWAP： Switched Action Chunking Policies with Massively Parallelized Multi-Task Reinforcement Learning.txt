@@ -1,0 +1,16 @@
+﻿题目　SWAP: Switched Action Chunking Policies with Massively Parallelized Multi-Task Reinforcement Learning
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　reinforcement learning；multi-task；action chunking；massive parallelization
+
+摘要
+In massively parallel on-policy Reinforcement Learning (RL), performance saturates beyond a certain environment count because additional environments yield redundant trajectories due to executing similar actions sampled around the policy mean. Standard entropy regularization fails to address this, leading prior single-task methods to artificially partition environments across follower policies to force behavioral diversity with separate entropy bonuses. We propose that scaling *multi-task* reinforcement learning in this regime is unique in that policies inherently provide behavioral diversity by virtue of solving multiple tasks. The key insight is that agents can execute cross-task or *switched* actions during any task's rollout, using the otherwise excess rollout capacity of massively parallel simulation. However, utilizing this diversity to induce coherent exploration requires temporal commitment through action chunking. During a rollout, in a designated subset of parallel environments per task, policies replan by sampling action chunks across all task policies and executing the candidate that maximizes the $Q$ value under the true task. By relying on pathwise policy gradients that differentiate directly through the critic, the policy absorbs this off-policy exploration without importance sampling correction. We call this framework Switched Action Chunking Policies (SWAP), which only incurs inference overhead during training that scales linearly with the number of tasks. In Meta-World, SWAP outperforms recent methods addressing performance saturation in the massively parallelized regime.
+
+论文链接　https://openreview.net/forum?id=3ST1VLm85N
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=3ST1VLm85N&noteId=DleAShoGPu
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

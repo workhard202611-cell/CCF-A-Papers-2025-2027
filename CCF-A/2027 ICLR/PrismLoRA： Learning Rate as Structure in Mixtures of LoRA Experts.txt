@@ -1,0 +1,16 @@
+﻿题目　PrismLoRA: Learning Rate as Structure in Mixtures of LoRA Experts
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　parameter efficient fine-tuning；MoE-LoRA；domain adaptation；multi-task learning
+
+摘要
+Mixtures of LoRA experts (MoE-LoRA) are reported to outperform standard LoRA in multi-task learning, yet prior comparisons mainly use a single fixed learning rate, rather than finely tuning each method's own learning rate. We ask, *what does MoE-LoRA structure add over LoRA at a fairly & finely tuned learning rate?* We tune each method's learning rate and report two key findings: 1) **MoE-LoRA structures act mainly as hidden learning-rate multipliers**, *e.g.*, tuning learning rate per method already removes 89% (vision) and 96% (language) of cross-method accuracy variance. 2) **Different tasks require significantly different optimal learning rates**, which a single global learning rate cannot provide, *e.g.*, on the same smallNORB images, predicting camera azimuth needs a large learning rate while predicting elevation needs a small one. We explain Finding 2 via Bayesian linear estimation, where the learning rate sets the adaptation gain (*i.e.*, how far training moves pretrained weights toward fitting the training labels). A task where pretrained features already predict its label well has small prior variance and needs only a small gain. Moreover, we show that tasks should share LoRA parameters only when they require similar learning rates. We therefore propose PrismLoRA, which 1) splits LoRA rank into blocks trained at distinct learning rates and 2) assigns each task to the block matching its optimal rate (estimated automatically from validation curves). We conduct experiments across 14 vision and 9 language tasks at matched parameters. PrismLoRA outperforms LoRA and seven finely tuned MoE-LoRA baselines on vision benchmarks, beating the strongest baseline by 2.63 points on VTAB-6 and 1.35 on Structured-8. On language, PrismLoRA selects a single shared block and matches tuned LoRA, while no MoE-LoRA baseline exceeds it beyond seed noise. Per-table/figure reproducible code: https://anonymous.4open.science/r/PrismLoRA-182E
+
+论文链接　https://openreview.net/forum?id=O7o1Sq3h1I
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=O7o1Sq3h1I&noteId=Wr2AIEMorS
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

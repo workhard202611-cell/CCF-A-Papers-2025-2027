@@ -1,0 +1,16 @@
+﻿题目　ReSync: Re-Aligning the Two Clocks of Asynchronous World-Action Models
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　world-action models；test-time compute；asynchronous denoising；diffusion policy；robot manipulation；inference-time scaling
+
+摘要
+Joint world-action models often denoise actions in a few steps while refining future video for many more. The asymmetry keeps control fast and the predicted future sharp, but it also creates two inference clocks: an action can become executable before the world evidence that should justify it has resolved. We use the commitment-evidence gap to diagnose this mismatch. Across a controlled family of X-WAM sampling schedules, widening the gap reverses the preferred use of test-time compute: candidate selection loses value while advancing world evidence gains it, and the reversal persists when candidate selection receives the same 3.40× budget as our method. ReSync turns this observation into an inference rule. It pauses the action at a point the model was trained to support, advances only the world, and then resumes the native action schedule, adding no parameters and no action-denoising updates. On a frozen 960-rollout RoboCasa panel, ReSync improves X-WAM from 80.31% to 84.79%. At the same 3.40× forward budget, five natural alternatives (waiting, resampling candidates, extending action denoising, synchronizing the two streams, and warm-starting the world) reach between 80.52% and 82.92%, and a fully synchronized schedule at 5.00× reaches 83.23%. Reaching the same world state in fewer, larger steps keeps most of the gain (83.85%) at 1.80× compute. Fixed on the native schedule, the rule also selects strong operating points on two held-out schedules, and it improves RoboTwin 2.0 by 2.67 pp and a two-clock Cosmos Policy interface by 4.38 pp. In our experiments, which clock the extra computation advances matters more than how much of it there is.
+
+论文链接　https://openreview.net/forum?id=be3fTom0Tt
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=be3fTom0Tt&noteId=rZjWCBZF7u
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

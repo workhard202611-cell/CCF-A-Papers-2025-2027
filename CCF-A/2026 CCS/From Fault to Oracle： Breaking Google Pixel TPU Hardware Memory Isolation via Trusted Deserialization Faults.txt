@@ -1,0 +1,15 @@
+﻿题目　From Fault to Oracle: Breaking Google Pixel TPU Hardware Memory Isolation via Trusted Deserialization Faults
+会议　2026 CCS
+展示形式　【Oral】
+论文类别　主会正式论文集
+
+关键词（自动提取自题目和摘要）　GSC；Trusted Deserialization Faults；Oracle；Google；Pixel
+
+摘要
+Modern mobile systems increasingly rely on dedicated AI/ML accelerators, such as neural processing units (NPUs) and Tensor Processing Units (TPUs), to meet the latency, energy, and privacy demands of on-device inference. These accelerators are often treated as part of the trusted hardware base (THB), with their code and memory protected by surrounding trusted components. On Google's Pixel platform, the TPU is intended to remain inaccessible even to a compromised host, with protection anchored by the Google Tensor Security Core (GSC). In this paper, we analyze the isolation architecture of the Pixel TPU and the protection boundary enforced by GSC. We show that, although the host cannot directly cross the hardware isolation boundary, it can still break the intended confidentiality guarantee by using two legitimate channels: the kernel control interface (KCI) and the fault-log buffer. This composition yields a fault-oracle attack that enables arbitrary reads from protected TPU memory, with fault metadata exposed through the log interface serving as a repeatable disclosure channel. The underlying issue is a structural disconnect in GSC's boundary enforcement. While GSC validates the top-level host-supplied buffer at the isolation boundary, the zero-copy parser could reinterpret attacker-controlled offsets as trusted derived pointers, without re-establishing the original memory-safety invariant. We further build a lightweight static taint analyzer and systematically identify fault-oracle gadgets across command handlers. On the two Google Pixel A-series production devices, the Pixel 9a and the Pixel 10a, we found 21 reachable sites, through which we could recover the complete protected TPU image, including both the protected DRAM contents and the on-chip runtime state. We responsibly disclosed the vulnerabilities to Google through the Android Vulnerability Reward Program, and Google acknowledged the report and initiated remediation.
+
+论文链接　https://doi.org/10.1145/3830454.3846589
+录用依据　Crossref 出版登记 · Proceedings of the 2026 ACM SIGSAC Conference on Computer and Communications Security · 2955-2969
+核对链接　https://sigsac.org/ccs/CCS2026/program/accepted-papers.html
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W7225918390
+备注　Oral 依据为会议官网的论文报告场次或报告时间表。 https://www.sigsac.org/ccs/CCS2026/program/schedule.html

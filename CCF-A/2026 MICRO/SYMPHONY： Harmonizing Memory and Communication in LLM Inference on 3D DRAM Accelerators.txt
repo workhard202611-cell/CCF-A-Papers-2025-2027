@@ -1,0 +1,14 @@
+﻿题目　SYMPHONY: Harmonizing Memory and Communication in LLM Inference on 3D DRAM Accelerators
+会议　2026 MICRO
+展示形式　【Oral】
+论文类别　Session 8A: PIM & Near-Memory Long-Context LLM Serving
+
+关键词（自动提取自题目和摘要）　KV cache；3D DRAM Accelerators；SYMPHONY；Communication；Harmonizing Memory
+
+摘要
+In modern LLM autoregressive decoding, model weights and the KV cache can reach hundreds of gigabytes, leading to substantial data movement during execution. Because decoding has low arithmetic intensity, data movement dominates both latency and energy. 3D DRAM accelerators address this bottleneck by colocating compute with stacked DRAM, keeping weights and the KV cache physically close to processing units. When scaled across hundreds of dies interconnected in a mesh, large weight and KV cache tensors can remain near compute, significantly reducing the latency and energy costs of data movement. However, this approach requires careful tensor partitioning and co-optimization of computation, activation communication, and memory access, especially under limited interconnect bandwidth and non-uniform mesh connectivity. To address these challenges, we propose SYMPHONY, a framework that orchestrates the lock-step interplay of memory, compute, and communication. By analyzing six key operators that dominate decode latency, SYMPHONY identifies the specific resource constraints of each, whether they are bound by memory bandwidth, compute or communication. SYMPHONY coordinates these distinct operational profiles by managing the data placement of both the weights and the KV Cache. For weights, SYMPHONY maps memory-bound operators across all PEs to maximize aggregate memory bandwidth while localizing communication-heavy operators to internal PEs. For the KV Cache, SYMPHONY localizes it for short sequences to minimize data movement cost and expands it across all PEs for long contexts when memory is the bottleneck. Furthermore, to refine this coordination, we introduce Border-Enhanced AllReduce Mapping (BEAM), a collective algorithm that utilizes border PEs as auxiliary communication paths. This choreographed approach allows SYMPHONY to achieve 1.35-1.67x lower decode-stage latency compared to state-of-the-art weight partitioning strategies.
+
+论文链接　https://www.microarch.org/micro59/program/#:~:text=SYMPHONY%3A%20Harmonizing%20Memory%20and%20Communication%20in%20LLM%20Inference%20on%203D%20DRAM%20Accelerators
+录用依据　会议官网录用名单、论文集或正式日程
+核对链接　https://www.microarch.org/micro59/program/
+摘要来源　PaperHub 整理库所列英文摘要（按 MICRO 2026 报告场次和题名比对，可能与最终版有差异） https://xuanway.github.io/paperhub/MICRO/2026/Session-8A/symphony-harmonizing-memory-and-communication-in-llm-inference-on-3d-dram-accelerators/

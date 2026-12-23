@@ -1,0 +1,15 @@
+﻿题目　TritonTune: LLM-Guided Multi-Agent Optimization of GPU Kernel Configurations
+会议　2026 NeurIPS
+展示形式　【Poster】
+录用类别　Accept (poster)
+论文类别　主会研究论文
+
+关键词（自动提取自题目和摘要）　LLM-Guided Multi-Agent Optimization；TritonTune；GPU Kernel Configurations；NVIDIA V100
+
+摘要
+Tuning Triton GPU kernel launch configurations is a critical but labor-intensive step in production ML system deployment. Existing approaches rely on exhaustive autotuning, which requires manually defined search spaces and becomes prohibitively slow for the long tail of operator shapes. We present **TritonTune**, a multi-agent system that combines LLM-guided search with closed-loop empirical validation to optimize Triton kernel configurations safely and efficiently. TritonTune pairs two domain-specialized LLM agents with complementary expertise in data movement and compute resource allocation, resolves their proposals through a lightweight orchestration layer, and refines the best candidate through a phased benchmark search on real hardware. Per-agent feedback drives targeted corrections when regressions occur, and a hardware-validated fallback ensures that no accepted configuration measures slower than the original on the tuned kernel, shape, and device. On 19 TritonBench kernels and 393 input shapes spanning hand-written, `torch.compile`-generated, and quantized operators, TritonTune achieves a **2.24×** per-shape geometric-mean speedup on an NVIDIA V100 with 82% of shapes improved, with no accepted shape measuring slower than the original. Cross-GPU runs on L40S, A40, and A100 further confirm that our design generalizes beyond V100. These results show that LLM-guided multi-agent optimization, when grounded in hardware measurement, can serve as a practical, safe complement to exhaustive autotuning.
+
+论文链接　https://openreview.net/forum?id=0JiQIE135s
+录用依据　NeurIPS 正式会议日程
+核对链接　https://neurips.cc/virtual/2026/poster/156111
+摘要来源　NeurIPS 官网

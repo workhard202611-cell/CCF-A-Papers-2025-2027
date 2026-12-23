@@ -1,0 +1,14 @@
+﻿题目　QCFuse: Query-Aware Cache Fusion via Compressed View for Efficient RAG Serving
+会议　2027 VLDB
+展示形式　未核实具体展示形式
+论文类别　PVLDB Vol. 20 No. 3（至少 8 页）
+
+关键词（自动提取自题目和摘要）　QCFuse；Query-Aware Cache Fusion；Compressed View；Efficient RAG Serving；token
+
+摘要
+Retrieval-augmented generation (RAG) improves LLM answer quality by grounding responses in external evidence, but prefilling long retrieved contexts dominates serving latency. RAG cache fusion mitigates this bottleneck by reusing precomputed key-value (KV) caches for retrieved chunks and selectively recomputing tokens under the current prompt. Yet in online serving, selecting these tokens both rapidly and accurately remains a key challenge: fast query-agnostic or final-layer selectors often miss relevant evidence, whereas full-view query-aware selectors must inspect states across all context tokens and layers before recomputation, stalling the layer-wise fusion pipeline. We present QCFuse, a compressed-view query-aware selector for natural-language RAG cache fusion. QCFuse jointly compresses the token and layer views by combining chunk-anchor query probing with full-context scoring restricted to offline-profiled critical layers. This dual-view design accurately localizes tokens for recomputation while cutting serialized pre-fusion overhead. We further derive analytical cost bounds to quantify the online savings of dual-view compression and prove that QCFuse reduces pre-fusion KV-cache reads compared with the state-of-theart full-view selector ProphetKV. We implement QCFuse in SGLang and evaluate it across five open-weight LLMs and seven workloads. At its highest-quality operating point, QCFuse achieves a 1.73× speedup in time to first token (TTFT) with under 1% aggregate quality loss relative to Full Prefill. At matched aggregate quality, QCFuse achieves up to a 1.48× speedup over ProphetKV.
+
+论文链接　https://www.vldb.org/pvldb/vol20/p677-ni.pdf
+录用依据　会议官网录用名单、论文集或正式日程
+核对链接　https://www.vldb.org/pvldb/volumes/20/
+摘要来源　PVLDB 论文首页，按双栏提取　https://www.vldb.org/pvldb/vol20/p677-ni.pdf

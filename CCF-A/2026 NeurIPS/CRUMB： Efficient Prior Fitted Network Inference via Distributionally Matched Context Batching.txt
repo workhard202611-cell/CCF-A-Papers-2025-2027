@@ -1,0 +1,15 @@
+﻿题目　CRUMB: Efficient Prior Fitted Network Inference via Distributionally Matched Context Batching
+会议　2026 NeurIPS
+展示形式　【Poster】
+录用类别　Accept (poster)
+论文类别　主会研究论文
+
+关键词（自动提取自题目和摘要）　CRUMB；Fitted Network Inference；Matched Context Batching；test queries；PFN architectures
+
+摘要
+Prior-fitted networks (PFNs) are a promising class of tabular foundation models that perform in-context learning, whereby the entire labelled training set is supplied as context, and predictions for test queries are produced in a single forward pass. However, the quadratically scaling self-attention mechanism in many PFN architectures makes inference prohibitive for very large training datasets. We propose $\textbf{CRUMB}$ ($\textbf{C}$lustered $\textbf{R}$etrieval $\textbf{U}$sing $\textbf{M}$inimised-MMD $\textbf{B}$atching), a three-stage inference wrapper that (i) clusters the test queries, (ii) selects a small, distributionally matched training subset for each cluster by greedily minimising the maximum mean discrepancy (MMD), and (iii) runs exact PFN inference on each reduced-context batch. CRUMB is architecture-agnostic and requires no retraining. On the 51-dataset TabArena benchmark, evaluated across three PFN architectures (TabPFNv2, TabICLv1, TabICLv2), and on the 195-dataset TabZilla benchmark, we show that CRUMB outperforms similar scalable context selection strategies, with an identical ranking on both collections. At $10^{6}$ training rows, CRUMB reduces end-to-end time and peak GPU memory by over two orders of magnitude relative to full-context inference, while retaining the best accuracy among the scalable methods. We also show that CRUMB is resilient to covariate drift, as the MMD-minimisation step naturally helps align the training context distribution to match the current test batch distributions.
+
+论文链接　https://openreview.net/forum?id=z3XMLStVPC
+录用依据　NeurIPS 正式会议日程
+核对链接　https://neurips.cc/virtual/2026/poster/148277
+摘要来源　NeurIPS 官网

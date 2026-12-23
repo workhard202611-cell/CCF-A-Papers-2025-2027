@@ -1,0 +1,15 @@
+﻿题目　POD-Attention: Unlocking Full Prefill-Decode Overlap for Faster LLM Inference
+会议　2025 ASPLOS
+展示形式　【Oral】
+论文类别　主会论文
+
+关键词（自动提取自题目和摘要）　POD-A ttention；Faster LLM Inference；Unlocking Full Prefill-Decode Overlap；decode phases；attention computation
+
+摘要
+Each request in LLM inference goes through two phases: compute-bound prefill and memory-bandwidth-bound decode . To improve GPU utilization, recent systems use hybrid batching that combines the prefill and decode phases of different requests into the same batch. This approach optimizes linear operations but remains inefficient for attention computation because existing attention kernels specialize execution independently for the prefill and decode phases . In this paper, we present POD-A ttention - the first GPU kernel that efficiently computes attention for hybrid batches. POD-A ttention to maximize the utilization of both compute and memory bandwidth by carefully allocating the GPU's resources such that prefill and decode operations happen concurrently on the same multiprocessor. POD-A ttention speeds up attention computation by up to 59% (mean 28%), enabling higher throughput and lower latency LLM inference compared to the use of independently optimized prefill and decode attention kernels.
+
+论文链接　https://doi.org/10.1145/3676641.3715996
+录用依据　DBLP 所列正式论文集 ASPLOS (2) · 897-912
+核对链接　https://dblp.org/rec/conf/asplos/KamathPM0RP25
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W4408903522
+备注　Oral 依据为会议官网的论文报告场次或报告时间表。 https://www.asplos-conference.org/asplos2025/preliminary-program/

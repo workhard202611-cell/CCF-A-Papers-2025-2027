@@ -1,0 +1,15 @@
+﻿题目　GraphLAMA: Enabling Efficient Adaptation of Graph Language Models with Limited Annotations
+会议　2025 SIGKDD
+展示形式　【Oral】 【Poster】
+论文类别　Research Track
+
+关键词（自动提取自题目和摘要）　Graph Language Models；Efficient Adaptation；Limited Annotations；GraphLAMA；ICL
+
+摘要
+Large language models (LLMs) have demonstrated their strong capabilities in various domains, and have been recently integrated for graph analysis as graph language models (GLMs). With LLMs as the predictor, some GLMs can interpret unseen tasks described by natural language, and learn from a few examples in the prompts without parameter tuning, known as in-context learning (ICL). Another subset of GLMs utilizes abundant training labels to enhance model performance, known as instruction tuning. However, we argue that ICL on graphs has effectiveness issues due to fixed parameters and efficiency issues due to long context. Meanwhile, the large amount of labeled data required for instruction tuning can be difficult to obtain in real-world scenarios. To this end, we aim to introduce an extra parameter adaptation stage that can efficiently tailor GLMs to an unseen graph and task with only a few labeled examples, in exchange for better prediction accuracy and faster inference speed. For implementation, in this paper we propose GraphLAMA method, with its model backbone and learning schemes specialized for efficient tuning and inference. Specifically, for the model backbone, we use a graph neural network (GNN) with several well-designed components (e.g., hop encodings, gating modules) to transform nodes into the representation space of LLM tokens. Task instructions can then be represented as a mixture of node and language tokens. In the pre-training stage, all model parameters except for the LLM will be trained with different tasks (i.e., node matching, node classification, and link prediction) to capture general knowledge. In the adaptation stage, only a few pre-trained parameters will be updated based on few-shot examples. Extensive experiments on few/zero-shot node classification and summary generation show that our proposed GraphLAMA achieves state-of-the-art (SOTA) performance with 4.91% absolute improvement in accuracy. Compared with ICL, our inference speed can be 10 times faster under 5-shot setting. Our code is available on GitHub at https://github.com/BUPT-GAMMA/GraphLAMA.
+
+论文链接　https://doi.org/10.1145/3711896.3736991
+录用依据　DBLP 所列正式论文集 KDD (2) · 191-202
+核对链接　https://kdd.org/kdd2025/research-track-papers-2/
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W4412825844
+备注　展示形式按会议口头日程和海报分配表核对。https://kdd.org/kdd2025/author-presentation-instructions/

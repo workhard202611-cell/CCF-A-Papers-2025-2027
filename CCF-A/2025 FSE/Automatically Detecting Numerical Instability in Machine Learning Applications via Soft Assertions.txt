@@ -1,0 +1,14 @@
+﻿题目　Automatically Detecting Numerical Instability in Machine Learning Applications via Soft Assertions
+会议　2025 FSE
+展示形式　【Oral】
+论文类别　主会论文
+
+关键词（自动提取自题目和摘要）　Soft Assertions；Numerical bugs；Detecting Numerical Instability；Machine Learning Applications；ML applications
+
+摘要
+Machine learning (ML) applications have become an integral part of our lives. ML applications extensively use floating-point computation and involve very large/small numbers; thus, maintaining the numerical stability of such complex computations remains an important challenge. Numerical bugs can lead to system crashes, incorrect output, and wasted computing resources. In this paper, we introduce a novel idea, namely soft assertions (SA), to encode safety/error conditions for the places where numerical instability can occur. A soft assertion is an ML model automatically trained using the dataset obtained during unit testing of unstable functions. Given the values at the unstable function in an ML application, a soft assertion reports how to change these values in order to trigger the instability. We then use the output of soft assertions as signals to effectively mutate inputs to trigger numerical instability in ML applications. In the evaluation, we used the GRIST benchmark, a total of 79 programs, as well as 15 real-world ML applications from GitHub. We compared our tool with 5 state-of-the-art (SOTA) fuzzers. We found all the GRIST bugs and outperformed the baselines. We found 13 numerical bugs in real-world code, one of which had already been confirmed by the GitHub developers. While the baselines mostly found the bugs that report NaN and INF, our tool Soft Assertion Fuzzer found numerical bugs with incorrect output. We showed one case where the Tumor Detection Model, trained on Brain MRI images, should have predicted "tumor", but instead, it incorrectly predicted "no tumor" due to the numerical bugs. Our replication package is located at https://figshare.com/s/6528d21ccd28bea94c32.
+
+论文链接　https://doi.org/10.1145/3729394
+录用依据　DBLP 所列正式论文集 Proc. ACM Softw. Eng. · 2-FSE · 2806-2827
+核对链接　https://conf.researchr.org/track/fse-2025/fse-2025-research-papers
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W4411450118

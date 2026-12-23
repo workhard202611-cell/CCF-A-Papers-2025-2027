@@ -1,0 +1,16 @@
+﻿题目　OPTS-TTPO: Enhancing Finite-Sample Policy Gradient Learning with Tree Search
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　tree search；policy gradients；on-policy reinforcement learning；credit assignment
+
+摘要
+The policy-gradient theorem expresses the exact gradient as an expectation under the current policy, but practical methods estimate it from finitely many on-policy trajectories. Rare high-return trajectories may be missing from the policy-gradient estimate. We study whether tree search can improve their coverage under a finite budget while controlling the induced gradient bias. We introduce On-Policy Parallel Tree Search (OPTS) and Tree Trajectory Policy Optimization (TTPO) through \emph{on-policy tree trajectories}, which sample new suffixes from the current policy at visited states. This requires no action-distribution correction, but branching changes state visitation. Our Branch Aggregation Lemma underpins TTPO: branch-weighted tree statistics recover chain expectations when branch choices and weights are fixed before outgoing transitions are sampled. OPTS selects expansion states using estimated performance differences. Under deterministic dynamics, exact values, and max-backup advantages, the induced search policy's expected return improves monotonically with the budget. Adaptive expansion violates the lemma's condition; we bound its gradient bias and show that max backup adds prefix credit to actions leading to better discovered suffixes. \revision{With fixed-position branching, TTPG's measured relative bias decreases from $0.456$ to $0.400$, while NaivePG's rises to $2.757$ against a finite chain reference; branch weighting also improves the practical actor gradients on the same trees.} Exact-value search is monotone and learned-critic summaries improve in aggregate. At matched budgets, reward- and value-guided OPTS improve correct-answer coverage and majority-vote accuracy over i.i.d. baselines. The coverage--bias diagnostic shows a larger gain from OPTS + TTPG at a smaller bias shift than Fixed-branch + NaivePG. Under matched interaction or rollout budgets, OPTS-TTPO improves MuJoCo tail returns over PPO by up to $28.6\%$, raises Atari-57 human-normalized IQM from $0.357$ to $0.374$, and improves micro-averaged \texttt{pass@32} across all four Qwen3 models.
+
+论文链接　https://openreview.net/forum?id=iKbk6CgL1y
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=iKbk6CgL1y&noteId=BFzT2xb7DR
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

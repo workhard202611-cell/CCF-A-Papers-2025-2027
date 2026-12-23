@@ -1,0 +1,16 @@
+﻿题目　REVAR3R: GAUGE-AWARE PERTURBATION UNCERTAINTY FOR FEED-FORWARD 3D RECONSTRUCTION
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　3D reconstruction；uncertainty estimation；feed-forward 3D models；perturbation-based uncertainty；gauge ambiguity；similarity alignment；uncertainty calibration；point maps
+
+摘要
+A correctly reconstructed distant point appears uncertain even when a frozen 3D model processes equivalent inputs because its output frame rotates slightly. This exposes a weakness of training-free perturbation uncertainty: when outputs contain an unobserved symmetry, run-to-run variation potentially reflects symmetry rather than error. Existing alternatives have trade-offs: built-in confidence often ranks error poorly, while trained evidential heads require model-specific supervision. For point maps, this research derives a closed-form, error-independent variance term that grows with scene extent and potentially overwhelms the desired signal. Simulation reproduces the effect; real outputs of three backbones exhibit its predicted squared-distance signature on average in every tested dataset. ReVar3R robustly registers predictions to a common similarity frame before computing per-point variance, without retraining or modifying the frozen model. Its default configuration, ReVar3R-EQ, fuses the aligned photometric and view-order spreads with built-in confidence by equal-weight ranks, so no labelled data are needed to fit fusion weights; learned weights and magnitude calibration are optional. Across VGGT, $\pi^3$, and MASt3R on six datasets and 70 independent evaluation units, the same estimator on every backbone clearly lowers AUSE below built-in confidence in 15 of 18 conditions and raises it in 1. Against built-in confidence, the alignment-only core clearly wins 9 of 18 and two aligned perturbation families with equal weights win 11; weights learned on other scenes win 13 with no clear loss. Against a trained evidential head, the result is a trade-off: the head leads on TUM and its magnitude calibration transfers better to unseen scenes, whereas ReVar3R leads on DTU and KITTI and transfers across backbones without adaptation. Its ranking modestly improves per-view point filtering, but it does not improve a merged multi-view point cloud, detect stable systematic bias, aid novel-view synthesis, or transfer calibration across scenes.
+
+论文链接　https://openreview.net/forum?id=mBhT7xduiY
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=mBhT7xduiY&noteId=oIqaqVr1oN
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

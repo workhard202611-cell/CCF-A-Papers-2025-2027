@@ -1,0 +1,15 @@
+﻿题目　Concord: Rethinking Distributed Coherence for Software Caches in Serverless Environments
+会议　2025 HPCA
+展示形式　【Oral】
+论文类别　主会论文
+
+关键词（自动提取自题目和摘要）　Serverless Environments；Software Caches；Concord；Coherence；data item
+
+摘要
+Costly accesses to global storage substantially limit the performance of serverless functions. To mitigate this overhead, data can be cached in the memory of the nodes where functions are executed. Existing caching schemes either (1) restrict a data item to be cached in a single node, causing frequent remote reads or (2) allow a data item to be cached in multiple nodes concurrently, adding substantial overhead to maintain cache coherence. Unfortunately, current approaches are suboptimal for the access patterns present in serverless workloads, which are characterized by frequent reads to small data items, strong temporal locality, and a small number of nodes that concurrently execute functions of the same application. Driven by these insights, we propose Concord, a distributed software caching system tailored to serverless environments. Concord allows multiple copies of the same data item to be cached in different nodes concurrently, allowing each cache to satisfy local reads. To maintain coherence across software caches, Concord proposes a directory-based distributed coherence protocol. The protocol is inspired by hardware cache coherence, and is enhanced to minimize coherence traffic, reduce contention points, and be robust to node failures and frequent coherence domain changes. Further, with the Concord coherence protocol, we unlock two new capabilities in serverless environments: transactional storage accesses and transparent data-aware function placement. Compared to state-of-the-art severless caching schemes, Concord running on a 16-node cluster speeds-up execution by 2.4 × and improves throughput by 1.7 ×, while using only 6.2MB of otherwise idle application memory (i.e., 4.8% of the total application memory).
+
+论文链接　https://doi.org/10.1109/HPCA61900.2025.00043
+录用依据　DBLP 所列正式论文集 HPCA · 458-473
+核对链接　https://dblp.org/rec/conf/hpca/StojkovicAAIFXT25
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W4409248470
+备注　Oral 依据为会议官网的论文报告场次或报告时间表。 https://hpca-conf.org/2025/main-program/

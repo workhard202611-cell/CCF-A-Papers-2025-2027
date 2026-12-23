@@ -1,0 +1,16 @@
+﻿题目　QSpar: Co-Designing Sparse Attention and Quantized Weights for Long-Context Self-Speculative Decoding
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Speculative Decoding；Quantization；Sparse Attention；KV Cache；Efficient LLM Inference
+
+摘要
+Reducing KV-cache traffic alone is insufficient to eliminate drafting overhead in long-context self-speculative decoding. Under a fixed GPU memory budget, longer contexts constrain the feasible batch size, limiting the amortization of weight access across requests. A sparse-attention-based drafter further reduces draft-side KV-cache traffic but leaves repeated access to the target-sized drafter weights unchanged, exposing a substantial weight-side bottleneck. Low-bit weight quantization reduces this cost, but naively combining it with sparse attention degrades acceptance length. We address this runtime–acceptance trade-off through two key observations: token flips concentrate at low-margin positions, and the BF16 target token usually remains among a few top-ranked draft candidates. Based on these observations, QSpar combines a weight-quantized sparse drafter with a candidate Reranker and a margin-aware Reducer. The Reranker recomputes candidate logits using BF16 LM-head weights, while the Reducer selectively retains alternatives under a bounded candidate budget. Final verification uses the original full-attention BF16 model to preserve the exact target-model generation. Under a fixed KV-cache budget, QSpar achieves $1.49\times$ average and $1.53\times$ maximum end-to-end speedups over Vegas, and up to $2.21\times$ over vLLM.
+
+论文链接　https://openreview.net/forum?id=o9QQ5aTWFw
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=o9QQ5aTWFw&noteId=GWVbG2j2lX
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

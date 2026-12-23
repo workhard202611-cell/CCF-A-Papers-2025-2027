@@ -1,0 +1,16 @@
+﻿题目　RocketWM: A framework for building controllable world models for aerospace flight
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　World Model；Physical AI；Aerospace；Representation Learning
+
+摘要
+Controllable World Models (WMs) of aerospace flight are currently only feasible for those with proprietary data: flight logs that pair video with commands belong to the launch provider, which leaves competitors' vehicles, retired vehicles, and historical launches without a simulator. Public launch broadcasts are openly available but show only what happened, and their on-screen telemetry describes the vehicle's state rather than its commands. A video WM trained on such footage therefore learns appearance and trajectory statistics but not the effect of control commands: its action channel improves reconstruction during training, yet generation remains unresponsive to actions at inference. Methods that turn observation-only video into action-conditioned training data are thus lacking, a gap this work aims to fill. We present RocketWM, a method that generates physics-grounded controls from launch vehicle footage and the vehicle's equations of motion: the footage constrains a physics twin, and the commands whose effect a model must learn come from the twin's rendered counterfactuals. We extract the observed flight dynamics from the on-screen telemetry, initialise an aerospace physics engine with them, and render the resulting trajectories in a game engine whose camera is matched to the broadcast. The resulting physics twin reproduces the recorded ascent of every flight within the telemetry's own tolerance, and 9 of 10 observed landing burns to within 1~m/s. Varying the twin's commands yields paired counterfactual episodes with rendered ground-truth video, and mapping its best-fitting commands back onto the real footage produces an action-conditioned launch dataset. We fine-tune two WMs on this dataset to predict several seconds ahead and compare them against conventional telemetry-based conditioning on two flight phases, booster and ship landing burns. On held-out counterfactual pairs the mixed WM follows the commanded ignition on 54 of 64 pairs where the same model trained on footage alone follows on none, and the generated vehicle turns with the command. Its generated video stays close to the real footage. Although demonstrated on aerospace launch vehicles, our framework is designed to be applicable in any domain where video and state are observed but commands are not.
+
+论文链接　https://openreview.net/forum?id=BsaeLhrJf9
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=BsaeLhrJf9&noteId=9vKfOzQOFY
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

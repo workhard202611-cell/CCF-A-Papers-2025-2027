@@ -1,0 +1,15 @@
+﻿题目　eLLM: Elastic Memory Management Framework for Efficient LLM Serving
+会议　2026 DAC
+展示形式　【Oral】 【Poster】
+论文类别　Research Manuscript
+
+关键词（自动提取自题目和摘要）　KV caches；Elastic Memory Management Framework；Efficient LLM Serving；eLLM；activations
+
+摘要
+GPU memory management is critical for efficient Large Language Model (LLM) serving. LLM memory usage primarily comprises weights, activations, and KV caches. While weights are static, activations and KV caches exhibit dynamic and unpredictable behavior, posing significant memory management challenges. Modern LLM serving systems address this through a dual-level approach: activations inherit static tensor abstractions from deep learning frameworks, while KV caches employ specialized page-table virtualization (i.e., PagedAttention). Although this reduces KV cache fragmentation, the fundamental isolation between activation and KV cache management prevents memory sharing across these spaces, leading to suboptimal utilization and 20% throughput degradation. To address these limitations, we propose eLLM, an elastic memory management framework. The core components of eLLM include:(1) Virtual Tensor Abstraction: Decouples the virtual address space of tensors from physical GPU memory, creating a unified and flexible memory pool;(2) Elastic Memory Mechanism: Dynamically adjusts memory allocation through runtime memory inflation and deflation, and leverages CPU memory as an extensible buffer;(3) Lightweight Scheduling Strategy: Employs Service-Level Objective (SLO)-aware policies to optimize memory utilization and effectively balance performance trade-offs under stringent SLO constraints. Comprehensive evaluations demonstrate that eLLM outperforms state-of-the-art systems, achieving up to 2.32× higher throughput.
+
+论文链接　https://doi.org/10.1145/3770743.3804144
+录用依据　DBLP 所列正式论文集 DAC · 375:1-375:7
+核对链接　https://dblp.org/rec/conf/dac/XuXZGLZHWLZGLZZ26
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W4415333510
+备注　Oral 依据为会议日程的逐篇报告时间。 https://63dac.conference-program.com/?post_type=page&p=16&id=RESEARCH1351&sess=sess109 Poster 依据为会议日程的RM Poster Session 海报专场。

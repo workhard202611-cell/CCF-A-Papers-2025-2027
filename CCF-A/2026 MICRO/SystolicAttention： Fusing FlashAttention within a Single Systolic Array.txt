@@ -1,0 +1,14 @@
+﻿题目　SystolicAttention: Fusing FlashAttention within a Single Systolic Array
+会议　2026 MICRO
+展示形式　【Oral】
+论文类别　Session 8C: Systolic & Dataflow Innovations for LLM/GNN Inference
+
+关键词（自动提取自题目和摘要）　FSA；Systolic Array；Fusing FlashAttention；SystolicAttention；array utilization
+
+摘要
+Transformer models rely heavily on the scaled dot product attention operation, SDPA, typically implemented as FlashAttention. Characterized by its frequent interleaving of matrix multiplications and softmax operations, FlashAttention fails to fully utilize the compute resources of modern systolic array based accelerators designed for consecutive and large matrix multiplications, an inefficiency that matters most in long context prefill, where SDPA dominates runtime. To close this utilization gap, we propose FSA, a set of area efficient microarchitectural extensions to the weight stationary systolic array, namely a bidirectional datapath, a comparator row, and per PE interpolation units, that fuse the entire FlashAttention onto the array. These additions modify the PEs and datapath of the array but preserve its programming model and incur minimal additional area. Combined with SystolicAttention, an optimized kernel that achieves fine grained and element wise overlapping of FlashAttention operations, FSA maximizes array utilization while preserving the original floating point operation order of FlashAttention. FSA also provides a Python kernel programming interface, enabling users to write custom attention kernels for diverse attention variants. We implement FSA in synthesizable Chisel RTL and evaluate it against commercial and academic systolic array attention baselines. Against AWS NeuronCore v2 and Google TPUv5e, FSA achieves 2.16 times and 5.45 times higher per array utilization of peak FLOPs per second, respectively, and lower measured per head attention latency despite lower peak throughput. Synthesized in 16 nm at 1.5 GHz, FSA adds 12 percent area over a standard weight stationary systolic array. Compared against FLAT and FuseMax in a common Timeloop and Accelergy framework, FSA improves full model long context prefill latency over the conventional FlashAttention mapping, FLAT, by up to 1.68 times, though FuseMax remains faster at substantially higher area cost.
+
+论文链接　https://www.microarch.org/micro59/program/#:~:text=SystolicAttention%3A%20Fusing%20FlashAttention%20within%20a%20Single%20Systolic%20Array
+录用依据　会议官网录用名单、论文集或正式日程
+核对链接　https://www.microarch.org/micro59/program/
+摘要来源　PaperHub 整理库所列英文摘要（按 MICRO 2026 报告场次和题名比对，可能与最终版有差异） https://xuanway.github.io/paperhub/MICRO/2026/Session-8C/systolicattention-fusing-flashattention-within-a-single-systolic-array/

@@ -1,0 +1,16 @@
+﻿题目　Fast and stable long-context 3D reconstruction using Recon-Aware Memory Bank
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　3D Reconstruction；Reinforce Learning；Memory Bank
+
+摘要
+Feed-forward 3D reconstruction models such as VGGT provide high-quality geometry and camera estimation without per-scene optimization, but scaling them to long visual sequences remains challenging. Dense models incur quadratic attention computation as context grows, while streaming variants still accumulate increasingly large historical context. We argue that efficient context reduction should be both **reconstruction-aware** and **architecture-decoupled**: selected frames should preserve downstream reconstruction quality without relying on backbone-specific cache or attention structures. To this end, we introduce **Reconstruction-Aware Memory Bank (RAMB)**, a plug-in framework that uses frame-associated scene tokens as a common representation across VGGT-style backbones. RAMB combines a lightweight Rank Model trained with downstream reconstruction outcomes to identify high-utility frames with scene-token similarity to retain complementary observations and remove redundant context. We evaluate RAMB on VGGT-Ω and StreamVGGT across ScanNet, ETH3D, and KITTI-VO. The selected frames are highly informative: For StreamVGGT, maintaining only 8.7% of the KV cache is sufficient to achieve reconstruction quality that is competitive with full-sequence reconstruction, while reducing both forward latency and peak memory usage by 4×. For chunked inference of VGGT-Ω, RAMB carries informative context across chunks, enabling 540-frame reconstruction on a single 24 GB GPU with 37.4% frames and 2.45× speedup, whereas full-sequence inference requires a GPU with 60 GB VRAM, with comparable quality.
+
+论文链接　https://openreview.net/forum?id=wUTPgpMcL7
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=wUTPgpMcL7&noteId=Xq5Sd2E6Vl
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

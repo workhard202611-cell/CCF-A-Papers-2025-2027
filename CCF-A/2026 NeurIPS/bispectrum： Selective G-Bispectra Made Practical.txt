@@ -1,0 +1,15 @@
+﻿题目　bispectrum: Selective G-Bispectra Made Practical
+会议　2026 NeurIPS
+展示形式　【Poster】
+录用类别　Accept (poster)
+论文类别　主会研究论文
+
+关键词（自动提取自题目和摘要）　bispectrum；Selective G-Bispectra；max pooling；lower latency；group
+
+摘要
+Many machine learning tasks are invariant under the action of a group $G$ of transformations: signal classification can be invariant under translations, image classification under 2D rotations, and spherical-image classification under 3D rotations. The $G$-bispectrum is a complete invariant of a signal (it determines the signal up to the group action) and has been used as a pooling layer in deep networks. However, the full bispectrum is costly to compute, and each existing implementation covers a single group. We present bispectrum, an open-source, fully unit-tested PyTorch library that implements selective $G$-bispectra for seven group actions as differentiable modules. For finite groups $G$, selectivity reduces the computational cost from $O(|G|^2)$ to $O(|G|)$. For planar rotations, we use the selective disk bispectrum. For spherical 3D rotations, we introduce an augmented selective bispectrum at band limit $L$ which reduces the number of coefficients from $\Theta(L^3)$ to $\Theta(L^2)$. We profile the library, showing that it is invariant up to floating-point error, with its selective $G$-bispectra computed in sub-millisecond time on GPU (up to band limit $L=16$ on the sphere). We evaluate selective $G$-bispectra as pooling layers in $G$-equivariant networks on PatchCamelyon ($C_8$) and OrganMNIST3D (the octahedral group $O$), against norm pooling, gated pooling, Fourier-ELU pooling, max pooling, and a (non-equivariant) data-augmented CNN. Across 46 comparisons, bispectral pooling is never significantly worse than any of them; it is on par on PCam and improves on max pooling by 5.0 pp on OrganMNIST3D. On Spherical MNIST, the augmented selective bispectrum with an MLP head reaches 95.8% on rotated test digits, on par with a matched spherical CNN at $4\times$ lower latency and within 0.3 pp of a tensor-product network at $364\times$ lower latency.
+
+论文链接　https://openreview.net/forum?id=v6QHAQkjiQ
+录用依据　NeurIPS 正式会议日程
+核对链接　https://neurips.cc/virtual/2026/poster/148783
+摘要来源　NeurIPS 官网

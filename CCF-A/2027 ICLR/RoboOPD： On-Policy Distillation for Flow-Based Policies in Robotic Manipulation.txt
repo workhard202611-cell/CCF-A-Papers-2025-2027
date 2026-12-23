@@ -1,0 +1,16 @@
+﻿题目　RoboOPD: On-Policy Distillation for Flow-Based Policies in Robotic Manipulation
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　World Action Models；On-Policy Distillation；Robotic Manipulation；Robot Learning
+
+摘要
+Pretrained flow-based robotic policies, spanning world action models (WAMs) and vision-language-action (VLA) models, provide generalist capabilities across diverse robotic manipulation tasks, yet improving target-task performance to an expert level without degrading pretrained skills remains challenging. To this end, we explore on-policy distillation (OPD) for flow-based policies and introduce a new framework, namely RoboOPD. Operating on conditional action velocity fields, RoboOPD inherits the advantage of OPD methods that transfer task-specific teacher knowledge under the student's own induced distribution, rather than directly fitting the student to a narrow task-specific data distribution. However, in closed-loop manipulation, observation histories change as the student policy evolves, requiring fresh environment rollouts to remain on-policy. Directly applying OPD to flow-based robotic policies entails repeated data collection, which is costly even in simulation and often impractical on real robots. To avoid repeated environment rollouts during distillation, we introduce prefix-weighted trajectory replay (PWTR). PWTR uses a fixed trajectory pool composed primarily of initial-student rollouts, supplemented with task-specific teacher rollouts to broaden trajectory coverage. For each trajectory replayed from this pool, PWTR conditions the current policy on successive stored histories to generate fresh flow paths, along which the task-specific teacher provides supervision. Although these flow paths are refreshed as the policy evolves, the replayed environment trajectories remain fixed. PWTR therefore reweights per-decision distillation losses using proxy importance weights derived from path scores accumulated over the trajectory prefix preceding each decision to mitigate the resulting shift in the history distribution. Grounded in our finding that OPD gains primarily stem from distilling the flow-based action expert, we evaluate RoboOPD across both WAMs and flow-matching VLA models, demonstrating its broad applicability across diverse policy paradigms. Across both simulated and real-world settings, our results demonstrate effective task adaptation without additional environment interaction during distillation, significantly improving target-task performance while retaining near-initial performance on tasks excluded from adaptation.
+
+论文链接　https://openreview.net/forum?id=IBlHQpc8xU
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=IBlHQpc8xU&noteId=GiTi7KPdXZ
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

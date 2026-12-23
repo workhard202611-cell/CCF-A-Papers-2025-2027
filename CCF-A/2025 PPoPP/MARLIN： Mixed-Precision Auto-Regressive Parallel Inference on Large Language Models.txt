@@ -1,0 +1,15 @@
+﻿题目　MARLIN: Mixed-Precision Auto-Regressive Parallel Inference on Large Language Models
+会议　2025 PPoPP
+展示形式　【Oral】
+论文类别　Main Conference Papers
+
+关键词（自动提取自题目和摘要）　Large Language Models；MARLIN；Mixed-Precision Auto-Regressive Parallel Inference；Quantization
+
+摘要
+As inference on Large Language Models (LLMs) emerges as an important workload in machine learning applications, model weight quantization has become a standard technique for efficient GPU deployment. Quantization not only reduces model size, but has also been shown to yield substantial speedups for single-user inference, due to reduced memory movement, with low accuracy impact. Yet, it remains a key open question whether speedups are achievable also in batched settings with multiple parallel clients, which are highly relevant for practical serving. It is unclear whether GPU kernels can be designed to remain practically memory-bound, while supporting the substantially increased compute requirements of batched workloads. In this paper, we resolve this question positively by introducing a new design for Mixed-precision Auto-Regressive LINear kernels, called MARLIN. Concretely, given a model whose weights are compressed via quantization to, e.g., 4 bits per element, MARLIN shows that batchsizes up to 16-32 can be practically supported with close to maximum (4×) quantization speedup, and larger batchsizes up to 64-128 with gradually decreasing, but still significant, acceleration. MARLIN accomplishes this via a combination of techniques, such as asynchronous memory access, complex task scheduling and pipelining, and bespoke quantization support. Our experiments show that MARLIN's near-optimal performance on individual LLM layers across different scenarios can also lead to significant end-to-end LLM inference speedups (of up to 2.8×) when integrated with the popular vLLM open-source serving engine. Finally, we show that MARLIN is extensible to further compression techniques, like NVIDIA 2:4 sparsity, leading to additional speedups.
+
+论文链接　https://doi.org/10.1145/3710848.3710871
+录用依据　DBLP 所列正式论文集 PPoPP · 239-251
+核对链接　https://dblp.org/rec/conf/ppopp/FrantarCCHA25
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W4408029577
+备注　Oral 依据为会议官网的 Talk 或 Poster 分项日程。 https://ppopp25.sigplan.org/track/PPoPP-2025-Main-Conference-1

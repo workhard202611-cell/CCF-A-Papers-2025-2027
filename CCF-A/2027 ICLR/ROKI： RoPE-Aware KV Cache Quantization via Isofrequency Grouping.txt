@@ -1,0 +1,16 @@
+﻿题目　ROKI: RoPE-Aware KV Cache Quantization via Isofrequency Grouping
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　KV cache quantization
+
+摘要
+Low-bit KV-cache quantization reduces the memory and bandwidth costs of long-context LLM inference, but post-RoPE per-token quantization is sensitive to large activations that dominate the shared quantization range. Cross-channel rotations can reduce these outliers, yet general cross-pair rotations do not commute with Rotary Position Embedding (RoPE) and therefore cannot be folded into Q/K projection weights. We propose ROKI, a RoPE-aware KV-cache quantization framework based on Isofrequency Commutant Expansion (ICE). Rather than restricting transformations to the fixed RoPE operator, ICE selectively ties nearby low-frequency RoPE pairs, creating isofrequency groups that enlarge the exact RoPE-commuting transformation space from pair-wise to cross-pair rotations. ROKI uses this expanded space to redistribute Q/K activations and applies transformation-aware mixed-precision key quantization based on post-transformation QK contributions. All Q/K transformations are optimized offline and integrated into existing Q/K operations, requiring no separate online transformation kernel. At an average 3-bit KV-cache budget, ROKI achieves the highest average LongBench-E score among the evaluated quantized baselines on three Llama/Qwen models while remaining close to FP16. Our ROKI implementation also achieves up to 4.27$\times$ decode speedup over the evaluated low-bit baselines at long contexts.
+
+论文链接　https://openreview.net/forum?id=sUzaZTsvLQ
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=sUzaZTsvLQ&noteId=JNrcUNoQDR
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

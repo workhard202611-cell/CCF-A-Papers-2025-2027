@@ -1,0 +1,16 @@
+﻿题目　From Decoder Backward to Encoder Forward: Antisymmetric Latent Updates for Diffusion Inverse Solvers
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Diffusion Inverse Solver；Latent Diffusion Model；Inverse Problem
+
+摘要
+High-dimensional and high-resolution inverse problems are difficult to solve with latent diffusion inverse solvers (DIS) because measurement consistency is imposed in pixel space, while the generative prior evolves in latent space. Thus, every sampling step must convert a pixel-space correction $\Delta x$ into a latent update $\Delta z$. Most existing methods perform this conversion by backpropagating through the decoder, which dominates runtime and memory at high resolution; forward-only alternatives such as direct re-encoding avoid this cost but distort the latent prior enough to degrade reconstruction quality. We propose Antisymmetric Latent Update (ASLU), $\Delta z = \rho\cdot\tfrac{1}{2}[\mathcal{E}(x{+}\alpha\Delta x)-\mathcal{E}(x{-}\alpha\Delta x)]$: an antisymmetric difference of two encoder forward passes that vanishes at $\Delta x=0$, preventing accumulated drift, and cancels second-order encoder-curvature bias while preserving the intended first-order Jacobian response. Because ASLU consumes only $\Delta x$---never a gradient of the decoder or the measurement operator---the same rule applies whatever DIS mechanism produces the correction. Controlled experiments show that curvature cancellation matters increasingly for larger corrections, while drop-in use in high-resolution image inverse problems and high-dimensional black-hole video reconstruction reduces peak memory by up to $64\%$ and $76\%$, respectively. On an independent sparse-view CT benchmark against multiple latent DIS methods, ASLU maintains competitive reconstruction quality in a low-memory, short-runtime region not reached by the evaluated baselines.
+
+论文链接　https://openreview.net/forum?id=6kwgPuiq8R
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=6kwgPuiq8R&noteId=uaImvbg56K
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

@@ -1,0 +1,14 @@
+﻿题目　Tree+DAG: An Efficient Index for Resistance Distance Computation on Core-Periphery Graphs
+会议　2027 SIGMOD
+展示形式　未核实具体展示形式
+论文类别　SIGMOD Research Papers · Round 1
+
+关键词（自动提取自题目和摘要）　Resistance Distance Computation；Tree+DAG；Efficient Index；Core-Periphery Graphs；inverse Laplacian
+
+摘要
+Resistance distance computation is a fundamental problem in graph data management. To avoid the high latency of online evaluation, recent work builds offline indexes. Existing approaches, however, fall into two families with complementary weaknesses: loop-erased random-walk methods (e.g., LEIndex) are efficient on fast-mixing graphs but suffer high variance on sparse or tree-like topologies, whereas Cholesky-based methods (e.g., TreeIndex) perform well on small-treewidth graphs but are costly to construct for large, dense networks. In this work, we revisit the probabilistic structure of loop-erased random walks and reveal a previously unexplored connection between their distribution and the Cholesky decomposition of the inverse Laplacian. Building on this insight, we present Tree+DAG, an index that unifies deterministic matrix decomposition with loop-erased random walk sampling. We first apply a core–tree decomposition to split the graph into a tree-like periphery and a dense core. The periphery is isolated via TreeIndex—a compact hierarchical tree labelling that exploits the nonzero pattern of the Cholesky factors of the inverse Laplacian. In the core, random walks mix rapidly and thus erase few cycles; we propose CoreIndex, which stores the DAG encoding the erased cycle structure over the core. This design yields near-linear index size and build time, and low query latency in practice on graphs with a core–periphery structure. Extensive experiments on 10 real-world datasets—including road, social, and web graphs with up to hundreds of millions of edges—show that Tree+DAG delivers at least an order-of-magnitude faster query performance than LEIndex. For example, on Twitter with 21,297,772 nodes and 265,025,545 edges, Tree+DAG attains absolute error 10^-2 with a modest index (3.1 GB, 1.5× the graph) built in 48 minutes, delivering over 3 orders of magnitude faster queries—8×10 ^{-5} seconds vs. 7×10 ^{-1} seconds for LEIndex.
+
+论文链接　https://doi.org/10.1145/3837129
+录用依据　SIGMOD 2027 研究论文录用名单与 PACMMOD 第 4 卷第 4 期出版记录
+核对链接　https://2027.sigmod.org/sigmod_papers.shtml
+摘要来源　ACM 在 Crossref 登记的正式摘要　https://api.crossref.org/works/10.1145/3837129

@@ -1,0 +1,16 @@
+﻿题目　Science of Long Context: How Positional Encoding and Hybrid Attention Shape Extrapolation
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　long context；length generalization；positional encoding；local-global hybrid models；language models
+
+摘要
+Language models increasingly operate over long inputs, such as long documents, code repositories, and their own reasoning traces, and must retrieve information from any position in the context. However, language model performance degrades as input length increases, and the extent of the degradation depends on aspects of architecture, such as positional encoding and choice of local vs global attention. Every architectural choice yields an inductive bias with its own limitations, and these limitations are poorly understood. We study them by training many language models from scratch in a controlled setting, where the models differ only in the aforementioned architectural aspects and serve as controls for each other. We find that removing explicit positional encoding alone does not improve length generalization, and that RoPE causes retrieval performance to degrade for tokens at distances never seen during training, since the corresponding key rotations are out of distribution. In hybrid models, most layers use sliding-window attention and the remaining layers use global attention. But the generalization failure mode is not mitigated in some hybrid models: in the RoPE--RoPE hybrid, queries attend to keys at unseen distances in the global attention layers. The RoPE--NoPE hybrid avoids this failure mode and has improved retrieval performance, but we find that this is not because NoPE is capable of length generalization: we observe that the NoPE--NoPE hybrid is the weakest hybrid. Ideally, we want a relative positional encoding that keeps almost all keys within the range of relative positions seen during training while preserving its \emph{positional resolution}--the ability to resolve distinct positions throughout the context. We prove that no such encoding can do both. A hybrid model can instead split the two properties across attention layers. We introduce Log-Ratio RoPE, which rotates queries and keys by their \emph{log-position} so that almost all keys stay within the range seen during training, at the cost of resolution. We use it in the global attention layers and keep RoPE in the sliding-window layers, where the fixed window keeps every relative position within the range seen during training. At eight times the training length, this design improves accuracy on the RULER long-context benchmark over RoPE and the RoPE--NoPE hybrid by 18.7 and 8.1 percentage points for 0.5B models and by 28.7 and 10.2 percentage points for 1.5B models, respectively.
+
+论文链接　https://openreview.net/forum?id=bNPr53pBWD
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=bNPr53pBWD&noteId=tmKWdfM7HG
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

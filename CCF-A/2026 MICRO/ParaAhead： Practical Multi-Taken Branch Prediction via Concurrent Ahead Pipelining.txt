@@ -1,0 +1,14 @@
+﻿题目　ParaAhead: Practical Multi-Taken Branch Prediction via Concurrent Ahead Pipelining
+会议　2026 MICRO
+展示形式　【Oral】
+论文类别　Session 3A: Branch Prediction & Instruction-Level Prefetching
+
+关键词（自动提取自题目和摘要）　ParaAhead；cycle；Multi-Taken Branch Prediction；SPEC CPU；taken branches
+
+摘要
+As out-of-order core pipelines continue to widen, branch prediction bandwidth becomes increasingly critical. Scaling the bandwidth is challenging because taken branches serialize successive predictor lookups. A straightforward approach is to predict multiple taken branches per cycle. However, prior multi-taken schemes fall into two categories, each with different limitations. Entry-encoded designs pack local control-flow graph information into BTB entries, incurring redundant storage and restricting branch-type coverage. Parallel-lookup designs issue multiple lookups per cycle in parallel but rely on a single-cycle Next Fetch Predictor (NFP), whose tight timing budget and inter-lookup dependence constrain NFP accuracy and further limit effective prediction bandwidth. We present ParaAhead, a practical multi-taken branch prediction mechanism that performs two independent predictor lookups per cycle, each producing one instruction-stream prediction and thereby enabling prediction of up to two taken branches of any type per cycle. The key component of ParaAhead is a two-cycle ahead-pipelined NFP that concurrently generates predictions at two different lookahead distances. A farther lookahead (4-ahead prediction) eliminates the serial dependence between consecutive same-cycle lookups, sustaining two predictor lookups per cycle. The nearer lookahead (2-ahead prediction), which incorporates the most recent branch context, continuously validates the farther speculation and corrects it when necessary, converting nominal dual-lookup throughput into stable effective prediction bandwidth. To realize these dual lookups with single-ported SRAMs, we adopt a bank-interleaved predictor organization that maps consecutive accesses to distinct banks. On SPEC CPU 2017, ParaAhead improves geometric mean IPC by 8.5% over a storage-matched baseline. ParaAhead captures 81.7% of an idealized upper bound and outperforms a recent multi-taken design (MB-BTB) by 5.03% with less storage overhead. Additional results on SPEC CPU 2026 and GAP confirm ParaAhead's generality across diverse workloads.
+
+论文链接　https://www.microarch.org/micro59/program/#:~:text=ParaAhead%3A%20Practical%20Multi-Taken%20Branch%20Prediction%20via%20Concurrent%20Ahead%20Pipelining
+录用依据　会议官网录用名单、论文集或正式日程
+核对链接　https://www.microarch.org/micro59/program/
+摘要来源　PaperHub 整理库所列英文摘要（按 MICRO 2026 报告场次和题名比对，可能与最终版有差异） https://xuanway.github.io/paperhub/MICRO/2026/Session-3A/paraahead-practical-multi-taken-branch-prediction-via-concurrent-ahead-pipelining/

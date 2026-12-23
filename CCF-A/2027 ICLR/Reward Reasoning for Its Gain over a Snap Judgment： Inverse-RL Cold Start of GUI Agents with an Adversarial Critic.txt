@@ -1,0 +1,16 @@
+﻿题目　Reward Reasoning for Its Gain over a Snap Judgment: Inverse-RL Cold Start of GUI Agents with an Adversarial Critic
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　GUI agents；inverse reinforcement learning；cold start；learning from demonstrations；adversarial critic；verifier-free reinforcement learning；reward design；proper scoring rules；chain-of-thought；GRPO
+
+摘要
+Cold-starting GUI agents requires learning from expert demonstrations before sparse task-completion rewards can support effective online reinforcement learning. Supervised fine-tuning (SFT) provides this initialization, but fitting expert traces can come at the cost of general capability. Learning a reward from demonstrations offers another route: the agent trains on its own decisions, guided by a critic that reasons about whether a decision came from the expert or the policy. The challenge is that source labels supervise the critic's final answer, not whether its reasoning helped. Obvious errors and stylistic cues can make a pair easy to classify, allowing uninformative reasoning to receive the same reward as reasoning that improves the judgment. We introduce ReGain, which trains the critic on the improvement its reasoning provides over a direct, no-reasoning judgment. For each policy-expert pair, we score the verdict distributions with and without chain-of-thought reasoning using a detached Brier score and reward their difference. The continuous score captures improvements even when the selected verdict is unchanged, while centring rewards across distinct pairs gives greater relative credit to reasoning that improves the comparison. Confidently correct direct judgments leave little room for positive gain, reducing the reward for reasoning that merely repeats obvious source cues. On a 27B GUI agent trained on 20,480 demonstrations, ReGain outperforms the adversarial baseline RARO and SFT on the same data and delays the critic's reliance on stylistic cues. It matches SFT trained on nine times as many demonstrations in pass@1 and pass@4, without the 14% loss of general capability incurred by either SFT baseline.
+
+论文链接　https://openreview.net/forum?id=jpT6PhVgjb
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=jpT6PhVgjb&noteId=YaQ3wyioYZ
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

@@ -1,0 +1,16 @@
+﻿题目　Decided While Reading: Why a Language Model Stops Using a Fact Placed Before Its Rule
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　rule following；instruction placement；prompt order；activation patching；mechanistic interpretability；large language models
+
+摘要
+Language models are often asked to apply a rule to a few facts and give an immediate verdict, as guardrails, classifiers and judges do. Such prompts place the rule before, among or after the data. They assume that a model with the whole prompt in view applies the rule to the fact it names, wherever the rule appears. We find that this assumption fails. Across 18 open models, moving one unchanged rule sentence just past the fact it names sharply reduces that fact's influence on the answer, and the answer follows the facts read after the rule instead. This loss persists with long gaps, more facts and reworded prompts, and a late rule also lowers accuracy on established rule-application benchmarks. Among closed models, the cheaper tiers of one family show it and the strongest models do not. Yet the models still know the fact. Asked separately, they mostly answer correctly what the rule compares and whether the fact matches. Causal experiments explain the gap. As a model reads each fact after the rule, it forms the rule's outcome at that fact's own position, and its direct answer later reads the outcome mainly from those positions. A fact read before the rule has no outcome there, and the answer, which sees both the rule and the fact, makes up for it only in part, even though the same forward pass still encodes whether that fact matches. Two open models with almost no such loss carry the earlier fact at the rule's tokens instead. In short, the rule's outcome is decided while reading. For systems that answer directly, the rule must come before the data it governs, or the fact it names must be restated before the answer, which is why explaining first restores the lost fact.
+
+论文链接　https://openreview.net/forum?id=pkymKR1YiW
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=pkymKR1YiW&noteId=g3fakONbTH
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

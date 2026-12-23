@@ -1,0 +1,15 @@
+﻿题目　Enforcing XoM on x86-64 via Strict Code and Data Separation
+会议　2026 CCS
+展示形式　【Oral】
+论文类别　主会正式论文集
+
+关键词（自动提取自题目和摘要）　Strict Code；embedded data；Data Separation；Enforcing XoM；AsmXoM
+
+摘要
+Strict code-data separation is essential for deploying execute-only memory (XoM), which aims to prevent code disclosure and hinder code-reuse attacks. However, modern compiler toolchains fail to enforce this property in practice, as embedded data is often interleaved with executable code, especially in security-critical software containing handwritten assembly such as cryptographic libraries. Existing approaches either cannot correctly handle such low-level code or require intrusive system modifications, leaving a key gap between XoM's design assumptions and real-world deployability. To bridge this gap, we present AsmXoM, an enhanced compiler toolchain that enforces strict code–data separation at the assembly level. AsmXoM combines context-aware assembly analysis to distinguish instructions from data with a fine-grained data extraction mechanism to physically separate embedded data from code, enabling correct handling of complex handwritten assembly. We implement AsmXoM by extending the GNU Binutils toolchain and evaluate it on real-world cryptographic libraries and applications. The results show that AsmXoM successfully separates embedded data while incurring an average of 1.2% (worst-case 1.74%) runtime overhead and an average of 1% (worst-case 1.84%) compilation overhead. Furthermore, the resulting binaries can be directly deployed with hardware-assisted XoM using Intel MPK, without requiring kernel modifications. These results demonstrate that AsmXoM makes XoM protection practically deployable for real-world, performance-critical software.
+
+论文链接　https://doi.org/10.1145/3830454.3846630
+录用依据　Crossref 出版登记 · Proceedings of the 2026 ACM SIGSAC Conference on Computer and Communications Security · 3534-3548
+核对链接　https://sigsac.org/ccs/CCS2026/program/accepted-papers.html
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W7225869178
+备注　Oral 依据为会议官网的论文报告场次或报告时间表。 https://www.sigsac.org/ccs/CCS2026/program/schedule.html

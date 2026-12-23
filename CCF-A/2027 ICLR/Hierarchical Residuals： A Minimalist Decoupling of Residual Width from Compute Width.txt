@@ -1,0 +1,16 @@
+﻿题目　Hierarchical Residuals: A Minimalist Decoupling of Residual Width from Compute Width
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　residual connections；residual expansion；Transformers architecture；large language models
+
+摘要
+Residual connections underpin Transformers, but they implicitly tie the residual width carried through depth to the compute width used inside each layer. We introduce \emph{Hierarchical Residuals} (HiRes), a minimalist architectural change that decouples these dimensions, widening the residual state while keeping per-layer compute width fixed. HiRes groups layers into blocks: standard $d$-dimensional PreNorm layers operate inside each block, while a wider $D$-dimensional PostNorm outer residual connects blocks. Learned read/write projections bridge the two spaces at block boundaries, leaving individual Transformer layers unchanged. Across different model sizes and depths, HiRes consistently outperforms vanilla residual addition, with fitted scaling laws indicating a $1.30\times$ improvement in FLOPs efficiency. On OLMoE-1B-7B pretraining for $500$B tokens, HiRes achieves $0.0208$ lower training loss and $1.14$-point higher downstream accuracy. HiRes is also competitive with other residual expansion methods such as VWN, mHC and AttnRes with less activation memory and I/O costs. Built from only dense projections and normalizations, it requires neither specialized kernels nor infrastructure-level optimizations. HiRes thus exposes residual width as a practical scaling variable using only standard operators.
+
+论文链接　https://openreview.net/forum?id=LNuSGjmfwK
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=LNuSGjmfwK&noteId=akudgWoJMg
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

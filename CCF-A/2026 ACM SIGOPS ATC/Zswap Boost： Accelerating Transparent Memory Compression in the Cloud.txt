@@ -1,0 +1,14 @@
+﻿题目　Zswap Boost: Accelerating Transparent Memory Compression in the Cloud
+会议　2026 ACM SIGOPS ATC
+展示形式　【Oral】
+论文类别　主会正式论文集
+
+关键词（自动提取自题目和摘要）　Zswap Boost；Accelerating Transparent Memory Compression；Cloud
+
+摘要
+Memory is one of the most expensive and underutilized resources in cloud datacenters. Transparent memory compression reclaims overcommitted memory without additional hardware or application changes. Yet our production deployment of Linux zswap reveals substantial overhead for latency-sensitive workloads. Although compressed pages remain in memory, zswap retains disk-oriented swap indexing, red-black-tree lookup, swap-cache management, and slot allocation. Consequently, roughly 40% of swap-in critical-path CPU cycles are spent on bookkeeping rather than decompression. To eliminate this disk-centric tax, we present Zswap Boost, which encodes the compressed-page metadata location in the page-table entry. It reduces zswap’s three-level lookup to two and removes swap-slot, red-black-tree, and swap-cache operations from the critical path. We also integrate Intel IAA using batched compression and asynchronous decompression. Zswap Boost is implemented in our commercial Linux distribution and has run in production for nearly two years. In controlled experiments, Zswap Boost reduces swap-in latency from 6.6 ∼ 19.9 μs to 2.5 ∼ 4.3 μs , cuts Flink kernel-mode CPU time from 54.3% to 19.0%, and saves 12.5% of memory at a 2.13% performance cost. It also reduces Redis P99 latency by up to 18.5% compared with vanilla zswap. In our Flink cluster, the broader memory-overcommit pipeline enabled 130 physical machines to be retired.
+
+论文链接　https://doi.org/10.1145/3828523.3857053
+录用依据　Crossref 出版登记 · Proceedings of the 2026 ACM SIGOPS Annual Technical Conference · 646-659
+核对链接　https://atc.sigops.org/2026/schedule.html
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W7231525073

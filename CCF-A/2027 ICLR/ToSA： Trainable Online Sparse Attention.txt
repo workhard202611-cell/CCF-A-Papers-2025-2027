@@ -1,0 +1,16 @@
+﻿题目　ToSA: Trainable Online Sparse Attention
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　sparse Attention；efficient attention；triton kernels；large language models；multimodal models
+
+摘要
+Processing long sequences is expensive because dense self-attention has quadratic complexity. Existing sparse attention methods, e.g., Native Sparse Attention, can skip score computation, but prediction and indexing introduce additional overhead. Online block skipping avoids a separate selection stage during inference, but high sparsity often reduces model accuracy. To address this issue, we propose **ToSA, a trainable online sparse attention method for long-sequence modeling**. ToSA reuses online-softmax statistics in a fused Triton kernel to identify low-contribution KV blocks after the attention scores are computed, following the forward block-selection rule introduced by BLASST. For each skipped block, it bypasses value loading, softmax computation, and the subsequent $PV$ accumulation. To enable end-to-end training, we efficiently record the block-selection mask directly within the fused forward kernel, without requiring an additional selection pass. Our dedicated sparse backward kernel then reuses this mask to selectively compute gradients for the retained blocks. We further introduce a three-stage progressive sparsity schedule that transitions from dense training to the target sparsity, improving training stability and downstream performance. We evaluate ToSA with Qwen3.5-2B on long-context and long-video understanding. Across benchmarks, ToSA achieves overall task performance comparable to Dense-SFT, with scores increasing **from 38.18 to 39.66** on LongBench and **from 58.19 to 60.05** on LongVideoBench. In terms of efficiency, ToSA achieves up to a **1.77× attention-kernel speedup at a 128K sequence length**. Together, these results demonstrate that ToSA substantially accelerates long-sequence modeling while preserving long-sequence understanding.
+
+论文链接　https://openreview.net/forum?id=RNK7zYtkhd
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=RNK7zYtkhd&noteId=OzFzaCnNhH
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

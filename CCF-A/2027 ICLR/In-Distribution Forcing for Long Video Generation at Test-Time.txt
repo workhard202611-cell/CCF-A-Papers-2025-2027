@@ -1,0 +1,16 @@
+﻿题目　In-Distribution Forcing for Long Video Generation at Test-Time
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Diffusion based test-time autoregressive long video generation；autoregressive video generation
+
+摘要
+While modern autoregressive (AR) video diffusion models have demonstrated remarkable success in short-horizon video generation, generating long videos remains challenging due to a phenomenon known as drifting, where colors and textures shift, and motion dynamics decay. Existing approaches primarily rely on KV conditioning, which selects or modifies cached key-value (KV) entries to mitigate drifting. However, we observe that KV conditioning alone is insufficient because it assumes cached KV entries are written as in training. This assumption fails beyond the training horizon because no mechanism constrains the construction of cached KV entries during rollout, giving rise to the KV-provenance problem where cached entries are written under provenances never formed in training. To address this limitation, we propose In-Distribution Forcing (ID-Forcing), a test-time framework that aligns both KV caching and KV conditioning with training configurations. Its key mechanism, self-caching, prevents such KV entries at their source: each chunk is cached without attending to any prior KV entry, keeping every KV operation in the rolling window in-distribution without retraining. Consequently, ID-Forcing seamlessly extends short-horizon models to minute-scale long video generation. Extensive evaluations show that our method remains competitive on standard video generation benchmarks while substantially outperforming prior work in mitigating drifting, as validated by both our drift metrics and a user study.
+
+论文链接　https://openreview.net/forum?id=cKbdVXYGqz
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=cKbdVXYGqz&noteId=35uJwj90oL
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

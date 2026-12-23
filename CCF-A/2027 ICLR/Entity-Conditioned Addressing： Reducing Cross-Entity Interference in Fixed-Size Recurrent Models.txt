@@ -1,0 +1,16 @@
+﻿题目　Entity-Conditioned Addressing: Reducing Cross-Entity Interference in Fixed-Size Recurrent Models
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　State Space Models；Selective State Space Models；Entity-Conditioned State Updates；Structured Memory；Associative Memory；Long-Sequence Modeling；Interference Reduction
+
+摘要
+Fixed-size recurrent models compress events from many interleaved entities into a shared state. We identify a cross-entity interference failure mode that is distinct from long-range forgetting: performance can remain stable as sequence length increases yet collapse as the number of concurrently updated entities grows. We introduce Entity-Conditioned Addressing (ECA), which injects an entity-derived key into a recurrent model's write and read addresses. Our main variant, ECA-Hash, generates deterministic random keys from entity identifiers without maintaining a trainable entity table, thereby preserving streaming inference and state size independent of the entity count. On a controlled entity-state benchmark, matched identity codes supplied through the input fail as entity load grows, whereas injecting the same codes into the addresses raises accuracy at 16 tracked entities from at most 0.20 to 0.87 (Mamba-2) and 0.98 (Gated DeltaNet). On a second, independently generated benchmark, the effect transfers across official Mamba-1/2/3 blocks, Naju, and Gated DeltaNet, and approximately follows the predicted dependence on entity load relative to address width. On a real Windows endpoint state probe, address injection improves accuracy over the same model without it from 0.714–0.726 to 0.936–0.984 across these five backbones. On the same telemetry, it also improves next-event type prediction given the emitting process's id (Gated DeltaNet 0.853 to 0.884, Mamba-2 0.861 to 0.881). However, it provides no consistent benefit when identity alone or recent content suffices, and address injection can hurt content-dominated detection. These results characterize ECA as a structural prior for interference-bound entity tracking.
+
+论文链接　https://openreview.net/forum?id=pD2TCZ6Zsq
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=pD2TCZ6Zsq&noteId=SWdOhBD91j
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

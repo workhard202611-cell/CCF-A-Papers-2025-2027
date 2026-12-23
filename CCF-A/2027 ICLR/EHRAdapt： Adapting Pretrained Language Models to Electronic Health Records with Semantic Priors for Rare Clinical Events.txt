@@ -1,0 +1,16 @@
+﻿题目　EHRAdapt: Adapting Pretrained Language Models to Electronic Health Records with Semantic Priors for Rare Clinical Events
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　electronic health records；parameter-efficient adaptation；frozen language models；representation learning；long-tailed distributions；rare events；semantic priors；clinical prediction
+
+摘要
+Electronic health records (EHRs) encode clinical histories as (time, modality, code) tuples, whereas pretrained language models expect text tokens, and serializing each tuple as text inflates sequence length. We introduce EHRAdapt, an adapter that maps each tuple to a single position in a frozen language model's embedding space, with a learned modality embedding, learned elapsed-time attention biases, and a dedicated vector for each event code. Because clinical vocabularies are long-tailed, each event vector is the sum of a *semantic prior*, a frozen biomedical-language-model embedding of the event's clinical description mapped by a shared learned projection, and a learned low-rank *evidence residual*. We perform continued pretraining on records from about 4 million Kaiser Permanente (KP) patients with frozen OLMo2 1B, OLMo2 7B, Llama3.2 1B, and Llama3.1 8B backbones, training only 0.1--0.6\% of all parameters. The full adapter outperforms its ablations in held-out next-event prediction on all backbones; removing the semantic pathway harms the rarest event codes most, while larger residuals improve aggregate prediction but can degrade likelihood for the sparsest codes. On reportable infectious-disease and syndromic classification, EHRAdapt outperforms native-text inputs and next-event prediction adaptation of the same backbones on the same records, and achieves the highest syndromic performance among the evaluated methods, although a frozen Llama-based 8B text-embedding model is competitive for infectious disease diagnosis. Applied to six Stanford EHRSHOT diagnosis tasks without Stanford pretraining or code mapping, the semantic pathway of the KP adapter reaches macro-AUPRC comparable to Stanford-pretrained CLMBR ($0.167$ vs. $0.160$). These results suggest that the semantic prior and the evidence residual play complementary roles that become visible only when results are broken down by event frequency, and that the semantic prior also makes the adapter portable across health systems.
+
+论文链接　https://openreview.net/forum?id=1RSsIKmXCB
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=1RSsIKmXCB&noteId=cOpmky6C7w
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

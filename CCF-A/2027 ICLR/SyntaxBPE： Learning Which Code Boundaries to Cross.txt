@@ -1,0 +1,16 @@
+﻿题目　SyntaxBPE: Learning Which Code Boundaries to Cross
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Code Language Models；Tokenization；Byte-Pair Encoding
+
+摘要
+Most code tokenisers derive BPE merge rules primarily from lexical co-occurrence, largely ignoring the explicit structure of source code. This leads to a trade-off: unconstrained frequency-based merging may cross meaningful program boundaries, while rigid structural constraints can block useful recurring code patterns from being merged. This raises a question: which structural boundaries should constrain tokenisation, and which should be relaxed? We study the coupled design of boundary policies and BPE vocabularies, and introduce SyntaxBPE, a two-stage tokeniser construction procedure. First, SyntaxBPE groups recurring boundary patterns into deployable operators. A shared model trained on randomised boundary views provides paired code-length estimates, which are used to select a deterministic policy through a lower-confidence-bound rule. Second, program structure guides vocabulary induction by reducing the contribution of merges that cross the remaining parser-visible boundaries. Structural information is used only during construction, leaving the final tokeniser deterministic and parser-free at deployment. Experiments with 1B and 3B code language models show improvements over GPT-style tokenisers under fixed-token-budget and matched-raw-data comparisons. Additional comparisons extend the gains to 7B models and to recent tokenisation methods. Natural-language evaluations also show broadly preserved general capabilities, with gains on most benchmarks. These findings support using program structure to guide tokeniser construction while allowing selected cross-boundary patterns.
+
+论文链接　https://openreview.net/forum?id=sFUbqvhx3m
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=sFUbqvhx3m&noteId=iJriy3fJvM
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

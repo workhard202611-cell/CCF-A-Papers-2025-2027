@@ -1,0 +1,16 @@
+﻿题目　Equal Exposure, Different Decisions: Reference Selection and Early Stopping for Pairwise LLM Judges
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　LLM as a Judge；LLM evaluation；pairwise evaluation；position bias；test time compute；adaptive stopping；ensemble aggregation
+
+摘要
+Repeating pairwise LLM judge calls with different random seeds and display orders helps mitigate noise and position bias, but it also multiplies the evaluation cost. However, ensuring that an evaluator maintains its expected cost, or even its expected benchmark score, does not guarantee that its specific decisions will remain the same. In reference selection under equal exposure (every combination of seed and display order equally likely to be used) with four seeds and decisive calls, assigning display orders at random captures exactly three quarters of the expected benchmark score gain that exact balance (two calls in each display order) achieves over a single shared order. Exact balance captures the remaining quarter of the gain at no additional cost mostly by converting what would have been wrong verdicts into neutral 2:2 decisions. Once the reference is fixed, the natural stopping rule, where calls run one at a time in random order and execution stops as soon as the remaining calls can no longer reverse the majority, preserves the expected benchmark score but forces every 2:2 split of decisive votes into a verdict that is correct with 50% probability. While this only introduces score variance on a leaderboard that averages out as the evaluation set grows, it creates incorrect labels in curated preference data at a rate that does not shrink. To address this, we propose *paired unanimity* stopping, in which one call is first run in each display order and execution only stops early if both calls have the same decisive vote. Since consistent position bias casts opposite votes in the two orders, this condition can never be triggered by such bias alone. On a balanced four-call reference, this rule provably preserves the expected benchmark score and reduces the probability of changing each decision to at most half that of the natural stopping rule. In experiments covering 8 judges and 17 reasoning configurations, paired unanimity stopping reduces the number of judge calls by a median of 34% with at most 1.68% of decisions changed, compared with up to 19.19% under the natural stopping rule. With no fitted parameters, paired unanimity accepts fewer incorrect labels on held-out data in all 17 configurations than supervised mixtures of the baselines that preserve the expected benchmark score. On the HelpSteer2 dataset at the same judge-call cost, this rule reduces the human reviews needed for the same number of incorrect binary labels by 36%-42% relative to the natural stopping rule. Moreover, tie-aware reward models trained on its labels achieve a $\sim$7% lower ordinal error.
+
+论文链接　https://openreview.net/forum?id=uKJIH6ib4w
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=uKJIH6ib4w&noteId=8PsLnRaVzH
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

@@ -1,0 +1,15 @@
+﻿题目　Verifiable Decapsulation: Recognizing Faulty Implementations of Post-quantum KEMs
+会议　2025 CRYPTO
+展示形式　【Oral】
+论文类别　主会论文
+
+关键词（会议官网所列关键词）　Applied constructions；Post-quantum cryptography；Real-world systems
+
+摘要
+Cryptographic schemes often contain verification steps that are essential for security. Yet, faulty implementations missing these steps can easily go unnoticed, as the schemes might still function correctly. A prominent instance of such a verification step is the re-encryption check in the Fujisaki–Okamoto (FO) transform that plays a prominent role in the post-quantum key encapsulation mechanisms (KEMs) considered in NIST's PQC standardization process. In KEMs built from FO, decapsulation performs a re-encryption check that is essential for security, but not for functionality. In other words, it will go unnoticed if this essential step is omitted or wrongly implemented, opening the door for key recovery attacks. Notably, such an implementation flaw was present in HQC's reference implementation and was only noticed after 19 months. In this work, we develop a modified FO transform that binds re-encryption to functionality, ensuring that a faulty implementation which skips re-encryption will be exposed through basic correctness tests. We do so by adapting the "verifiable verification" methodology of Fischlin and Günther (CCS 2023) to the context of FO-based KEMs. More concretely, by exporting an unpredictable confirmation code from the public key encryption and embedding it into the key derivation function, we can confirm that (most of) the re-encryption step was indeed performed during decapsulation. We formalize this concept, establish modified FO transforms, and prove how unpredictable PKE confirmation codes turn into noticeable correctness errors for faulty implementations. We show how to apply this technique to ML-KEM and HQC, both with negligible overhead, by leveraging the entropy lost through ciphertext compression or truncation. We confirm that our approach works through mathematical proofs, as well as experimental data. Our experiments show that the implementation flaw in HQC's reference implementation indeed makes basic test cases fail when following our approach.
+
+论文链接　https://doi.org/10.1007/978-3-032-01881-6_17
+录用依据　DBLP 所列正式论文集 CRYPTO (3) · 543-574
+核对链接　https://dblp.org/rec/conf/crypto/GlabushGHS25
+摘要来源　IACR 会议官网　https://crypto.iacr.org/2025/json/papers.json
+备注　Oral 依据为会议主日程的逐篇报告安排。 https://crypto.iacr.org/2025/json/program.json

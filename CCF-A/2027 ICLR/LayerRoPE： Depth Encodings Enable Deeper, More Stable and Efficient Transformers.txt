@@ -1,0 +1,16 @@
+﻿题目　LayerRoPE: Depth Encodings Enable Deeper, More Stable and Efficient Transformers
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　emergent depth-positional encoding；rotary position embeddings (RoPE)；RMSNorm gain；residual stream；curse of depth；transformer depth scaling；activation variance；mitigating variance
+
+摘要
+As data propagates through a Transformer, the norm of its hidden states grows by orders of magnitude with depth, a phenomenon framed as "curse of depth" and nearly universally treated as a pathology to be suppressed. We take the opposite view. Across 16 pre-trained LLMs from 9 families spanning dense, mixture-of-experts and hybrid architectures, and Pre-, Peri- and Post-Norm designs, we find that this growth reflects an emergent *depth encoding*, carried by the only learned per-layer gain on the residual stream, the normalization weight $\gamma$: With depth, norm weights shift in both magnitude and direction, jointly encoding the layer index. We make this emergent structure explicit with **LayerRoPE**, a depth encoding that combines magnitude scaling with RoPE-style rotations, replacing all layerwise norm weights with a single shared vector, depth-conditioned scalers, at a net reduction in parameters and $\lt 0.02$% $\Delta$FLOPs. Across a model ladder scaled up to 100B+ tokens, LayerRoPE applied to a Pre-Norm backbone consistently outperforms Pre-, Post-, Peri-Norm and Layer-Norm Scaling, reaching Pre-Norm's 1.3B loss with $3.4\times$ less compute. LayerRoPE is the only approach that shows strong convergence and improves near monotonically as depth scales to 512 layers. It improves learning-rate sensitivity by $3$–$10\times$, with wider learning-rate basins, and transfers naively to and consistently improves Looped Latent models and Vision Transformers. Evaluated on DepthBench, a tuned LayerRoPE outperforms mHC, Attention Residuals on average at essentially Pre-Norm costs, and when applied to a Block Attention Residuals backbone, significantly advances the loss–compute frontier. Inspecting its learned schedule inverts the prevailing premise: LayerRoPE does not shrink the residual variance but *amplifies* it, damping what each block reads while amplifying what it writes. Depth stability, our results suggest, calls not for suppressing the residual variance, but for depth-conditioned regulation of the computational blocks it feeds.
+
+论文链接　https://openreview.net/forum?id=aoFh9Q6Toi
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=aoFh9Q6Toi&noteId=CF15wSUGNb
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

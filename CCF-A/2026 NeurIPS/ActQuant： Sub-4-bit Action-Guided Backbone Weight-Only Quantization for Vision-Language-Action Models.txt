@@ -1,0 +1,15 @@
+﻿题目　ActQuant: Sub-4-bit Action-Guided Backbone Weight-Only Quantization for Vision-Language-Action Models
+会议　2026 NeurIPS
+展示形式　【Poster】
+录用类别　Accept (poster)
+论文类别　主会研究论文
+
+关键词（自动提取自题目和摘要）　Vision-Language-Action Models；Action-Guided Backbone Weight-Only Quantization；14.3 GB；2.7 GB
+
+摘要
+Vision-Language-Action (VLA) models exhibit remarkable action generation for embodied intelligence, but their heavy compute make deployment on edge platforms impractical. Aggressive, sub-4-bit weight quantization is the natural solution, yet existing post-training quantization (PTQ) methods suffer severe performance degradation in this regime. To address this, we introduce \textbf{ActQuant}, an action-guided mixed-precision PTQ framework for \emph{backbone weight-only} quantization: it quantizes the weights of the vision encoder and the language backbone, while the multimodal projector and the action head are kept at higher precision, so every bits-per-weight figure we report is a backbone budget and the full-policy average is higher. ActQuant operates in two stages: (1) an inter-tensor bit allocator that assigns each weight matrix a single bit-width based on how much it contributes to predicting the agent's actions; (2) an intra-tensor scale optimizer tunes per-block quantization scales using action-aware curvature, so that dynamic range is concentrated on the weights most influential for control. To deliver the on-device benefits of our aggressive quantization, we further introduce \textbf{OmniModel.cpp}, an agentic conversion pipeline that ports architectures into a native C/C++ runtime with efficient low-bit kernels. We evaluate ActQuant in simulation and on real-world UR3 hardware, both single-arm and bimanual, with all models deployed through OmniModel.cpp. On LIBERO it retains 95.0\% (OpenVLA-OFT) and 94.8\% ($\pi_{0.5}$) at 3.0 bits-per-weight; at 2.5 bpw on OpenVLA-OFT it reaches 90.1\% while QVLA scores 0.0\%, compressing the backbone from 14.3 GB to 2.7 GB (\textbf{5.3$\times$}), and at 2.0 bpw on $\pi_{0.5}$ it reaches 48.0\% where all evaluated baselines score 0.0\%. On the UR3 arm it matches the fp16 success rate at \textbf{2.5$\times$} less memory, and on the bimanual platform it preserves long-horizon dual-arm skills that AWQ loses at the same budget.
+
+论文链接　https://openreview.net/forum?id=7qAjVpGyah
+录用依据　NeurIPS 正式会议日程
+核对链接　https://neurips.cc/virtual/2026/poster/155159
+摘要来源　NeurIPS 官网

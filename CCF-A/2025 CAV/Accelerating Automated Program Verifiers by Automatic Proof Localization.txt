@@ -1,0 +1,15 @@
+﻿题目　Accelerating Automated Program Verifiers by Automatic Proof Localization
+会议　2025 CAV
+展示形式　【Oral】
+论文类别　主会论文
+
+关键词（自动提取自题目和摘要）　search space；SMT solver；Automatic Proof Localization；Accelerating Automated Program Verifiers；quantifier instantiations
+
+摘要
+Automated program verifiers such as Dafny, F $$^{\star}$$ ⋆, Verus, and Viper are now routinely used to verify real-world software. Unfortunately, the performance of the SMT solvers employed by these tools is not always able to keep up with the increasing size and complexity of verification problems, resulting in long verification times and verification failures due to time-outs. This performance degradation occurs because large SMT queries increase the search space for the SMT solver, in particular, the number of possible quantifier instantiations. Most existing attempts to mitigate this problem require substantial manual effort to reduce the size of the search space, for instance, by decomposing proofs. In this paper, we present an automatic technique to significantly improve the performance of SMT-based program proofs by drastically reducing the proof search space for each assertion, in particular, the performed quantifier instantiations. Starting from a successful verification, we automatically extract for each assertion the quantified axioms used by the SMT solver to show that the assertion is valid. Crucially, these include lurking axioms, which are logically irrelevant, but needed to trigger the instantiation of other, relevant axioms. We describe a novel proof localization algorithm that implements a semantics-preserving source-to-source translation of a program such that re-verifying an assertion in the optimized program uses only the axioms in its proof essence. This rewriting greatly reduces the possible quantifier instantiations and, thereby, the search space for the SMT solver, such that all future runs of the verifier, for instance as part of continuous integration, are substantially faster. We implemented our algorithm for the Boogie verifier and demonstrated its effectiveness on examples from Dafny and Viper. Specifically, for files with verification times over a minute, we show significant speedups of up to 100–1000 times and no slowdowns. We also provide some evidence that these improvements persist as projects evolve.
+
+论文链接　https://doi.org/10.1007/978-3-031-98682-6_9
+录用依据　DBLP 所列正式论文集 CAV (3) · 153-174
+核对链接　https://dblp.org/rec/conf/cav/GopinathanSGMPS25
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W4412543551
+备注　Oral 依据为会议官网的论文报告场次或报告时间表。 https://conferences.i-cav.org/2025/program/

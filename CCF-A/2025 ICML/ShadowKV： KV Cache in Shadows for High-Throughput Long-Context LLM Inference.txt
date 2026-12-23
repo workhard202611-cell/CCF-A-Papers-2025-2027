@@ -1,0 +1,15 @@
+﻿题目　ShadowKV: KV Cache in Shadows for High-Throughput Long-Context LLM Inference
+会议　2025 ICML
+展示形式　【Spotlight】 【Poster】
+录用类别　Accept (spotlight poster)
+论文类别　主会研究论文
+
+关键词（作者关键词，OpenReview）　Long-Context LLMs；Inference；KV Cache Optimization
+
+摘要
+With the widespread deployment of long-context large language models (LLMs), there has been a growing demand for efficient support of high-throughput inference. However, as the key-value (KV) cache expands with the sequence length, the increasing memory footprint and the need to access it for decoding both result in low throughput when serving long-context LLMs. While various dynamic sparse attention methods have been proposed to accelerate inference while maintaining generation quality, they either fail to sufficiently reduce GPU memory usage or introduce significant decoding latency by offloading the KV cache to the CPU. We present ShadowKV, a high-throughput long-context LLM inference system that stores the low-rank key cache and offloads the value cache to reduce the memory footprint for larger batch sizes and longer sequences. To minimize decoding latency, ShadowKV employs an accurate KV selection strategy that reconstructs minimal sparse KV pairs on-the-fly. By evaluating ShadowKV on benchmarks like RULER, LongBench, and models such as Llama-3.1-8B and GLM-4-9B-1M, we demonstrate that it achieves up to 6$\times$ larger batch sizes and 3.04$\times$ higher throughput on an A100 GPU without sacrificing accuracy, even surpassing the performance achievable with infinite batch size under the assumption of infinite GPU memory.
+
+论文链接　https://openreview.net/forum?id=oa7MYAO6h6
+录用依据　ICML 正式会议日程
+核对链接　https://icml.cc/virtual/2025/poster/44053
+摘要来源　ICML 官网

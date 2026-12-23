@@ -1,0 +1,16 @@
+﻿题目　Mergodic: Almost-Lossless Model Merging
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Model Merging；Ergodic Theory；Task-conditioned merging；Router-based merging
+
+摘要
+Fine-tuning a shared pretrained model yields a rapidly growing population of task-specific experts, and model merging has emerged as the standard way to consolidate them into a single deployable artifact without retraining. Existing approaches face a fundamental tension. Static merging methods collapse all experts into one set of weights and are compact, but parameter interference causes accuracy to degrade as the number of tasks grows. Task-conditioned methods, often implemented with routing mechanisms, recover much of this lost accuracy by retaining task-specific signal, but they reintroduce exactly what merging set out to remove: per-task masks, adapters, or expert modules whose storage scales with the number of tasks. We ask whether a single shared representation can instead regenerate any requested expert on demand. We answer in the affirmative with Mergodic, a task-conditioned merging method grounded in a classical result from ergodic theory: by the Kronecker-Weyl equidistribution theorem, the orbit of a one-dimensional irrational rotation is dense in the $n$-dimensional torus, so the $n$ cross-task values at any parameter coordinate can be approximated by a single scalar phase. Mergodic discretizes this phase into one integer code per coordinate—shared across all experts and independent of the number of tasks—and reconstructs each expert through a deterministic, task-conditioned rotation map. The result is an almost-lossless merge in terms of downstream performance: reconstructed experts retain most of their original task-specific capabilities at a fraction of the storage of the original collection. We evaluate Mergodic under both expert-availability regimes: offline merging, where all experts are available simultaneously, and continual merging, where experts arrive sequentially and previous checkpoints are discarded. Across vision and natural language benchmarks, Mergodic attains state-of-the-art performance while remaining highly compact.
+
+论文链接　https://openreview.net/forum?id=PIFBWDRdcS
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=PIFBWDRdcS&noteId=55ug7mdDYp
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

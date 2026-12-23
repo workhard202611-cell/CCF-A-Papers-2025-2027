@@ -1,0 +1,16 @@
+﻿题目　QuadVGGT: Quotient Attention for Accelerating Dense-Token Inference in Visual Geometry Grounded Transformers
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　multi-view 3D reconstruction；visual geometry grounded transformers；efficiency；training-free acceleration
+
+摘要
+Feed-forward geometric foundation models such as VGGT have significantly ad- vanced multi-view 3D reconstruction by directly predicting camera parameters and dense scene geometry from uncalibrated images. However, their global at- tention jointly processes all image tokens, causing computational and memory costs to grow rapidly with the number of input views and limiting long-sequence inference. Existing acceleration methods primarily reduce, merge, or compress tokens, potentially altering token-specific interactions within attention. We intro- duce QuadVGGT, a training-free framework based on Quotient Attention. Our key observation is that representational redundancy and computational redun- dancy are distinct: tokens that retain distinct representations for dense geomet- ric prediction can nonetheless induce similar attention interactions, allowing their computations to be shared without merging their representations. QuadVGGT uses sparse operator-induced profiles to select original token representatives for independent key–value and query computation sharing while preserving the orig- inal dense token stream. To further support long-sequence inference, we combine Quotient Attention with scene-adaptive anchor construction and hierarchical fea- ture offloading. QuadVGGT can be directly applied to pretrained VGGT without additional training or modification of its prediction heads. Extensive experiments across dense 3D reconstruction, depth estimation, and camera pose estimation demonstrate substantial efficiency gains while maintaining comparable geometric accuracy. On 1,000-view reconstruction, QuadVGGT achieves a 14.8× speedup and reduces peak GPU memory from 72.4 to 55.9 GB.
+
+论文链接　https://openreview.net/forum?id=eDLhiRu3Y2
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=eDLhiRu3Y2&noteId=7habA8UyLK
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

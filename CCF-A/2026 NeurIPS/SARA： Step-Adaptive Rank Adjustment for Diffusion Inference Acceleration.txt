@@ -1,0 +1,15 @@
+﻿题目　SARA: Step-Adaptive Rank Adjustment for Diffusion Inference Acceleration
+会议　2026 NeurIPS
+展示形式　【Poster】
+录用类别　Accept (poster)
+论文类别　主会研究论文
+
+关键词（自动提取自题目和摘要）　Step-Adaptive Rank Adjustment；Diffusion Inference Acceleration；SARA；Stable Audio Open；SDXL
+
+摘要
+Diffusion models achieve strong performance in image and audio synthesis but require tens to hundreds of sequential denoiser evaluations. We observe that denoiser outputs vary sharply in effective rank across timesteps and architectures, motivating step- and block-wise adaptation. We propose Step-Adaptive Rank Adjustment (SARA), a training-free framework that treats the SVD rank of pretrained linear layers as an inference-time control variable, adapted per step and block by SARA-DP and per step by SARA-Online. SARA introduces the Low-Rank Approximation Error (LRAE)—the discrepancy a rank-r truncation induces against the full-rank network. SARA-DP measures LRAE on a few calibration prompts and solves the rank assignment under a MACs budget by dynamic programming. SARA-Online computes a closed-form, spectrum-based LRAE proxy to select ranks at inference time, requiring no calibration and no trajectory lookahead. We evaluate SARA on UNet (SDXL), MMDiT (SD3), DiT (Stable Audio Open), and hybrid MMDiT/DiT (TangoFlux) backbones, spanning ϵ, v, and rectified-flow parameterizations. On SDXL and Stable Audio Open, SARA further reduces wall-clock latency beyond caching or sampler-step reduction alone in all reported composition settings. These results position rank as an additional, composable axis of diffusion inference acceleration. Code is available at https://github.com/jinwoo0302/SARA.
+
+论文链接　https://openreview.net/forum?id=cRkKhecFAQ
+录用依据　NeurIPS 正式会议日程
+核对链接　https://neurips.cc/virtual/2026/poster/151173
+摘要来源　NeurIPS 官网

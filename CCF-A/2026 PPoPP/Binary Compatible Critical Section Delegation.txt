@@ -1,0 +1,14 @@
+﻿题目　Binary Compatible Critical Section Delegation
+会议　2026 PPoPP
+展示形式　【Oral】
+论文类别　Main Conference Papers
+
+关键词（自动提取自题目和摘要）　BCD；Compatible Critical Section Delegation；unsupported critical sections
+
+摘要
+In high-performance applications, critical sections often become performance bottlenecks due to contention among multiple cores. Critical section delegation mitigates this overhead by consistently executing critical sections on the same core, thereby reducing contention. Traditional delegation techniques, however, typically require manual code refactoring, which limits their practicality and adoption. More recent schemes that integrate with existing lock APIs have lowered this barrier, but delegating unsupported critical sections can still cause undefined behavior, including crashes. To make delegation broadly accessible—even for end-users without access to or knowledge of source code, we introduce BCD, a binary-compatible delegation mechanism. BCD leverages kernel support to delegate userspace critical sections at the point of futex_wake. It employs an in-kernel virtual machine to supervise the execution of delegated userspace instructions, eliminating the need for binary modification. Crucially, BCD can detect and safely exclude unsupported critical sections, preserving correctness. This enables existing applications to transparently benefit from critical section delegation, without requiring developer intervention.
+
+论文链接　https://doi.org/10.1145/3774934.3786439
+录用依据　DBLP 所列正式论文集 PPoPP · 1-12
+核对链接　https://conf.researchr.org/track/ppopp-2026/ppopp-2026-papers
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W7125926713

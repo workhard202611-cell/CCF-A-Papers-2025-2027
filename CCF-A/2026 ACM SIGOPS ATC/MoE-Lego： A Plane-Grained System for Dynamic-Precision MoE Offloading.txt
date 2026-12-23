@@ -1,0 +1,14 @@
+﻿题目　MoE-Lego: A Plane-Grained System for Dynamic-Precision MoE Offloading
+会议　2026 ACM SIGOPS ATC
+展示形式　【Oral】
+论文类别　主会正式论文集
+
+关键词（自动提取自题目和摘要）　MoE-Lego；Plane-Grained System；Dynamic-Precision MoE Offloading
+
+摘要
+Multi-precision inference balances serving efficiency and model quality for large MoE LLMs under limited memory. However, changing expert precision at runtime exposes a fundamental tradeoff in existing systems: they either waste GPU memory by storing multiple precision replicas, or incur high I/O overhead by reloading whole expert tensors. Thus, achieving both dynamic precision and efficient execution remains an open challenge. We present MoE-Lego, an end-to-end MoE inference system that uses bitplane representation as the substrate for dynamic multi-precision execution. MoE-Lego first constructs a single nested bitplane artifact with routing-aligned calibration, so all supported precisions share the same base planes. Its runtime scheduler changes precision by moving, retaining, and demoting only the required bitplanes, making the I/O cost approximately proportional to the bit-width delta instead of the full expert size. Its GPU executor treats target precision as an execution dimension: it builds precision buckets for routed FFN work and computes each bucket with grouped bitplane kernels, avoiding fragmented per-expert computation. Across Qwen1.5-MoE, Qwen3-MoE, and Phi-3.5-MoE on A100 and RTX 4090, MoE-Lego achieves geometric-mean speedups of 3.72 × for prefill and 2.83 × for decode over the baselines, while preserving near-16-bit model quality. An additional evaluation on Jetson Orin demonstrates its applicability to SSD-backed expert offloading.
+
+论文链接　https://doi.org/10.1145/3828523.3857064
+录用依据　Crossref 出版登记 · Proceedings of the 2026 ACM SIGOPS Annual Technical Conference · 771-785
+核对链接　https://atc.sigops.org/2026/schedule.html
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W7233030487

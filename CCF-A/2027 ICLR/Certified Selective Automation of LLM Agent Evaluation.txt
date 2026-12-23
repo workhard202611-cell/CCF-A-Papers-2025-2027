@@ -1,0 +1,16 @@
+﻿题目　Certified Selective Automation of LLM Agent Evaluation
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　LLM agents；agent evaluation；LLM-as-a-judge；selective prediction；distribution-free certificates；cluster bootstrap；risk control；conformal prediction；self-training；reinforcement learning
+
+摘要
+Evaluating LLM agents still ends with a human reading trajectories, because the automatic judges that could replace this reading come with no guarantee on how often they are wrong. We ask the operational question directly: what fraction of agent-trajectory evaluation can be handed to a judge, with a certificate that the error rate among auto-decided trajectories stays below a budget $\alpha$? Answering it on agent corpora runs into a structural obstacle: one task is attempted by many agents, so trajectories arrive in correlated clusters, and the i.i.d. certificates used by existing selective-judging methods can overstate what is safe: on one of our corpora a naive certificate claims 98% automation while its realized error exceeds the budget in 17.5% of task resamples. We prove that no certificate can be both uniformly valid and useful below about 29 tasks, introduce a task-level bootstrap certificate whose failure rate is at its confidence level by 32 tasks and within it from 50, in adversarial simulation and on eleven real judge-corpus pools, and show that the finite-sample cluster-valid alternatives certify nothing at realistic task counts. With the certificate fixed, we study the judge: a fine-tuned 4B logprob judge certifies 0.34 to 0.61 of evaluation on tool-use and web corpora at $\alpha=0.1$ across three training seeds, is the only judge (among strongly elicited frontier models) that certifies on both headline corpora, and costs two orders of magnitude less per decision than the one frontier configuration that beats it; a reinforcement-learning stage on top adds no coverage distinguishable from zero, while the same labels spent on fine-tuning do. Certified coverage turns out to be predictable before training from base-rate and discrimination alone (leave-one-corpus-out $R^2=0.96$), which tells practitioners when certification is achievable. Finally, the certificate doubles as a self-training filter: harvesting pseudo-labels only inside certified regions bounds their contamination by $\alpha$ whenever the certificate holds (realized: 0.000 to 0.041 across eight harvests) and refuses to harvest where nothing is certifiable; at our scales it makes self-training safe without reliably raising coverage.
+
+论文链接　https://openreview.net/forum?id=1roHwQ9Wdi
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=1roHwQ9Wdi&noteId=1iGOg5zO5B
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

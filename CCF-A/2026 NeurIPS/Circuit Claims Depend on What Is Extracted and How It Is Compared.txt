@@ -1,0 +1,15 @@
+﻿题目　Circuit Claims Depend on What Is Extracted and How It Is Compared
+会议　2026 NeurIPS
+展示形式　【Poster】
+录用类别　Accept (poster)
+论文类别　主会研究论文
+
+关键词（自动提取自题目和摘要）　Circuit Claims；RL；Circuit extraction
+
+摘要
+Circuit extraction identifies a small set of model components whose presence preserves a target behavior under ablation, and the resulting circuit is often read as the mechanism behind that behavior. We argue that this reading is under-determined: preserving behavior does not single out one circuit, because the claim it supports depends on which circuit is reported and how two circuits are compared. We make this concrete in a synthetic Lean tactic-prediction benchmark—predicting the next step of a proof—where fixed proof rules with randomized surface form let differences between extracted circuits be attributed to these choices rather than to the task. Across checkpoints spanning dense and several weight-sparse levels of the same transformer, evaluated on atomic (single-rule) and compositional (multi-rule) proofs, we vary which extracted object is reported (a prediction-preserving core circuit, a broader graph that also retains the surrounding read, write, and routing structure, or a subgraph extracted with a specified post-ablation loss budget). First, we find low overlap between checkpoints when comparing groups of component-to-component connections, sometimes close to a random baseline. Overlap is much higher when comparing sets of selected attention heads under deterministic selection, but falls sharply when selection among equally scored heads is randomized. Second, the normalized graph-size ranking of conditions that differ in which supervised checkpoint initializes reinforcement learning (RL) agrees between repeated extractions of the core circuit and between joint and separate query/key representations of each of the other two graphs. For the loss-budgeted graph, query/key ordering agreement persists through the budget sweep. Finally, across those same conditions, the largest exact-match accuracy gains from RL on compositional proofs come with the largest proportion of components in the compositional circuit that lie outside the corresponding atomic circuits. Ablating these additional components in the sparse RL model reduces compositional accuracy while largely preserving accuracy on the corresponding atomic tasks. A circuit-level claim therefore requires specifying not only which circuit is reported, but also how it is extracted and compared; otherwise these unstated choices, not behavior alone, determine the circuit's interpretation. We distill these requirements into a reporting practice for circuit-extraction studies.
+
+论文链接　https://openreview.net/forum?id=7RfZ1ThE5z
+录用依据　NeurIPS 正式会议日程
+核对链接　https://neurips.cc/virtual/2026/poster/155212
+摘要来源　NeurIPS 官网

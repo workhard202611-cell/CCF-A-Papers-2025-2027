@@ -1,0 +1,15 @@
+﻿题目　Faster Shellsort with Reinforcement Learning
+会议　2026 NeurIPS
+展示形式　【Poster】
+录用类别　Accept (poster)
+论文类别　主会研究论文
+
+关键词（自动提取自题目和摘要）　Reinforcement Learning；Shellsort；disorder spectrum；gaps；array
+
+摘要
+Shellsort sorts an array through a sequence of insertion-sort passes, where each pass operates on elements separated by a chosen gap and the gaps decrease toward 1. The choice of gaps largely determines its cost, yet classical sequences such as Ciura, Sedgewick, and Tokuda are fixed regardless of the input structure. We investigate whether the gaps should instead adapt to where disorder lies in the array. Because each gap acts at a different length scale, we represent the distribution of disorder using a *disorder spectrum* (the inversion rate measured at logarithmic strides). We then formulate gap selection as a Markov decision process in which a small policy observes the current disorder spectrum and selects the next gap, repeating this process on the updated array after each pass. Notably, on a mixture of seven diverse input families, this adaptive policy reduces comparison counts by 13–16\% relative to Sedgewick across array sizes from $N{=}128$ through $N{=}16{,}384$. Furthermore, we find that the resulting schedules closely mirror the input's disorder profile. Workloads with disorder concentrated at small scales lead to short, fine-grained sequences, and those with broad-scale disorder produce larger, denser gaps. Conditioning on the initial disorder spectrum is already enough to capture the bulk of the improvement, but sequential adaptation is necessary to achieve the final margin. For stable target distributions, the policy can also be used offline to discover a *fixed schedule specialized to the workload*, which can then be hardcoded to eliminate neural inference and spectrum computation at runtime.
+
+论文链接　https://openreview.net/forum?id=Ym8pFbqtzJ
+录用依据　NeurIPS 正式会议日程
+核对链接　https://neurips.cc/virtual/2026/poster/151687
+摘要来源　NeurIPS 官网

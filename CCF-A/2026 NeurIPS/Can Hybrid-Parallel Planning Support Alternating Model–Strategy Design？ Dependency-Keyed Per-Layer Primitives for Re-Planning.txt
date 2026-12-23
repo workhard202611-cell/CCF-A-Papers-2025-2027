@@ -1,0 +1,15 @@
+﻿题目　Can Hybrid-Parallel Planning Support Alternating Model–Strategy Design? Dependency-Keyed Per-Layer Primitives for Re-Planning
+会议　2026 NeurIPS
+展示形式　【Poster】
+录用类别　Accept (poster)
+论文类别　主会研究论文
+
+关键词（自动提取自题目和摘要）　Strategy Design；Dependency-Keyed Per-Layer Primitives；Planning Support Alternating Model；Re-Planning；model edits
+
+摘要
+Production training of large models alternates between model edits and hybrid-parallel strategy planning. Fixed-configuration planners solve each revision from scratch, while unvalidated reuse across edits risks returning a different plan than full re-search would. We introduce a dependency-keyed per-layer primitive interface for re-planning. Its layer primitives expose communication, memory, and compute estimates that compose into pipeline-stage memory and step time. CONCORD uses this shared representation to select efficient parallel layouts and jointly optimize layer assignment and recomputation under peak-memory constraints. The same templates expose input dependencies for selective invalidation, while value signatures gate reuse by matching current inputs. This enables reuse of valid local evaluations across model edits while rerunning global search and feasibility checks. On production MoE workloads at up to 4096 devices, selected plans achieve 1.14–1.24× training step-time speedup over an expert-tuned Megatron-style baseline, reaching 1.70× on a long-context workload. The complete reuse path combines within-call memoization, cross-edit primitive reuse, and compatible solver warm-start, achieving a median 2.75× planner wall-clock speedup over cache-disabled full search. An independent ablation separates the contributions of these reuse mechanisms. Across all tested model edits, cold and warm searches match in candidate and feasibility counts and top-1 choices, with no observed stale-hit mismatches.
+
+论文链接　https://openreview.net/forum?id=qLgijcuHlO
+录用依据　NeurIPS 正式会议日程
+核对链接　https://neurips.cc/virtual/2026/poster/149399
+摘要来源　NeurIPS 官网

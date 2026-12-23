@@ -1,0 +1,15 @@
+﻿题目　Garen: Reliable Cluster Management with Atomic State Reconciliation
+会议　2026 EuroSys
+展示形式　【Oral】
+论文类别　主会论文
+
+关键词（自动提取自题目和摘要）　Atomic State Reconciliation；Garen；Reliable Cluster Management；controllers；transitions
+
+摘要
+Modern cluster managers orchestrate large-scale services and resources through a set of controllers , each managing a specific part of the cluster by iteratively reconciling the cluster states into the desired states. However, controllers are prone to various state inconsistencies stemming from asynchrony, concurrency, and failures, posing significant challenges in reliable cluster operation. Our analysis of 51 consistency bugs in Kubernetes controllers reveals that many issues remain unresolved, and even proposed fixes are often rejected for backward incompatibility or performance loss. We present Garen, a system that implements atomic state reconciliation (ASR) , a technique that ensures atomicity and consistency of reconciliation to protect the cluster against state inconsistencies. To achieve full-fledged ASR, Garen addresses several challenges. First, to ensure high scalability, Garen detects conflicts within the minimal states involved in the reconciliation process. To pinpoint this dynamically changing set of states, Garen decomposes the reconciliation logic into smaller, conditionally executed blocks. It then confines conflict detection to the states relevant to the involved blocks in a given reconciliation. Moreover, Garen ensures that all state transitions within ASR comply with dynamic cluster constraints by leveraging the dry-run feature to verify state transitions in advance, allowing for atomic execution. For stateful checks that can introduce races, Garen proposes an ASR-based execution model to prevent such races. Lastly, Garen transpiler automatically instruments existing controllers to use Garen, enhancing usability. Through real-world case studies, Garen resolves 18 previously unresolved consistency bugs without manual code changes. It also maintains scalability across various API request rates and cluster sizes, with a latency overhead under 3%.
+
+论文链接　https://doi.org/10.1145/3767295.3769383
+录用依据　DBLP 所列正式论文集 EuroSys · 2173-2188
+核对链接　https://dblp.org/rec/conf/eurosys/KimSMJC26
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W7155532584
+备注　Oral 依据为EuroSys 官网的初步报告日程，场次可能调整。 https://2026.eurosys.org/preliminary-program.html

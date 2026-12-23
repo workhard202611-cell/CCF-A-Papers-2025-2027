@@ -1,0 +1,16 @@
+﻿题目　LARK: Low-Rank Archived Retention of KV Cache via Linear Expected-Attention Scoring
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　KV cache compression；low-rank；long-CoT
+
+摘要
+Long chain-of-thought (CoT) reasoning generates tens of thousands of tokens, making KV cache the primary memory and bandwidth bottleneck. Token eviction irreversibly discards history; its accuracy hinges on ranking keys by attention from queries that do not yet exist, which content predicts only in their frame, reached by an inverse rotation per candidate. We propose LARK, a KV cache compression system built to archive rather than discard. LARK comprises: (1)LEAP, a linear scoring operator strictly equivalent to pre-RoPE expected-query phase scoring yet executing as a single projection on cached post-RoPE keys, with cost independent of offset and query-sample counts; (2)LACE, a low-rank archival pipeline whose evicted tokens are compressed into factors that leave the model cache yet keep participating in attention, re-scored at segment level by the same form; (3)a systems co-design enabling CUDA-graph-compatible variable-length continuous batching. Across four models and four benchmarks at a $32$k generation limit, LARK retains accuracy far above eviction-based baselines as the budget tightens. At $B{=}2048$ it reaches near-lossless accuracy with 5.0% of the dense device KV memory, with 2.0-3.3x iso-batch throughput.
+
+论文链接　https://openreview.net/forum?id=n70H3twrPz
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=n70H3twrPz&noteId=usGoNXM5dC
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

@@ -1,0 +1,16 @@
+﻿题目　CoverCLIP: Coverage-Aware Visual and Textual Alignment
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Coverage-aware Supervision；Fine-grained Alignment
+
+摘要
+Contrastive Language--Image Pre-training (CLIP) performs strongly on image--text retrieval and zero-shot classification. However, existing CLIP training objectives treat all semantically correct captions as equally valid, largely ignoring their semantic coverage. Ideally, for a given image, a caption covering more visible semantic information should receive a higher image--text similarity score. To explicitly measure this, we introduce \textbf{CoverageBench}, a manually verified benchmark containing $1{,}300$ images derived from Visual Genome. Each image is annotated with four visual semantic atoms (e.g., object, attribute, relation, etc.) and paired with four captions with increasing semantic coverage, denoted as \(C_1, C_2, C_3, C_4\). Models are expected to assign similarity scores satisfying \(s(I, C_1) < s(I, C_2) < s(I, C_3) < s(I, C_4)\). Evaluating on CoverageBench, we find that existing CLIP models struggle to consistently distinguish correct captions according to their semantic coverage. To address this limitation, we propose \textbf{CoverCLIP}, a coverage-aware training framework built on three components. First, we construct \textbf{Coverage-1M}, which consists of 710K samples with graded semantic coverage captions, 228K samples with long-short captions, and 76K samples with highly descriptive captions, providing explicit supervision for graded semantic coverage. Second, we introduce a step-wise mixed training strategy that incorporates semantic coverage-aware supervision into standard contrastive learning. Finally, we design coverage-ranking and hard-negative separation objectives to further enhance coverage-aware supervision. Experiments demonstrate that CoverCLIP improves CoverageBench performance while remaining competitive on image--text retrieval and zero-shot classification. Interestingly, when applied to text-to-image generation by replacing the CLIP text encoder in SDXL, CoverCLIP transfers its coverage awareness to the generation process, enabling the model to progressively generate more detailed images as semantic coverage increases.
+
+论文链接　https://openreview.net/forum?id=1caM4AChuR
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=1caM4AChuR&noteId=E0Z7opYixz
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

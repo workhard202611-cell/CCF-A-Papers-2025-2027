@@ -1,0 +1,15 @@
+﻿题目　Benchmarking and Optimizing Multimodal Structured Generation: The OracleGraph Dataset and PRISM Framework
+会议　2026 NeurIPS
+展示形式　【Poster】
+录用类别　Accept (poster)
+论文类别　主会研究论文
+
+关键词（自动提取自题目和摘要）　OracleGraph Dataset；PRISM Framework；SFT；Optimizing Multimodal Structured Generation；Benchmarking
+
+摘要
+Multimodal Large Language Models (MLLMs) are increasingly asked to emit long, schema-constrained outputs, such as JSON graphs, tables, and code, directly from images. We study why post-training stalls on this task using ancient Chinese document pages, which must be parsed into typed graphs of text regions, annotations, seals, and reading-order relations. Supervised Fine-Tuning (SFT) plateaus, and scalar-reward Reinforcement Learning (DPO, GRPO, SimPO) stays within $\pm1.5$pp of SFT. We trace this to three coupled pathologies: a single sequence-level reward cannot localize errors in outputs of thousands of tokens (a policy-level signal gap); one malformed token zeroes the reward of an entire parse (a zero-reward parsing cliff); and policies therefore learn to shorten their outputs (a short-completion bias). Vanilla self-distillation (SDPO) even regresses. To measure these failures we introduce OracleGraph, a procedurally generated 10,000-page 2.5D benchmark with exact typed-graph ground truth, a 12-dimensional diagnostic VQA suite, and a structured-hallucination taxonomy. To address them we propose PRISM, a Policy-Reward Integrated Self-distillation framework in which a hindsight teacher, conditioned on a Diagnostic Graph Report (DGR), supervises a blind student through Graph-F1 reward-weighted distillation and a length-normalized preference loss that counteracts truncation. PRISM improves Graph Reward by $+3.81$pp over vanilla SDPO ($p<0.001$), with gains concentrated on the longest and most structurally complex pages; ablations show these gains come from better node and edge recovery and fewer truncations rather than longer outputs, and full PRISM also improves Graph F1 by $+2.95$pp on the external GraphDoc benchmark. Its $+1.02$pp mean gain over SFT is not significant ($p=0.12$), so we position PRISM primarily as a stabilizer: it attains $2.4\times$ lower cross-seed standard deviation than SFT in-distribution and $14\times$ lower on a cross-book OOD probe, where no method improves the mean. Code and data are available at https://github.com/209-Tongji/PRISM_2026/.
+
+论文链接　https://openreview.net/forum?id=mMpgycVI2H
+录用依据　NeurIPS 正式会议日程
+核对链接　https://neurips.cc/virtual/2026/poster/149901
+摘要来源　NeurIPS 官网

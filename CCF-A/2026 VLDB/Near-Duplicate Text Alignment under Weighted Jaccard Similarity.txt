@@ -1,0 +1,15 @@
+﻿题目　Near-Duplicate Text Alignment under Weighted Jaccard Similarity
+会议　2026 VLDB
+展示形式　【Oral】 【Poster】
+论文类别　PVLDB Vol. 19 No. 7（至少 8 页）
+
+关键词（自动提取自题目和摘要）　Near-Duplicate Text Alignment；Weighted Jaccard Similarity；subsequences；query；𝑛 log 𝑓T
+
+摘要
+Near-duplicate text alignment is the task of identifying all subsequences (i.e., substrings) in a collection of texts that are similar to a given query. Traditional approaches rely on seeding–extension–filtering heuristics, which lack accuracy guarantees and require many hardto-tune parameters. More recent methods leverage min-hash techniques. They propose to group all the subsequences in each text by their min-hash and index the groups. When a query arrives, they can use the index to find all the min-hash sketches that are similar to the query’s sketch and then return the corresponding subsequences as the results efficiently. Thus these methods guarantee to identify all subsequences whose estimated Jaccard similarity with the query exceed a user-provided threshold. However, these methods only support unweighted Jaccard similarity, which cannot capture token importance or frequency, limiting their effectiveness in real-world scenarios where tokens carry weights, such as TF-IDF. In this paper, we address this limitation by supporting weighted Jaccard similarity using consistent weighted sampling. We design an algorithm MonoActive to group all subsequences in a text by their consistent weighted sampling. We analyze the complexity of our algorithm. For raw count term frequency (where a token’s weight is proportional to its frequency in the text), we prove MonoActive generates 𝑂(𝑛 + 𝑛 log 𝑓T) groups (each group occupies 𝑂(1) space) in expectation for a text with 𝑛 tokens, where 𝑓T is the maximum token frequency in the text. We further prove that our algorithm is optimal, meaning that any algorithm must generate Ω(𝑛 + 𝑛 log 𝑓T) groups in expectation. Extensive experiments show that MonoActive outperforms the state-of-the-art by up to 4.7× in speed and reduces index size by up to 30%, with superior scalability.
+
+论文链接　https://www.vldb.org/pvldb/vol19/p1600-deng.pdf
+录用依据　会议官网录用名单、论文集或正式日程
+核对链接　https://www.vldb.org/pvldb/volumes/19/
+摘要来源　PVLDB 论文首页，按双栏提取　https://www.vldb.org/pvldb/vol19/p1600-deng.pdf
+备注　Oral 依据为会议官网的论文报告场次或报告时间表。 https://vldb.org/2026/program.html Poster 依据为会议公布的逐篇海报安排。

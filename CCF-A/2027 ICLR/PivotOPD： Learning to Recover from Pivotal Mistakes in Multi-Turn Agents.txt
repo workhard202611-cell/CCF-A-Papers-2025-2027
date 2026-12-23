@@ -1,0 +1,16 @@
+﻿题目　PivotOPD: Learning to Recover from Pivotal Mistakes in Multi-Turn Agents
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　pivotal turns；error accumulation；multi-turn agents；on-policy distillation；reinforcement learning
+
+摘要
+On-policy distillation (OPD) is a promising approach for training language agents, providing dense teacher supervision on student-generated trajectories. However, in multi-turn interaction, an incorrect action changes the states the student encounters later, so errors compound across turns. In our preliminary experiments across three Qwen3 models (8B–235B), we find that more than half of the failed rollouts contain a *pivotal mistake*, an action that moves the agent farther from completing the task, and this mistake typically occurs early. These pivotal mistakes often remain recoverable: guiding the model for only a few turns after the pivotal turn can restore task success. We therefore propose **PIVOTOPD**, an on-policy distillation framework that jointly trains the student to prevent pivotal mistakes and to recover from the states they create. At each pivotal mistake, a teacher model provides a gold action and then names a recovery action at each of the next few turns. ***Preventive distillation*** uses the gold action with reverse KL to steer the student away from the pivotal mistake, while ***recovery distillation*** uses the recovery actions with forward KL to transfer recovery behaviors that the student rarely samples. Against 13 baselines on ALFWorld, WebShop, and Search-based QA, PIVOTOPD achieves the strongest average performance for both Qwen3-1.7B and Qwen3-8B students, improving over the strongest baseline on ALFWorld by +5.5% with the 1.7B student. The gains also transfer to another model family, where PIVOTOPD raises the resolve rate of a Nemotron-3.5 student on Terminal-Bench 2.1, SWE-Bench Multilingual, and SWE-Bench Verified by +3.0% to +5.9%.
+
+论文链接　https://openreview.net/forum?id=aAKN1zTzWD
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=aAKN1zTzWD&noteId=XxiYyieM1W
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

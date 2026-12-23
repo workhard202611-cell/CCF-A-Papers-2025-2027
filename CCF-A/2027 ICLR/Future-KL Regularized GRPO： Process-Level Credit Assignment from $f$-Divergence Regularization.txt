@@ -1,0 +1,16 @@
+﻿题目　Future-KL Regularized GRPO: Process-Level Credit Assignment from $f$-Divergence Regularization
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Reinforcment Learning；Large Language Models；GRPO；f-divergence；KL regularization
+
+摘要
+GRPO is widely used for critic-free LLM post-training, but its KL regularization is usually implemented as a local loss-side token penalty. We show that this misses the policy-gradient signal induced by autoregressive KL regularization. Unlike standard KL-regularized RL objectives, GRPO's group normalization induces a non-linear prompt-level utility; for binary verifier rewards, this utility is $2\arcsin\sqrt p$. As a result, reward and KL cannot be fused before normalization without changing the implicit objective. We derive the on-policy gradient of GRPO-style objectives with token-wise $f$-divergence regularization. The reward term recovers the standardized GRPO advantage, while the regularizer contains a causal future cost-to-go omitted by local KL losses. For reverse KL, this yields Future-KL Regularized Policy Optimization (FRPO), a critic-free correction implemented by a reverse cumulative sum of sampled token log-ratios after advantage construction. We further study a windowed variant that interpolates between local and full-horizon regularization credit. On mathematical-reasoning tasks, full-horizon FRPO improves pass@16 in the experiments, maintaining a better exploration ability compared to other regularization methods.
+
+论文链接　https://openreview.net/forum?id=Q5xY8DQkzw
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=Q5xY8DQkzw&noteId=peZmxY3HuQ
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

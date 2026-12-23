@@ -1,0 +1,16 @@
+﻿题目　Rethinking at Fixed Points in Looped Language Models
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Looped Language Models；Efficiency；Fixed Points
+
+摘要
+A looped language model whose recurrent states converge to fixed points can replace its recurrent trajectory with the terminal state, in both training and inference. Near a fixed point, the endpoint can stand in for the whole trajectory and unlock a series of abilities: truncated backpropagation in training, terminal key-value cache reuse that shrinks the cache $5\times$ for a loop-$5$ recurrent core ($3\times$ for the whole cache) at almost no performance loss, distillation for up to $1.66\times$ faster prefill, and a $1.5\times$ faster RL update stage that computes gradients from saved rollout states instead of replaying the trajectory. To better shape fixed points, we improve two existing techniques: depth sampling, whose depth prior we propose to learn from training signals with constraints; and input injection, which we force orthogonal update so that every recurrence receives the input intact. At $100$M, $400$M, and $1.6$B parameters, the learned depth prior lowers perplexity under terminal cache reuse by $1.1$--$1.9\%$ relative to Huginn's fixed prior; at $1.6$B, it matches the full-cache downstream accuracy of fixed-depth training. Orthogonal injection lowers perplexity by up to $1.6\%$ relative to leading injection schemes.
+
+论文链接　https://openreview.net/forum?id=kN54kfhdDB
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=kN54kfhdDB&noteId=3g4Jeo2Q7u
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

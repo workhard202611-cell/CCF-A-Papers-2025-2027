@@ -1,0 +1,16 @@
+﻿题目　HyRA: Head-wise Reflective Adaptation via Input-Dependent Householder Transformations
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Parameter-Efficient Fine-Tuning；LoRA
+
+摘要
+Low-rank adaptation (LoRA) has become a dominant approach to parameter-efficient fine-tuning, which is widely used in large foundation models. LoRA can be conceptualized as projecting the input space into a low-dimensional latent adaptation space, where the dimensionality is determined by the rank of LoRA. However, under multi-head attention, standard LoRA constrains all heads to share a single latent adaptation space, despite attention heads typically encoding functionally distinct roles in pretrained models. We identify this mismatch between the shared adaptation and head-wise specialization as a structural bottleneck that limits LoRA's expressiveness. In this paper, we propose \textbf{Head-wise Reflective Adaptation (HyRA)}, which dynamically generates an input-dependent Householder transformation for each head. This Householder generator enables compact head-wise adaptation by modulating feature components along an input-dependent direction while preserving the orthogonal residual. Formally, the head-wise HyRA update can be expressed as $\Delta \mathbf{W}^h = \mathbf{B}_h \mathcal{H}_h(x) \mathbf{A}$, where $\mathbf{A}$ and $\mathbf{B}_h$ are low-rank matrices and $\mathcal{H}_h(x)$ is a head-wise, input-dependent Householder transformation that breaks the shared subspace bottleneck. Notably, HyRA does not increase the LoRA rank, but enables each head to learn its own input-dependent adaptation. Extensive experiments across both language and vision architectures demonstrate that HyRA consistently outperforms LoRA and its competitive variants across diverse downstream benchmarks.
+
+论文链接　https://openreview.net/forum?id=3qGkXbEMLS
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=3qGkXbEMLS&noteId=zY8pzfWTj3
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

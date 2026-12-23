@@ -1,0 +1,15 @@
+﻿题目　Publish on Ping: A Better Way to Publish Reservations in Memory Reclamation for Concurrent Data Structures
+会议　2025 PPoPP
+展示形式　【Oral】
+论文类别　Main Conference Papers
+
+关键词（自动提取自题目和摘要）　hazard pointers；hazard eras；Memory Reclamation；Reservations；Concurrent Data Structures
+
+摘要
+Safe memory reclamation techniques that utilize per read reservations, such as hazard pointers and hazard eras, often cause significant overhead in traversals of linked concurrent data structures. This is primarily due to the need to announce a reservation, and fence to make it globally visible (and enforce appropriate ordering), before each read. In real world read-intensive workloads, this overhead is amplified because, even if relatively little memory reclamation actually occurs, the full overhead of reserving records before use is still incurred while traversing data structures. In this paper, we propose a novel memory reclamation technique by combining POSIX signals and delayed reclamation, introducing a publish-on-ping approach. This method eliminates the need to make reservations globally visible before use. Instead, threads privately track which records they are accessing, and share this information on demand with threads that intend to reclaim memory. The approach can serve as a drop-in replacement for hazard pointers and hazard eras. Furthermore, the capability to retain reservations during traversals in data structure operations and publish them on demand facilitates the construction of a variant of hazard pointers (EpochPOP). This variant uses epochs to approach the performance of epoch-based reclamation in the common case where threads are not frequently delayed (while retaining the robustness of hazard pointers). Our publish-on-ping implementations based on hazard pointers and hazard eras, when applied to various data structures, exhibit significant performance improvements. The improvements across various workloads and data structures range from 1.2X to 4X over the original HP, up to 20% compared to a heavily optimized HP implementation similar to the one in the Folly open-source library, and up to 3X faster than hazard eras. EpochPOP delivers performance similar to epoch-based reclamation while providing stronger guarantees.
+
+论文链接　https://doi.org/10.1145/3710848.3710890
+录用依据　DBLP 所列正式论文集 PPoPP · 128-141
+核对链接　https://dblp.org/rec/conf/ppopp/SinghB25
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W4408049605
+备注　Oral 依据为会议官网的 Talk 或 Poster 分项日程。 https://ppopp25.sigplan.org/track/PPoPP-2025-Main-Conference-1

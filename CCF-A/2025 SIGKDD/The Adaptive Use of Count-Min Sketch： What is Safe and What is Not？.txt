@@ -1,0 +1,15 @@
+﻿题目　The Adaptive Use of Count-Min Sketch: What is Safe and What is Not?
+会议　2025 SIGKDD
+展示形式　【Oral】 【Poster】
+论文类别　Research Track
+
+关键词（自动提取自题目和摘要）　Count-Min Sketch；Adaptive Use；universal hash functions；hash tables；estimates
+
+摘要
+Small-space frequency estimators play a crucial role in a multitude of settings related to both data science and machine learning in the context of big data processing. Many frequency estimators use internal randomness to compress the information about the frequencies of items to a small sketch that can be used to provide estimates. Historically, these types of estimators were designed without considering the danger of invalid estimates caused by their adaptive use. However, this kind of scenario naturally occurs when they are used as a subroutine in a more complicated algorithm or when an adversary maliciously attempts to corrupt estimates. The reason why the classic way of analyzing these types of algorithms does not provide satisfying guarantees is that it often assumes that the queries and updates are independent of the previously generated estimates. In the adaptive setting, each provided estimate has the potential of leaking information about the estimator's internal randomness, which can, in turn, be used to craft queries and updates on which the frequency estimator does not perform well. In this work, we consider one of the simplest such estimators, Count-Min Sketch, and demonstrate both positive and negative results. On the one hand, we show that Count-Min Sketch can be made resistant to adaptive attacks in both the random oracle model, which corresponds to cryptographically hard hash functions, and using universal hash functions if the domain size is in polynomial relationship with with the size of hash tables. On the other hand, we develop techniques for more efficient attacks on Count-Min Sketch than those known previously. First, we introduce value-based attack techniques. They leverage information from queries to Count-Min Sketch beyond whether a collision between different elements occurs. By inserting carefully selected values, we can more efficiently recover the elements that hash to the same bucket as the targeted element, for which we want to manipulate estimates. Second, for a very popular family of universal hash functions, we demonstrate that it is possible to generate simultaneous collisions between two elements in two hash tables at the rate which in general it is possible to generate collisions in one hash table. This allows for efficiently producing more skewed estimates than those proposed by previous works. This is achieved by developing methods that allow for narrowing the range of internal parameters of these hash functions.
+
+论文链接　https://doi.org/10.1145/3711896.3737152
+录用依据　DBLP 所列正式论文集 KDD (2) · 2432-2443
+核对链接　https://kdd.org/kdd2025/research-track-papers-2/
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W4412876990
+备注　展示形式按会议口头日程和海报分配表核对。https://kdd.org/kdd2025/author-presentation-instructions/

@@ -1,0 +1,16 @@
+﻿题目　GeoAct: Reconciling Video and Action with Robot Geometry
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　world model；diffusion
+
+摘要
+World action models generate a future video and an action chunk for a robot in one sampling process. The training loss does not tie the two outputs to the robot’s kinematics. As a result, the video and the action can describe different arm motions. We propose GEOACT, a sampler that uses robot geometry to reconcile the two outputs during generation. At selected denoising steps, a frozen geometric backbone and a trained joint readout estimate the arm configurations shown in the clean video prediction. Forward kinematics places this estimate and the predicted action in the robot base frame. A bounded proximal step moves the clean action toward the visual estimate. GEOACT reinjects the corrected action at the current noise level and evaluates the world action model again. The remaining video generation can then respond to the correction. On a shared backbone, GEOACT raises task success from 94.5% to 97.5% on LIBERO and from 81.8% to 89.0% on RoboTwin 2.0. Post-hoc correction with the same readout and the same budget reaches 95.6% and 83.9%. Ablations show that the gain requires a fresh reading of the updated video and a bound on each update. Two interventions per action chunk cost 1.22× the base latency.
+
+论文链接　https://openreview.net/forum?id=rdOZJvrUnF
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=rdOZJvrUnF&noteId=4IVZOs7Kzi
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

@@ -1,0 +1,16 @@
+﻿题目　LiLiCorr: Lightweight Likelihood Correlation of Parallel Drafts for Speculative Decoding
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Speculative Decoding；Diffusion Language Models
+
+摘要
+Speculative decoding accelerates language-model inference by drafting future tokens that the target model verifies in parallel. A diffusion-style drafter, such as DFlash, drafts an entire block in one forward pass. It is trained on the per-position marginals rather than on the joint distribution over the block, so the tokens it emits are individually plausible yet jointly incoherent. We introduce LiLiCorr, a $\textbf{Li}$ghtweight $\textbf{Li}$kelihood-based model that $\textbf{Corr}$elates the per-position marginal distributions such a drafter produces. It keeps the top-k tokens at each position as $candidates$ and processes them jointly, producing for each an $in$ and an $out$ vector. A pair at consecutive positions matches when the earlier candidate's $out$ vector aligns, in cosine similarity, with the later one's $in$ vector. Training makes the correct pairings score highest while pushing competing ones down, so coherent blocks outscore incoherent ones. The joint distribution over the block, exponential in its length, is never materialized. One lightweight network pass produces all the vectors, and the pairwise scores follow as batched matrix operations, leaving only a cheap greedy walk sequential. We co-train the DFlash drafter with LiLiCorr, so it learns to propose candidates that correlate into longer accepted sequences. Over the vanilla DFlash drafter it builds on, LiLiCorr accepts more and serves faster at every one of the $72$ settings we test: nine benchmarks at two target sizes under greedy and temperature-one decoding, together with a throughput sweep over six concurrencies, two input lengths and three output-entropy tiers. It raises acceptance length on the nine benchmarks by $12.7$% to $25.2$%, while its single-pass scoring head accounts for only about $3$% of the per-block latency. Against three concurrently developed methods that also restore coherence at draft time, every system trained under one matched contract and served on a common serving stack, LiLiCorr holds the highest throughput in $61$ of those settings, ties within a measured noise floor in $6$, and trails in $5$.
+
+论文链接　https://openreview.net/forum?id=Ahc6GUSVu3
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=Ahc6GUSVu3&noteId=1CmVMSdmph
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

@@ -1,0 +1,16 @@
+﻿题目　A Shortcut to Statistically Steady-State Turbulence with Flow Matching
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　flow matching；latent generative models；gyrokinetics；plasma turbulence；fusion；scientific machine learning；surrogate modeling；statistically steady state；ergodicity；turbulent transport
+
+摘要
+Many nonlinear physical systems exhibit an initial transient phase in which perturbations grow before nonlinear interactions lead to a statistically steady state. While this saturated regime is of primary interest, direct numerical simulations must resolve the full transient dynamics to reach it, incurring significant computational cost. In Computational Fluid Dynamics, reduced-order approaches such as Large Eddy Simulation mitigate computational cost by modeling small-scale dynamics, enabling tractable approximations of turbulent flows. In contrast, for systems such as gyrokinetics, comparably effective closures for the full dynamics are not generally available, and high-fidelity simulations remain necessary. Existing surrogate modeling approaches for these systems are autoregressive, hence they suffer from accumulating error. We instead propose to bypass explicit time evolution by directly modeling the distribution of saturated states under an ergodicity assumption, stating that ensemble averages over samples are equivalent to time averages of a single long simulation. We introduce GyroFlow, a latent generative model that directly estimates steady-state statistics of gyrokinetic turbulence in 5D phase space, without resolving the transient phase. At the same time, GyroFlow generates saturated snapshots from noise, conditioned on dimensionless operating parameters and matches the strongest autoregressive and tabular baselines, without requiring a saturated solver state, while outperforming other generative approaches. GyroFlow attains a $>10000\times$ speedup compared to nonlinear gyrokinetics simulators and $>1000\times$ speedup compared to autoregressive baselines. To evaluate generation quality we propose \ourfid{}, a distributional metric computed in the latent space of a pretrained gyrokinetic model, and show that it correlates with downstream flux accuracy and the spectral divergence of warm-started solver runs. Finally, GyroFlow can be used to warm-start the numerical code used to produce the data, which shortens its heat-flux transient by about $3\times$.
+
+论文链接　https://openreview.net/forum?id=SNSSqi18BW
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=SNSSqi18BW&noteId=4RIrMxQlVf
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

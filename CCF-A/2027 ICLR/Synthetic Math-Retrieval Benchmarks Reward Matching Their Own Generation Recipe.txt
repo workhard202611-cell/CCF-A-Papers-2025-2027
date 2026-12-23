@@ -1,0 +1,16 @@
+﻿题目　Synthetic Math-Retrieval Benchmarks Reward Matching Their Own Generation Recipe
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　benchmark validity；synthetic benchmarks；mathematical retrieval；dense retrieval；text embeddings；shortcut learning；data contamination；LLM-generated data；evaluation methodology；benchmark gaming
+
+摘要
+We audit MathNet-Retrieve, a benchmark that tests, at three levels of difficulty, whether a retriever can find a document stating the same math problem as a query. The benchmark writes those documents itself: an LLM under one fixed prompt writes each correct document and its near-miss distractors, and LLM judges filter them. We ask how much a retriever gains by training on pairs built the same way rather than by learning the skill the benchmark claims to test; we call such gains recipe-matching. We train the same base model on two files of the same size under the same settings. One holds pairs written with the benchmark's published prompt by another vendor's LLM and judge; the other holds pairs checked by computer algebra, with no LLM. The first model leads by 45 R@1 points on the easiest tier. With the computer-algebra negatives held fixed, LLM rewrites from two prompts unrelated to the benchmark recover half to two thirds of that lead. Back-translations recover almost none, while LLM paraphrases kept as close to the source as the back-translations recover 9 points. Positives from the benchmark's own prompt, in place of those rewrites, add 3 points with the computer-algebra negatives and 25 with the prompt's own near-misses. The two choices therefore interact rather than add up. What the prompt adds vanishes on real duplicates written by people, the same problem printed in two languages. The hardest tier rewards one way of building pairs, a deep rewrite set against a minimal-edit near-miss. Each of the three kinds of negative we added to the unrelated-prompt rewrites lifts them on that tier and costs them cross-language retrieval. MELD's score also rises when a model trains on pairs built its way, but real retrieval does not suffer. On SABER-Math our registered attack on its documents fails, while training on its LLM-written summaries buys a small gain. Only on MathNet-Retrieve could we tie a higher score and worse real retrieval to one edit of a training file. We release generator-free duplicate tests, a near-miss test and three trained models.
+
+论文链接　https://openreview.net/forum?id=N24hGs7FvL
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=N24hGs7FvL&noteId=spy3wBvqLz
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

@@ -1,0 +1,14 @@
+﻿题目　MoECatch: Efficient Checkpointing and Consistent Recovery for Mixture-of-Experts Models
+会议　2026 ACM SIGOPS ATC
+展示形式　【Oral】
+论文类别　主会正式论文集
+
+关键词（自动提取自题目和摘要）　MoECatch；Efficient Checkpointing；Consistent Recovery；Mixture-of-Experts Models；attainable checkpoint frequency
+
+摘要
+Checkpointing is essential for fault-tolerant large language model training, but it increasingly limits persistence frequency and recovery efficiency as training runs become longer and clusters become larger. This problem is especially acute in Mixture-of-Experts (MoE) systems, where checkpoint bytes are dominated by expert parameters and optimizer states. Conventional checkpointing persists all experts uniformly at every checkpoint, even though expert updates are highly uneven under skewed token routing. This mismatch wastes checkpointing bandwidth on persisting “barely changed experts”, limits attainable checkpoint frequency, and increases rollback cost after failures. To address this mismatch, we present MoECatch , a sparse checkpointing system for MoE training that treats sparse checkpointing as a coupled checkpoint-and-recovery problem. On the checkpoint path, A ging-then- G reedy E xpert S election ( AGES ) prioritizes which experts to persist under a fixed budget. On the recovery path, V ersion C atch- U p ( VCU ) reconstructs stale experts from mixed-version checkpoints while leaving already aligned state unchanged. MoECatch further accelerates recovery through minimum executable-state restoration and asynchronous optimizer staging. We implement MoECatch in the MindSpeed framework. The results show that MoECatch improves attainable checkpoint frequency by up to 2.5 × and reduces end-to-end wasted time after failures by up to \(22.86\%\) . Across both pre-training and fine-tuning workloads, recovery preserves average downstream-task accuracy relative to full-checkpoint recovery. At the state level, the relative L 2 parameter deviation between the recovered model and the same-iteration full checkpoint does not exceed \(0.001\%\) .
+
+论文链接　https://doi.org/10.1145/3828523.3857109
+录用依据　Crossref 出版登记 · Proceedings of the 2026 ACM SIGOPS Annual Technical Conference · 1452-1466
+核对链接　https://atc.sigops.org/2026/schedule.html
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W7226886216

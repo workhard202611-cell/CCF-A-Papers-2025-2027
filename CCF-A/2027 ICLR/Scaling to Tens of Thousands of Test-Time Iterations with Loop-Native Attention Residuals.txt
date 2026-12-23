@@ -1,0 +1,16 @@
+﻿题目　Scaling to Tens of Thousands of Test-Time Iterations with Loop-Native Attention Residuals
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　loop transformer；HRM；attention residuals
+
+摘要
+In this paper, we argue that looped Transformers need their own residual connections to prevent performance degradation as the number of iterations grows. We observe that increasing loop iterations can reduce reasoning accuracy: noisy state updates overwrite correct intermediate deductions and even undo completed solutions. Under the standard carry-last rule, each new output replaces the recurrent state, leaving subsequent iterations to recover lost information from an already degraded representation. We introduce InfiLoop, a loop-native residual connection that learns which past computations to retain and how much to accept from each new update. InfiLoop combines content-based weighting with learned temporal decay to maintain a running summary of recurrent states. An exact streaming recurrence keeps its persistent aggregation memory constant as the loop count grows. The resulting adaptive update suppresses unreliable proposals and preserves useful intermediate states. Across extensive reasoning tasks, a 7M-parameter InfiLoop model outperforms existing recursive architectures, reaching 97.9\% exact accuracy on Sudoku-Extreme, and 13.6\% pass@2 on ARC-AGI-2. It is worth noting that on Sudoku-Extreme, InfiLoop scales test-time looping beyond 20,000 effective steps, effectively translating greater computational depth into higher reasoning capacity.
+
+论文链接　https://openreview.net/forum?id=QEI9S25Ec2
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=QEI9S25Ec2&noteId=ojYyisVKfr
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

@@ -1,0 +1,16 @@
+﻿题目　Memory Outlives the Model: Transplanting In-Attention Memory States Across LLM Backbones
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Cross-Model Memory Transfer；Latent Memory Alignment
+
+摘要
+Latent memory states inherit the interfaces of the models that write them. We separate the two. Agents now outlive the models beneath them, and their accumulated memories must travel across checkpoints, as text already does through a shared symbolic format. In a delta-rule memory, the accumulated state is a small r × r matrix per layer, independent of the writer’s hidden size, tokenizer, and depth; only the read and write projections are model-specific. The state is a portable file. We present the first cross-backbone transplant of a fixed-size episodic in-attention state: a frozen writer encodes an episode into its state once, and a frozen reader from another family decodes it inside its own attention through a ∼3M-parameter read head. With the episode absent from the prompt, the state alone significantly lifts five readers from four families (3B–32B) on 21 of 25 reader–benchmark pairs. The state is also a format. Writers trained with one recipe on different backbones store the same episode in unrelated per-layer coordinates, so a head fit to one writer reads another as noise. Each writer sets its axes and scale alone from its mean-state SVD; one frozen head per reader then reads writers it never saw (16/16 pairs; 44/50 with a single universal head). Added to retrieval, the state improves every reader on 121K-token histories and adds +4 to +21 points on top of the gold evidence sessions.
+
+论文链接　https://openreview.net/forum?id=vKbQ0Z68KB
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=vKbQ0Z68KB&noteId=CwEIqxmtzM
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

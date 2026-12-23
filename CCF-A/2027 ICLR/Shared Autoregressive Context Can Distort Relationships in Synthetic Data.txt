@@ -1,0 +1,16 @@
+﻿题目　Shared Autoregressive Context Can Distort Relationships in Synthetic Data
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Large language models；Synthetic data；Survey simulation；Generative-model evaluation；Silicon sampling；Request batching
+
+摘要
+Large language models can generate several records in one autoregressive completion, so earlier answers become context for later ones. We show that batching records in this way distorts the relationships among variables in synthetic survey data, and we identify a mechanism that explains part of the distortion. In a matched experiment on $2{,}000$ European Social Survey profiles, generating ten respondents per request rather than one increases the mean absolute error of within-country correlations by 48-58\% for Qwen3.8-27B and 114–127\% for Llama-3.3-70B-Instruct. The increase replicates in new runtimes and in phi-4 (163–170\%). The distortion is an exaggeration: batched correlations largely keep the human ordering but are too strong. With the prompt, position and output format held fixed, answers generated earlier in the same completion account for most of the increase in two of the three models. When we manipulate the earlier answers directly, new respondents move towards the respondents before them and take on the strength of the relationships among them. This assimilation builds up along the request and spreads respondents along one axis, which inflates correlations while improving marginal distributions. An instruction to generate respondents independently does not remove it. Assimilation is present before post-training and responds to what earlier respondents answered, not to how their answers are written. Request construction is therefore part of the data-generating process, and researchers who analyse relationships should generate respondents one at a time.
+
+论文链接　https://openreview.net/forum?id=1pTVzoKX3W
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=1pTVzoKX3W&noteId=NBBeaDhQ5e
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

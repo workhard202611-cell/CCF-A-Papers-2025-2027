@@ -1,0 +1,16 @@
+﻿题目　The Circuit Basis of Metacognitive Failure in Language Models: Interference and Hallucination
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　mechanistic interpretability；hallucination；knowledge conflict；factual recall；metacognition
+
+摘要
+Language models often answer with high confidence, as measured by the entropy of the output distribution, even when they are wrong. We study two situations that lead to such errors, knowledge conflict, where the context contradicts a fact stored in the weights and the two sources interfere, and missing knowledge, where the queried fact was never learned and the model hallucinates. To control exactly what the model has learned, we fine-tune it on synthetic facts that map arbitrary entity identifiers to random codes, installed through low-rank adapters (LoRA) on the multi-layer perceptron (MLP), query-key (QK), or value-output (VO) components of the base transformer. Our analysis suggests that MLP is the main substrate for storing facts in basins, regions of representation space into which a fact's representations converge, while QK steers generation toward a basin or the context, and VO writes the retrieved content into the residual stream. Under knowledge conflict, the form of interference depends on how the fact is learned. A fact learned from a single phrasing yields to the context, with each adapter leaving an error pattern consistent with its circuit role. A fact learned from many phrasings overrides the context, and under contradiction the answer starts on the stored code and drifts away from it. Under missing knowledge, the hidden state reaches no basin, yet we found that all adapter placements produce confident hallucinations, with the VO adapter producing the most out of all. In both situations, the output entropy reflects how sharply the model commits rather than whether the answer is correct, even though the model's representations still separate correct answers from errors. Across 12 pretrained models, the overall hallucination rate falls with scale, but a growing fraction of the remaining hallucinations are confident. In the models we study, the gap between confidence and correctness does not close with scale, and flagging these errors requires confidence that reflects where the answer comes from, rather than how sharply the model commits to it.
+
+论文链接　https://openreview.net/forum?id=WbzQCFZBkR
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=WbzQCFZBkR&noteId=zcUXKIwYPL
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

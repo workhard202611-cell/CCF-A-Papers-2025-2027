@@ -1,0 +1,16 @@
+﻿题目　Endogenous Byzantine Faults: Measuring and Containing Fault Contagion in LLM Multi-Agent Systems
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　multi-agent LLM systems；Byzantine fault tolerance；fault contagion；prompt injection；multi-agent debate；agent security
+
+摘要
+LLM multi-agent systems use voting, debate, and peer review to obtain reliability from redundancy, on a premise inherited from Byzantine fault tolerance (BFT): an honest majority outvotes a faulty minority, and the set of faulty agents is fixed by the adversary. We show that in LLM systems this set is endogenous: an honest agent becomes faulty by reading a peer message, and the fault spreads through ordinary use of the protocol. We define three measurable quantities: the per-hop infection rate $\beta$ (the probability that an honest agent that has read one adversarial message adopts the adversary's answer), the payload replication rate $\beta^{\mathrm{rep}}$ (the probability that its next message carries the adversary's payload), and the inter-replica correlation $\rho$ (how strongly the compromise of two replicas of one model goes together). If agents are compromised independently, an honest majority then tolerates fewer than $n(1-2\beta)/(2(1-\beta))$ adversaries, and none once $\beta \ge 1/2$. Across rounds, errors keep spreading only if $\beta$ exceeds a critical rate (0.16 for five agents), and correlated replicas add an irreducible failure floor. We measure the three quantities on 11 models from seven families and 1300 questions and test what they predict in debates of five, nine and fifteen agents. A message that only claims coordinator authority flips 97% of Llama-3.3-70B agents on arithmetic they can verify themselves, while a worked argument flips 0%. The vote share implied by the single-agent rates tracks debate accuracy over 62 systems ($r=-0.94$, held-out $R^2=0.86$, no better than $\beta$ alone), places 53 of them on the correct side of the majority threshold without fitting, and does so for all 24 new systems with nine or fifteen agents. Within the families we test, larger models are harder to persuade but easier to command, and some models forward the payload at every hop of a relay chain. One adversary among five sends a message that claims coordinator authority, and drives debate accuracy from 74--90% to 2% or less for four large models. Agents accept the instruction because the message reads as an order. A provenance gate removes such directives from each peer message and keeps its factual claims and reasoning, so agents still learn from peers. The gate restores accuracy to 72--87%, keeps most legitimate corrections, and works with cheaper filter models (infection at most 26%). A warning prompt given to every agent restores accuracy only to 54% under the same attack, against 82% with the gate. If an attacker is adaptive, it can move the pressure into arguments that look like evidence and pass the gate.
+
+论文链接　https://openreview.net/forum?id=7MjYspnB9H
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=7MjYspnB9H&noteId=eAkxyb7N7f
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

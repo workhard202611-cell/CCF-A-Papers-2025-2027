@@ -1,0 +1,16 @@
+﻿题目　Adaptation-Ready JEPA: Source Training for Test-Time Adaptive World Models
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　World Models；JEPA；Test-Time Adaptation；Meta-Learning；Representation Learning
+
+摘要
+Latent world models often require test-time adaptation under deployment shifts, while existing methods mainly rely on self-supervised objectives that can be constructed directly at deployment. In contrast, supervision that explicitly shapes control-related representations, such as physical states, is often available only during source training. Such source-only supervision can improve the initial representation, but its constraints do not automatically carry over once the model is further updated by a different self-supervised objective. We therefore study a supervision-availability mismatch under a fixed deployment update: how can training-only supervision improve the model produced by that update? We propose Adaptation-Ready JEPA (AR-JEPA), which keeps AdaJEPA’s deployment update unchanged, differentiably simulates it during source training, and optimizes the source model through the resulting adapted model. A meta-learning-style post-update physical objective alone is insufficient in this setting, because the adapted object is itself the world model that must continue to support dynamics prediction and MPC. AR-JEPA therefore uses Post-Phys to preserve control-related physical information in the updated representation and Post-Dyn to preserve future latent-dynamics prediction of the same model, jointly maintaining representation content and predictive functionality after adaptation. After training, physical labels and the auxiliary head are removed, while real deployment retains AdaJEPA’s original adaptation loss, updatable parameters, and MPC procedure. On Push-Object, AR-JEPA achieves 39.82% mean adapted success across 13 OOD domains, the highest among the compared configurations. It also maintains high physical readout quality during repeated adaptation. PointMaze results further show that the relative gains of the full configuration vary with the strength of the dynamics shifts.
+
+论文链接　https://openreview.net/forum?id=7owSB84uah
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=7owSB84uah&noteId=7jv14WMjys
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

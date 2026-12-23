@@ -1,0 +1,15 @@
+﻿题目　Zero-Shot Cross-Cell-Line Perturbation Prediction Needs Controls
+会议　2026 NeurIPS
+展示形式　【Poster】
+录用类别　Accept (poster)
+论文类别　Evaluations and Datasets Track
+
+关键词（自动提取自题目和摘要）　Controls；Zero-Shot Cross-Cell-Line Perturbation Prediction；perturbation-specific response；perturbation-specific Pearson；Energy
+
+摘要
+Predicting genetic perturbation responses across cell lines is challenging not only for models, but also for the metrics used to evaluate them. We introduce a strict zero-shot cross-cell-line CRISPRi stress test on Replogle Perturb-seq, training on K562 and RPE1 (or additionally HepG2) and evaluating on held-out Jurkat, with only target-line controls available during training. We pair this setting with two necessary controls: \emph{target-control-copy}, which predicts no perturbation effect, and \emph{shifted-control} baselines, which translate target-line controls by a source-derived mean shift. Across classical baselines, recent deep models, the flow-matching generative model CellFlow, and its context-conditioned variants, we find that aggregate distributional metrics are largely driven by target-line cell-state variability rather than perturbation-specific response. Target-control-copy is competitive on aggregate distributional metrics, while shifted-control approaches CellFlow on Energy and substantially outperforms it on perturbation-specific Pearson. A complementary leave-one-donor-out audit on primary-PBMC cytokine responses similarly finds metric-dependent rankings between the two controls and CellFlow. Moreover, when used as per-cell context for a shared flow head, none of the five frozen single-cell foundation-model (scFM) encoders matches a simple PCA/null context on perturbation-specific Pearson, Energy, or $W_2$. Finally, anchored mean-preserving residual-flow probes reveal a metric-specific trade-off: full-space residual flows improve $W_2$ but degrade per-gene moment matching, whereas low-rank constrained flows preserve moments but lose most $W_2$ gain. No tested method simultaneously excels at perturbation-specific response and distributional fidelity. These results argue for perturbation-aware, cell-level evaluation in cross-cell-line virtual-cell benchmarks. Code and results: \url{https://github.com/xyfan22/crossline-controls}.
+
+论文链接　https://openreview.net/forum?id=lnpzb1HvwX
+录用依据　NeurIPS 正式会议日程
+核对链接　https://neurips.cc/virtual/2026/poster/139089
+摘要来源　NeurIPS 官网

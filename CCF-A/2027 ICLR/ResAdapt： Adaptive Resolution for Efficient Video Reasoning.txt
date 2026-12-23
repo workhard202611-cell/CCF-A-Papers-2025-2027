@@ -1,0 +1,16 @@
+﻿题目　ResAdapt: Adaptive Resolution for Efficient Video Reasoning
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Adaptive Resolution；Visual Token Efficiency；Dynamic Visual Budget Allocation
+
+摘要
+Multimodal Large Language Models (MLLMs) typically encode video frames at uniform spatial resolution, forcing fine visual detail and temporal sampling density into a rigid trade-off under constrained token budgets. Yet, visual relevance in video is temporally sparse and query-dependent: critical evidence concentrates in brief moments, while repetitive background motion carries little useful signal. We introduce $\textbf{ResAdapt}$, an input-side framework that treats per-frame resolution as an adaptive variable determined prior to visual feature extraction. A lightweight Allocator pairs coarse preview features with the user query to predict continuous per-frame scales, coarsening redundant intervals while allocating denser token capacity to answer-critical moments. To optimize allocation without frame-level supervision under non-differentiable processor token collation, we formulate the task as a continuous-action contextual bandit. We train the Allocator via $\textbf{Cost-Aware Policy Optimization (CAPO)}$, combining group-relative advantage with dynamic-pivot asymmetric cost shaping, temporal-similarity regularization, and concentration penalties. Across diverse video benchmarks, ResAdapt improves the accuracy--budget frontier: on Qwen2.5-VL at 128 frames, it matches dense full-resolution accuracy on the six-benchmark average ($56.28$ vs.\ $55.85$) at only $22.9\%$ token retention, while exceeding dense performance on VideoMME and VideoMMMU. Furthermore, spatial savings are fungible with temporal coverage—reinvesting tokens into $16\times$ denser sampling of the same video raises VideoMME by $9.7$ points under a matched token budget. Permutation controls show that deliberate resolution placement across frames contributes to these reasoning gains. Finally, the frozen Allocator transfers zero-shot across diverse backbones and cuts 128-frame latency by $59.5\%$ at $28.2\%$ retention on Qwen2.5-VL. Code is available at https://anonymous.4open.science/r/ResAdapt.
+
+论文链接　https://openreview.net/forum?id=Fd1h1qnWeE
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=Fd1h1qnWeE&noteId=2caLgTtfQD
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

@@ -1,0 +1,14 @@
+﻿题目　AMMA: A Multi-Chiplet Memory-Centric Architecture for Low-Latency 1M Context Attention Serving
+会议　2026 MICRO
+展示形式　【Oral】
+论文类别　Session 8A: PIM & Near-Memory Long-Context LLM Serving
+
+关键词（自动提取自题目和摘要）　AMMA；Multi-Chiplet Memory-Centric Architecture；GPU；1M Context Attention Serving；NVIDIA H100
+
+摘要
+All current LLM serving systems place the GPU at the center, from production-level attention-FFN disaggregation to NVIDIA's Rubin GPU-LPU heterogeneous platform. Even academic PIM/PNM proposals still treat the GPU as the central hub for cross-device communication. Yet the GPU's compute-rich architecture is fundamentally mismatched with the memory-bound nature of decode-phase attention, inflating serving latency while wasting power and die area on idle compute units. The problem is compounded as reasoning and agentic workloads push context lengths toward one million tokens, making attention latency the primary user-facing bottleneck. To address these inefficiencies, we present AMMA, a multi-chiplet, memory-centric architecture for low-latency long-context attention. AMMA replaces GPU compute dies with HBM-PNM cubes, roughly doubling the available memory bandwidth to better serve memory-bound attention workloads. To translate this bandwidth into proportional performance gains, we introduce (i) a logic-die microarchitecture that fully exploits per-cube internal bandwidth for decode attention under a minimal power and area budget, (ii) a two-level hybrid parallelism scheme, and (iii) a reordered collective flow that reduces intra-chip die-to-die communication overhead. We further conduct a design-space exploration over per-cube compute power and intra-chip D2D link bandwidth, providing actionable guidance for hardware designers. Evaluations show that AMMA achieves 15.5X lower latency and 6.9X lower energy consumption compared with the NVIDIA H100. Our code is available at https://github.com/zhongkaiyu/AMMA.
+
+论文链接　https://www.microarch.org/micro59/program/#:~:text=AMMA%3A%20A%20Multi-Chiplet%20Memory-Centric%20Architecture%20for%20Low-Latency%201M%20Context%20Attention%20Serving
+录用依据　会议官网录用名单、论文集或正式日程
+核对链接　https://www.microarch.org/micro59/program/
+摘要来源　PaperHub 整理库所列英文摘要（按 MICRO 2026 报告场次和题名比对，可能与最终版有差异） https://xuanway.github.io/paperhub/MICRO/2026/Session-8A/amma-a-multi-chiplet-memory-centric-architecture-for-low-latency-1m-context-attention-serving/

@@ -1,0 +1,16 @@
+﻿题目　Capacity Scaling Fragility in Multi-Agent Policy Optimization
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　multi-agent reinforcement learning；policy optimization；network scaling；policy KL；optimization stability
+
+摘要
+Increasing network capacity is generally expected to improve the performance of reinforcement-learning policies, or at least not to harm it. However, we find that this expectation can fail in cooperative multi-agent reinforcement learning (MARL), because network width interacts with how each policy network is up- dated. On SMACV2 protoss 5 vs 5, under standard tuned hyperparameters, in- creasing HAPPO’s hidden size from 64 to 256 reduces the win rate from 0.474 to 0.368 over five seeds, whereas MAPPO does not show the same degradation. A four-way identification experiment crossing sequential versus synchronous up- dates with independent versus shared parameters shows that the capacity penalty appears in every standard configuration except shared, synchronous MAPPO. Further interventions transfer this protection to independent actors, showing that parameter sharing itself cannot explain the difference. Across these configura- tions, realized policy-update scale separates the protected and fragile regimes: wider networks make larger policy changes at the same nominal learning rate, while protected topologies operate from a smaller displacement baseline. On this SMACv2 task, lowering the learning rate brings the larger network’s realized KL closer to the small network’s default level and restores performance. Reducing the learning rate shrinks the capacity gap in every fragile configuration we test, while directly bounding per-update KL provides a partial recovery. Thus, the same nom- inal learning rate can produce different policy updates across network widths and MARL training configurations. The result is task-dependent: reducing displace- ment does not recover performance on MPE. At hidden size 256, the default-rate comparison gives MAPPO a 0.094 performance advantage over HAPPO; apply- ing the same lower learning rate to both algorithms reduces this margin roughly fourfold to 0.022. Thus, fixed-architecture, fixed-learning-rate MARL compar- isons can confound algorithmic differences with update-scale calibration
+
+论文链接　https://openreview.net/forum?id=NfRHzaMDLH
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=NfRHzaMDLH&noteId=oy2RPpppmp
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

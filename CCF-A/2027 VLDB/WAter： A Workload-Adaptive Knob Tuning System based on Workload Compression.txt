@@ -1,0 +1,14 @@
+﻿题目　WAter: A Workload-Adaptive Knob Tuning System based on Workload Compression
+会议　2027 VLDB
+展示形式　未核实具体展示形式
+论文类别　PVLDB Vol. 20 No. 2（至少 8 页）
+
+关键词（自动提取自题目和摘要）　WAter；Workload Compression；Workload-Adaptive Knob Tuning System；configurations；entire target workload
+
+摘要
+Selecting appropriate values for the configurable parameters of Database Management Systems (DBMS) to improve performance is a significant challenge. Recent machine learning (ML)-based tuning systems have shown strong potential, but their practical adoption is often limited by the high tuning cost. This cost arises from two main factors: (1) the system needs to evaluate a large number of configurations to identify a satisfactory one, and (2) for each configuration, the system must execute the entire target workload on the DBMS, which is both time-consuming and resource-intensive. Existing studies have primarily addressed the first factor by improving sample efficiency, that is, by reducing the number of configurations that must be evaluated. However, the second factor, improving runtime efficiency by reducing the time required for each evaluation, has received limited attention and remains an underexplored direction. We develop WAter, a runtime-efficient and workload-adaptive tuning system that finds near-optimal configurations at a fraction of the tuning cost compared with state-of-the-art methods. Instead of repeatedly replaying the entire target workload, we divide the tuning process into multiple time slices and evaluate only a small subset of queries from the workload in each slice. Different subsets are evaluated across slices, and a runtime profile is used to dynamically identify more representative subsets for evaluation in subsequent slices. At the end of each time slice, the most promising configurations are selected and evaluated on the original workload to measure their actual performance. Technically, we design a query-level metric and propose a novel Greedy Algorithm that continually refines the query subset (e.g., removing uninformative queries and adding promising ones) as the tuning progresses. We then develop a hybrid scoring mechanism, built upon a global surrogate model, to balance exploitation and exploration and to recommend promising configurations for evaluation on the entire workload. Finally, we evaluate WAter across different workloads and compare it with state-of-the-art approaches. WAter identifies the best-performing configurations with up to 73.5% less tuning time and achieves up to 16.2% higher performance than the bestperforming alternative. We also demonstrate WAter’s robustness across different hardware platforms and optimizers, as well as its scalability across database sizes.
+
+论文链接　https://www.vldb.org/pvldb/vol20/p338-tang.pdf
+录用依据　会议官网录用名单、论文集或正式日程
+核对链接　https://www.vldb.org/pvldb/volumes/20/
+摘要来源　PVLDB 论文首页，按双栏提取　https://www.vldb.org/pvldb/vol20/p338-tang.pdf

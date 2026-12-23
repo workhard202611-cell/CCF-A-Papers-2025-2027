@@ -1,0 +1,16 @@
+﻿题目　Efficient speculative decoding with a fixed-cost parallel drafter
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Speculative decoding；Lossless LLM serving；Block-diffusion drafting
+
+摘要
+Speculative decoding accelerates autoregressive inference by verifying multiple draft tokens in a single target forward pass. However, parallel drafters that attend to the full prefix become increasingly expensive as the context grows, eroding the efficiency advantage of speculative decoding. A drafter need not retain the full prefix: it only proposes candidates, while the target verifies and corrects them to preserve its output distribution. We introduce LongSpark, a block-diffusion drafter that conditions on the prefix through a fixed-size, multiscale context interface. The interface combines a boundary state, a recent KV window, and an incrementally updated global summary extracted from the target's representations. The drafter does not maintain its own KV cache. After prefill, both its persistent context state and per-round drafting cost remain independent of the prefix length. Extensive evaluations demonstrate that LongSpark achieves state-of-the-art end-to-end efficiency across multiple model scales and realistic serving conditions. Notably, it delivers the lowest time-per-output-token on long-context tasks while reducing the drafter's context state by several orders of magnitude.
+
+论文链接　https://openreview.net/forum?id=UkPe6Ut18a
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=UkPe6Ut18a&noteId=v2dDTPIEJx
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

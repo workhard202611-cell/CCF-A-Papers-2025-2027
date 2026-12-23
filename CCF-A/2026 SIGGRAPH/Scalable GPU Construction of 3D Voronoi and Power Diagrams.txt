@@ -1,0 +1,15 @@
+﻿题目　Scalable GPU Construction of 3D Voronoi and Power Diagrams
+会议　2026 SIGGRAPH
+展示形式　【Oral】
+论文类别　Technical Papers · Conference Track
+
+关键词（自动提取自题目和摘要）　Power Diagrams；3D Voronoi；Scalable GPU Construction；large point sets
+
+摘要
+Voronoi diagrams, and their more general weighted counterpart, power diagrams, are fundamental geometric constructs with wide-ranging applications in biology, physics simulation, and computer graphics. Recently, they have gained renewed attention in mesh-based neural rendering. Despite being extensively studied, the construction of 3D Voronoi diagrams for large-scale point sets remains computationally expensive, limiting their adoption in large-scale applications. Existing CPU-based approaches typically rely on computing its dual, the Delaunay tetrahedralization, but are prohibitively slow for large diagrams, while GPU-based methods either struggle to scale efficiently to large point sets or assume homogeneous point distributions. The weighted case, power diagrams, is even less explored in this context. Existing approaches are typically tailored to the application at hand, assuming homogeneous point distributions and small weight variations, making them unsuitable for general use in more complex heterogeneous data. In this paper, we present a highly parallelizable GPU algorithm for the fast construction of large-scale 3D Voronoi and power diagrams. Our approach constructs each convex cell from a weighted 3D point by progressively clipping an initial cell volume against bisecting planes induced by candidate neighboring points. To efficiently identify candidate neighbors under arbitrary spatial distributions, we introduce a culling criterion based on directional geometric bounds of the evolving cell, combined with a hierarchical best-first traversal of bounding volumes. We achieve performance on par with state-of-the-art Delaunay tetrahedralization methods on small and moderate problem sizes, while exhibiting robust scalability to large point sets and diverse spatial distributions. Moreover, our method naturally generalizes to power diagrams without additional assumptions. To facilitate reproducibility and future research, we release our source code, see https://research.zenseact.com/publications/paragram .
+
+论文链接　https://doi.org/10.1145/3799902.3811229
+录用依据　DBLP 所列正式论文集 SIGGRAPH (Conference Paper Track) · 32:1-32:10
+核对链接　https://dblp.org/rec/conf/siggraph/TaveiraLFHK26
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W7160717770
+备注　Oral 依据为会议日程的逐篇报告时间。 https://s2026.conference-schedule.org/?post_type=page&p=15&id=papers_1711&sess=sess120

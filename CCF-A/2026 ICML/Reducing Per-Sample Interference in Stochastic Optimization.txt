@@ -1,0 +1,16 @@
+﻿题目　Reducing Per-Sample Interference in Stochastic Optimization
+会议　2026 ICML
+展示形式　【Poster】
+录用类别　Accept (regular)
+论文类别　主会研究论文
+
+关键词（作者关键词，OpenReview）　Optimization；Optimizer；Non-catastrophic training；Deep learning；Per-sample gradients
+
+摘要
+Modern optimizers combine gradients from the current mini-batch with historical optimization state, such as momentum or adaptive moments. While highly effective, aggregating across the batch and incorporating this history can produce parameter updates that increase the loss of individual samples. We term this effect *harm* and formalize the parameter update as an optimization problem that explicitly minimizes the conflicting impact of both batch averaging and past optimization state on current data. Because the exact formulation is intractable, we introduce a highly efficient proxy. We first reduce the problem's dimensionality to the batch size, and then drastically cut memory and speed bottlenecks by successfully restricting the optimization to the last linear layer. This hinges on the unexpected finding that *this layer alone reliably captures the second-order statistics of the per-sample gradients*. The resulting surrogate problem integrates readily into standard optimizers like SGD and AdamW, and can be solved using a small number of GPU-friendly iterations. Crucially, the method exhibits *favorable scaling properties*, as the relative computational overhead shrinks as the model size or input grows. Experiments on image classification benchmarks confirm *reduced per-sample interference* and *improved generalization*.
+
+论文链接　https://openreview.net/forum?id=cPuBsl2L6Z
+录用依据　ICML 正式会议日程
+核对链接　https://icml.cc/virtual/2026/poster/62866
+摘要来源　ICML 官网
+备注　此处采用论文集题名。原日程题名为“Reducing Per-Sample Harm in Stochastic Optimization”。 https://proceedings.mlr.press/v306/avranas26a.html

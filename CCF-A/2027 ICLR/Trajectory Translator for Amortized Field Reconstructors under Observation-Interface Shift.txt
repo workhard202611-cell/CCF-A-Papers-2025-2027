@@ -1,0 +1,16 @@
+﻿题目　Trajectory Translator for Amortized Field Reconstructors under Observation-Interface Shift
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Physical field reconstruction；Amortized inference；Observation-interface shift
+
+摘要
+Amortized field reconstruction models learn to infer complete physical fields from partial observations under the sensing configurations represented during training. When training is restricted to a fixed sensing trajectory, the learned reconstruction map may become specialized to its observation interface. At deployment, however, novel or adaptively selected trajectories can introduce observation-interface distribution shift, constituting an out-of-distribution (OOD) setting. We introduce Trajectory Translator (TT), an add-on module that maps deployment observations to virtual observations on the original observation interface, guiding field reconstruction without modifying the frozen reconstructor. Training TT requires only the results of forward evaluation and input gradients from the frozen reconstructors, which imposes less stringent model-access requirements than methods that adapt weights or internal features, such as ControlNet and FiLM. Under a finite-state Bayesian formulation, we characterize when bounded virtual observations preserve deployment evidence exactly. For deterministic reconstructors, we relate squared reconstruction risk to approximation of the conditional mean and evaluate TT through empirical reconstruction errors. Experiments across physical-field benchmarks show that TT improves reconstruction under the evaluated observation-interface shifts while keeping the underlying reconstructors frozen, reducing relative reconstruction error by up to 88.9\% for the Transformer on the plate-strain benchmark. These results demonstrate that virtual observations on the original interface can effectively steer a frozen reconstructor toward more accurate field estimates. At deployment, TT translates each observation sequence or block in a single forward pass. In the measured offline settings, TT adds only 0.39--0.57\,ms per complete sequence, introducing little additional computational overhead. Code is available at https://anonymous.4open.science/r/Trajectory-Translator-3D38/.
+
+论文链接　https://openreview.net/forum?id=HrNjl8x89s
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=HrNjl8x89s&noteId=rRi84l0C1j
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

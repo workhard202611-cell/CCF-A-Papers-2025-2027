@@ -1,0 +1,16 @@
+﻿题目　ReFresh: Learning When to Retrieve for Long-Context Prefilling
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Large Language Models；Long Context LLMs；Sparse Attention Mechanism
+
+摘要
+Long-context language models enable retrieval and reasoning over large documents, but quadratic self-attention makes prefilling a major bottleneck. Hybrid attention mitigates this cost by combining a few full-attention heads with cheaper streaming heads, yet its efficiency remains limited by the full-attention budget, whose reduction can hurt long-range retrieval. We observe that full attention serves two roles---computing attention outputs and identifying relevant context regions---and that the latter exhibits substantial redundancy across layers: the same key/value (KV) head in neighboring layers often attends to highly overlapping context regions. Existing cross-layer reuse methods exploit this redundancy, but typically reuse indices or attention according to fixed or heuristic schedules. Building on this observation, we introduce \textbf{ReFresh}, a hybrid attention framework that learns where global retrieval should be refreshed or reused across layers, yielding a binary Anchor/Reuse map through dense-to-sparse distillation with the language model frozen. Anchor slots perform full attention, derive block scores from the resulting attention probabilities, and cache the selected KV-block indices for each query block. Reuse slots attend sparsely using the latest indices from an earlier Anchor of the same KV head, preserving global access to distant blocks without recomputing selection---unlike streaming heads, whose access is restricted to attention sinks and a recent window. Across Qwen3-8B and Llama-3.1-8B on LongBench, LongBench v2, and RULER, ReFresh preserves long-context quality with 80\% Reuse and achieves a $2.62\times$ prefill speedup for Qwen3-8B at 256K tokens over FlashAttention-2.
+
+论文链接　https://openreview.net/forum?id=UyNKm8dbZE
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=UyNKm8dbZE&noteId=OXzcNyjRIk
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

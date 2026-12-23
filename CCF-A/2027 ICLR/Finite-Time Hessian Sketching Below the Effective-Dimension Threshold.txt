@@ -1,0 +1,16 @@
+﻿题目　Finite-Time Hessian Sketching Below the Effective-Dimension Threshold
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Hessian sketching；randomized second-order optimization；distributed optimization；early stopping；spectral regularization；effective dimension；random matrix theory；Newton methods
+
+摘要
+Distributed Hessian sketching gives each worker only a small sketched matrix. Averaging the workers' Newton directions reduces random error, but not the bias that all small sketches share. Positive-shift debiasing requires the sketch size $m$ to exceed the effective dimension of the Hessian; we study memory-capped workers with smaller $m$. We show that no stable sketched inverse with a positive or negative shift recovers the mean Newton direction when $m$ is below a smaller threshold that we call the fold. This holds for any number of workers once the gradient has components on two distinct Hessian eigenvalues. We introduce \emph{finite-time Hessian sketching} (FT): each worker runs a negatively shifted gradient flow on its sketched quadratic and stops it at a finite time, which keeps the worker operator positive semidefinite even when the shifted sketched Hessian is indefinite. Our main result assumes Gaussian sketches in the proportional limit, weak regularization and a Hessian with a few large eigenvalues above a tail of high effective rank. Let $\zeta$ be the ratio of the sketched-tail spread to the smallest large eigenvalue. When the large eigenvalues and the gradient's weights on them stay in fixed proportion, every stable shifted inverse keeps a mean-direction error of at least order $\zeta^2$, whereas FT with explicit parameters reaches $O(\zeta^4\log^2(1/\zeta))$under conditions on the tail spread. Below the fold, FT beats every stable shifted inverse in mean direction for any gradient with components on two or more eigenvalues. Averaging $q$ workers of a fixed policy reduces the remaining variance at rate $1/q$, which gives contraction bounds on quadratics with no condition on the sketch size. Experiments confirm the predicted response matching and worker crossover and show fewer outer iterations on synthetic and real-data problems with small local sketches.
+
+论文链接　https://openreview.net/forum?id=JUYVGVqVvZ
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=JUYVGVqVvZ&noteId=XRom79Gsbv
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

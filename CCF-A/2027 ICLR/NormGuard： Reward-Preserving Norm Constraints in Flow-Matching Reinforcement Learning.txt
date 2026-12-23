@@ -1,0 +1,16 @@
+﻿题目　NormGuard: Reward-Preserving Norm Constraints in Flow-Matching Reinforcement Learning
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Image Generation；Diffusion Models；Reward Hacking；Reinforcement Learning
+
+摘要
+Reinforcement learning (RL) post-training improves the reward alignment of flow-based generators, but often degrades perceptual quality in ways that are not captured by the reward proxy. We identify a simple structural signature of this drift: across three post-training methods (NFT, AWM, DPO), RL fine-tuning inflates the per-step velocity norm $\|v_\theta\|$ by $5\%$ to $15\%$ relative to the reference. This inflation is perceptually consequential: because the generated sample is the displacement accumulated by the velocity field, a $\delta\%$ norm inflation raises the second moment of the sample by roughly $2\delta\%$, which surfaces in the decoded image as deviations in luminance and chrominance, i.e., boosted contrast, over-sharpened edges, and unnatural white balance. The obvious remedy, rescaling $v_\theta$ back to $\|v_{\text{ref}}\|$ at inference time as done for classifier-free guidance, does not transfer to RL: it neither improves reward nor fixes the quality degradation, because the inflation is co-adapted into the model weights. We further show that velocity magnitude rescaling carries no coherent reward signal at the batch level, indicating that suppressing norm inflation is unlikely to remove a consistently reward-carrying component. Both findings point to NormGuard, a simple hinge penalty that activates only when $\|v_\theta\|$ exceeds $\|v_{\text{ref}}\|$ and composes additively with any velocity-local base loss. Across two base models, three post-training methods, and two reward proxies, NormGuard consistently improves MLLM-judged image quality, usually improves forensic realism, and largely preserves reward, with gains that amplify under few-step inference and are not explained by early stopping.
+
+论文链接　https://openreview.net/forum?id=lrpwOygf1b
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=lrpwOygf1b&noteId=KbVSUAb3n8
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

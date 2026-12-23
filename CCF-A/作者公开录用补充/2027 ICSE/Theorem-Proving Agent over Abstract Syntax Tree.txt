@@ -1,0 +1,15 @@
+﻿题目　Theorem-Proving Agent over Abstract Syntax Tree
+会议　2027 ICSE
+展示形式　未核实具体展示形式
+录用类别　作者明确声明已录用，未计入主目录统计
+论文类别　作者说明未细分或未核实轨道
+
+关键词（自动提取自题目和摘要）　Abstract Syntax Tree；AoA；Theorem-Proving Agent；API cost；source text
+
+摘要
+Interactive theorem proving (ITP) underpins program verification and formalized mathematics, but its manual effort limits scalability. LLM-based proof agents promise to ease this effort, but their heavy token consumption and API cost remain a major obstacle. We trace this cost to a shared root: current agents operate on serialized concrete syntax, emitting proofs as source text and recovering proof states through separate, line-number-based queries, so every edit shifts later lines and forces repeated relocation of errors and states. This same dependence on concrete syntax also blocks adoption of Minilang, a recent proof language that reaches SOTA on LLM-based proving but is too new for LLMs' training corpora. We address both problems by lifting the agent off source text and onto the abstract syntax tree (AST): the model supplies proofs as JSON representations of Minilang's AST---native to tool-calling LLMs---and drives the prover through a tree-edit model that fuses proof operations and states into one proof tree, so each operation carries its own subgoal's state, readable directly off the tree. We realize this design in Agent over AST (AoA). Against Amazon's Isabelle Agent on miniF2F and NTP4VC-Pearl common success sets, AoA cuts API cost by 2.3--4.7x (normalized input-cache accounting), uses 2.9--6.9x fewer tokens and 3.9--8.9x fewer tool calls, and finishes 1.4--2.0x faster, while also solving far more problems on the harder verification benchmark. Across proof languages, AoA sets a new state of the art on NTP4VC-Pearl, with an 89.2% pass rate. On miniF2F with GPT 6 sol, AoA attains 100% pass@1 at an average of $0.17 per case, making AoA the most cost-efficient agent to solve the benchmark in full, to our knowledge.
+
+论文链接　https://arxiv.org/abs/2607.16372
+录用依据　arXiv 作者提交的公开说明，记录更新于 2026-12-14
+摘要来源　作者预印本，可能与会议最终版本不同
+备注　录用说明原文或节选　13 pages. Accepted at International Conference on Software Engineering (ICSE) 2027

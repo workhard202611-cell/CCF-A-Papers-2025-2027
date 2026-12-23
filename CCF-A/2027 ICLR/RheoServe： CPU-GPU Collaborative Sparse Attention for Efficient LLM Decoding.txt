@@ -1,0 +1,16 @@
+﻿题目　RheoServe: CPU-GPU Collaborative Sparse Attention for Efficient LLM Decoding
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　CPU-GPU Collaboration；Sparse Attention；KV Cache Management
+
+摘要
+Sparse attention is a promising approach for efficient LLM decoding over large KV caches, yet managing these caches remains a bottleneck: eviction-based methods sacrifice accuracy, while retrieval-based offloading is constrained by limited PCIe bandwidth, thereby bottlenecking decoding throughput. To address this, we present RheoServe, a CPU--GPU collaborative sparse-attention framework that actively leverages host memory bandwidth via block-level cache management. RheoServe adopts a compute offload paradigm: rather than moving massive data to the GPU, it moves compute to the data, executing sparse attention directly on DDR-resident blocks and merging results via Log-Sum-Exp (LSE) reduction. Furthermore, RheoServe employs a unified cache mechanism that intelligently manages block placement, improving cache hit rate to compensate for the bandwidth gap. Extensive evaluations demonstrate that RheoServe maintains reasoning accuracy and achieves $1.40\times$ and $1.57\times$ the peak throughput of matched PCIe Retrieval for Qwen3-4B and Qwen3-8B, respectively.
+
+论文链接　https://openreview.net/forum?id=L5QyVmdaC4
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=L5QyVmdaC4&noteId=ubvqZd5aRb
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

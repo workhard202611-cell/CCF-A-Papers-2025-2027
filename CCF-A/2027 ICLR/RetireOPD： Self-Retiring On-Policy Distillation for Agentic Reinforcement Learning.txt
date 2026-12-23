@@ -1,0 +1,16 @@
+﻿题目　RetireOPD: Self-Retiring On-Policy Distillation for Agentic Reinforcement Learning
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Agentic RL；OPD
+
+摘要
+Multi-turn agents trained with reinforcement learning (RL) from outcome rewards receive only a final, trajectory-level signal, which gives little guidance for inter- mediate decisions. On-policy distillation (OPD) supplements this with token-level feedback from a teacher on trajectories sampled by the student; in agentic train- ing, the teacher is conditioned on privileged information, such as task skills avail- able only during training, so that a skill-free student can internalize them. This recipe relies on two conditions, and we find that neither holds by default in agen- tic tasks. First, privileged information alone does not make a teacher reliable: a skill-conditioned policy that is not itself optimized for the task often fails to outperform the student it supervises. Second, the benefit of teacher supervision is stage-dependent: matching the teacher accelerates early learning but later conflicts with reward optimization and holds the student near the teacher. We therefore propose RetireOPD (Self-Retiring On-Policy Distillation), which first optimizes a decoupled, skill-conditioned teacher with environment rewards and then trains a skill-free student jointly with RL and OPD. Rather than following a predefined distillation schedule, RetireOPD adopts Adaptive Retirement: the student drops the teacher on its own once their discrepancy stops shrinking and it reaches a target fraction of the teacher's success rate, after which training proceeds with RL alone. Across Qwen2.5 models from 1.5B to 7B, RetireOPD improves ALFWorld success rate over GRPO by 14.1% to 18.8% and WebShop accuracy by 11.8% to 19.0%, and it surpasses its own skill-conditioned teacher in every setting.
+
+论文链接　https://openreview.net/forum?id=YQIZC1KVGt
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=YQIZC1KVGt&noteId=0ZMWvB1dzq
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

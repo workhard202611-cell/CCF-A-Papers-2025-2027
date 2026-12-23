@@ -1,0 +1,14 @@
+﻿题目　VAMOs: Versatile Atomic Memory Operations for High-Performance Many-core Architectures
+会议　2026 MICRO
+展示形式　【Oral】
+论文类别　Session 7D: Cache & Memory-Level Parallelism
+
+关键词（自动提取自题目和摘要）　AMOs；Versatile Atomic Memory Operations；High-Performance Many-core Architectures
+
+摘要
+Atomic Memory Operations (AMOs) constitute a key mechanism for supporting synchronization in many-core architectures. These operations can be executed near the core (i.e., when the data is at first-level private cache) or far (i.e., at the shared cache). While far AMOs can mitigate coherence bottlenecks under high contention, they are suboptimal in scenarios of low contention and substantial data reuse. Consequently, achieving near-optimal performance requires a prediction-based dynamic adaptation of the execution location of the AMO. Current approaches to dynamic AMO execution address this challenge partially, since they fail to robustly track and respond to changing execution conditions. This work makes two primary observations to improve the near-far execution decision for AMOs. First, the behavior of AMOs can be more consistently determined by using their Program Counter (PC) rather than their target memory address, as currently done in the state of the art. Second, a global, system-level perspective is necessary to effectively determine where to execute each AMO. Building on these insights, we propose Versatile Atomic Memory Operations (VAMOs), a novel dynamic AMO execution approach that (i) employs a per-core, compact, PC-indexed predictor to infer the best location to execute each AMO, (ii) uses both local and global information to update the local predictors, and (iii) bypasses the private cache levels entirely for those AMOs predicted as far. This unique combination enables efficient execution of AMOs and the ability to react rapidly to changes in the sharing patterns. Across diverse benchmarks and applications with varied AMO access and contention patterns, our simulation-based evaluation shows that VAMOs improves average performance by 21.82% and reduces storage requirements by 88.96% over the state-of-the-art DynAMO design.
+
+论文链接　https://www.microarch.org/micro59/program/#:~:text=VAMOs%3A%20Versatile%20Atomic%20Memory%20Operations%20for%20High-Performance%20Many-core%20Architectures
+录用依据　会议官网录用名单、论文集或正式日程
+核对链接　https://www.microarch.org/micro59/program/
+摘要来源　PaperHub 整理库所列英文摘要（按 MICRO 2026 报告场次和题名比对，可能与最终版有差异） https://xuanway.github.io/paperhub/MICRO/2026/Session-7D/vamos-versatile-atomic-memory-operations-for-high-performance-many-core-architectures/

@@ -1,0 +1,16 @@
+﻿题目　Act on the Low Frequencies: Prefix Execution of Vision-Language-Action Chunks
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　vision-language-action models；action chunking；action tokenization；discrete cosine transform；communication-efficient control；closed-loop evaluation；robot manipulation；certification
+
+摘要
+Vision-language-action (VLA) policies control a robot by predicting short sequences of future actions, called action chunks. When the policy runs on a remote server, every chunk is sent to the robot in full, as a message on the link between them. To shorten this message, existing methods compress a chunk for close reconstruction or execute fewer of its steps per call. How much of a chunk the robot needs to complete its task has rarely been examined. To address this, we propose frequency-prefix execution (FPE), a training-free method that sends only the low-frequency part of each chunk, which carries its overall motion. The robot then rebuilds and executes the whole chunk under the unchanged policy and call schedule. Theoretically, we show that the error of the rebuilt chunk equals the energy of the frequencies left out, and that under a stable control loop this error bounds how far the robot drifts over an episode. Experiments on the LIBERO benchmark with the OpenVLA-OFT and $\pi_{0.5}$ policies show that the two lowest frequencies keep task success on the Spatial, Object and Goal suites, and four frequencies keep it on the long-horizon suite. With OpenVLA-OFT, the two-frequency message costs 29% fewer bits than the full chunk under FAST+, the standard compression of action chunks. Executing fewer steps of each chunk loses task success on the long-horizon suite and more than doubles the policy calls. Because the part of a chunk a robot needs varies with the task and the state, we further propose PairGap, a certificate computed before deployment by running the candidate chunks from saved states in a simulator. At a single state, PairGap bounds how much task success the robot can lose by executing the partial chunk in place of a full one. Together, FPE and PairGap show that a robot can act on a fraction of each predicted chunk and identify the states that call for the full chunk.
+
+论文链接　https://openreview.net/forum?id=GjbqKYphGW
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=GjbqKYphGW&noteId=qZo8GC1Ev3
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

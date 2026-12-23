@@ -1,0 +1,16 @@
+﻿题目　LMSysDojo: Building Scalable Analytical Agents for Optimizing Complex LLM Serving Systems
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　LLM serving；systems optimization；agents；benchmark
+
+摘要
+Complex real-world computing systems are hard to optimize because their performance emerges from many interacting components and depends on the hardware and workloads they serve. We introduce **LMSysDojo**, a toolkit that reconstructs sealed, reproducible playgrounds from merged performance pull requests in vLLM and SGLang: agents optimize live GPU deployments, and each patch is scored against the human expert's fix on the same setup. On the held-out **LMSysDojo-100** splits, a Claude Code agent using Opus 5 reaches 57–60% of the expert's gain. Since a patch's worth is known only after costly deployment and measurement, we propose **gap analysis**: an *analyzer* locates a bottleneck, proposes a mechanism, and predicts its gain before an *implementer* builds it. *Parallel gap analysis* samples many analyses but implements and measures only the best-predicted one; *structured gap analysis* makes each prediction an executable program over profiles, evidence, and assumptions; *iterative gap analysis* checks and refines predictions before selection. With ten parallel tracks, iterative gap analysis reaches **73–83%** of the expert's gain, and with fifty it reaches **103.8%** on the held-out post-cutoff split. The playgrounds also support **analysis reinforcement learning (RL)**: training only the analyzer, with the implementer frozen because it barely affects the outcome, raises the share of rollouts that carry a learning signal from 0% for a whole-solver policy to **67%**. For the remaining GPU contention and long, uneven rollouts, we build an elastic, asynchronous infrastructure with **4.7×** the training throughput of a synchronous loop on the same nodes. The trained `Qwen3.5-9B` analyzer matches an untrained `Qwen3.5-27B`. We will release the toolkit, benchmark, 900-setup corpus, RL infrastructure, and trained analyzer.
+
+论文链接　https://openreview.net/forum?id=QXGwEoZbbM
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=QXGwEoZbbM&noteId=Jw56iKcJwU
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

@@ -1,0 +1,15 @@
+﻿题目　Boundary-Induced Forgetting in Large Language Model Tool Chains: Measuring Field-Routing Failures
+会议　2026 NeurIPS
+展示形式　【Poster】
+录用类别　Accept (poster)
+论文类别　主会研究论文
+
+关键词（自动提取自题目和摘要）　Boundary-Induced Forgetting；Measuring Field-Routing Failures；Language Model Tool Chains；later tool call；IUR
+
+摘要
+Large language model (LLM) agents often keep the needed value in their prompt and still fail to pass it to a later tool call. We study this failure at the level of \textit{field routing}: an earlier observation may expose an \texttt{order\_id}, policy flag, or nested item, and a later call must bind that field to the right argument. We formalize tool use as a boundary-indexed field-routing graph and introduce Information Utilization Rate (IUR), which measures whether each required dependency edge is realized in the later tool call. A 400-dependency expert audit, task-success correlations, and discriminant checks validate IUR as a field-use signal. On a 357-task public evaluation from ToolSandbox \texttt{STATE\_DEPENDENCY} (192 named scenario variants) and the original-repository $\tau$-bench retail/airline files (115+50 tasks), aggregate dependency-level IUR across GPT-4o, Claude-3.5-Sonnet, Llama-3.1-70B, and Qwen-2.5-72B falls from 1,804/2,192 (82.3\%) at boundary distance $\delta=1$ to 576/1,132 (50.9\%) at $\delta=5$, a 31.4-point drop, with mean context length only 3,094 tokens. Token-matched analyses and boundary transformations show that raw context length does not account for the curve on its own, and that position and boundary effects coexist. The same field-level view also leads to a compact intervention. Boundary-Aware Field Memory (BAFM) predicts live fields without gold dependencies at inference time and injects field reminders rather than whole observations. In paired GPT-4o runs, BAFM improves task success from 144/357 (40.3\%) to 192/357 (53.8\%), a 13.4-point gain over the base agent, and roughly the same success as self-predicted retrieval-augmented generation (192 versus 182) while injecting 74 rather than 386 tokens per call. The results recast long-chain tool use as state propagation over fields: the central question is which prior values remain live for the next action.
+
+论文链接　https://openreview.net/forum?id=4NNekFkfV8
+录用依据　NeurIPS 正式会议日程
+核对链接　https://neurips.cc/virtual/2026/poster/155598
+摘要来源　NeurIPS 官网

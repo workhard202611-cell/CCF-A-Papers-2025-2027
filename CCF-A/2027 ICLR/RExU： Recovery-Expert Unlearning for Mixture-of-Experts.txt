@@ -1,0 +1,16 @@
+﻿题目　RExU: Recovery-Expert Unlearning for Mixture-of-Experts
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Machine Unlearning；Mixture-of-Experts
+
+摘要
+Machine unlearning aims to remove target knowledge while preserving other capabilities. Existing evaluations measure \emph{forget efficacy} (FE) under normal inference, treating low FE as evidence of successful forgetting. This assumption can fail for Mixture-of-Experts (MoE) models, where each input activates only a sparse subset of experts: an unlearning method may suppress target knowledge along the natural route - the model's default expert selection without inference-time intervention - while leaving the same knowledge recoverable through alternative experts. We expose this \emph{off-route recovery} through counterfactual routing and introduce \textbf{Worst-Route Forget Efficacy (WRFE)}, which measures the maximum forget-set recovery over an audited route family including the natural route. Statistically above-chance recovery under such rerouting provides direct evidence that supposedly forgotten knowledge remains accessible in the model. Empirically, we find substantial off-route recovery despite successful natural-route forgetting. On WMDP-Cyber, for example, GA+SEUF lowers FE by $10.22$ percentage points, from $36.79\%$ to $26.57\%$, under natural routing, yet bypassing the edited expert raises FE by $11.33$ percentage points to $37.90\%$. Thus, natural-route FE alone can substantially underestimate residual recoverability in MoE models. To mitigate this failure, we propose \textbf{Recovery-Expert Unlearning (RExU)}, which iteratively identifies recovery experts contributing most to worst-route recovery and selectively unlearns them. Across three MoE models, four base unlearners, and two benchmarks, RExU substantially reduces WRFE while maintaining competitive natural-route FE and retain utility. Our results motivate jointly evaluating MoE unlearning through natural-route FE, WRFE, and retain utility, and establish RExU as a practical method for improving this trade-off.
+
+论文链接　https://openreview.net/forum?id=5cE5OuOKoq
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=5cE5OuOKoq&noteId=Bfd2uTXKeb
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

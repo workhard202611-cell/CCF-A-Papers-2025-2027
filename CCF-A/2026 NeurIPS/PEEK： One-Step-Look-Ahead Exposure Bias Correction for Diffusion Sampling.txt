@@ -1,0 +1,15 @@
+﻿题目　PEEK: One-Step-Look-Ahead Exposure Bias Correction for Diffusion Sampling
+会议　2026 NeurIPS
+展示形式　【Poster】
+录用类别　Accept (poster)
+论文类别　主会研究论文
+
+关键词（自动提取自题目和摘要）　PEEK；Diffusion Sampling；One-Step-Look-Ahead Exposure Bias Correction；denoiser
+
+摘要
+Diffusion image generators owe much of their practical success to accurate denoising networks and strong numerical samplers. However, during sampling, the denoiser predicts the next step from flawed inputs that differ substantially from real data. This train-test gap, or exposure bias, caps image generation quality (i.e., blurry images, missing details, or distorted shapes). To mitigate the problem, we propose PEEK, a training-free deterministic sampler plugin. At each eligible denoising step, PEEK first performs a provisional one-step update, evaluates the denoiser once at the look-ahead state, and interpolates the current clean prediction with this one-step-later prediction to form the next noisy state. By taking the additional step, we obtain a generally more image-like prediction from the higher-signal noisy state, mitigating exposure bias. To optimize the interpolation positions, PEEK searches for an interpolation schedule with a greedy metric-driven search made efficient by the PEEK prefix and baseline noise-schedule-rebasing caches. Across pixel-space and latent-space diffusion models with unconditional, label-guided, and text-guided settings on CIFAR-10, LSUN Bedroom, ImageNet, and MS-COCO, the look-ahead correction consistently improves over baselines matched by number of function evaluations (NFE), with Fr\'echet Inception Distance (FID) reductions up to 49.3\%. The one-time per-model calibration, the only extra cost, takes at most 2.2 minutes in our experiments. Project website is available at \url{https://dachengruoque.github.io/PEEK-Video/}.
+
+论文链接　https://openreview.net/forum?id=glLK6ZrE3S
+录用依据　NeurIPS 正式会议日程
+核对链接　https://neurips.cc/virtual/2026/poster/150622
+摘要来源　NeurIPS 官网

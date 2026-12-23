@@ -1,0 +1,15 @@
+﻿题目　PAISE: PIM-Accelerated Inference Scheduling Engine for Transformer-based LLM
+会议　2025 HPCA
+展示形式　【Oral】
+论文类别　主会论文
+
+关键词（自动提取自题目和摘要）　PAISE；Transformer-based LLM；PIM-Accelerated Inference Scheduling Engine；attention layer；LLM inference
+
+摘要
+Transformer-based Large Language Models (LLMs) demand significant computational and memory resources due to the autoregressive token generation in decoder blocks. In particular, the attention layer in LLM models has low arithmetic intensity but high memory traffic, thus requiring frequent updates to the KV matrices with each decoder iteration. As a result, LLM inference becomes memory bound, leading to increased latency. To address this, we introduce PAISE, a framework leveraging Processing-In-Memory (PIM) technology to offload memory-intensive tasks. PAISE employs GPU-PIM heterogeneous computing resources to optimize inference operations in transformer-based LLMs. The framework comprises (i) a scheduling algorithm that decides which operations to offload to PIM based on model configuration and PIM hardware specifications and (ii) an enhanced PIM kernel that performs transaction-wise interleave-batched GEMM (General Matrix Multiplication) operations, maximizing data throughput via data layout adjustments. We implemented PAISE on the GPT-2 and Llama2-7B models using an AMD MI100 GPU with HBM-PIM devices. Our evaluations show that offloading the attention layer to PIM reduces execution time by up to 48.3% compared to GPU-only inference, demonstrating PAISE’s significant potential to enhance the efficiency of LLM inference, which could lead to faster and more efficient AI applications.
+
+论文链接　https://doi.org/10.1109/HPCA61900.2025.00126
+录用依据　DBLP 所列正式论文集 HPCA · 1707-1719
+核对链接　https://dblp.org/rec/conf/hpca/LeeBSCMJ25
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W4409248659
+备注　Oral 依据为会议官网的论文报告场次或报告时间表。 https://hpca-conf.org/2025/main-program/

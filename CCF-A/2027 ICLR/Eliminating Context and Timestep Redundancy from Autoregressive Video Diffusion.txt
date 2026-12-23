@@ -1,0 +1,16 @@
+﻿题目　Eliminating Context and Timestep Redundancy from Autoregressive Video Diffusion
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　diffusion models；video generation；autoregressive generation
+
+摘要
+Few-step autoregressive video diffusion enables streaming and interactive generation, but commonly retains full temporal attention in every layer and a fixed denoising budget for every latent block. Our analysis reveals a consistent layer-wise pattern of temporal-context redundancy: similar subsets of Diffusion Transformer layers assign little attention to historical context across the evaluated training stages and datasets, as well as samples and timesteps within distribution matching distillation (DMD). In contrast, latent frames within a video vary in denoising difficulty and require different computational budgets. To address these two forms of redundancy, we introduce Static Pruning and Adaptive Denoising (SPAD), which reduces computation within each forward pass by removing historical cross-block attention from weak-temporal layers and adapts the number of denoising passes to content difficulty. To avoid online attention ranking, we identify weak-temporal layers from offline profiles and remove redundant historical-context computation using a fixed pruning pattern throughout training and inference. To allocate denoising steps on demand, a lightweight confidence head estimates proximity to the clean endpoint from the current trajectory state. We further introduce probabilistic timestep subsampling during DMD, exposing the generator to variable-span transitions and the states they induce to better accommodate inference-time skipping. Evaluations demonstrate that SPAD accelerates both training and inference while alleviating long-horizon degradation, supporting efficient autoregressive video generation without sacrificing visual quality.
+
+论文链接　https://openreview.net/forum?id=2b0M6Vi88P
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=2b0M6Vi88P&noteId=2QCWwns0FH
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

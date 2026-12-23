@@ -1,0 +1,16 @@
+﻿题目　μWM: Fixed-Budget World Memory for Long-Running Wearable Assistants
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　wearable assistants；long-term memory；edge AI；microcontrollers
+
+摘要
+Wearable assistants require reliable long-horizon interaction history under strict kilobyte SRAM constraints, yet existing systems either discard joint spatio-temporal conditions through decoupled counters or suffer unbounded storage growth in raw event logs and neural note stores. We introduce µWM, a fixed-budget world memory framework that compiles continuous semantic interaction streams into compact typed state for local microcontroller (MCU) execution. At write time, µWM tracks entity-grouped joint action, place, and temporal supports in RAM, uses answer-aware query-loss allocation to weigh start-preserving duration demotion against temporal merging and deletion, and answers structured queries directly via deterministic on-device readers while routing open-ended perceptual requests through resolved entity–time anchors. Across 14 query families on EPIC-KITCHENS-100 under a 16.00 KiB cap (13.38 KiB mean checkpoint), µWM reaches 88.10% deterministic reader accuracy (86.90% under shared LLM readout; 88.84% / 87.65% fixed-precision), surpassing equal-budget joint tables without per-entity caps (84.97% / 83.93%) and strict 16 KiB-capped note/graph systems (30.95%–39.73%; 46.88%–51.49% with embeddings uncharged), while retaining 86.9%–87.7% of unbounded full-store baselines requiring 122.6×–500.6× larger storage. Furthermore, µWM recovers 99.1% raw-log fidelity on AMB while outperforming equal-byte tuple selectors at 0.81–6.50 KiB, achieves 89.4% accuracy over non-repeating 43,474-event cross-scene ALFRED streams at 16 KiB (31.8× smaller than raw logs), and runs in 18.19 KiB SRAM (1.32 µJ/event) on a 64 KB-SRAM non-DTCM Cortex-M4F as well as within 64 KiB DTCM on STM32F7 (5.69–10.54 µJ/event vs. 59.8–88.4 µJ/event for NOR flash buffering), providing a practical local-first memory substrate for wearable embodied agents.
+
+论文链接　https://openreview.net/forum?id=kysCZDskvT
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=kysCZDskvT&noteId=c2V0wf6Ch5
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

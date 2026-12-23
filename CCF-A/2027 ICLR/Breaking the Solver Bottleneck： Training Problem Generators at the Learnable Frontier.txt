@@ -1,0 +1,16 @@
+﻿题目　Breaking the Solver Bottleneck: Training Problem Generators at the Learnable Frontier
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　RL environment generation；Reinforcement learning from feature rewards
+
+摘要
+The limiting resource for training agents via reinforcement learning (RL) is increasingly frontier task supply: valid, solvable tasks just difficult enough to train the current model. As reasoning and agentic models improve, fixed task distributions saturate, while naive synthetic generation yields tasks that are trivial, impossible, or ill-posed. Training a task generator with RL to optimize validity and learnability can address this bottleneck, but direct optimization requires repeated solver rollouts per candidate. For software-engineering (SWE) tasks, a single rollout can take tens of minutes, and solver-in-the-loop generator training needs several such rollouts for every candidate task at every update. We introduce **PROPEL**, a solver-amortized framework for training task generators at the targeted solve rate. PROPEL trains a lightweight activation probe on a one-time labelled corpus of generated tasks and solver outcomes. The probe predicts target-solver pass rate from a frozen generator reference model and serves as a proxy for solve rate during generator optimization, reducing generator evaluation to a single forward pass. Across math, code, and software-engineering at multiple model scales, PROPEL shifts generation toward the targeted solve rate: for coding, tasks generated at the learnable frontier increase from $10.1$%$ \to 20.0$% for a *Qwen2.5-3B-Instruct* solver and from $5.3$%$ \to 12.6$% for a *Qwen2.5-7B-Instruct* solver. For SWE, PROPEL increases targeted solve rate generations from $9.8$%$ \to 20.9$% for *Qwen3.5-27B* on repositories not seen during training of probe and generator.
+
+论文链接　https://openreview.net/forum?id=N9lAN4cQVu
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=N9lAN4cQVu&noteId=jvmeKilvAz
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

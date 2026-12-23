@@ -1,0 +1,16 @@
+﻿题目　How to Use Predictions? Dependence-Aware Scheduling with Runtime Distributions
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Non-clairvoyant scheduling；learning-augmented scheduling；runtime dependence；joint distribution estimation；sample complexity
+
+摘要
+Non-clairvoyant schedulers choose which task to run before its runtime is known. Runtime histories can help estimate a runtime distribution for each task. Using these distributions separately misses what a completed task's runtime reveals about unfinished tasks. When runtimes are dependent, that information can change which task should run next. This raises the question: how should a scheduler use a predicted runtime distribution to choose its next action as tasks complete? We introduce a scheduler that updates a predicted joint runtime distribution using completed runtimes and the time unfinished tasks have already run. It then chooses the action with the lowest expected remaining workflow completion cost. We show that ignoring runtime dependence can increase expected total workflow completion time. Both predictions have the correct runtime distribution for each task and are passed to the same exact scheduling algorithm. We bound how prediction error affects cost relative to an optimal scheduler that knows the true distribution. From $h$ complete histories, *Truncated Joint Fitting (TJF)* caps long runtimes while preserving task pairings. For fixed model parameters and a bounded second moment of total runtime, TJF attains $O(h^{-1/n})$ expected excess cost for $n\ge3$ under arbitrary dependence among task runtimes. A matching worst-case lower bound shows this exponent is unavoidable, while fitting tasks separately under independence attains $O(\sqrt{\log h/h})$. On a constructed Alibaba replay and Snowset logs, joint prediction reduces total workflow completion time relative to independent prediction, by 7.24% on Snowset. With a development-selected cap, TJF saves 8.29% on held-out JSON batches.
+
+论文链接　https://openreview.net/forum?id=ZYtfPkxlPD
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=ZYtfPkxlPD&noteId=k30K7I4Xay
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

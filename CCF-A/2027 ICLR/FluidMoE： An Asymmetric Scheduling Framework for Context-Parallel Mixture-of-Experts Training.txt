@@ -1,0 +1,16 @@
+﻿题目　FluidMoE: An Asymmetric Scheduling Framework for Context-Parallel Mixture-of-Experts Training
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　mixture-of-experts；distributed training；computation-communication overlap
+
+摘要
+Mixture-of-Experts (MoE) training with Ulysses context parallelism (CP) and expert parallelism (EP) uses AllToAll (A2A) for attention and expert exchanges and AllReduce (AR) for gradient synchronization. Existing overlap methods largely optimize these paths separately. We introduce FluidMoE, an asymmetric scheduler that coordinates these exchanges and computation under a common critical-path communication exposure (CCE) objective. In forward, it decomposes each A2A into rounds of point-to-point exchange and overlaps data transfer with matrix multiplication. In backward, it schedules ready weight-gradient tasks at runtime to overlap A2A, then pipelines communication and activation-gradient chunks where exposure remains. It schedules AR on ready gradient slices within the available time between A2A exchanges, overlapping reduction with computation. Implemented as a scheduling layer in Megatron, FluidMoE reuses compute kernel implementations and preserves communication volume and training semantics. Across three public MoE families at 16K tokens, block-level speedups reach 1.2× against Megatron with gradient-reduce overlap enabled and 1.7× against DeepSpeed-MoE. Measured CCE, comprising A2A exposure and full tail-AR duration, falls by up to 67% relative to non-overlap Megatron. End-to-end loss trajectories remain aligned, and multi-node evaluation on data-center GPUs confirms the performance gains.
+
+论文链接　https://openreview.net/forum?id=l9jTZzQJwR
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=l9jTZzQJwR&noteId=y0B1jGDNYt
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

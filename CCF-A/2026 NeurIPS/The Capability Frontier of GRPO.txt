@@ -1,0 +1,15 @@
+﻿题目　The Capability Frontier of GRPO
+会议　2026 NeurIPS
+展示形式　【Poster】
+录用类别　Accept (poster)
+论文类别　主会研究论文
+
+关键词（自动提取自题目和摘要）　GRPO；Capability Frontier；points；gain
+
+摘要
+Group Relative Policy Optimization (GRPO) is widely used to post-train reasoning language models, and its rollout group size $G$ is typically treated as a compute hyperparameter. We argue that $G$ also sets a difficulty threshold. Under binary verifier rewards, a rollout group has nonzero group-relative advantages only when it contains both a success and a failure, and the probability of such a mixed group turns on sharply near the all-failure threshold $p_c\simeq\ln 2/G$, the success rate at which half of all groups are all-failure. Below this threshold, a prompt's groups rarely yield any group-relative learning signal. In pass@256 rollout traces from Qwen3-1.7B, Qwen3-8B, and Llama-3.1-8B, empirical mixed-group rates match the binomial prediction within $1.4$–$1.9$ percentage points on average per model, and the match degrades only mildly as training proceeds. A single-parameter frontier shape fitted on four of the five group sizes $G\in\{8,16,32,64,128\}$ predicts difficulty-binned per-prompt improvement after fixed-$G$ GRPO at the held-out fifth (pooled held-out binned $R^2=0.85$), and the empirical onset scales as $G^{-0.91}$ against a parameter-free prediction of $G^{-1}$. Treating $p_c$ as a moving target that follows the hard portion of the training distribution, we instantiate a frontier-tracking group-size schedule that improves the best fixed-$G$ baseline by $4.2$–$5.3$ points on MATH-500 and $2.4$–$3.4$ points on GSM8K under matched rollout budget. It also stays ahead of DAPO-style dynamic sampling, GRESO, and SPEED-RL, and adds $2.2$–$2.7$ points when combined with them. The gain narrows with longer training ($5.3\to3.1$ points at eight times the budget), so we claim improved completion efficiency over the measured horizon rather than a different asymptote. Ablations attribute the gain primarily to frontier-aware switch timing. Our claims are limited to binary-reward settings, chiefly mathematical reasoning, with one additional unit-test coding experiment.
+
+论文链接　https://openreview.net/forum?id=RTt9K8h5PK
+录用依据　NeurIPS 正式会议日程
+核对链接　https://neurips.cc/virtual/2026/poster/152642
+摘要来源　NeurIPS 官网

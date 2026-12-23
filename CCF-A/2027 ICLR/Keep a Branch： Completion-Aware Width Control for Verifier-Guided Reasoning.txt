@@ -1,0 +1,16 @@
+﻿题目　Keep a Branch: Completion-Aware Width Control for Verifier-Guided Reasoning
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　test-time compute；verifier-guided search；beam width control；process reward models；token budget；LLM reasoning
+
+摘要
+A branch kept alive by test-time search can survive a layer without advancing, advance without finishing, and finish without winning the final vote. We study how verifier-guided reasoning should choose its width, the number of branches retained per layer, under a fixed token budget, and find that each link of this chain fails separately. On 195 MATH problems, widening a frozen 7B beam from width 1 to 5 under a fixed total-token ceiling halves accuracy, from 82% to 42%. The wide beam leaves 112 runs with no completed answer: at width 5, only 7,116 of the 65,536 budget tokens are newly generated text. Exact-distance labels on 1.22 million planning candidates isolate the earlier links, separating retention of an improving branch from sustained progress toward the goal. The diagnosis yields two requirements for useful exploration: an extra branch must justify its cost, and enough budget must remain to finish one retained path. SCA+ turns them into a per-layer width rule built from an estimated marginal gain and an estimated completion reserve. Under total-token accounting, with verifier calls charged like generation, SCA+ exceeds its strongest budget-aware baseline on MATH by 4.7 points with 16% fewer charged tokens while both discover correct answers equally often. The margin comes from completion quality: narrower width concentrates tokens per candidate, raises verifier scores at completion and shifts a fixed final vote. This margin remains when re-read input is charged only once. When only output tokens are charged, the two methods tie at about 10,000 output tokens each.
+
+论文链接　https://openreview.net/forum?id=WcKOVk3bhc
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=WcKOVk3bhc&noteId=7ghLnVS4c2
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

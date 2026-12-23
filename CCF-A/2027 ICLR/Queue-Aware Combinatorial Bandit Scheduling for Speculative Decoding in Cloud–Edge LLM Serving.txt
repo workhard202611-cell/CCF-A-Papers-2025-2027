@@ -1,0 +1,16 @@
+﻿题目　Queue-Aware Combinatorial Bandit Scheduling for Speculative Decoding in Cloud–Edge LLM Serving
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　bandits；speculative decoding
+
+摘要
+Speculative decoding accelerates autoregressive LLM inference by enabling a draft model to generate candidate token blocks, which the target model then verifies in parallel. Existing research largely targets draft-model quality and point-to-point cloud-edge efficiency, leaving unaddressed the contention among edge-generated verification demands for the central target model's resources under multi-user workloads. The scheduling problem that arises when candidate blocks generated asynchronously by multiple edge nodes compete for limited verification resources has become a major bottleneck in improving system efficiency. To address this problem, we formulate shared-verifier admission as a queue-aware combinatorial semi-bandit problem for speculative decoding and propose the Speculative Decoding Pipeline Scheduling (SDPS) algorithm. Each node places its locally generated draft blocks into a pending-verification queue, while the central verifier selects a set of nodes in each round based on queue pressure, verification yield, and latency constraints. Without prior knowledge of node-specific yields, SDPS provably reduces its utility loss as the scheduling horizon grows, while average pending backlog is bounded under a windowed load condition through a single control parameter. Experiments on a distributed LLM system demonstrate that SDPS effectively improves the utilization of centralized verification resources while controlling pending backlog and protecting latency SLOs under multi-user contention. Code is available at https://anonymous.4open.science/r/SDPS1-2E52/.
+
+论文链接　https://openreview.net/forum?id=nZ8sDQf0dN
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=nZ8sDQf0dN&noteId=uZezcuerfR
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

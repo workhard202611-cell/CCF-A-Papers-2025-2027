@@ -1,0 +1,16 @@
+﻿题目　How Much Specification Does External Supervision of an Agent Need?
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　language model agents；external supervision；runtime verification；task specification；false completion；agent evaluation；specification coverage；tool-use agents
+
+摘要
+Runtimes increasingly decide from outside the model whether a language model agent's task is done. We ask how much of a task's executable specification such supervision needs, which part, and where that part can come from. The need is real: every model we tested, production and frontier, declared unfinished business workflows complete in nearly every sampled failure, and no instruction repaired it; once “done” is the stop criterion, the report is a target, not a measurement. With a dose design that holds the agent, the tasks and the step budget fixed and varies only the share of success conditions the runtime holds, we find that external supervision is specification-limited: it is as reliable as the conditions it holds, and which conditions it holds matters more than how many. At the same budget, masks that cover the conditions the agent fails on its own pass more than twice as often as masks that miss one, in four models from four vendors; conditions chosen from another model's failures beat random ones, and a learned verifier in place of the conditions did not help in the configuration tested. Holding the conditions, even silently, removes false release; telling them is what gets tasks done. The conditions that matter carry values and prohibitions found in the data and policy documents, not in the request: checks a model writes from the request alone name the right events but not their bindings, and held online they help no more than random checks. Reading the data and documents before writing checks increases exact recovery from 7% to 18% and reduces false-release rates among incomplete stops from 24–28% to 11–21%, but still blocks about half of completed tasks. Motivated by these limits, we propose Self-Improving Runtime, which maintains revisable checks alongside execution plans and evidence.
+
+论文链接　https://openreview.net/forum?id=S7iWleTOw2
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=S7iWleTOw2&noteId=nnou2mpYb9
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

@@ -1,0 +1,16 @@
+﻿题目　Regulating Dynamic Attention Allocation in Diffusion Multimodal Large Language Models
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Diffusion Multimodal Large Language Models；Attention Sinks；Attention Dynamics；Training-Free Inference
+
+摘要
+Diffusion multimodal large language models (dMLLMs) generate text by iteratively denoising a masked response, and at every step, image and output tokens compete for the same softmax attention budget. We find that a small set of output tokens, which we term \emph{output sinks}, absorbs a disproportionate share of this budget. These sinks shift across positions between steps and claim a growing share of attention as denoising proceeds, at the expense of the image. Such diversion limits the visual evidence available for generation and can induce hallucination. Most sinks are low-semantic tokens (masks, punctuation, and function words), but some are content words. Motivated by these findings, we propose \textbf{Elbow Proportional Suppression (EPS)}, a training-free attention intervention. For each head at each step, EPS detects sinks with a parameter-free elbow criterion and attenuates only the low-semantic ones relative to an adaptively selected anchor token via an additive logit shift. We prove that EPS redistributes the suppressed attention proportionally to all remaining keys; empirically, most of it is reallocated to the image. Controlled interventions show that both visual reallocation and the choice of suppressed tokens reduce hallucination. Across three dMLLMs, EPS reduces object hallucination (by up to 8.0 points in CHAIR$_S$) and improves description quality and multimodal reasoning, achieving the best results on 24 of 26 metrics against five training-free baselines. Code and analysis tools will be released.
+
+论文链接　https://openreview.net/forum?id=nm9WPo1Spl
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=nm9WPo1Spl&noteId=W5F7AX7inM
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

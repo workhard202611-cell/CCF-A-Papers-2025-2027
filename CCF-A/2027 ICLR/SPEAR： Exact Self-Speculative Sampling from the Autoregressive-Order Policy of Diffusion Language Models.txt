@@ -1,0 +1,16 @@
+﻿题目　SPEAR: Exact Self-Speculative Sampling from the Autoregressive-Order Policy of Diffusion Language Models
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Masked diffusion language models；Self-speculative decoding；Exact sampling；Autoregressive-order generation；Batched prefix verification
+
+摘要
+Diffusion language models (dLLMs) can decode several tokens per forward pass and in any order, yet for reasoning the autoregressive (AR) order of the same model reaches a higher Pass@k. Sampling that AR-order policy exactly costs one forward pass per token, and the parallel decoders that avoid this cost sample a different distribution. We study whether exact sampling from the AR-order policy can be made cheaper on ordinary bidirectional dLLMs, and when it is worth its cost. We propose SPEAR, a training-free self-speculative sampler that drafts a block from one forward pass, verifies it against the exact AR-order conditionals in one batched pass, and keeps or resamples each token by the speculative sampling rule. We prove that its output follows the AR-order policy at any temperature. Experiments with three dLLMs on math and code show that the models agree with most of their own drafts, and that exact samples beat lossy parallel decoding at a matched number of forward passes. Matched on GPU time, the advantage disappears on math and survives on code only against a fixed-step decoder that breaks program syntax. Timing forward passes shows why: on a full bidirectional canvas, exact verification gains little over stepwise decoding. On a block-causal dLLM, whose verification rows are short, exact samples come 2.6× faster than stepwise decoding, about as fast as a lossy threshold baseline and more accurate. Code is available at https://anonymous.4open.science/r/spear-code-iclr27-5C0B/.
+
+论文链接　https://openreview.net/forum?id=lueiowOZZ7
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=lueiowOZZ7&noteId=dmRWvWkcYh
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

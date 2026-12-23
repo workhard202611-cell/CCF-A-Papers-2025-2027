@@ -1,0 +1,16 @@
+﻿题目　BitNest: Bit-Nested Speculative Decoding for Memory-Efficient LLM Inference Acceleration
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Speculative Decoding；LLM Quantization；KV Cache Quantization；Large Language Model Inference
+
+摘要
+Speculative decoding accelerates autoregressive generation by using a lightweight draft to propose multiple tokens for parallel verification. However, existing methods often require an additional draft model or weight representation, introducing non-negligible memory overhead on resource-constrained devices. Self-speculative approaches reduce this overhead, yet still face trade-offs between draft quality, target quality, and storage efficiency. We propose \textbf{BitNest}, a bit-nested speculative decoding framework that embeds a low-precision draft directly into the higher-precision target representation. Instead of deriving a draft from a predefined target, BitNest first constructs a strong low-precision base and then recovers the higher-precision target through residual refinement, enabling both models to share a single physical weight representation. BitNest further extends this progressive-precision design to the KV cache for long-context inference. Across multiple 7B--8B edge friendly LLMs and diverse workloads, BitNest achieves an average speculative acceptance rate of \textbf{95.2\%} while closely preserving higher-precision model quality, and delivers \textbf{1.48--1.61$\times$} end-to-end speedup over FP16 autoregressive decoding. On the LLaMA models supported by all representative self-speculative baselines, BitNest also achieves consistently competitive or higher decoding speedup.
+
+论文链接　https://openreview.net/forum?id=z8Y4Oua8RH
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=z8Y4Oua8RH&noteId=hOMtmt7qda
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

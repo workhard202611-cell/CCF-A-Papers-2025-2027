@@ -1,0 +1,16 @@
+﻿题目　The Compression Square: Weight Quantization and KV-Cache Eviction Do Not Compose at the Operating Point
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　weight quantization；kv-cache eviction；model compression；interaction effects；factorial design；llm inference；compression composition
+
+摘要
+A deployed long-context language model is compressed twice: its weights are post-training quantized, and its KV cache is pruned by an eviction policy that ranks tokens with the model's own attention. Each axis is evaluated alone and the two losses are assumed to add, which misses that the scores deciding what to evict come from the quantized model. We measure the coupling with the compression square, a factorial over model precision and selection source whose two counterfactual transplant cells each split the interaction $\Delta_{\mathrm{int}}$ exactly into a selection (oracle) term (the cost of the quantized model's own retain set) and a fragility term (it is more hurt by the same eviction). Across 646k released per-item records on Qwen2.5-7B, Llama-3.1-8B and Qwen2.5-3B at 4k–32k, the deployed cell is significantly worse than additive in 71 of 143 identifiable SnapKV cells and sub-additive in 3. On the needle tasks the effect is a tail: most items are unaffected and a few are badly hurt. Its size is set by the quantizer (two noisy RTN builds exceed the three shipped W4-g128 recipes in 32 of 33 matched conditions), but the shipped recipes are not exempt: over their 90 identifiable cells on the 7–8B models, each at its largest item set, the interaction is significantly positive in 26 and negative in 3, pooled +0.09 [+0.04, +0.14] nats on the needle tasks and +0.22 [+0.06, +0.39] on LongBench, where quantization alone costs a median −0.002 and +0.065 nats and eviction alone +0.14 and +1.90; on Llama-3.1-8B LongBench, GPTQ W4-g128 is super-additive in 9 of 9 cells over three eviction policies at 288 items. How much the token selection carries is model-dependent: by an order-free attribution, 52% [39, 60] of the interaction on Llama-3.1-8B and 7% [−20, 23] on Qwen2.5-7B, where the quantized retain set costs a quantized decoder more than a clean one. An intervention supports the channel: i.i.d. noise injected into the ranked scores alone, with the model untouched, opens it at a level within a factor of two of a quantizer's own score error. At these budgets, single-axis evaluation does not predict the deployed system. All code and the 646,021 per-item records will be made public upon acceptance at https://github.com/[anonymized]/[anonymized].
+
+论文链接　https://openreview.net/forum?id=QlvNqskhdY
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=QlvNqskhdY&noteId=1XPDQQm31X
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

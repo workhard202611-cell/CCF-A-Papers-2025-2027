@@ -1,0 +1,16 @@
+﻿题目　Learned Preconditioning for a Primal–Dual Interior-Point Method
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Learning to optimize；constrained optimization；interior-point methods；learned preconditioning；primal-dual interior-point methods；self-supervised learning；warm starting
+
+摘要
+Interior-point methods (IPMs) are among the most widely used algorithms for constrained optimization, yet their Newton-based search directions require costly second-order information and large linear-system solves. Learning to optimize offers cheaper updates learned from data, but the singular behavior of logarithmic barriers near constraint boundaries makes IPMs highly sensitive to perturbations, complicating both warm starting and learning reliable updates. We introduce pdLIP, a learned primal--dual IPM for smooth nonlinear programs built on pdProj, a projected-search IPM with primal and dual shifts. pdLIP uses inexpensive learned iterations to compute approximate primal--dual solutions, which pdProj can further refine when higher accuracy is required. A shared coordinate-wise recurrent network predicts a positive diagonal preconditioner that directly scales the reduced Newton right-hand side to form the primal step, replacing the linear-system solve. The remaining slack and multiplier directions are recovered analytically. The learned iterations avoid Hessian evaluations and Newton-system solves, using only first-order and coordinate-wise operations amenable to GPU parallelization. Training is self-supervised, with a loss based on a penalty--barrier merit function and the residual of perturbed optimality conditions, requiring neither target directions nor precomputed solutions. Primal and dual shifts mitigate the barrier's sensitivity to perturbations near constraint boundaries, enabling effective warm starting. Across four classes of 200-dimensional convex and nonconvex constrained problems, pdLIP warm starts reduce pdProj refinement iterations by 63--67\% compared with cold starts at the same Karush--Kuhn--Tucker (KKT) residual tolerance of $10^{-8}$, with negligible warm-start generation cost relative to the subsequent pdProj solve. Improvements persist on box-constrained quadratic programs with $1000$ variables and extend to applications including portfolio optimization, support vector machines, and a nonlinear control example. These results demonstrate that learning only a structured scaling can produce useful approximate solutions and substantially reduce the subsequent cost of high-accuracy constrained optimization.
+
+论文链接　https://openreview.net/forum?id=KtkWYpSSDB
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=KtkWYpSSDB&noteId=97zoilWSUU
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

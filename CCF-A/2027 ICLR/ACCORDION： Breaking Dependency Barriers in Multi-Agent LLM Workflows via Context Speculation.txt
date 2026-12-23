@@ -1,0 +1,16 @@
+﻿题目　ACCORDION: Breaking Dependency Barriers in Multi-Agent LLM Workflows via Context Speculation
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Multi-agent LLM systems；context speculation；surprisal
+
+摘要
+Hierarchical multi-agent workflows typically enforce strict parent--child dependency barriers: a child starts decoding only after its parent finishes, making end-to-end latency dominated by the longest dependency chain. We identify a key source of slack: children can begin decoding under partial parent context, and revise only when new parent content arrives. The core challenge lies in controlling speculative waste from context updates. To address this, we propose ACCORDION, a context-level speculative decoding framework for dependency-constrained workflows. The parent streams its output as incremental prompt commits, while each child decodes in parallel under its current partial context. After each commit, the child verifies drafted tokens against the updated context with top-$k$ acceptance, preserves the longest accepted prefix, and rolls back from the first rejection. We further give an information-theoretic view of prefix reuse: under an ideal maximal-reuse verifier, expected acceptance after an update is lower-bounded by a decreasing function of the update's conditional entropy, while the parent's self-surprisal provides an online proxy under a stated calibration assumption, yielding a surprisal-triggered commit rule that trades off reuse and rollback. With its commit parameters selected online, ACCORDION reduces end-to-end latency by up to 44.0% relative to sequential execution, achieves the highest mean speedup among commit policies, and stays within 4.0% of the best fixed chunk size in every setting while maintaining comparable task performance. It further composes with model-level speculative decoding.
+
+论文链接　https://openreview.net/forum?id=JXnBJhhRFL
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=JXnBJhhRFL&noteId=hEz10wn6T4
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

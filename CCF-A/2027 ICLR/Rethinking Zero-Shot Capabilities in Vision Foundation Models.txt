@@ -1,0 +1,16 @@
+﻿题目　Rethinking Zero-Shot Capabilities in Vision Foundation Models
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　foundation models；zero-shot
+
+摘要
+Frozen vision foundation models are used zero-shot on tasks they were never trained for, such as matching features across images for semantic and geometric correspondence, tracking points through video, and nearest-neighbour classification. Evaluations extract features, compare them by cosine similarity, and choose the candidate with the highest score. Cosine similarity does not account for how variance is distributed across feature directions. In many models, a few directions carry most of the variance. We measure this concentration by the effective dimension $d_{\mathrm{eff}} = (\mathrm{Tr}\,\boldsymbol\Sigma)^2/\mathrm{Tr}(\boldsymbol\Sigma^2)$ of the covariance $\boldsymbol\Sigma$ of the extracted feature vectors. Across 36 models and 46 extraction points, $d_{\mathrm{eff}}$ ranges from $1.7$ to $374$, despite feature dimensions ranging from $768$ to $6144$. Such low effective dimensions matter because the cosine similarity between unrelated features has variance of about $1/d_{\mathrm{eff}}$, so when $d_{\mathrm{eff}}$ is small, wrong candidates can score almost as highly as the correct match. We therefore whiten the features with their mean and covariance, estimated on unlabeled images, before computing cosine similarity. Whitening requires no labels or training and has long been standard in image retrieval, yet it is not part of the usual zero-shot evaluation of foundation-model features. Across eleven dense benchmarks, whitening improves performance on $459$ of $506$ model--benchmark pairs, by $5.4$ points on average and up to $45$ PCK points. The gain is larger for models with lower pre-whitening $d_{\mathrm{eff}}$. Diffusion transformers gain the most. Their raw features match poorly under cosine similarity, but after whitening they achieve matching performance comparable to strong self-supervised encoders. Whitening should be part of the zero-shot evaluation of frozen vision features.
+
+论文链接　https://openreview.net/forum?id=hcYNKtB6ZH
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=hcYNKtB6ZH&noteId=wRzSWvknmo
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

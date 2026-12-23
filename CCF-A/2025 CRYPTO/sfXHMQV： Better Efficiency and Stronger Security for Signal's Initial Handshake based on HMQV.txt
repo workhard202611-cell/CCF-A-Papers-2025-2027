@@ -1,0 +1,15 @@
+﻿题目　sfXHMQV: Better Efficiency and Stronger Security for Signal's Initial Handshake based on HMQV
+会议　2025 CRYPTO
+展示形式　【Oral】
+论文类别　主会论文
+
+关键词（会议官网所列关键词）　Applied constructions；Real-world systems
+
+摘要
+The Signal protocol is the most widely deployed end-to-end-encrypted messaging protocol. Its initial handshake protocol \(\textsf{X3DH}\) allows parties to asynchronously derive a shared session key without the need to be online simultaneously, while providing implicit authentication, forward secrecy, and a form of offline deniability. The \(\textsf{X3DH}\) protocol has been extensively studied in the cryptographic literature and is acclaimed for its strong “maximum-exposure” security guarantees, hedging against compromises of users’ long-term keys and medium-term keys but also the ephemeral randomness used in the handshake. This maximum-exposure security is achieved by deriving keys from the concatenation of 3–4 Diffie–Hellman (DH) secrets, each combining two long-term, medium-term, or ephemeral DH shares. Remarkably, \(\textsf{X3DH}\)’s approach of concatenating plain DH combinations is sub-optimal, both in terms of maximum-exposure security and performance. Indeed, Krawczyk’s well-known HMQV protocol (Crypto ’05) is a high-performance, DH-based key exchange that provides strong security against long-term and ephemeral key compromise. One might hence wonder: why not base Signal’s initial handshake on HMQV? In this work, we study this question and show that a carefully adapted variant of HMQV, which we call \(\textsf{XHMQV}\), indeed enables stronger security and efficiency while matching the constraints of Signal’s initial handshake. Most notably, HMQV does not work as a drop-in replacement for \(\textsf{X3DH}\), as the latter’s asynchronicity requires the protocol to handle cases where one party runs out of ephemeral keys (pre-uploaded to the Signal server). Our \(\textsf{XHMQV}\) design hence augments HMQV with medium-term keys analogous to those used in \(\textsf{X3DH}\). We prove that \(\textsf{XHMQV}\) provides security in all 3–4 compromise scenarios where \(\textsf{X3DH}\) does and additionally in 1–2 further scenarios, strengthening the handshake’s maximum-exposure guarantees while using more efficient group operations. We further confirm that our \(\textsf{XHMQV}\) design achieves deniability guarantees comparable to \(\textsf{X3DH}\). Our security model is the first to capture Signal’s long-term key reuse between DH key exchange and signatures, which may be of independent interest.
+
+论文链接　https://doi.org/10.1007/978-3-032-01913-4_4
+录用依据　DBLP 所列正式论文集 CRYPTO (8) · 109-140
+核对链接　https://dblp.org/rec/conf/crypto/FiedlerGPZ25
+摘要来源　Springer Nature Link　https://link.springer.com/chapter/10.1007/978-3-032-01913-4_4
+备注　Oral 依据为会议主日程的逐篇报告安排。 https://crypto.iacr.org/2025/json/program.json

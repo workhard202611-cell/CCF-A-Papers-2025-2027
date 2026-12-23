@@ -1,0 +1,16 @@
+﻿题目　RadThinking: Teaching Vision-Language Models to Read Abdominal CT the Way Radiologists Are Taught
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Longitudinal analysis；Cancer screening；VQA Dataset；Benchmark
+
+摘要
+Radiology education teaches a way of thinking, not a set of answers. A trainee learns to screen each region of an organ, characterize each finding, compare it with earlier scans, and apply a clinical guideline, a rule over the finding's representation: its size, enhancement, change, and a few more. Vision-language models are trained on images paired with answers and judged by the answer alone; the representation in between goes unchecked. We present RadThinking, which turns this way of thinking into supervision: the representation a radiologist is taught to build becomes the representation the model learns to write. Each step of reading a scan becomes a question with a reference answer, grounded in a 3D bounding box; questions link into chains; five clinical guidelines become decision tables, explicit rules from a finding's representation to its category. The representation is grounded, so each answer in it is scored at its box on the scan, and explicit, so a radiologist can check it as they check a trainee. RadThinking holds 122,127 questions over 5,365 abdominal CT scans of 2,679 patients from two countries. Across eleven models, the best gets every answer right in only 23% of chains, numerical errors aside, and turning thinking on brings no consistent gain. Looking inside open-weight models shows why. Once its intermediate answers are written, Qwen3.8-27B follows that text, not the images, right or wrong. Before it writes, a linear probe on its hidden state predicts the final answer about 9 points more often than the model does. The model holds more than it writes and follows what it writes. So the representation it writes must be correct, and RadThinking supervises every answer in it. Trained on it, a 4B model outperforms zero-shot GPT-6, Claude Opus 5, and Gemini 3.8 Flash: 64% versus 52% on individual questions and 30% versus 23% on chains. Radiology education already wrote this representation down. A small model that learns it outperforms much larger models that have not.
+
+论文链接　https://openreview.net/forum?id=PlTvk9ITIw
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=PlTvk9ITIw&noteId=E29bFZrEJB
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

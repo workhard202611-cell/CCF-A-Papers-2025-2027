@@ -1,0 +1,16 @@
+﻿题目　Gradient-Free Sampling from Generative Models via Stochastic Bounded Extremum Seeking
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　gradient-free sampling；zeroth-order methods；Langevin Monte Carlo；energy-based models；score-based diffusion models；stochastic averaging；extremum seeking；stochastic differential equations；latent-space sampling；black-box models；time-varying targets；online tracking；non-smooth energies
+
+摘要
+We introduce a sampling approach for energy-based and score-based generative models that requires no gradient evaluations of the model. Replacing the drift term that would normally contain the score $\nabla_\mathbf{x} \log p_\theta(\mathbf{x} )$ with a high-frequency dithered cosine of the model's $\textit{value}$, $\sqrt{\alpha\omega}\,\cos(\omega t + k \log p_\theta(\mathbf{x} ))$, produces, in the high-frequency averaging limit, Langevin Markov chain Monte Carlo for energy-based models and the reverse-time SDE of score-based diffusion. We prove that trajectories of the dithered Itô SDE converge to those of the target SDE, driven by the same Brownian motion, uniformly on compact time intervals in probability, by an averaging argument that extends bounded extremum seeking (ES) to Itô processes, with an explicit $O(\omega^{-1/2})$ mean-square rate under global bounds. The algorithm does not require derivatives: only forward evaluations are used, one per time step regardless of dimension. The approach is not confined to smooth targets: it extends to $C^{1,1}$ energies with discontinuous curvature (without ellipticity requirement) and to Sobolev energies whose Hessians exist only off measure zero sets; for Lipschitz energies with gradient kinks the averaged limit remains well posed, and the convergence proof uses an $\omega$-uniform occupation estimate for the dithered process, which we prove by a near-identity change of variables that removes the dither pathwise before Girsanov's theorem is applied; the Krylov-Röckner integrability class is the boundary of provability. The approach provides a hard $\textit{a priori}$ bound on the per-step update rate and applies to explicitly time-varying targets on finite horizons. Gradient-free pixel-space sampling is not competitive with well-tuned backpropagation-based samplers at practical evaluation budgets; the regime where the approach offers an advantage is latent-space sampling when the model is a black box and the target drifts in time. We demonstrate latent-space tracking for time-varying images on CelebA-HQ ($256{\times}256$) from limited 1D projection measurements and latent-space EBM sampling on CIFAR-10.
+
+论文链接　https://openreview.net/forum?id=6wHdHqhDuM
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=6wHdHqhDuM&noteId=g5PdUyrBLV
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

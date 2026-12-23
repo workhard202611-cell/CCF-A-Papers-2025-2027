@@ -1,0 +1,16 @@
+﻿题目　Label Collapse in Diffusion Language Model In-Context Learning
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　In-Context Learning；Diffusion Language Model
+
+摘要
+In-context learning (ICL) applies large language models to new tasks by prepending a few labeled demonstrations to a query. Prior work has studied how demonstration ordering affects ICL, but the interaction between label composition, arrangement patterns, and model biases has not been systematically examined. We define label collapse as the failure mode in which the model generates query-independent labels, and show that it is architecturally universal: five models spanning autoregressive (Llama-3, Qwen3.5) and discrete diffusion (LLaDA, iLLaDA, LLaDA-Instruct) families all exhibit label collapse even under the class-balanced alternating arrangement, with some label word pairs collapsing in virtually every tested condition and others flipping their collapse direction with arrangement. The phenomenon replicates in a second diffusion lineage (Dream), where iterative decoding never reliably enters the label space but the single pass still tracks its priors. Critically, this collapse is concealed by standard accuracy metrics: models can achieve near-chance accuracy while generating query-independent labels, so the failure can persist undetected in deployment. We measure separation, the log-odds of the two label words at the query position (the quantity that label-bias calibration operates on), as a complementary diagnostic that exposes collapse hidden beneath surface accuracy, together with a measurement protocol that guards label extraction against tokenizer and formatting artifacts: a single forward pass identifies behavioral collapse with 92.5% precision, and batch calibration on as few as four queries, simulated offline, restores every collapsed condition to balance. For autoregressive models, collapse persists where the majority-label-bias account does not apply, and arrangement patterns can reverse the collapse direction; for diffusion models, we provide the first systematic evaluation of ICL failure modes and identify open questions about how iterative denoising interacts with label biases.
+
+论文链接　https://openreview.net/forum?id=fRznEPwE2E
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=fRznEPwE2E&noteId=xC7ASjKqIz
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

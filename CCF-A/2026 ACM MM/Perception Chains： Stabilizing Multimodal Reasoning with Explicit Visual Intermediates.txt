@@ -1,0 +1,14 @@
+﻿题目　Perception Chains: Stabilizing Multimodal Reasoning with Explicit Visual Intermediates
+会议　2026 ACM MM
+展示形式　【Poster】 【Oral】
+论文类别　Main Track
+
+关键词（自动提取自题目和摘要）　Perception Chains；Stabilizing Multimodal Reasoning；Explicit Visual Intermediates；stability loss
+
+摘要
+Multimodal chain-of-thought methods produce textual reasoning steps, but the visual grounding underlying each step is never made explicit. When a model attends to the wrong region, nothing in the chain records this: the error is unverifiable during inference, unlocalizable after the fact, and uncorrectable without regenerating the entire chain. We propose \textbf{\textsc{Perception Chains}}, which treats each reasoning step as a grounding commitment: before drawing any conclusion, the model must name a region, extract an attribute from that region, and assign it to a reasoning slot. With this structure in place, every grounding decision is independently checkable and a wrong answer is traceable to the step where the binding failed. Correct output format, however, is not sufficient. A model satisfying the format can still leave its hidden states at anchor positions in a non-attenuating drift regime. Across our measured settings, task-loss gradients are nearly orthogonal to the stability objective at these positions, and standard fine-tuning does not eliminate the drift. A stability loss directly constrains this geometry and enforces transversal contraction. High-quality reference trajectories are constructed without human annotation by retaining only chains where independent samples from a frozen 72B VLM converge, filtering at the anchor level rather than by answer correctness alone. At inference time, a consistency check identifies anchors whose evidence conflicts with the provisional answer; only those anchors are re-localized before the final answer is committed. On eight benchmarks against six baselines, \textsc{Perception Chains} achieves the highest average accuracy, with the largest gains on tasks requiring precise region-attribute binding. On DIOR-RSVG, grounding accuracy rises from $61.7\%$ to $72.6\%$ over the strongest spatial baseline. The stability loss, not the anchor format, is the transferable component: gains carry to seven held-out benchmarks unseen during training.
+
+论文链接　https://doi.org/10.1145/3767308.3836512
+录用依据　会议官网录用名单、论文集或正式日程
+核对链接　https://2026.acmmm.org/site/technical-programme.html
+摘要来源　会议官网

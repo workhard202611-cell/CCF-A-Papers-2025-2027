@@ -1,0 +1,14 @@
+﻿题目　CacheFS: Peer-to-Peer Cooperative Caching for LLM Weight Distribution at Cloud Scale
+会议　2026 ACM SIGOPS ATC
+展示形式　【Oral】
+论文类别　主会正式论文集
+
+关键词（自动提取自题目和摘要）　CacheFS；Peer-to-Peer Cooperative Caching；Cloud Scale；50 instances；LLM
+
+摘要
+Elastic LLM inference must bring new GPU instances online quickly, but burst scale-out makes many instances fetch the same large model from shared cloud storage. In our production environment, distributing Qwen2.5-72B from NFS to 50 instances takes 28 minutes. Model weights are immutable, read in full, loaded nearly sequentially, and identical across replicas. These properties allow inference nodes to use host memory and intra-cluster bandwidth as a cooperative cache without the write and consistency mechanisms of a general-purpose file system. We present CacheFS , a peer-to-peer cooperative caching file system. Its central mechanism is hash-aware cooperative eviction. Under memory pressure, each node preferentially retains blocks assigned to it by consistent hashing. When aggregate cache capacity covers the working set, the union of N partial caches converges toward full model coverage even if no node can hold the complete model. This requires neither centralized nor per-block retention coordination. CacheFS also provides a coroutine-based data plane, proactive preload, a pre-warmed CacheRoot tier, and a transparent FUSE interface for unmodified inference frameworks. After more than eighteen months of production operation across four cloud regions, CacheFS distributes Qwen2.5-72B to 50 instances in 30 seconds, 56 × faster than NFS. For DeepSeek-R1, per-node loading from object storage decreases from 19 minutes to 200 seconds. Together with a companion fast-startup runtime, CacheFS saves more than 7,700 GPU card-hours per day.
+
+论文链接　https://doi.org/10.1145/3828523.3857016
+录用依据　Crossref 出版登记 · Proceedings of the 2026 ACM SIGOPS Annual Technical Conference · 1514-1528
+核对链接　https://atc.sigops.org/2026/schedule.html
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W7228681224

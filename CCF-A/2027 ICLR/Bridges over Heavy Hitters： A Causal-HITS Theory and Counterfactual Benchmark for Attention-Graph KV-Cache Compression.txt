@@ -1,0 +1,16 @@
+﻿题目　Bridges over Heavy Hitters: A Causal-HITS Theory and Counterfactual Benchmark for Attention-Graph KV-Cache Compression
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Keywords KV cache compression；KV cache eviction；long-context LLMs；attention graph；graph centrality；HITS；multi-hop reasoning；benchmark；efficient inference
+
+摘要
+Training-free KV-cache compression decides which past tokens a long-context language model may forget. Heavy-hitter methods retain tokens with large accumulated attention, whereas Stream-Influence scores tokens by centrality in the sparse causal attention graph. We show that Stream-Influence is a one-pass causal form of Kleinberg's HITS: a token's authority is the attention it receives from later tokens, weighted by their hub scores. Without normalisation, attention sinks make the head-averaged recursion diverge, and we give a bounded alternative. On bridge-chain graphs, sparsified centrality recovers every bridge once the budget exceeds the chain length by a logarithmic margin, while accumulated attention keeps only a prefix proportional to the budget, because causal mass makes early tokens heavy hitters regardless of content. A symmetry theorem then shows that if several structurally identical chains are present and only the question identifies the gold chain, every score depending on the question through a single hop assigns the same value to a gold bridge and its twin. This class includes H2O, SnapKV, StreamingLLM and Stream-Influence. BridgeBench instantiates both regimes with known bridges. Physical eviction on models from 3B to 14B confirms the obstruction: unseeded scores retain at most 8% of full-cache accuracy at a 10% budget and 21% at 20%. A beam-restricted walk seeded at the question over coreference heads recovers the gold chain, retaining 55% and 81% at these budgets against 10% and 25% for the best KV-cache eviction baseline (SnapKV and ChunkKV-sent, respectively); a seeded walk over a lexical shared-entity graph does better on this templated benchmark but not on HotpotQA. With the same heads, transferred without re-calibration, seeded chunk selection without propagation (SSP-1hop) keeps 74% of the gold sentences on HotpotQA, where SnapKV keeps 12%.
+
+论文链接　https://openreview.net/forum?id=BBTGt5IzyY
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=BBTGt5IzyY&noteId=9V4Bm8KSKW
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

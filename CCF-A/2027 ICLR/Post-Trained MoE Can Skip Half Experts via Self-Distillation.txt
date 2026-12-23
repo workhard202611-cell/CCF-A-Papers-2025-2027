@@ -1,0 +1,16 @@
+﻿题目　Post-Trained MoE Can Skip Half Experts via Self-Distillation
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Dynamic MoE；Self-Distillation；Efficiency
+
+摘要
+Mixture-of-Experts (MoE) scales language models efficiently through sparse expert activation, and its dynamic variant further reduces computation by adjusting the activated experts in an input-dependent manner. Existing dynamic MoE methods usually rely on pre-training from scratch or task-specific adaptation, leaving the practical conversion of fully trained MoE underexplored. Enabling such adaptation would directly alleviate the inference costs by allowing easy tokens to bypass unnecessary experts during serving. This paper introduces \textbf{Z}ero-\textbf{E}xpert Self-\textbf{D}istillation \textbf{A}daptation (\textbf{ZEDA}), a low-cost framework that transforms post-trained static MoE models into efficient dynamic ones. To stabilize this architectural conversion, ZEDA injects parameter-free zero-output experts into each MoE layer and adapts the augmented model through two-stage self-distillation, utilizing the original MoE as a frozen teacher and applying a group-level balancing loss. On Qwen3-30B-A3B and GLM-4.7-Flash across 11 benchmarks spanning math, code, and instruction following, ZEDA eliminates over 50\% of expert FLOPs at marginal accuracy loss. It outperforms the strongest dynamic MoE baseline by 11.7 and 14.9 points on the two models, and delivers \textasciitilde1.20× end-to-end inference speedup.
+
+论文链接　https://openreview.net/forum?id=ZsaL6YMViH
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=ZsaL6YMViH&noteId=24NhFODAaa
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

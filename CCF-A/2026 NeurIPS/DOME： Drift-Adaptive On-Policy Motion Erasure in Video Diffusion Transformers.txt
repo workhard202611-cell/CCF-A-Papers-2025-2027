@@ -1,0 +1,15 @@
+﻿题目　DOME: Drift-Adaptive On-Policy Motion Erasure in Video Diffusion Transformers
+会议　2026 NeurIPS
+展示形式　【Poster】
+录用类别　Accept (poster)
+论文类别　主会研究论文
+
+关键词（自动提取自题目和摘要）　Video Diffusion Transformers；DOME；Drift-Adaptive On-Policy Motion Erasure；original trajectory；supervision
+
+摘要
+Motion concept erasure in text-to-video (T2V) generation aims to suppress specific actions or behaviors while preserving non-target video content. Unlike the static visual concepts targeted by most existing erasure methods, motions unfold over time, and in our experiments, off-policy weight-level approaches achieve weaker or less consistent suppression on them. We identify off-policy trajectory mismatch as an important failure mode: once weights are edited, the generation trajectory followed by the edited model deviates from the original trajectory used for supervision, so state-local velocity matching does not reliably control the motion patterns realized at inference. We formalize this mismatch through a Gronwall-type bound showing how weight-induced velocity perturbations propagate into trajectory divergence, and a residual-error bound showing that convergence on the original trajectory does not guarantee velocity matching on the edited trajectory. To address this, we introduce DOME (Drift-Adaptive On-Policy Motion Erasure), a trajectory-aligned framework for weight-level motion concept erasure in video diffusion transformers. DOME rolls out the edited model to obtain on-policy states and applies drift-adaptive anticipation, which shifts supervision along the observed divergence between the edited and original trajectories, turning trajectory drift into a training signal. DOME modifies the text-conditioned pathway through cross-attention LoRA, and the resulting adapter can be merged into the base model, internalizing motion suppression into the model weights. On Wan 2.1-T2V across 20 motion concepts, DOME consistently suppresses localized contact actions, validated through motion-consistency scoring and an independent action classifier. Controlled ablations show that drift-adaptive anticipation yields more consistent motion suppression than the other supervision variants we evaluate.
+
+论文链接　https://openreview.net/forum?id=zlsIDv6ZvH
+录用依据　NeurIPS 正式会议日程
+核对链接　https://neurips.cc/virtual/2026/poster/148171
+摘要来源　NeurIPS 官网

@@ -1,0 +1,16 @@
+﻿题目　AlphaClick: Scaling Interactive Medical Image Segmentation at Test-time via Monte Carlo Tree Search
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　interactive medical image segmentation；Monte Carlo tree search；reinforcement learning；test-time scaling；Segment Anything Model
+
+摘要
+Powered by large-scale training data, promptable segmentation models such as the Segment Anything Model (SAM) have shown impressive generalization in medical image segmentation, where a few corrective clicks can turn a coarse mask into an accurate one. However, these clicks still have to be provided by experts, which is costly and limits the scalability of interactive segmentation in clinical practice. Existing automatic prompting methods, built on heuristics or reinforcement learning (RL) policies, decide clicks without looking ahead and cannot turn additional test-time computation into better segmentation. In this paper, we propose AlphaClick, a novel RL framework that scales interactive medical image segmentation at test time through Monte Carlo tree search (MCTS). Specifically, AlphaClick formulates corrective clicking as a sequential decision process and trains a policy-value network with the Dice improvement of each click as the reward. The policy proposes promising clicks, and the value predicts the final segmentation quality reachable from the current state. At inference, MCTS uses the policy to expand candidate clicks and the value to evaluate simulated click sequences, so that more simulations yield better click decisions without any ground truth. Extensive experiments on 80 public datasets covering seven imaging modalities show that AlphaClick outperforms existing automatic prompting methods by a large margin, reaching a Dice of 0.69 after ten corrective clicks compared with 0.43 for the strongest baseline, and that its accuracy improves steadily as the search grows from one to sixteen simulations per click. Results on three segmentation backbones and twelve unseen datasets further confirm its generality. In conclusion, AlphaClick makes test-time computation a new dimension for improving interactive segmentation and provides a promising solution for reducing the annotation burden in medical imaging. The code will be made publicly available.
+
+论文链接　https://openreview.net/forum?id=jsXr3lFB0R
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=jsXr3lFB0R&noteId=vbpixTo9HK
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

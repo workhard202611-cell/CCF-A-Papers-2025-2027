@@ -1,0 +1,14 @@
+﻿题目　Spectra: Bandwidth-Faithful Data Placement for Tiered Memory
+会议　2026 ACM SIGOPS ATC
+展示形式　【Oral】
+论文类别　主会正式论文集
+
+关键词（自动提取自题目和摘要）　PT；PEBS；Spectra；Tiered Memory；Bandwidth-Faithful Data Placement
+
+摘要
+Tiered memory systems rely mainly on page-table (PT) scanning or precise event-based sampling (PEBS) to track memory accesses and guide data placement. The tracked accesses are used to quantify data hotness and reflect how intensely data accesses memory. However, we find that the accesses observed by PT and PEBS are not equal to the accesses that reach physical memory, because the cache hierarchy filters and hides the interaction between cores and memory. PT observes accesses before the cache hierarchy and intercepts cache hits that never touch memory. PEBS typically samples LLC misses, so it overlooks prefetches and requests for ownership. This mismatch matters because the performance of tiered systems is increasingly bandwidth-bound, while existing tracking methods do not faithfully reflect the bandwidth consumed by data. We observe 20% to 30% slowdowns in state-of-the-art systems for modern applications. We present Spectra, a tiered memory system that places data by actual memory access intensity (AMAI), the rate at which each object transfers cachelines between the cache hierarchy and physical memory. AMAI counts exactly what physical memory serves. It excludes cache hits that mislead PT and includes the hidden traffic missed by PEBS. Ranking objects by AMAI therefore enables bandwidth-faithful placement. The difficulty is that memory traffic arrives mixed with no provenance. Spectra first builds an analytical model that decomposes the mixed traffic into semantically distinct request classes, each induced by a distinct architectural mechanism. Then each class is attributed to its originating objects through the signal exposed by the corresponding mechanism. Finally, a two-regime policy places data by the recovered AMAI, maximizing aggregate bandwidth utilization. In our evaluation, Spectra reduces execution time by 14.26%–17.45% over the best baseline on memory-intensive applications.
+
+论文链接　https://doi.org/10.1145/3828523.3857135
+录用依据　Crossref 出版登记 · Proceedings of the 2026 ACM SIGOPS Annual Technical Conference · 675-690
+核对链接　https://atc.sigops.org/2026/schedule.html
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W7233175973

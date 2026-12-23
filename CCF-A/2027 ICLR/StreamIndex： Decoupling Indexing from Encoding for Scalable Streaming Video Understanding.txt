@@ -1,0 +1,16 @@
+﻿题目　StreamIndex: Decoupling Indexing from Encoding for Scalable Streaming Video Understanding
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Streaming Video Understanding；Multimodal Large Language Models
+
+摘要
+Serving concurrent video streams under a fixed GPU budget requires sustained ingestion and timely responses to unpredictable queries. Existing streaming video MLLMs typically encode incoming frames before deciding which information to retain or retrieve, making continuous visual computation a scalability bottleneck. We propose StreamIndex, a training-free framework that decouples stream-time indexing from query-time visual encoding. During ingestion, lightweight CPU-side statistics group similar frames into clusters, and only one representative per finalized cluster is encoded for retrieval. When a query arrives, the system retrieves relevant clusters and recovers details through motion-based frame selection and selective reuse of stable spatial features. This design reduces continuous encoding while controlling the additional work on the query path. Experiments on the Qwen-VL and LLaVA-OneVision families show improved multi-stream scalability with competitive accuracy on OVO-Bench and StreamingBench. In a 16-stream 1080p query-load test at two queries per minute per stream, StreamIndex achieves a P95 response latency of 5.57 seconds, while existing state-of-the-art baselines either violate the real-time bound or run out of memory. The results expose a practical trade-off between ingestion cost, query-time computation, and answer quality. The code is available at https://anonymous.4open.science/r/StreamIndex-7D6E.
+
+论文链接　https://openreview.net/forum?id=8WrIQPcWje
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=8WrIQPcWje&noteId=cVqtvG6JbU
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

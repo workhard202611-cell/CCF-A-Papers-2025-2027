@@ -1,0 +1,16 @@
+﻿题目　SPACE: Shapley Projection Attribution for Concept Explanations
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　concept-based explanations；Shapley value；attribution methods；explainable AI；model interpretability；local gradient decomposition
+
+摘要
+Concept-based explanations connect a model’s prediction to ideas people can name. Scored one at a time, they overcount: when two concepts overlap, each is credited with the sensitivity they share, and the scores add up to no meaningful total. SPACE values each group of concepts by how much of the model’s local gradient it can express, and this one measure answers three questions. (1) How much of the gradient does the vocabulary reach? A coverage score, in closed form. (2) How does that reach divide among the concepts? A Shapley allocation that is non-negative, adds up exactly to the reach, and credits shared sensitivity once. (3) Which few concepts should a reader keep? A subset selection on the same measure, solved greedily with a worst-case guarantee that ranking by shares lacks. All three need one gradient, one factorisation of the concept vectors and a small update per group, with no masked inputs or fits per group. Shares are exact up to about thirty concepts and sampled beyond. On ImageNet, with a ResNet50 and fifteen texture and colour concepts, the three concepts with the largest shares keep 76% of what all fifteen reach, against 67% for the top three one-at-a-time scores, and selection comes within one point of the best possible three. The gap holds across refitted concepts, all 1,000 classes and a vision transformer. It comes from overlap, some of it between colour probes trained on generated patches. On 156 concepts validated on photographs, where overlap is low, five concepts keep 49% of the reach when chosen one at a time, 51% by shares and 53% by selection. Where concepts overlap heavily, selection also keeps more of a model’s decisions: a CLIP classifier rebuilt from ten of 4,730 phrases per class agrees with CLIP on 61% of images, against 47% with one-at-a-time scores. On rendered images with two planted factors, selection keeps both in a two-concept list on every image, while rankings by score or share nearly always spend both places on colour when colour has several descriptions. Where concepts barely overlap, as on birds and scene photographs, no rule wins outright. SPACE applies to any concept directions, however obtained.
+
+论文链接　https://openreview.net/forum?id=t6Bf16ReBA
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=t6Bf16ReBA&noteId=IYW2BPy2iv
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

@@ -1,0 +1,15 @@
+﻿题目　Pin Once, Swap Light: Subspace-Aligned Centroid-Residual Training for Efficient Ultra-LoRA Serving
+会议　2027 AAAI
+展示形式　未核实具体展示形式
+录用类别　作者明确声明已录用，未计入主目录统计
+论文类别　作者说明未细分或未核实轨道
+
+关键词（自动提取自题目和摘要）　Swap Light；Subspace-Aligned Centroid-Residual Training；Efficient Ultra-LoRA Serving；SALT；GPU VRAM footprint
+
+摘要
+Modern multi-tenant Low-Rank Adaptation (LoRA) serving systems concurrently host tens to hundreds of LoRA adapters. Though powerful, this introduces a trade-off between serving efficiency and task performance: higher-rank adapters generally achieve better downstream task performance, but their GPU VRAM footprint and Host-to-Device (H2D) PCIe swapping overhead severely constrain scalability. Conversely, ultra-low-rank adapters ($r \le 4$) minimize both GPU VRAM footprint and PCIe transfer overhead, but suffer from downstream task performance degradation. To solve this problem, we propose Subspace-Aligned LoRA Training (SALT), a serving-aware hierarchical fine-tuning framework. Our solution operates in three phases. First, a provider trains high-capacity domain centroids on public data within the domain using a novel alignment regularizer that aligns in-domain task subspaces into a unified basis. Next, tenants fine-tune ultra-low-rank residual adapters on private data atop those frozen centroids. Finally, during inference, the provider pins the centroid in GPU VRAM and dynamically swaps in tenant residuals on demand. Across LLMs of varying scales, SALT largely recovers high-rank adapter performance using ultra-low-rank residuals while reducing the dynamically swapped per-tenant adapter footprint by up to 16x. Integrated into vLLM, SALT improves the serving throughput by up to 51% under PCIe bandwidth pressure and 28% under GPU VRAM constraints.
+
+论文链接　https://arxiv.org/abs/2608.03579
+录用依据　arXiv 作者提交的公开说明，记录更新于 2026-12-15
+摘要来源　作者预印本，可能与会议最终版本不同
+备注　录用说明原文或节选　Accepted by AAAI 2027

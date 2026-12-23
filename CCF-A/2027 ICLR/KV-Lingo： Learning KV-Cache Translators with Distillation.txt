@@ -1,0 +1,16 @@
+﻿题目　KV-Lingo: Learning KV-Cache Translators with Distillation
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　KV cache；cache translation；model switching；representation alignment；distillation；efficient inference
+
+摘要
+Large language models represent context with a key-value (KV) cache. Caches are model-specific: for the same text, models with different architectures or weights produce incompatible representations. This makes it costly to switch models over a shared context: although the context has already been processed by one model, the incoming model must process it again to build its own cache. We introduce KV-Lingo, a method for translating the KV cache of a source model into one that can be read by a target model. KV-Lingo consists of a collection of linear maps, typically one per layer of the target model, that are applied independently on all tokens' key and value representations. We train these maps using distillation, minimising the divergence between the target model’s predictions from its native cache and those from the translated cache. We consider several model pairs spanning multiple sizes and architectures, training one translator per pair on a generic text corpus. A systematic evaluation shows where translation works and where it falls short. Large-to-small translation matches the small model's benchmark-average performance on pairs whose caches have the same shape. Small-to-large translation recovers a substantial part of the gap between the two models mainly when the large model reasons, with larger losses on heterogeneous pairs and on long-context retrieval. Since a switch then costs a linear map and a single decoding step instead of a prefill, replacing re-prefill with cache translation reduces the time to first token after a model switch by $31$ to $78\times$ at $32$k context length for Qwen3 models on an Apple M5 Ultra. These gains make KV-Lingo particularly useful for dynamic model routing: a context can be processed by one model and handed off to another only when needed, without re-prefilling the shared prefix. We finally show that KV-Lingo can be used for seamless model switching, staying close to re-prefill across repeated switches in our multi-turn evaluations.
+
+论文链接　https://openreview.net/forum?id=gjlr1ocrqe
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=gjlr1ocrqe&noteId=XfyGXYk6Ij
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

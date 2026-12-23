@@ -1,0 +1,15 @@
+﻿题目　SceneFactory: GPU-Accelerated Multi-Agent Driving Simulation with Physics-Based Vehicle Dynamics
+会议　2026 NeurIPS
+展示形式　【Poster】
+录用类别　Accept (poster)
+论文类别　Evaluations and Datasets Track
+
+关键词（自动提取自题目和摘要）　Physics-Based Vehicle Dynamics；SceneFactory；GPU-Accelerated Multi-Agent Driving Simulation；trained policy
+
+摘要
+Autonomous-driving simulators typically trade physical fidelity for parallelism: physics-based platforms such as CARLA and MetaDrive simulate articulated vehicles one at a time, while GPU-batched systems such as Waymax and GPUDrive scale by replacing rigid-body physics with kinematics, omitting rigid-body contact and road-condition-dependent friction. We introduce SceneFactory, a GPU-vectorized platform on NVIDIA Isaac Sim and Isaac Lab that converts Waymo Open Motion Dataset topologies into USD worlds, runs many of them concurrently on one GPU with multiple articulated PhysX vehicles each, and maps precipitation and road-surface type to PhysX friction. Isaac Sim's only car-like model keeps its state outside the tensor pipeline and cannot be batched, so we construct a 10-DOF articulated vehicle that is natively tensor-resident and calibrate it against the model it replaces. At a fixed world count on the same GPU and solver, this reduces per-step cost by 42$\times$; at 256 worlds with 16 agents each it reaches 19,250 controlled-agent steps per second, and a single GPU holds up to 8,192 concurrent single-agent worlds. The vehicle's 100\,km/h no-ABS braking distances fall within NHTSA's measured ranges on dry and wet asphalt. Over five evaluation seeds, cross-dynamics transfer is asymmetric: a policy trained under articulated dynamics transfers to a kinematic model at no cost, whereas a kinematically trained policy loses 13.9 points of success when moved to articulated dynamics and collides more often than a natively trained policy (11.8\% vs. 8.9\%); and friction conditioning improves goal-reach on wet surfaces ($+1.2$ to $+1.5$ points) with no effect on dry asphalt. Code is available at https://github.com/SmallWorldLab/SceneFactory.
+
+论文链接　https://openreview.net/forum?id=qCvGezil5Y
+录用依据　NeurIPS 正式会议日程
+核对链接　https://neurips.cc/virtual/2026/poster/139016
+摘要来源　NeurIPS 官网

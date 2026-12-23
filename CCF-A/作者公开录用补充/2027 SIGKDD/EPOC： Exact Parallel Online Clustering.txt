@@ -1,0 +1,15 @@
+﻿题目　EPOC: Exact Parallel Online Clustering
+会议　2027 SIGKDD
+展示形式　未核实具体展示形式
+录用类别　作者明确声明已录用，未计入主目录统计
+论文类别　Research Track
+
+关键词（自动提取自题目和摘要）　EPOC；Exact Parallel Online Clustering；sequential reference；points；assignments
+
+摘要
+Clustering with an unknown number of clusters often assigns points sequentially so that each update affects later assignments. This ordered processing defines a specific clustering trajectory, but it also forces points in a batch to wait for their predecessors, so assignments cannot be computed independently in parallel. We study how to accelerate that labeling step while preserving the sequential reference trajectory. Given fixed labels, centroid updates reduce to order-invariant sufficient statistics, so the principal order-dependent bottleneck is the labeling phase. We resolve it with Exact Parallel Online Clustering (EPOC). EPOC first assigns all points in parallel against a frozen snapshot, then reconstructs the prefix states those labels would induce. It verifies each assignment against its reconstructed state and repairs the earliest mismatch. A harmonic drift analysis shows that each centroid's movement decays with its assignment count, licensing a per-point margin certificate that prunes verification to points near decision boundaries and reduces per-batch work to a single parallel distance pass. EPOC carries a prescribed-trajectory guarantee. Its replay-exact variant reproduces the sequential reference bit for bit under a fixed floating-point configuration, and a general matrix-matrix multiplication (GEMM) variant (GEMM-EPOC) is the throughput-oriented alternative with verified-label semantics under explicit floating-point bounds. Across nine benchmark datasets, EPOC exactly matches the sequential reference's clustering quality. On synthetic moderate-to-high dimensional workloads, EPOC and GEMM-EPOC average $3.7\times$ and $3.4\times$ speedup over the sequential reference. At low dimensions, fixed overheads dominate. Among single-pass methods, EPOC matches or exceeds the mini-batch baseline on seven of nine datasets and the multi-pass baselines on three of nine.
+
+论文链接　https://arxiv.org/abs/2612.09859
+录用依据　arXiv 作者提交的公开说明，记录更新于 2026-12-08
+摘要来源　作者预印本，可能与会议最终版本不同
+备注　录用说明原文或节选　Accepted at the 33rd ACM SIGKDD Conference on Knowledge Discovery and Data Mining (KDD 2027), Research Track. Code: https://github.com/SamirMoustafa/EPOC/tree/paper-kdd27

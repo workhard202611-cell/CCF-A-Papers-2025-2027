@@ -1,0 +1,16 @@
+﻿题目　ESPO: Early-Stopping Proximal Policy Optimization
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　reinforcement learning for LLMs；proximal policy optimization；efficient rl training；llm reasoning；early stopping
+
+摘要
+When a reasoning trajectory becomes unrecoverable, standard reinforcement learning algorithms still generate until an end-of-sequence (EOS) token is generated or the rollout horizon is reached. This can waste computation and add estimation noise from post-failure tokens. We propose $\textbf{ESPO}$ ($\textbf{E}$arly-$\textbf{S}$topping Proximal $\textbf{P}$olicy $\textbf{O}$ptimization), which identifies likely trajectory failures on-the-fly and terminates rollouts early. At each generation step, ESPO computes a surrogate regret using only the logits already computed during sampling, and terminates when the normalized, smoothed deviation exceeds a critic-dependent threshold. Truncated trajectories are treated as absorbing failure states with a terminal penalty at the detected stopping step, propagated through the retained prefix by GAE, without an additional reward model or human annotation. Across three backbones from two model series, on both mathematical reasoning and code generation, ESPO reaches $46.35$ on AIME 2024, $85.86$ on AMC 2023 and $87.42$ on MATH-500 with DeepSeek-R1-Distill-Qwen-7B — each the best figure among the five methods we compare, as is its average over six benchmarks — while decoding 21.7\% fewer rollout tokens than PPO and cutting per-step wall-clock by 23.2\%. Our code is available in the supplementary material.
+
+论文链接　https://openreview.net/forum?id=kOp97MwtU4
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=kOp97MwtU4&noteId=847pH1bc6q
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

@@ -1,0 +1,16 @@
+﻿题目　Question of Confidence: A Zero-Shot AI-Text Detector and Benchmark Suite
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　machine-generated text detection；zero-shot detector；benchmarking；large language models
+
+摘要
+Ask a large language model whether a person or a machine wrote a text, and it answers in words. Before it writes “human” or “machine”, the model already holds a probability distribution over the possible answers. We show that this distribution is a better detection signal than a probability the model is asked to write out, its stated probability. We propose two detectors built on it. LogJudge asks the model once and scores the text by the token probability it places on “human” versus “machine” before it answers. FusionJudge averages the token probability with the stated probability. Since a detector must rarely accuse a human, we count how many machine-written texts each detector catches while flagging at most 1% of human-written ones. Two state-of-the-art detectors, Fast-DetectGPT and Binoculars, catch 52% and 51%. With a low-cost commercial model as the judge, the stated probability catches 50%, LogJudge 65%, and FusionJudge 76%. The stated probability orders texts well, but it takes only a few rounded values, so many texts tie right where the decision is made. The token probability is fine-grained and separates them. Their average, FusionJudge, keeps the stated probability’s order, breaks its ties with the token probability, and follows the token probability where it is confident. Current detectors are near ceiling on benchmarks written by 2023-era models, so we release Manugram, about 30,000 texts that recreate a standard benchmark with four current models and add scientific abstracts, some of them written by automated AI-Scientist systems. Averaged over the four benchmarks, FusionJudge is the strongest detector we tested. As zero-shot detectors, LogJudge and FusionJudge need no training, while trained detectors collapse when the topic changes. Both read only the few probabilities that commercial APIs already return, so strong API models can be used as detectors without extra infrastructure. We release the code and data.
+
+论文链接　https://openreview.net/forum?id=EFOrHqyVJz
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=EFOrHqyVJz&noteId=0YUiycx7Fs
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

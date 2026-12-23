@@ -1,0 +1,15 @@
+﻿题目　CEDAR: CUDA-Enabled Decision-Tree Algorithm for Regression
+会议　2027 AAAI
+展示形式　未核实具体展示形式
+录用类别　作者明确声明已录用，未计入主目录统计
+论文类别　Main Track
+
+关键词（自动提取自题目和摘要）　CUDA-Enabled Decision-Tree Algorithm；Regression；CEDAR；MIP；CPU B
+
+摘要
+Mixed-integer programming (MIP) has become a powerful framework for learning optimal decision trees, yet existing MIP and branch-and-bound (B&B) formulations for regression either restrict features to binary encodings or scale poorly once continuous, large-scale data are introduced. Binarizing the features can sacrifice global optimality, whereas the one-hot encoding, which preserves it, inflates the problem size. Moreover, recent continuous-feature B&B methods remain CPU-bound and underutilize the parallel structure of subtree evaluation. We recast optimal regression-tree training as a branch-and-bound search over continuous features and propose CEDAR (CUDA-Enabled Decision-tree Algorithm for Regression), a GPU-native regression tree solver that evaluates thousands of candidate subtrees in parallel within each branch-and-bound iteration. We extend an interval bound to penalized regression and derive a relaxed MIQP lower bound for further tightening. Combined with massive parallelization across thousands of concurrent CUDA threads, these bounds prune most of the search space before any subtree is enumerated, and the GPU evaluates the survivors at a throughput unattainable by CPU-based MIP or B&B solvers. On continuous-feature benchmarks with up to 7.1 million samples, CEDAR delivers provably optimal depth-2, depth-3, and depth-4 regression trees with order-of-magnitude speedups over state-of-the-art CPU B&B baselines.
+
+论文链接　https://arxiv.org/abs/2612.21706
+录用依据　arXiv 作者提交的公开说明，记录更新于 2026-12-15
+摘要来源　作者预印本，可能与会议最终版本不同
+备注　录用说明原文或节选　Extended version of the paper accepted at AAAI 2027 (Main Technical Track). 39 pages

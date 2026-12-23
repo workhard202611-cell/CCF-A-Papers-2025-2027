@@ -1,0 +1,16 @@
+﻿题目　Seeing Sparsity: Pattern-Guided Agents for Hardware-Adaptive SpMV Optimization
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　GPU kernel；Code Generation；High-Performance Computing
+
+摘要
+Sparse matrix-vector multiplication (SpMV) performance depends on both matrix sparsity and GPU architecture, making it difficult to choose an effective kernel from structure alone. We present Sparrow, which combines a sparsity-aware decision model with feedback-guided kernel search. The model encodes local nonzero occupancy patches with a Transformer and global matrix statistics with an MLP to rank expert-defined strategies for work mapping and reduction. An agent starts from these strategies, tunes template parameters, and generates or revises kernel code using compilation, correctness checks, target-GPU measurements, and available profiler feedback in a search tree. Within its search budget, it returns the lowest-latency kernel that passes its correctness checks. We evaluate Sparrow on NVIDIA A100 and Hygon DCU GPUs against vendor libraries, a supervised strategy selector, and general-purpose code agents. With GLM, Sparrow achieves a $1.74\times$ speedup over cuSparse on NVIDIA A100 and a $3.9\times$ speedup over hipSparse on Hygon DCU. In ablations, throughput falls from 207.38 GFLOPS to 190.33 without sparsity awareness and 134.59 without the agent search. The results show that structure-based strategy selection and target-device feedback both contribute to SpMV kernel performance across the evaluated GPUs.
+
+论文链接　https://openreview.net/forum?id=tDhF7c1KMz
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=tDhF7c1KMz&noteId=TIGBt9qljz
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

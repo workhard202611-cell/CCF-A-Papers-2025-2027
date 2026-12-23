@@ -1,0 +1,16 @@
+﻿题目　On-Policy Attention Linearization
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Linear Attention；Gated DeltaNet；On-Policy Distillation
+
+摘要
+Hybrid transformer architectures that replace most softmax attention layers with linear attention offer transformer-level quality at a fraction of the memory cost. Rather than pretraining such models, a growing body of work distills them from already trained full-attention transformers by aligning the attention layers' hidden states and matching the models' next-token distributions. We find that these distilled models often collapse on long-context retrieval and reasoning tasks, particularly when operating in thinking mode, where the efficiency gains of hybrid architectures matter most. Since linear attention layers must compress context into a fixed-size state, their errors compound over long sequences. As off-policy distillation never teaches the student model to recover from this drift, tasks that necessitate longer sequence lengths become especially challenging. We introduce On-Policy Attention Linearization (OPAL) in which the hybrid attention student samples its own long-context trajectories and receives dense supervision from the frozen full-attention teacher. Applying OPAL to Qwen3-4B and MiMo-7B-RL-0530, we recover $87-94\%$ of full attention performance on commonsense reasoning, $100\%$ on needle-in-a-haystack (NIAH) retrieval, and $82-89\%$ on mathematical reasoning with only 3B training tokens. We achieve these results without Supervised Fine-Tuning (SFT) or Reinforcement Learning with Verifiable Rewards (RLVR) training stages and outperform competitive methods that utilize such techniques by $32\%$ on long-context retrieval in terms of recovery to teacher.
+
+论文链接　https://openreview.net/forum?id=YMhs6LEDZH
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=YMhs6LEDZH&noteId=M2n6XDV0ug
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

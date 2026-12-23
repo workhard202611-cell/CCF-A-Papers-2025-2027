@@ -1,0 +1,16 @@
+﻿题目　Small Models Know Which Data Scales
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　data efficiency；llm pre-training；data scaling ladder；scaling laws
+
+摘要
+Large-scale pre-training requires scalable data selection that can both construct a high-quality training distribution and assess whether its advantage persists at scale. Existing methods typically score documents independently, which gives little control over the distribution of the resulting corpus. They also validate selected data at a few isolated scales, using metrics that are neither comparable across data distributions nor extrapolable across compute. To address these challenges, we propose PAIR (Pairwise Autoregressive Importance Resampling), which uses paired lightweight language models to characterize the Candidate and high-quality Reference corpora and jointly calibrates resampling strength and retention rate to reconstruct the reference distribution under a finite data budget. To assess scaling value, we introduce the Data Scaling Ladder, which evaluates training distributions with benchmark-aligned proxy losses that follow predictable trends across compute and remain comparable across data distributions, enabling lower-compute experiments to forecast target-scale capability. With only a 19M dense scorer, PAIR achieves a 3.9$\times$ data-efficiency speedup in continued pre-training of a 30B-A3B MoE model, closely matching the gain obtained with a 1.5B scorer. Across 1e18--1e21 FLOPs, the two selected distributions follow nearly identical scaling trajectories and preserve their advantages on target-aligned capabilities, while lower-compute fits accurately predict the held-out 1e21-FLOP proxy loss. Together, these results show that training data for large-scale models can be effectively modeled, selected, and evaluated at a small fraction of the scale at which they are ultimately consumed.
+
+论文链接　https://openreview.net/forum?id=gEWI6zkyM8
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=gEWI6zkyM8&noteId=hM1rFDtv9g
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

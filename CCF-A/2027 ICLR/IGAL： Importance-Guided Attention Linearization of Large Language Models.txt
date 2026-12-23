@@ -1,0 +1,16 @@
+﻿题目　IGAL: Importance-Guided Attention Linearization of Large Language Models
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　linear attention；efficient inference；fine-tuning
+
+摘要
+The quadratic cost of self-attention makes long-context processing expensive for pretrained Transformers. Converting self-attention to more efficient alternatives, such as sliding-window attention (SWA) and linear attention (LA), reduces this cost but can degrade accuracy, particularly on tasks requiring long-range retrieval. Attention heads exhibit substantial functional heterogeneity, with different heads specializing in local interactions and long-range retrieval. Existing conversion methods typically approximate each pretrained attention head with a combination of LA and SWA, relying on head-specific mixing weights and/or branch parameters to adapt this hybrid form to different functional roles. In contrast, we leverage pretrained head specialization to directly determine the attention operator assigned to each head. Specifically, we propose Importance-Guided Attention Linearization (IGAL), which repurposes existing head-importance scores—previously used to allocate larger KV-cache budgets—to guide heterogeneous attention conversion. IGAL converts a small subset of high-scoring heads to LA for long-range modeling, while converting the remaining heads to SWA for local interactions. We further find that the optimal proportion of LA heads differs between short- and long-context tasks. To accommodate both regimes within a single checkpoint, we introduce IGAL-R, which sets the LA budget using the prompt length and learns which heads receive it with a lightweight prompt-level router, fine-tuned on a mixture of general-language and retrieval data. Under task-specific fine-tuning on Llama 3.1 and Qwen3, IGAL improves general-language and long-context retrieval performance over the existing state-of-the-art linearization methods. On Llama-3.1-8B, assigning only $6.25\%$ of GQA groups to LA achieves $89.3\%$ needle-in-a-haystack retrieval accuracy at 32K after 1K-length data fine-tuning, with a $292\times$ smaller decoding cache than full attention. Under matched mixed-data fine-tuning, IGAL-R raises 16--32K retrieval accuracy from $21.7\%$ to $78.3\%$ over static IGAL, with comparable general-language performance.
+
+论文链接　https://openreview.net/forum?id=KSvQCjYfyJ
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=KSvQCjYfyJ&noteId=9toqG9CHiO
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

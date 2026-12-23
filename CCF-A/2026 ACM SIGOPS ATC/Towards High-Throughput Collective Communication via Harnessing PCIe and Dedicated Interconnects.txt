@@ -1,0 +1,14 @@
+﻿题目　Towards High-Throughput Collective Communication via Harnessing PCIe and Dedicated Interconnects
+会议　2026 ACM SIGOPS ATC
+展示形式　【Oral】
+论文类别　主会正式论文集
+
+关键词（自动提取自题目和摘要）　Dedicated Interconnects；High-Throughput Collective Communication；Harnessing PCIe；PCIe interference；PCIe CCL
+
+摘要
+Collective communication libraries (CCLs) for distributed LLM training focus mainly on dedicated high-speed interconnects and leave PCIe bandwidth under-exploited. For PCIe-only machines, they model collectives as GPU-to-GPU communication and create redundant traffic in the CPU-rooted PCIe hierarchy. For machines with dedicated interconnects, they either ignore PCIe or use a static multipath split that cannot react to runtime PCIe interference. This paper presents HyLink, a two-layer collective communication framework that unlocks PCIe bandwidth and aggregates it with dedicated interconnects. PCIe CCL makes this hierarchy explicit and uses host memory as an active routing point. It expresses topology-aware schedules in a CPU-driven DSL and executes them with an auto-pipelined runtime on GPU copy engines. Multipath Orchestrator splits each collective between the dedicated link and PCIe, and uses runtime feedback to rebalance the split under PCIe interference. In our evaluation across different PCIe-only topologies, PCIe CCL improves large-message collective bandwidth by 26.2% on average over NCCL and reduces Megatron-LM iteration time by 6.1%–6.6%. On the Ascend platform with dedicated interconnects, Multipath Orchestrator improves large-message collective bandwidth by 10.4% on average over HCCL and reduces Megatron-LM iteration time by 2.3%–4.6%.
+
+论文链接　https://doi.org/10.1145/3828523.3857136
+录用依据　Crossref 出版登记 · Proceedings of the 2026 ACM SIGOPS Annual Technical Conference · 1031-1044
+核对链接　https://atc.sigops.org/2026/schedule.html
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W7226982657

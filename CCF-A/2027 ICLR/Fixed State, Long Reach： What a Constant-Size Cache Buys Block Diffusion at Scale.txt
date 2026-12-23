@@ -1,0 +1,16 @@
+﻿题目　Fixed State, Long Reach: What a Constant-Size Cache Buys Block Diffusion at Scale
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Diffusion language models；caching；block diffusion
+
+摘要
+Diffusion language models decode tokens in parallel, but their bidirectional de- noiser rules out the naive key–value (KV) cache behind fast autoregressive infer- ence. Block diffusion restores caching by decoding block-by-block, and the block caches deployed on it so far are tied to attention: O(L) in memory and, if used as training-free retrofits, only an approximation of the model’s computation. Both constraints can be overcome: sequence mixers that summarize finalized blocks into a reusable state support block caching, and the corresponding block-causal training objective makes the cache exact. We study this recipe at scale, pretrain- ing three 3B block-diffusion denoisers (attention, mamba, and hybrid) on 300B tokens under one single-frontier objective and decoding all three through a sin- gle cached interface. Only the state-space cache is O(1) in sequence length: its memory and per-step latency stay constant at any context length, while an atten- tion cache remains O(L). At 256k tokens (where attention has grown to 82 GB and 29 ms/step), the Mamba cache runs at 4.3×lower latency, 11×less memory, and 2.6×higher single-stream throughput; and because that footprint is constant it scales with batch as well, reaching 14×the aggregate throughput, where at- tention cannot run beyond a single stream. The same linear-state bias keeps the Mamba backbone length-robust out to 16×its training length and the hybrid out to 8×, whereas attention’s retrieval, without RoPE rescaling, collapses at 2×: the hybrid at no measured quality cost, the pure-SSM model for about one down- stream point.
+
+论文链接　https://openreview.net/forum?id=Aunry83bAy
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=Aunry83bAy&noteId=O4emLDWue1
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

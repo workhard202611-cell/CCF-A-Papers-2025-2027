@@ -1,0 +1,16 @@
+﻿题目　Where Should LLM Agents Adapt at Test Time? In Context, in Weights, or Both
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　llms；agents；test-time-adaptation；continual-adaptation
+
+摘要
+LLM agents operating repeatedly in the same environment, such as a code repository, a database, or an application suite, encounter tasks that share latent structure. Experience can reveal this structure, allowing agents to reuse environment knowledge and learn from environmental feedback. Agents can adapt at test-time through two channels: retaining experience in context and updating their weights. These channels are usually studied separately, leaving unclear what each contributes and when they complement each other. We compare in-context learning (ICL), reinforcement learning with verifiable rewards using GRPO, and self-distillation using SDPO, alone and in combination, through a shared online protocol and modular evaluation framework. Agents encounter matched task streams, are evaluated on each task before adapting to it, and learn only from their own attempts and environment feedback. We evaluate 14 adaptation mechanisms and a stateless baseline with Qwen3.5-9B on 109 tasks from four environments drawn from SWE-bench Verified, AppWorld, ScienceWorld, and BIRD-Critic-SQLite, using five task orders per environment. ICL provides the largest standalone gain: its best policy raises mean success across environments from 28.8% to 49.4%. Adding GRPO to this policy achieves the highest mean success, 51.6%. GRPO improves the overall mean under every ICL policy, whereas SDPO has mixed effects. Trace analyses show fewer lookups and shorter attempts under ICL, consistent with reusing knowledge of this shared structure. However, ICL can also skip task-specific inspection and verification. In our detailed hybrid comparison, GRPO preserves reduced environment lookups while increasing task-specific checks, most visibly through the recovery of database querying along the stream. These observations suggest that reward optimization can refine how an agent applies retained experience, preserving efficient reuse while recovering opportunities for feedback on each new task.
+
+论文链接　https://openreview.net/forum?id=zqc9KEjVtT
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=zqc9KEjVtT&noteId=8mSMN8bvJm
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

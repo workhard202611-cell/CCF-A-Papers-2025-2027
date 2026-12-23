@@ -1,0 +1,16 @@
+﻿题目　Optimizer-dependent training dynamics converge to the same one-third optimal data scaling
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　optimizer；neural scaling；hyperparameter scaling
+
+摘要
+Neural scaling, in which loss falls as a power law with training, is central to large language models, and one recent proposal is that a $1/3$ exponent emerges from learning peaked distributions. That account describes SGD, but models in practice are trained with adaptive optimizers. We study this in a minimal model of a language-model output layer, a single softmax layer trained online to reproduce the hard labels of a fixed teacher, comparing SGD, Adam, Muon and four related optimizers. Adaptive optimizers require separating two exponents that coincide for SGD, and that the $1/3$ account therefore does not distinguish: how fast the loss falls with training steps along a single run, and how fast the optimal loss falls with dataset size $D$, with the learning rate and batch size tuned for each $D$. We show that the first, a dynamic exponent, is optimizer-specific while the second, an optimal data exponent, converges to $1/3$ across optimizers. We decompose the loss into a radial part, set by the growth of the weight norm, and a tangential part, set by misalignment with the teacher, each decaying as a power law with dynamic exponents $\alpha_{r}$ and $\alpha_{t}$. Under SGD, both are close to $1/3$, so the data exponent is also $1/3$ across different learning rates. Under Adam the two separate: $\alpha_{r} \simeq 0.48$ but $\alpha_{t} \simeq 0.08$. Since the total loss is minimized when these two parts are balanced, the optimal learning rate is optimizer-dependent: $D$-independent for SGD but falls with $D$ for Adam. Yet tuned to that optimum, the loss returns to $D^{-1/3}$ for both. A stochastic-dynamics analysis explains why: the optimizers can trade decay speed between the two parts, but they all fall, to within a few percent, on a single dynamic exponent relation, $2\alpha_{r}+ \alpha_{t} = 1$, which fixes the optimal data exponent at $1/3$. Across seven optimizers, including Muon, the measured exponents are consistent with this relation, and the optimal-loss envelopes agree with $D^{-1/3}$ across them. Learning-rate schedules with bounded peak rates, as in practice, can improve the coefficient but leave the one-third exponent unchanged. The optimizer sets how fast a model learns per step; tuned optimally, it changes the prefactor but not the rate at which loss falls per sample.
+
+论文链接　https://openreview.net/forum?id=bEcNve82Kc
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=bEcNve82Kc&noteId=X19frgS9yg
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

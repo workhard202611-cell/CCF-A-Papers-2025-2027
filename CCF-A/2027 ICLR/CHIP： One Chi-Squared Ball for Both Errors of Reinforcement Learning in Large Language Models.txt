@@ -1,0 +1,16 @@
+﻿题目　CHIP: One Chi-Squared Ball for Both Errors of Reinforcement Learning in Large Language Models
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　large language models；reinforcement learning；policy optimization；chi-squared divergence；trust regions
+
+摘要
+Reinforcement learning updates a large language model with data written by the model's previous version, and the error of one such update splits into exactly two terms: a bias, because the objective we can compute scores the new policy on the states the old policy visited, and a variance, because that objective is estimated from a finite batch. We find that the $\chi^2$ divergence between the new and old policies controls both errors. For ideal importance weights, $\chi^2$ equals their variance, which governs finite-batch estimation noise; the same $\chi^2$ budget also bounds the total-variation distance in the bias bound. We enforce this single budget at every sampled position through a projection layer that replaces the actor's proposed next-token distribution with the closest distribution inside the $\chi^2$ ball around the old policy. The solution has a normalized weighted harmonic form governed by one scalar, and implicit differentiation gives its gradients in closed form. The layer adds less than 1% to each training step and replaces clipping at the same point in standard training recipes. We call this algorithm CHIP (CHi-squared Projections). Replacing clipping with CHIP raises validation accuracy in all five estimator families we tested, by +0.7 to +10.7 points. In a six-scale Qwen3 ladder, CHIP leads in seventeen of eighteen cells and achieves an average validation gain of +6.9 points over the last sixty steps. On multi-turn agentic coding tasks, CHIP achieves 45.8% pass@1 on SWE-bench Verified at training step 130, outperforming CLIP by 6.8 percentage points.
+
+论文链接　https://openreview.net/forum?id=ynKL4DgTp7
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=ynKL4DgTp7&noteId=nDiGZUlcOv
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

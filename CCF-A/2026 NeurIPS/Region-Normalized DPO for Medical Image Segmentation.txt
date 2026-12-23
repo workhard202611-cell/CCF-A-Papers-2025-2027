@@ -1,0 +1,15 @@
+﻿题目　Region-Normalized DPO for Medical Image Segmentation
+会议　2026 NeurIPS
+展示形式　【Poster】
+录用类别　Accept (poster)
+论文类别　主会研究论文
+
+关键词（自动提取自题目和摘要）　Region-Normalized DPO；Medical Image Segmentation；RN-DPO；oracle preferences；vanilla DPO
+
+摘要
+Direct Preference Optimization (DPO) has recently been applied to medical image segmentation, where comparing candidate masks can require substantially less annotation effort than producing new dense pixel-level masks. This makes pairwise preferences an appealing source of supervision. However, existing studies largely derive preferences from ground-truth masks, leaving open whether DPO remains effective under the imperfect feedback available in practice. We study this question using controlled noisy judges and oracle preferences, finding that vanilla DPO can exhibit training instability under noisy feedback. Our analysis identifies a normalization mismatch in dense DPO, where candidate masks often differ only in localized regions, yet their preference margin is averaged over the full image. This attenuates the effective preference scale and couples update strength to disagreement-region size. We propose Region-Normalized DPO (RN-DPO), which normalizes the preference margin over the disagreement region, removing both effects. Across two medical segmentation benchmarks, multiple judge configurations, and two backbones, RN-DPO consistently improves mean Dice over vanilla DPO, with gains persisting under oracle preferences and improved training stability under weak judges. Complementary control experiments reveal that restoring the overall preference scale accounts for a substantial part of the improvement, while RN-DPO retains additional gains beyond global calibration, highlighting the value of pair-specific normalization.
+
+论文链接　https://openreview.net/forum?id=L4rTdhTV8w
+录用依据　NeurIPS 正式会议日程
+核对链接　https://neurips.cc/virtual/2026/poster/153478
+摘要来源　NeurIPS 官网

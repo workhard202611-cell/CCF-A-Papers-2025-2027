@@ -1,0 +1,14 @@
+﻿题目　Despoina: Depth-Amortized Incremental Inference for Deep Dynamic GNN Acceleration
+会议　2026 MICRO
+展示形式　【Oral】
+论文类别　Session 8C: Systolic & Dataflow Innovations for LLM/GNN Inference
+
+关键词（自动提取自题目和摘要）　Despoina；Depth-Amortized Incremental Inference；Deep Dynamic GNN Acceleration；depth-scaling failure；I-DGNN
+
+摘要
+Dynamic graph neural networks (DGNNs) are deployed in latency-sensitive applications that require both temporal update awareness and multi-hop relational reasoning. We identify depth-scaling failure as a key systems bottleneck: prior accelerators handle incremental updates efficiently at shallow depths, but permit the affected region to grow with depth, causing end-to-end cost to scale poorly in the deep regime that real applications require but current hardware cannot sustain. This paper presents Despoina, a deep DGNN accelerator built around a simple observation that explains depth-scaling failure: as depth increases, an update can reach many rows through graph connectivity, but only a much smaller subset produces changes large enough to influence later layers. Despoina makes this surviving subset of rows, rather than all reachable rows, the unit of work. It combines exact changed-row computation, propagation scoping, and a heterogeneous sparse-to-dense datapath so that the shrinking runtime workload translates into end-to-end latency and energy savings. Together, these mechanisms make incremental execution scale nearly flat with depth. Evaluated on five benchmarks spanning 1.9K–2.3M nodes and 2–5 layers, Despoina outperforms the evaluated analytical baseline models. At 5L, its geomean latency speedup and supported-component energy-efficiency gain are 28.6×/45.1×, 35.8×45.1×, and 41.9×52.5× over I-DGNN, RACE, and Cambricon-DG (CDG), respectively. At 3L, the corresponding gains are 18.0×30.1×, 24.0×28.4×, and 25.8×30.9×. From 3L to 5L, Despoina's own cost grows by only 1.13×, while I-DGNN continues to rise from 4L onward. From L3 onward, the geomean propagating-row fraction remains below 1% under τ*. At 5L, Despoina remains near-lossless versus golden FP32, with |ΔAverage Precision (AP)| ≤ 0.03 pp, |ΔHits@20| ≤ 0.04 pp, and cosine similarity (CosSim) ≥ 0.99978.
+
+论文链接　https://www.microarch.org/micro59/program/#:~:text=Despoina%3A%20Depth-Amortized%20Incremental%20Inference%20for%20Deep%20Dynamic%20GNN%20Acceleration
+录用依据　会议官网录用名单、论文集或正式日程
+核对链接　https://www.microarch.org/micro59/program/
+摘要来源　PaperHub 整理库所列英文摘要（按 MICRO 2026 报告场次和题名比对，可能与最终版有差异） https://xuanway.github.io/paperhub/MICRO/2026/Session-8C/despoina-depth-amortized-incremental-inference-for-deep-dynamic-gnn-acceleration/

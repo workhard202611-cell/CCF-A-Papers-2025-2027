@@ -1,0 +1,16 @@
+﻿题目　Exp-Reduced Two-Level FP8 Attention for Vision Transformers
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Efficient attention；softmax approximation；vision transformers；FP8 attention；GPU kernel optimization
+
+摘要
+As GPU compute throughput increases, softmax becomes an increasingly significant bottleneck in attention on modern GPUs, particularly those based on NVIDIA's Blackwell architecture. Existing approaches either sacrifice accuracy, as often observed with sigmoid- and ReLU-based softmax substitutes, or fail to deliver wall-clock speedups in practice. This work proposes the Exp-Reduced Two-Level (ERTL) function, a precision-agnostic alternative to softmax for vision transformers (ViTs). The ERTL function uses block statistics and shifted-ReLU weights for intra-block normalization while retaining exponential normalization across blocks. This design substantially reduces the number of exponential evaluations and maps naturally to tiled attention kernels with an appropriate block size. Furthermore, an FP8 attention kernel is developed by fusing the ERTL function with lazy output rescaling. Extensive experiments on ViTs show that ViTs using the ERTL function recover near-baseline accuracy with only lightweight fine-tuning. Moreover, the FP8 attention kernel using the ERTL function achieves up to a 1.55× speedup over BF16 exact-softmax attention and increases throughput by up to 245.5 TFLOPS compared with FP8 exact-softmax attention.
+
+论文链接　https://openreview.net/forum?id=txWaZwg63N
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=txWaZwg63N&noteId=Dqc4weLnO8
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

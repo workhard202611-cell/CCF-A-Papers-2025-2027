@@ -1,0 +1,15 @@
+﻿题目　MinatoLoader: Accelerating Machine Learning Training Through Efficient Data Preprocessing
+会议　2026 EuroSys
+展示形式　【Oral】
+论文类别　主会论文
+
+关键词（自动提取自题目和摘要）　MinatoLoader；Efficient Data Preprocessing；Accelerating Machine Learning Training；PyTorch；data loaders
+
+摘要
+Machine learning (ML) frameworks, such as PyTorch and TensorFlow, rely on data loaders to preprocess data before feeding it to accelerators. When preprocessing is inefficiently pipelined, GPUs can remain idle over long periods of time, leading to substantial training delays. For example, PyTorch's default data loaders can cause up to 76% GPU idleness. A key bottleneck is the variability in preprocessing time across samples within the same dataset. Existing data loaders are oblivious to this variability, training all samples uniformly. In this case, a single slow sample can stall the entire batch, causing head-of-line blocking. We present MinatoLoader, a general-purpose data loader for PyTorch that accelerates training and improves GPU utilization under single-server, multi-GPU settings. It continuously prepares data in background and constructs batches by prioritizing fast-to-process samples, while slower samples are processed in parallel. Experiments conducted over NVIDIA V100 and A100 GPUs show that MinatoLoader accelerates training by up to 7.5× (3.6× on average) over PyTorch DataLoader and Pecan, and up to 3× (2.2× on average) over DALI. It also increases average GPU utilization from 46% with PyTorch to 90%, while preserving model accuracy and enabling faster convergence.
+
+论文链接　https://doi.org/10.1145/3767295.3769376
+录用依据　DBLP 所列正式论文集 EuroSys · 2037-2053
+核对链接　https://dblp.org/rec/conf/eurosys/NouajiBMB26
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W4415090884
+备注　Oral 依据为EuroSys 官网的初步报告日程，场次可能调整。 https://2026.eurosys.org/preliminary-program.html

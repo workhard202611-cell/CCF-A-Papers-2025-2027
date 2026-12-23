@@ -1,0 +1,16 @@
+﻿题目　MANTA: Linearizing Large Language Models with Multi-Center Taylor Attention
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Large Language Model；Linear-Complexity Sequence Modeling；Linear Attention
+
+摘要
+Softmax attention gives large language models flexible access to the preceding context, but its quadratic computation and growing key--value cache limit efficient long-context deployment. Converting a pretrained softmax Transformer into a fixed-state model offers a practical alternative to pretraining a new architecture from scratch. However, Taylor-based linearization typically expands all keys around one global center. This approximation is inaccurate when pretrained keys form broad, anisotropic distributions. We introduce MANTA (Multi-Center Linear Attention via Taylor Approximation), which uses query-aware routing to make the softmax approximation local. MANTA maintains an additive recurrent state for each routed group, while the total state size remains independent of context length. It projects the memory-dominant matrix in each state onto a learned low-rank basis to reduce memory. Finally, joint normalization combines the compressed history with sliding-window attention. Experiments show that MANTA recovers the language-modeling quality of the original softmax model, with an average score of $73.2$ across six benchmarks. Compared with the softmax baseline, MANTA improves decoding efficiency and achieves up to $27.3\times$ the throughput. By making the Taylor approximation local and memory-efficient, MANTA provides a practical path from pretrained softmax Transformers to accurate fixed-state models with linear total computation and memory independent of context length.
+
+论文链接　https://openreview.net/forum?id=hkX1f0ft1b
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=hkX1f0ft1b&noteId=HyA9vdCwMs
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

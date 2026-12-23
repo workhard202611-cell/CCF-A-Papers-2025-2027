@@ -1,0 +1,14 @@
+﻿题目　Boosting Task Scheduling Data Locality with Low-latency, HW-accelerated Label Propagation
+会议　2025 MICRO
+展示形式　【Oral】
+论文类别　主会论文
+
+关键词（自动提取自题目和摘要）　HW-accelerated Label Propagation；Low-latency；Task Scheduling Data Locality
+
+摘要
+Task Scheduling is a popular technique for exploiting parallelism in modern computing systems. In particular, HW-accelerated Task Scheduling has been shown to be effective at improving the performance of fine-grained workloads by dynamically assigning tasks to cores based on their data dependencies with minimal overhead, allowing the handling of tasks with execution times in the order of thousands of cycles. However, the performance of applications assisted by accelerated Task Scheduling is limited by the fact that once a task has all its dependencies fulfilled, it is typically executed on the first available core, which might not be locality-optimal. We thus propose a novel approach to Task Scheduling that leverages HW-accelerated Label Propagation (LP), a graph clustering algorithm, to group tasks with intersecting data patterns such that they are executed on the same core. We show that our approach can significantly improve the performance of task-based applications, improving overall program execution times by up to 1.50 × while simultaneously reducing average task sizes by up to 1.81 ×, augmenting both synthetic benchmarks and real-world applications running on a 24-core RISC-V processor mapped to the Alveo U55C FPGA. These gains rely heavily on the low-latency nature of our proposed label propagation accelerator, which will typically cluster dynamic task graphs in under 300 cycles, up to 581 × faster than an equivalent software implementation. Furthermore, by ensuring that ideal placement predictions are used as a hint rather than a hard constraint, we allow the system to benefit from improved data locality for memory-intensive applications while also maintaining high core utilization in compute-bound scenarios. Our results hence demonstrate the potential of HW-accelerated label propagation to improve the performance of Task Scheduling systems with low-latency, dynamic data locality optimization.
+
+论文链接　https://doi.org/10.1145/3725843.3756080
+录用依据　DBLP 所列正式论文集 MICRO · 1549-1564
+核对链接　https://www.microarch.org/micro58/program/
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W4415285683

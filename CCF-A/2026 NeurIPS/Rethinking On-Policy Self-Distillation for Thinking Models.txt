@@ -1,0 +1,15 @@
+﻿题目　Rethinking On-Policy Self-Distillation for Thinking Models
+会议　2026 NeurIPS
+展示形式　【Poster】
+录用类别　Accept (poster)
+论文类别　主会研究论文
+
+关键词（自动提取自题目和摘要）　Thinking Models；Rethinking On-Policy Self-Distillation；OPD
+
+摘要
+On-policy self-distillation (OPSD) is a promising approach to recursive self-improvement [Zhao et al., 2026, Shenfeld et al., 2026, Hubotter et al., 2026]. In this setting, a model acts as its own teacher when augmented with privileged information (e.g. a solution to a math problem). Thinking models seem especially well positioned to teach themselves this way, since they can deliberate, verify, and self-correct. Surprisingly, we show that privileged self-distillation can make thinking models worse with respect to long reasoning traces. Across five Qwen3 and OLMo thinking models evaluated on AIME24, AIME25, and HMMT25, privileged-context distillation causes a relative drop of up to 17\% in avg@16 accuracy. The degradation scales with the amount of privileged context withheld from the student and is most pronounced at long rollout budgets, where thinking models otherwise obtain their largest gains. This failure mode extends to distillation from a larger, privileged teacher: on-policy distillation (OPD) improves thinking models, but privileged OPD reverses these gains. Our diagnostics suggest that privileged teacher context reshapes learning at high-entropy forking positions [Bigelow et al., 2024, Zhang et al., 2026], i.e., rollout positions where multiple continuations remain plausible and may lead to different reasoning paths. Privileged context lowers fork rates in thinking-model rollouts but not in instruction-tuned model rollouts, which may explain the observation that OPSD training helps instruct models more reliably than thinking models.At self-correction branches, privileged OPD penalizes sampled reconsideration tokens that vanilla OPD supports. Consistent with this, thinking models trained with a privileged teacher produce fewer verification, backtracking, and hedging markers, even after length normalization. These findings indicate that applying self-distillation methods to strong thinking models requires further consideration of token-level signal---especially around tokens related to correction and crucial reasoning steps.
+
+论文链接　https://openreview.net/forum?id=TQYJEnjfUC
+录用依据　NeurIPS 正式会议日程
+核对链接　https://neurips.cc/virtual/2026/poster/152392
+摘要来源　NeurIPS 官网

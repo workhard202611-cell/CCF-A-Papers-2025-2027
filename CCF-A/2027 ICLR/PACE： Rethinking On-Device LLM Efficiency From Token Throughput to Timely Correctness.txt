@@ -1,0 +1,16 @@
+﻿题目　PACE: Rethinking On-Device LLM Efficiency From Token Throughput to Timely Correctness
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　On-device Large Language Models；Task-level Efficiency；Energy-efficient Inference
+
+摘要
+On-device LLM systems are often optimized for token throughput or energy per token, but these metrics do not capture whether a request is answered correctly and on time. We present PACE, a task-aware framework for evaluating on-device LLM efficiency through timely accuracy, defined as the fraction of requests answered correctly before a deadline, and total request energy. PACE studies how deployment, execution mode, and generation budget jointly affect task completion. We evaluate Qwen2.5-3B across three deployment paths on OnePlus Ace 6 and Redmi K90 phones with Snapdragon 8 Elite, alongside targeted BitNet-2B and Llama 3.1-8B comparisons on QNN. We also test unseen requests on a OnePlus Ace7 Pro phone with Snapdragon 8 Elite Gen 5 and on HammerBench function calling. Across these settings, similar token-level efficiency can hide large differences in task-level cost: two deployments with only a 1.01\% difference in energy per token differ by 2.14× in energy per timely correct answer at a 10-second deadline. We further find that faster execution matters only when it helps correct responses meet the deadline, while larger generation budgets matter only when the extra tokens improve answer correctness. We then introduce PACE-SELECT, a simple calibration-based rule that chooses the lowest-energy configuration satisfying a target timely accuracy. On unseen requests across OnePlus Ace7 Pro, function calling on OnePlus Ace 6, and runs that stop late generation at the deadline, PACE-SELECT reduces mean request energy by 32.1\%--38.4\% compared with the fastest mode while meeting the target timely accuracy. Our results show that the most efficient configuration depends on the task requirement and deadline, and that on-device LLM efficiency should be evaluated by timely task completion rather than token efficiency alone.
+
+论文链接　https://openreview.net/forum?id=114VH5fBSr
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=114VH5fBSr&noteId=ouiOAAIWJv
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

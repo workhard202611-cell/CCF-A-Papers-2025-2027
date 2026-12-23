@@ -1,0 +1,16 @@
+﻿题目　Pinpoint Quantization: A Mechanistic Account of Tail-Capability Failures in Quantized LLMs
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Large Language Models；Mechanistic Interpretability；Post-Training Quantization
+
+摘要
+Weight quantization is essential for deploying large language models (LLMs), yet quantization below $4$ bits can sharply degrade accuracy. Prior work has primarily characterized this degradation through model behavior or weight statistics, offering limited insight into its internal causes or how to enable targeted mitigation. Instead, we provide a *mechanistic account* of this failure by tracing capability-specific degradation to internal model components. We find that the damage is strikingly selective: it disproportionately impairs ''tail'' capabilities (e.g., niche languages, long-context processing, complex factual queries, and multi-hop reasoning) while largely preserving ''head'' capabilities. To explain this selectivity, we analyze module function and discover two predominant perturbation mechanisms: attention heads undergo *semantic direction shifts*, whereas MLP neurons undergo *activation-magnitude suppression*. Crucially, the mechanistic fragility is concentrated in a sparse set of key modules: restoring their weight precision recovers most of the accuracy loss on the degraded tasks, suggesting that precise bit allocation, rather than bit width alone, is critical to sub-$4$-bit quantization. As a practical application of these findings, we introduce Pinpoint Quantization, which uses causal-effect scores to guide group-knapsack bit allocation. Across $18$ benchmarks and dense and MoE models ranging from $4$B to $235$B parameters, it achieves near-lossless accuracy at an average weight precision below $4$ bits.
+
+论文链接　https://openreview.net/forum?id=mcts2oO1Og
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=mcts2oO1Og&noteId=BIHKQk5smW
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

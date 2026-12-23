@@ -1,0 +1,16 @@
+﻿题目　ZeroStep: Rethinking Diffusion Inversion for Watermark Verification
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Diffusion Watermarking；Zero-Step Extraction；Copyright Protection；Source Attribution；Generative Models
+
+摘要
+Embedding watermarks into the initial noise provides a natural mechanism for copyright protection and source attribution in diffusion generation. Yet existing verification methods still invert the generated image back to the initial watermarked noise, making costly diffusion inversion a standard step in watermark recovery. We revisit this requirement by tracing watermark evidence along the generation trajectory and find that, although similarity to the initial watermarked noise drops rapidly, watermark recoverability remains high even near the generation endpoint. This observation motivates ZeroStep, a zero-step watermark verification method that removes diffusion inversion entirely. Our method trains a lightweight LoRA adapter on the VAE encoder with trajectory supervision across timesteps and latent components, enabling direct watermark extraction without diffusion inversion. For robustness during online image distribution, we further leverage paired clean and distorted views to guide distortion-robust training. Experiments across diffusion and flow-matching backbones show that our method consistently outperforms state-of-the-art inversion-based methods. Notably, on the challenging SD v3.5 backbone, it improves watermark bit accuracy from 95.88\% to 99.11\% while reducing the deployed model size from 2.5B to 35.01M parameters. Moreover, the learned adapter can be reused across compatible model versions and scales, demonstrating strong cross-model adaptability. Code is available at \url{https://anonymous.4open.science/r/ZeroStep-Release}.
+
+论文链接　https://openreview.net/forum?id=Pbm5sKnuHV
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=Pbm5sKnuHV&noteId=ZT9iep5WJe
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

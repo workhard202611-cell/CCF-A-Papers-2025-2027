@@ -1,0 +1,16 @@
+﻿题目　Grow, Don't Prune: Compute-Efficient Training of Diffusion Transformers
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　diffusion transformers；efficient training；network growing；dynamic architectures
+
+摘要
+Diffusion Transformers (DiTs) achieve strong generation quality but are expensive to train and evaluate. Existing dynamic-width methods reduce inference cost by pruning a pretrained dense model, leaving its pretraining cost unchanged. We propose GrowDiT, a dynamic-growth training strategy that starts from a narrow network and progressively activates attention heads and MLP channel groups across diffusion noise levels. A gradient-based need score selects which units to activate under an increasing compute budget. By reducing the FLOPs of early training updates, GrowDiT reallocates the saved computation to additional optimization steps. On ImageNet-256 and FFHQ-256, under a fixed training-FLOP budget and approximately matched inference FLOPs, GrowDiT consistently outperforms fixed-width, random-growth, and dense-training baselines across DiT-S/2, DiT-B/2, and DiT-L/2. On the 130M-parameter DiT-B/2, it improves FID by 6\% over fixed-width training while using the same nominal training and inference FLOPs. Matching budgets by wall-clock rather than FLOPs gives a smaller gain, which comes closer to the FLOP-based gain for larger models. GrowDiT also outperforms depth growth without noise-level dependence and a DyDiT-inspired train-then-prune baseline. These results suggest that growing DiTs across noise levels during training is a promising approach to improving their training efficiency.
+
+论文链接　https://openreview.net/forum?id=YpFhYPbsdF
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=YpFhYPbsdF&noteId=U92SZ2eeYP
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

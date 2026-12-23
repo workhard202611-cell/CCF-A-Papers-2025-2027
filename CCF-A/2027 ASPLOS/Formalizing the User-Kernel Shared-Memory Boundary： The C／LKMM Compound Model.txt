@@ -1,0 +1,13 @@
+﻿题目　Formalizing the User-Kernel Shared-Memory Boundary: The C/LKMM Compound Model
+会议　2027 ASPLOS
+展示形式　未核实具体展示形式
+论文类别　Volume 1
+
+关键词（自动提取自题目和摘要）　User-Kernel Shared-Memory Boundary；C/LKMM Compound Model；Formalizing；code
+
+摘要
+The boundary between an operating-system kernel and its user-space applications has moved into shared memory. Zero-copy interfaces such as io_uring and BPF arenas place shared memory directly between code that obeys the C memory model and code that obeys the Linux Kernel Memory Model (LKMM). No formal model spans this boundary, and the two underlying models are structurally different. C builds happens-before from explicit release-acquire pairs, while the LKMM builds it from preserved program order. We present the C/LKMM compound memory model, the first formal memory model specification of the user-kernel boundary. The compound model takes the LKMM as its structural basis and bridges it with C through two ideas: a synchronize-threads relation that parameterizes synchronization strength by the language of the operations involved, and fence context sharing, which lets a single LKMM fence context participate in multiple synchronizations without leaving its native context. We prove three correctness properties: pure-C programs retain their C semantics, pure-Linux programs retain their LKMM semantics, and shared synchronization primitives are interchangeable across the boundary-and complement them with systematic litmus-test validation. Using the model as a guide, we develop a family of lock-free data structures shared between user-space C and eBPF kernel code over BPF arenas. Finally, we identify and fix a real cross-boundary memory ordering bug in the Linux kernel's kcov subsystem; both halves of the fix have been accepted upstream.
+
+论文链接　https://doi.org/10.1145/3845814.3850055
+录用依据　Crossref 出版登记 · Proceedings of the 32nd ACM International Conference on Architectural Support for Programming Languages and Operating Systems, Volume 1 · 449-465
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W7214442546

@@ -1,0 +1,16 @@
+﻿题目　FlexCone: An Always-Feasible First-Order Solver for Conic Optimization
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　conic optimization；first-order optimization；sequential convex programming；deep unfolding
+
+摘要
+Conic subproblems produced by linearization or convexification, as in sequential convex programming (SCP) and related methods, are frequently infeasible, even when the original nonlinear constraints are satisfiable. Existing solvers certify such infeasibility but return nothing to act on, so controllers fall back on stale solutions that violate constraints. We propose FlexCone, an always-feasible first-order conic solver that handles feasible and infeasible problems within a single framework. FlexCone applies ADMM to an exact relaxation of the conic program that provably recovers the original solution when the problem is feasible and converges to a minimum-violation point when it is not. Because every instance runs the same operations, FlexCone batches efficiently on a GPU and can be trained using deep unfolding. On standard convex benchmarks, learned FlexCone matches or improves upon learned projection-based solvers. In closed-loop model predictive control, it is competitive on feasible subproblems and recovers from infeasible ones, eliminating the constraint violations and collisions of the standard fallback. It also completes more episodes or reaches the goal faster than hand-built slack formulations solved with first-order and interior-point solvers. On neural network robustness certification, where infeasibility of an LP relaxation certifies robustness, FlexCone returns correct verdicts together with exact minimum-violation points that identify the few constraints whose loosening repairs the system at minimum cost, which neither projection-based splitting nor bound-propagation verifiers provide.
+
+论文链接　https://openreview.net/forum?id=ugQKFbx8FY
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=ugQKFbx8FY&noteId=EjLUvvpRTb
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

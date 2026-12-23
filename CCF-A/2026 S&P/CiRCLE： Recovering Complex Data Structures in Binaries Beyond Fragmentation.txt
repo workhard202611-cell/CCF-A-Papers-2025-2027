@@ -1,0 +1,14 @@
+﻿题目　CiRCLE: Recovering Complex Data Structures in Binaries Beyond Fragmentation
+会议　2026 S&P
+展示形式　【Oral】
+论文类别　主会论文
+
+关键词（自动提取自题目和摘要）　Recovering Complex Data Structures；CiRCLE；stripped binaries；best prior method；Layout Recovery
+
+摘要
+Decompilation of stripped binaries is hindered by the loss of user-defined data structures, causing pseudocode to degrade into raw offsets, casts, and generic pointers. Recovering these structures remains challenging for three main reasons: local evidence becomes fragmented once accesses go beyond simple one-hop forms, program-wide aggregation fragments under polymorphism, and residual cases such as dynamic offsets or irreconcilable conflicts are not reliably resolvable by static rules alone. We present CiRCLE, a staged framework for recovering complex data structures from stripped binaries. CiRCLE first constructs the MOSAIC graph, a shared evidence representation that explicitly preserves computed and intermediate pointer expressions at expression granularity. It then performs conflict-aware interprocedural aggregation directly on the same evidence graph, enabling evidence reuse across monomorphic flows while isolating true polymorphic boundaries. For the small residue of underdetermined cases, it invokes LLM refinement only on localized evidence packages and falls back to the deterministic static result when refinement fails. On the OSPREY dataset, CiRCLE surpasses the best prior method by up to 15.6 % in Structure Identification, 47.7 % in Relationship Recovery, and 33.6 % in Layout Recovery. On a corpus of 140,000 functions from real-world applications, it achieves$59.7 \% ~\mathrm{F} 1$in Layout Recovery, a 51.1 % relative improvement over the best prior method in that setting.
+
+论文链接　https://doi.org/10.1109/SP63933.2026.00146
+录用依据　DBLP 所列正式论文集 SP · 3587-3606
+核对链接　https://www.ieee-security.org/TC/SP2026/program.html
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W7166806953

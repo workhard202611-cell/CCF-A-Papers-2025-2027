@@ -1,0 +1,14 @@
+﻿题目　BitEngine: Query Engines Using Bitmap Indexing
+会议　2026 VLDB
+展示形式　未核实具体展示形式
+论文类别　PVLDB Vol. 19 No. 13（至少 8 页）
+
+关键词（自动提取自题目和摘要）　Bitmap Indexing；BitEngine；Query Engines；Bitmap indexes；bitvectors
+
+摘要
+Bitmap indexes offer space and query efficiency for analytical workloads. Recent advances have extended bitmap indexes beyond readonly, low-cardinality attributes, but in DBMSs they remain largely confined to scan acceleration. In this paper, we extend the use of bitmap indexes by proposing BitEngine, a novel bitmap-oriented query engine for analytical systems. Our design offers four key advantages compared to baseline designs. (1) Bitmap indexing significantly reduces the amount of data processed in scan-heavy operations (e.g., column scan and selection). (2) Bitmap indexing result bitvectors naturally map to modern AVX-512 mask registers, allowing computation-intensive operations (e.g., grouping and aggregation) to better leverage modern SIMD instructions. (3) BitEngine transforms joins into predicate evaluations on bitmap-indexed foreign-key columns, eliminating the costly column scans and intermediate hash tables of baseline designs. (4) BitEngine’s operators typically pass bitvectors that can be combined efficiently. This allows BitEngine to decompose complex analytical queries (e.g., star joins) into independent subqueries and then merge their result bitvectors, significantly reducing intermediate data. BitEngine can be integrated into modern analytical systems by replacing physical plan operators. Integrated into DuckDB, BitEngine accelerates 12 of 22 TPC-H queries with performance bottlenecks by 1.2×–10×.
+
+论文链接　https://www.vldb.org/pvldb/vol19/p5011-athanassoulis.pdf
+录用依据　会议官网录用名单、论文集或正式日程
+核对链接　https://www.vldb.org/pvldb/volumes/19/
+摘要来源　PVLDB 论文首页，按双栏提取　https://www.vldb.org/pvldb/vol19/p5011-athanassoulis.pdf

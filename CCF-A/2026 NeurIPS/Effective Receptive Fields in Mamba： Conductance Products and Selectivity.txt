@@ -1,0 +1,15 @@
+﻿题目　Effective Receptive Fields in Mamba: Conductance Products and Selectivity
+会议　2026 NeurIPS
+展示形式　【Poster】
+录用类别　Accept (poster)
+论文类别　主会研究论文
+
+关键词（自动提取自题目和摘要）　Receptive Fields；Conductance Products；Mamba；Selectivity；factor
+
+摘要
+Mamba's selective state-space model (SSM) achieves long-range dependence through input-dependent gating, yet existing analyses offer limited insight into why a particular parameter configuration produces a particular effective receptive field (ERF). We define per-step conductances $G_t = I - \exp(A\Delta_t)$ and express the influence of past inputs through signed sums of running products of $I - G_t$. With time-invariant coefficients, this is a discrete Laplace transform of a signed spectral measure over the conductances. For i.i.d. conductances, each dimension's expected conductance product decays exponentially, while mixtures of decay rates can yield approximately power-law decay over finite lag ranges. For a Mamba block, we derive an exact decomposition of the output's sensitivity to past inputs that includes differentiable selectivity: every long-range pathway passes through the same running products, with pathway-specific coefficients. Holding selectivity fixed gives a closed form for the block's ERF. On single-layer language models trained on WikiText-103, this formula approximates the full-model ERF, measured with a squared-logit probe, within a factor of 2.3 up to lag 500. On associative-recall and selective-copy models, it underestimates the pooled margin-gradient energy at the relevant inputs by a factor of about 5 to 22, and the decomposition identifies the pathway through $\Delta_t$ in the write as the omitted component with the largest individual energy. Over three seeds, slow initialization of $A$ gives the highest mean accuracy on both tasks, and the layers of a pretrained Mamba-370M span very different conductance regimes.
+
+论文链接　https://openreview.net/forum?id=NEc94pojGg
+录用依据　NeurIPS 正式会议日程
+核对链接　https://neurips.cc/virtual/2026/poster/153177
+摘要来源　NeurIPS 官网

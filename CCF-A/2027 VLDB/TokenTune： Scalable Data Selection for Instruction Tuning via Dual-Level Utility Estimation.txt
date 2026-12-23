@@ -1,0 +1,14 @@
+﻿题目　TokenTune: Scalable Data Selection for Instruction Tuning via Dual-Level Utility Estimation
+会议　2027 VLDB
+展示形式　未核实具体展示形式
+论文类别　PVLDB Vol. 20 No. 2（至少 8 页）
+
+关键词（自动提取自题目和摘要）　Scalable Data Selection；TokenTune；Instruction Tuning；Dual-Level Utility Estimation
+
+摘要
+Given a large pool of instruction-response samples, selecting the most valuable subset for LLM finetuning involves two complementary granularities: sample-level selection of high-quality examples and token-level identification of informative tokens within them. Sample-then-token methods are limited in effectiveness, as discarding low-scoring samples can lose valuable tokens. Token-thensample methods achieve higher effectiveness but require exhaustive inference over the full dataset, which is expensive at scale. Moreover, all methods use a uniform cross-entropy loss, which penalizes tokens with multiple valid answers and collapses output diversity. In this paper, we investigate scalable data selection for LLM instruction tuning. The key challenge is estimating token-level utility while preserving multi-answer diversity during training. To this end, we propose TokenTune, a token-aware data selection framework built on a dual-level utility function that estimates token-level utility via learning gain and answer uncertainty, and aggregates these signals into sample-level scores. To scale to large corpora, TokenTune employs a multi-armed bandit scheduler that adaptively prioritizes promising data clusters, avoiding full-dataset inference. To preserve output diversity (i.e., generalization capability), TokenTune first classifies each token as learnable, multi-answer, or uninformative. Later, during training, TokenTune adopts a gated optimization strategy that routes learnable tokens to cross-entropy loss, multi-answer tokens to self-distillation, and masks uninformative tokens. Extensive experiments across seven benchmarks show that TokenTune outperforms state-of-the-art methods by +2.07% on LLaMA-3.1-8B and +2.14% on Qwen2-7B, while using only 5% of the training data.
+
+论文链接　https://www.vldb.org/pvldb/vol20/p298-luo.pdf
+录用依据　会议官网录用名单、论文集或正式日程
+核对链接　https://www.vldb.org/pvldb/volumes/20/
+摘要来源　PVLDB 论文首页，按双栏提取　https://www.vldb.org/pvldb/vol20/p298-luo.pdf

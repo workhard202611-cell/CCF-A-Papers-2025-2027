@@ -1,0 +1,16 @@
+﻿题目　LEGO: A Lifting-Free Approach for Exocentric-to-Egocentric Video Generation
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Exocentric-to-Egocentric Video Generation；Egocentric View Synthesis；Cross-View Correspondence
+
+摘要
+Generating an egocentric video from a single exocentric video is a challenging novel view synthesis task. The two views have little overlap, leaving much of the target view unobserved. Current state-of-the-art methods explicitly reconstruct the scene by estimating depth, lifting the video into a point cloud, and rendering it from the egocentric viewpoint. The resulting render is used to condition a video diffusion model. This deterministic mapping assigns each pixel to a single reprojected location and preserves texture. However, depth errors can cause pixels to be projected to incorrect locations. We propose a lifting-free approach that uses a learned view synthesizer to produce the conditioning render for the video diffusion model. We fine-tune an LVSM-style transformer to render the egocentric view directly. The synthesizer learns cross-view correspondence through the rendering loss without depth estimation, point-cloud construction, or reprojection. In contrast, its probabilistic mapping averages each region over candidate source locations according to a learned correspondence distribution, which keeps structure but averages away fine texture. A diffusion model can recover fine details from a blurred condition. We therefore argue that spatial alignment is more important than sharpness for conditioning the model. This distribution's concentration also yields a per-region confidence, used both to mask low-confidence regions and to guide the generator toward high-confidence areas during early layout-forming denoising steps. Our approach consistently outperforms the state-of-the-art explicit pipeline and generalizes to other datasets without retraining.
+
+论文链接　https://openreview.net/forum?id=ZLmhPBvkr1
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=ZLmhPBvkr1&noteId=Tn6QW10iKt
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

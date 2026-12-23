@@ -1,0 +1,16 @@
+﻿题目　A Sampling-Centric Framework for Tree Speculative Decoding
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Large Language Models；Speculative Decoding
+
+摘要
+Tree speculative decoding accelerates large language model inference by drafting and verifying multiple candidate continuations in parallel. Top-candidate dynamic-tree methods such as EAGLE-2/3 follow a \emph{topology-first} paradigm: they expand deterministic candidates and globally prune them by score, so draft--target overlap outside the retained set cannot contribute to acceptance. Introducing sampled candidates into this pipeline creates a selection problem: under global pruning, a sample's realized identity can affect its own survival. Existing sampling extensions such as RheoSampling retain \emph{expand-then-prune} and therefore must explicitly control how samples are scored and pruned to preserve losslessness. We introduce Solvo, a \emph{sampling-centric} framework that replaces expand-then-prune with \emph{allocate-then-sample}. At each layer, a global path-score threshold commits slots to parents before any token is drawn, and slots are never reranked afterward, so a sampled token can condition subsequent expansion but not its own retention. Under stochastic decoding, each non-root candidate group places top-ranked deterministic tokens in every slot except the last, which is filled with a sample from the remaining draft mass. Using a martingale argument over tree growth, we prove that Solvo preserves the exact target-model distribution under adaptive growth and cost-aware stopping. Across five target models and six tasks, Solvo improves end-to-end throughput by 7.3-10.2% over EAGLE-3 under stochastic decoding, and still by 2.9-7.8% under greedy decoding, where sampling plays no role.
+
+论文链接　https://openreview.net/forum?id=Hxdi4f7oMh
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=Hxdi4f7oMh&noteId=zHOJnSLSK6
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

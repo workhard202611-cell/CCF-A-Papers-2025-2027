@@ -1,0 +1,14 @@
+﻿题目　DeGS: A Scalable 3DGS Architecture via Decoupled Workload Parsing and Reorganization
+会议　2026 MICRO
+展示形式　【Oral】
+论文类别　Session 2D: Accelerators for Robotics, Vision & Graph Workloads
+
+关键词（自动提取自题目和摘要）　DeGS；Scalable 3DGS Architecture；Decoupled Workload Parsing；Reorganization；3DGS accelerators
+
+摘要
+3D Gaussian Splatting (3DGS) has emerged as a leading technique for real-time novel view synthesis, yet existing 3DGS accelerators suffer from poor architectural scalability: increasing the number of PEs leads to marginal performance improvement during rendering. We identify that the root cause is the tightly coupled "checking-while-blending" dataflow, which exacerbates PE underutilization caused by spatial redundancy from irregular Gaussian coverage and temporal redundancy from asynchronous pixel-wise termination under parallel execution. To address this issue, we propose DeGS, a scalable architecture for efficient 3DGS inference. To systematically eliminate the redundancies inherent in rendering, DeGS exploits a decoupled dataflow, restructuring the coupled alpha-checking, transmittance checking, and alpha-blending of the standard rendering process into consecutive workload parsing, reorganization, and blending stages. This allows the fragmented, length-variable, and temporal-dependent workloads to be reorganized into compact, conflict-free, and dense workloads prior to blending, thereby significantly improving PE utilization during parallel blending. Implemented in 28 nm technology, DeGS achieves 2.36x-7.25x throughput, 1.82x-6.02x end-to-end speedup, and 1.59x-4.42x energy efficiency over state-of-the-art 3DGS accelerators (GSCore, GBU, GCC) across diverse scenes and resolutions (720p to 8K). Moreover, scaling from 16 to 1024 PEs, DeGS maintains over 80 percent PE utilization at high resolutions, significantly outperforming existing accelerators.
+
+论文链接　https://www.microarch.org/micro59/program/#:~:text=DeGS%3A%20A%20Scalable%203DGS%20Architecture%20via%20Decoupled%20Workload%20Parsing%20and%20Reorganization
+录用依据　会议官网录用名单、论文集或正式日程
+核对链接　https://www.microarch.org/micro59/program/
+摘要来源　PaperHub 整理库所列英文摘要（按 MICRO 2026 报告场次和题名比对，可能与最终版有差异） https://xuanway.github.io/paperhub/MICRO/2026/Session-2D/degs-a-scalable-3dgs-architecture-via-decoupled-workload-parsing-and-reorganization/

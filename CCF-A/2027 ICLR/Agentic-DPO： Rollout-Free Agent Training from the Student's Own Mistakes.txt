@@ -1,0 +1,16 @@
+﻿题目　Agentic-DPO: Rollout-Free Agent Training from the Student's Own Mistakes
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　AI Agent；Post-training；SFT；RL
+
+摘要
+Expert trajectories are the cheapest supervision for LLM agents, yet supervised fine-tuning (SFT) never confronts the agent with the mistakes it would itself make at the expert's states. Agentic-DPO mines these mistakes without executing any action during training: at each expert state it samples a few one-step actions from the current student, keeps the most probable one whose decision differs from the expert's, and trains the student to prefer the expert action with a length-scaled DPO loss, stabilized by an SFT anchor and by Policy-Preserving Augmentation (PPA), which re-renders trajectories under different action schemas. We evaluate with ten seeds (five at 32B), validation-selected checkpoints, and twelve tuning configurations for every method. On five closed-loop tasks (τ-bench retail and airline with the standard GPT-4o user, ALFWorld, WebShop, and end-to-end StableToolBench), Agentic-DPO improves over SFT with the same augmentation by 5.9–15.2 points at 9B, matches or exceeds the step-level methods IPR and PivotRL, and recovers 93% (95% CI 77–111) of online GRPO's τ-bench gain with 6.7× fewer GPU-hours; GRPO started from Agentic-DPO has the highest mean on all five tasks. Matched controls show that the choice of negative matters more than the loss: on the same states, continued SFT recovers 21% of the gain and a random negative from the student 69%, whereas losses that keep pushing down the student's most probable mistake recover 88–97%. Its advantage over learning from the student's own samples comes mostly from states where the student never samples the expert's decision, where such methods receive no direct signal.
+
+论文链接　https://openreview.net/forum?id=1zTEKK69fE
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=1zTEKK69fE&noteId=i9XA1Jy1Bg
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

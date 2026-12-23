@@ -1,0 +1,15 @@
+﻿题目　GEM: GPU Erasure-Coded Memory for Fast Training Recovery
+会议　2027 FAST
+展示形式　【Oral】
+论文类别　主会论文
+
+关键词（自动提取自题目和摘要）　GPU Erasure-Coded Memory；GEM；GPU memory failures；Training Recovery
+
+摘要
+Training large deep learning models typically requires a massive number of GPUs operating continuously for weeks or even months. Unfortunately, GPU memory failures are not uncommon in such long-running jobs. When these failures occur, existing solutions reload the latest checkpoint from CPU memory or remote persistent storage to resume training, incurring substantial storage overheads and expensive network transfers. This paper presents GEM, a lightweight fault-tolerant mechanism that introduces GPU Erasure-coded Memory for fast recovery from GPU memory failures. GEM first employs selective erasure coding (EC) to protect critical model states instead of relying on periodic checkpointing. Our insight is that these critical states (including parameters and optimizer states) are updated infrequently, allowing them to be protected with EC in a computation-/storage-efficient manner. GEM adopts a wide-stripe EC design to minimize recovery redundancy, enabling redundancy to reside entirely in GPU memory and avoiding additional data transfers. Furthermore, GEM incorporates a mixed-granularity retry mechanism to recover the remaining frequently updated data. We conduct extensive experiments on NVIDIA GPUs with real-world deep learning models and show that GEM reduces wasted time caused by GPU memory failures by an average of 96.6%, while incurring only 0.3% additional GPU memory overhead.
+
+论文链接　https://www.usenix.org/conference/fast27/presentation/wu-ronglong
+录用依据　USENIX 公开录用名单
+核对链接　https://www.usenix.org/conference/fast27/technical-sessions
+摘要来源　USENIX 会议官网
+备注　Oral 依据为USENIX 技术日程中该文所在的论文报告场次。

@@ -1,0 +1,16 @@
+﻿题目　Follow the Gradient: Tracing Safety Degradation Back to Training Data
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　supervised fine-tuning；training data attribution；data selection；safety；safety degradation；influence functions；gradient embeddings；data filtering
+
+摘要
+It is possible for fine-tuning Large Language Models (LLMs) on instruction data to degrade their safety, even when no training example looks overtly harmful. Because this safety-degrading data looks benign, standard content filters can struggle to catch it. We tackle this problem by developing SimpleLoRIF, a scalable gradient embedding method that identifies fine-tuning examples whose gradients align with unsafe behavior. By simplifying a low-rank attribution method and restricting backpropagation to the final four transformer blocks, SimpleLoRIF can embed datasets on the order of a million examples, boosting gradient attribution from a small-scale analysis tool into a practical filter for full post-training datasets. We first validate it on emergent misalignment, where we find that gradients can connect insecure-code training data to the broadly harmful behaviors that appear after fine-tuning, with AUC as high as 0.865 in the gradient space of misaligned models. We then use SimpleLoRIF to build SafeTulu, a version of Tulu 3 with the 20% of examples most gradient-aligned with unsafe responses removed. Training on SafeTulu reduces GCG attack success rate by up to 22% across Qwen, Llama, and Olmo, outperforming both LLM-as-a-judge and prior gradient-based filtering, while largely preserving or even improving capability. Finally, we analyzed the removed data and identify possibly under-studied sources of safety degradation, such as tool-execution failures and narrative arithmetic. We release all gradient embeddings to help researchers build their own customized versions of SafeTulu to fine-tune on and analyze, such as by changing the removal fraction or filtering only certain subsets.
+
+论文链接　https://openreview.net/forum?id=aY4nMxI86R
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=aY4nMxI86R&noteId=SKZgDzf5xL
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

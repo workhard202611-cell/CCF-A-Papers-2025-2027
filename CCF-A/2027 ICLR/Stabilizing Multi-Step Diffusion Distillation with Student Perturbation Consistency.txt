@@ -1,0 +1,16 @@
+﻿题目　Stabilizing Multi-Step Diffusion Distillation with Student Perturbation Consistency
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Diffusion Distillation；Distribution Matching；Few-Step Generation；Jacobian Regularization
+
+摘要
+Multi-step diffusion distillation trains student transitions with local objectives but deploys them as a composition. Reducing per-step prediction error is therefore insufficient: residual errors can be amplified by the local gain of subsequent maps. This tension is clear in multi-step Distribution Matching Distillation (DMD). Exact differentiation through the student rollout contains expensive and potentially ill-conditioned products of transition Jacobians, so practical methods detach intermediate states using stop-gradient or SGTS. Truncation makes optimization feasible but leaves a hidden Jacobian gap: local sensitivity is absent from truncated cross-step credit assignment yet remains active at inference and governs residual-error propagation. We propose Student Perturbation Consistency (SPC), a finite-difference regularizer that supplies this missing sensitivity supervision by matching endpoint predictions for clean and perturbed inputs at each supervised state. First-order analysis shows that SPC penalizes average local sensitivity through the squared Frobenius norm of the endpoint-map Jacobian, without explicitly constructing the Jacobian or backpropagating through the rollout. SPC neither reconstructs discarded credit-assignment terms nor imposes hard contraction; it conditions the learned composition while retaining stop-gradient training. On Qwen-Image, SPC suppresses Jacobian growth and reduces endpoint amplification of controlled perturbations. Across Qwen-Image, Z-Image, and Qwen-Image-Edit, SPC consistently improves the same DMD base objective, benefits PCM as a plug-in regularizer, and matches or exceeds released accelerated models on several benchmarks.
+
+论文链接　https://openreview.net/forum?id=7x4AAlYBDM
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=7x4AAlYBDM&noteId=aLoslPTZLR
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

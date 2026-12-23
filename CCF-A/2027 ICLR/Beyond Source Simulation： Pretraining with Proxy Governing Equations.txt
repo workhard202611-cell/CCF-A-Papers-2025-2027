@@ -1,0 +1,16 @@
+﻿题目　Beyond Source Simulation: Pretraining with Proxy Governing Equations
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　physical pretraining；proxy governing equations；unlabeled geometry；cross-physics transfer
+
+摘要
+Physical simulation is fundamental to aerospace, marine, and automotive engineering design, but obtaining high-fidelity solutions for diverse geometries and operating conditions remains computationally expensive. Although neural surrogates accelerate repeated prediction, their training still relies heavily on costly simulated fields for supervision. To overcome this limitation, we propose proxy governing equation pretraining, a new paradigm that learns transferable physical structure directly from unlabeled 3D geometries and governing laws, without precomputed source simulation fields. Specifically, we pair each geometry with randomly sampled physical conditions and pretrain a shared predictor using proxy equation residuals and boundary constraints. We adopt the classical Oseen system as a physically rich proxy that retains transport, pressure coupling, and viscous diffusion, but its second-order derivatives are difficult to estimate accurately on irregular 3D point sets. To address this, we introduce auxiliary momentum fluxes and reformulate the system into a provably equivalent first-order mixed form that preserves the proxy dynamics while requiring only first-order derivatives. Combined with boundary-aware operators and volume--surface pressure consistency, this formulation enables effective physical supervision on irregular 3D geometries. The pretrained model is then fine-tuned with high-fidelity target labels for diverse downstream tasks. Across five benchmarks spanning aerodynamic, hydrodynamic, and structural prediction, it transfers to substantially different target physics, including fluid-to-structure transfer. Our method matches full-data scratch accuracy with up to 60\% fewer labeled simulations and further improves prediction accuracy on the data-rich DrivAerNet++ benchmark. These results show that proxy governing equations provide a principled way to lift geometry into transferable physical structure, extending physical-field pretraining beyond fixed collections of simulated solutions.
+
+论文链接　https://openreview.net/forum?id=aJEqOUnQIF
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=aJEqOUnQIF&noteId=OBBw7Y2moo
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

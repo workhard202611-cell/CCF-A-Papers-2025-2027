@@ -1,0 +1,15 @@
+﻿题目　Aligning LLMs to Fully Utilize the Cross-file Context in Repository-level Code Completion
+会议　2025 ASE
+展示形式　【Poster】
+论文类别　Research Papers
+
+关键词（自动提取自题目和摘要）　Cross-file Context；Aligning LLMs；Repository-level Code Completion；repo-level code completion；CoLA
+
+摘要
+Large Language Models (LLMs) have shown promising results in repository-level code completion, which completes code based on the in-file and cross-file context of a repository. The cross-file context typically contains different types of information (e.g., relevant APIs and similar code) and is lengthy. In this paper, we found that LLMs struggle to fully utilize the information in the cross-file context. We hypothesize that one of the root causes of the limitation is the misalignment between pre-training (i.e., relying on nearby context) and repo-level code completion (i.e., frequently attending to long-range cross-file context). To address the above misalignment, we propose Code Long-context Alignment - CoLA, a purely data-driven approach to explicitly teach LLMs to focus on the cross-file context. Specifically, CoLA constructs a large-scale repo-level code completion dataset - CoLA-132K, where each sample contains the long cross-file context (up to 128K tokens) and requires generating context-aware code (i.e., cross-file API invocations and code spans similar to cross-file context). Through a two-stage training pipeline upon CoLA-132K, LLMs learn the capability of finding relevant information in the cross-file context, thus aligning LLMs with repo-level code completion. We apply CoLA to multiple popular LLMs (e.g., aiXcoder-7B) and extensive experiments on CoLA-132K and a public benchmark - CrossCodeEval. Our experiments yield the following results. ❶ Effectiveness. CoLA substantially improves the performance of multiple LLMs in repo-level code completion. For example, it improves aiXcoder-7B by up to 19.7% in exact match. ❷ Generalizability. The capability learned by CoLA can generalize to new languages (i.e., languages not in training data). ❸ Enhanced Context Utilization Capability. We design two probing experiments, which show CoLA improves the capability of LLMs in utilizing the information (i.e., relevant APIs and similar code) in cross-file context. Our datasets and model weights are released in [1].
+
+论文链接　https://doi.org/10.1109/ASE63991.2025.00125
+录用依据　DBLP 所列正式论文集 ASE · 1477-1489
+核对链接　https://conf.researchr.org/track/ase-2025/ase-2025-papers
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W7125960116
+备注　官网将研究论文安排为短预告及海报，短预告不记作 Oral。https://conf.researchr.org/home/ase-2025

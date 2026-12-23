@@ -1,0 +1,16 @@
+﻿题目　Score Addition Is Not Composition: Closed-Form Path Corrections for Training-Free Composition of Pretrained Flows
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　flow matching；generative model composition；training-free sampling；posterior fusion；path correction
+
+摘要
+Pretrained flow-matching models are becoming a dominant class of generative models, and there is a growing need to compose two of them without retraining, as a product, a geometric mean, or a negation. Current practice relies on heuristics, such as adding velocities or annealing along summed scores, or on particle-based correctors. The heuristics do not target the composition: adding velocities overshoots the product mean of two unit-variance Gaussians by a factor of $1+\pi/2$, and summed-score annealing follows the wrong intermediate curve, potentially misallocating mass across modes even with longer equilibration. We start from an exact identity. For flows trained with independent couplings from a common source, the intermediate marginals of any tilted composition factorize into powered component marginals and a kernel-corrected overlap integral of the endpoint posteriors, and the gradient of the log-overlap term is the exact correction to summed-score annealing. Gaussian moment matching gives the term a closed form that can be evaluated from black-box flows using only velocities and velocity Jacobians, and a well-posedness certificate identifies where the correction applies. Under frozen covariances the correction is a precision-weighted force that pulls samples toward agreement between the two models' endpoint predictions. The resulting sampler, CompFM, corrects the annealing path per sample and needs no particle population. At matched score-call budgets on class-intersection tasks with independently trained audit classifiers, CompFM attains 100.0\% and 96.6\% audited target-class purity on MNIST and FashionMNIST, respectively, versus 79.8\% and 79.3\% for summed-score annealing. On CIFAR-10, it concentrates 75.3\% of audited mass on vehicle groups, compared with 1.1\% for summed scores at the matched score-call budget. Composing two conditional flows on colored MNIST gives 96--99\% joint accuracy, against 78--87\% for summed scores. With a predictor-corrector sampler, the same correction scales to class intersection on ImageNet-64 and ImageNet-256 and to multi-sensor restoration from separately trained flows, where it matches flows trained on paired observations at $64{\times}64$ and $256{\times}256$. Classifier-free guidance (CFG) is the equal-covariance special case of the fusion rule, which also yields a covariance-aware form of CFG.
+
+论文链接　https://openreview.net/forum?id=t7fTGl4voo
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=t7fTGl4voo&noteId=nXR0IXzjpb
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

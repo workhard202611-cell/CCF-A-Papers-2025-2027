@@ -1,0 +1,16 @@
+﻿题目　Dispersed Any-Order Speculative Decoding for Exact Parallel Autoregressive Image Generation
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　speculative decoding；autoregressive image models；any-order image models；parallel decoding
+
+摘要
+Autoregressive image models generate one token per forward pass, which makes inference slow. Speculative decoding can speed up inference by generating multiple tokens per pass without changing the sampled distribution. The speedup depends on how much the drafter's distribution disagrees with the target's, and we show that this disagreement has two sources: 1) the drafter can be a different model than the target, and 2) it can condition on different tokens than the target when the drafter generates in parallel while the target conditions each draft on the ones before it. Recent self-speculative methods use the target model as its own drafter, which removes the first source. However, for left-to-right generation, since the drafted positions are adjacent and strongly dependent on one another, the second source of disagreement remains large. We find that disagreement decreases as distance between draft tokens increases, reducing the second source of disagreement. Based on this, we propose Dispersed Any-Order Speculative Decoding (DSD), which uses an any-order model as its own drafter and verifier along an order whose consecutive positions are far apart. DSD requires no additional training and samples from the exact target model's distribution. On three families of any-order image models, DSD samples the exact distribution with $10$--$12\times$ fewer forward passes than sequential decoding at $256$ tokens and ${\sim}30\times$ fewer passes at $1{,}024$ tokens, which is $3$--$5\times$ fewer than the best existing self-drafting method, and $5.5\times$ fewer than speculative decoding with a trained drafter. It reaches the quality of the models' lossy sampling with up to $4.1\times$ fewer steps on FID and $10.1\times$ on FDr^6.
+
+论文链接　https://openreview.net/forum?id=n057WRwQxp
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=n057WRwQxp&noteId=cJyERWsEY1
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

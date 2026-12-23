@@ -1,0 +1,16 @@
+﻿题目　HiLoRe: What to Store, Compress, or Recompute for Efficient GRPO Training
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　LLM；GRPO；Efficient Training
+
+摘要
+Group-relative policy optimization (GRPO) makes learner-side activations a major memory-computation bottleneck: gradient checkpointing reduces activation memory through recomputation, but fixed schedules can leave roughly 18 GB unused on a 48-GB GPU despite substantial recomputation overhead. Existing activation-management methods set state fidelity from execution cost, tensor properties, or generic compression sensitivity, without explicitly incorporating GRPO's analytic update structure into state-fidelity allocation. We formalize this dependence as policy-update exposure, linking the current GRPO loss coefficients to state-level approximation sensitivity. These coefficients are available before backward without an additional backward pass. We introduce **HiLoRe**, which allocates graph-attributed recovery units among $\underline{\textbf{hi}}$gh-precision storage, $\underline{\textbf{lo}}$w-precision compression, and deterministic $\underline{\textbf{re}}$computation using measured recovery utility and update-conditioned approximation risk. It combines high-precision storage and deterministic recomputation with low-precision recovery under a calibrated risk budget. Across five model-task settings with 2K responses and memory $\le1.10\times$ GC's per-GPU actor-update peak, HiLoRe's actor-update throughput gains reach 13.5\% over GC and 7.9\% over the fastest evaluated baseline, with paired mean downstream-score differences below 0.6 percentage points.
+
+论文链接　https://openreview.net/forum?id=Oou4LAMTNI
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=Oou4LAMTNI&noteId=sh7RqEfJft
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

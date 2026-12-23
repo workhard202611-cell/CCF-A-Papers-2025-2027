@@ -1,0 +1,16 @@
+﻿题目　NOVAD: Variable Native Observation for AI-Generated Image Detection
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　AIGI detection；High-Resolution detection；Feature aggregation
+
+摘要
+AI-generated images appear at widely varying resolutions and aspect ratios, yet fine-grained forensic cues are better preserved at native scale. Resizing large images can suppress these cues, motivating detectors to encode large images as local views at native scale. However, exhaustively processing all native regions makes inference cost grow with image area. This raises a natural question: can a detector preserve access to native detail without requiring full spatial coverage? We introduce **NOVAD** (**N**ative **O**bservation with **V**ariable **A**llocation for **D**etection), a detector that learns to operate on subsets of native local views together with a global view. During training, NOVAD is exposed to different numbers and spatial configurations of local views, teaching a shared detector to combine global features with local evidence from changing view subsets. These subsets reuse features encoded once per view, enabling multi-set supervision without repeated view encoding. Geometry-aware fusion combines local detail, whole-image context, and spatial information, allowing one model to handle changing view sets, resolutions, and aspect ratios. At inference, attribution from the global-only prediction guides local tile selection before local encoding, while the inference budget determines how many tiles are processed. The same model operates across inference budgets without retraining. Experiments show that NOVAD retains strong detection performance with only a few native local views. Trained on OpenFake, it achieves **98.44%** mean accuracy across Chameleon, CommunityAI, SocialRF, and WildRF, and **98.05%** unweighted mean accuracy across the eight resolution strata of HiRes-50K.
+
+论文链接　https://openreview.net/forum?id=vRqTYnW9ss
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=vRqTYnW9ss&noteId=YR0GxBbGFt
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

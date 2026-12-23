@@ -1,0 +1,14 @@
+﻿题目　MendelFuzz: The Return of the Deterministic Stage
+会议　2025 FSE
+展示形式　【Oral】
+论文类别　主会论文
+
+关键词（自动提取自题目和摘要）　Deterministic Stage；M endel F uzz；seed；coverage-increasing inputs；MendelFuzz
+
+摘要
+Can a fuzzer cover more code with minimal corruption of the initial seed? Before a seed is fuzzed, the early greybox fuzzers first systematically enumerated slightly corrupted inputs by applying every mutation operator to every part of the seed, once per generated input. The hope of this so-called “deterministic” stage was that simple changes to the seed would be less likely to break the complex file format; the resulting inputs would find bugs in the program logic well beyond the program’s parser. However, when experiments showed that disabling the deterministic stage achieves more coverage, i.e., applying multiple mutation operators at the same time to a single input, most fuzzers disabled the deterministic stage by default. Instead of ignoring the deterministic stage, we analyze its potential and substantially improve deterministic exploration. Our deterministic stage is now the default in AFL++, reverting the earlier decision of dropping deterministic exploration. We start by investigating the overhead and the contribution of the deterministic stage to the discovery of coverage-increasing inputs. While the sheer number of generated inputs explains the overhead, we find that only a few critical seeds (20%), and only a few critical bytes in a seed (0.5%) are responsible for the vast majority of the coverage-increasing inputs (83% and 84%, respectively). Hence, we develop an efficient technique, called M endel F uzz, to identify these critical seeds / bytes so as to prune a large number of unnecessary inputs. M endel F uzz retains the benefits of the classic deterministic stage by only enumerating a tiny part of the total deterministic state space. We evaluate M endel F uzz implementation on two benchmarking frameworks, FuzzBench and Magma. Our evaluation shows that M endel F uzz outperforms state-of-the-art fuzzers with and without the (old) deterministic stage enabled, both in terms of coverage and bug finding. M endel F uzz also discovered 8 new CVEs on exhaustively fuzzed security-critical applications. Finally, M endel F uzz has been independently evaluated and integrated into AFL++ as default option.
+
+论文链接　https://doi.org/10.1145/3715713
+录用依据　DBLP 所列正式论文集 Proc. ACM Softw. Eng. · 2-FSE · 44-64
+核对链接　https://conf.researchr.org/track/fse-2025/fse-2025-research-papers
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W4411450287

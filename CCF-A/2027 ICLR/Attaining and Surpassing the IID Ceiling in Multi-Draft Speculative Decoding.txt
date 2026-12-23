@@ -1,0 +1,16 @@
+﻿题目　Attaining and Surpassing the IID Ceiling in Multi-Draft Speculative Decoding
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　speculative decoding；exact sampling；probabilistic coupling；efficient language model inference；inference acceleration
+
+摘要
+Multi-draft speculative decoding has a computable acceptance ceiling under independent and identically distributed (IID) proposals, but turning this value into an exact, scalable sampler remains a constructive challenge. We resolve this problem with Optimal IID, which preserves the target distribution exactly and attains the IID ceiling for any candidate count without iterative optimization or an approximation tolerance. Its finite-score construction uses near-linear arithmetic preprocessing. To exceed this ceiling, Stratified changes proposal dependence through equal-mass stratification, preserving each slot's draft marginal and matching or exceeding IID coverage for every token subset. Its optimal acceptance is no lower than the IID ceiling for any target, with strict improvements on some inputs. A recursive exact verifier attains this new ceiling with near-linear arithmetic work and polylogarithmic arithmetic span. Across three model pairs from the Qwen3 and Gemma 2 families, Stratified recovers approximately 85–92% of the gap from optimal IID to a target-aware coupling oracle with the same proposal marginals. The evaluation uses four candidates, top-100 draft support, and temperature 1. In a feasibility study at this setting, a single-GH200 implementation for Qwen3-32B/1.7B averages 0.49 ms per output token for verification-plan construction and online sampling, including residual correction, and accelerates decoding by 1.58× over autoregressive sampling and 1.0092× over Sequential IID. Proposal dependence thus enables further acceptance gains after IID verification is optimal.
+
+论文链接　https://openreview.net/forum?id=NC6BzYy1m0
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=NC6BzYy1m0&noteId=6uucZoWQ97
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

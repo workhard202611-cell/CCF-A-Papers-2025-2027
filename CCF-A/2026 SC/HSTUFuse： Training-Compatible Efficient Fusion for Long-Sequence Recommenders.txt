@@ -1,0 +1,14 @@
+﻿题目　HSTUFuse: Training-Compatible Efficient Fusion for Long-Sequence Recommenders
+会议　2026 SC
+展示形式　【Oral】
+论文类别　Technical Papers
+
+关键词（自动提取自题目和摘要）　Training-Compatible Efficient Fusion；Long-Sequence Recommenders；HSTUFuse
+
+摘要
+Generative recommenders improve the modeling of long-range behavioral dependencies through unified causal sequence modeling, where the hierarchical sequential transduction unit (HSTU) serves as a core sequence encoder. However, the original HSTU implementation incurs fragmented operator execution, cross-feature reductions in LayerNorm, padding overhead from dense materialization, and redundant spatial aggregation. We present HSTUFuse, a training-compatible CUDA optimization that decomposes HSTU into three stages—pointwise projection, spatial aggregation, and pointwise transformation—with fused forward and backward implementations. It further replaces LayerNorm with Dynamic Tanh, internalizes jagged-tensor addressing, and combines valid-position computation with causal lower-triangular pruning. ML-1M training runs show stable convergence while retaining recommendation quality close to the PyTorch HSTU. On ML-20M, it achieves per-batch HSTU execution speedups of 19.53× on RTX 4090 and 22.46× on H800, measured using the sum of forward- and backward-pass times.
+
+论文链接　https://sc26.supercomputing.org/proceedings/papers/paper_pages/pap629.html
+录用依据　会议官网录用名单、论文集或正式日程
+核对链接　https://sc26.supercomputing.org/proceedings/papers/index.html
+摘要来源　会议官网

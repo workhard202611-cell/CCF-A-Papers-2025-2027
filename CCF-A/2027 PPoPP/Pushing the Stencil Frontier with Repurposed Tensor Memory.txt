@@ -1,0 +1,14 @@
+﻿题目　Pushing the Stencil Frontier with Repurposed Tensor Memory
+会议　2027 PPoPP
+展示形式　【Oral】
+论文类别　主会初步日程 · Talk
+
+关键词（自动提取自题目和摘要）　TMEM；Stencil Frontier；Repurposed Tensor Memory；Tensor Core pipelines；register capacity
+
+摘要
+AI workloads are reshaping GPU architectures, filling them with specialized components that scientific applications struggle to exploit. We show that one such component, NVIDIA Blackwell's Tensor Memory (TMEM), a software-managed on-chip memory built for Tensor Core pipelines, can be repurposed as a general-purpose memory tier that pushes the temporal-blocking frontier of GPU stencils. This repurposing is non-trivial: TMEM's performance outside Tensor Core pipelines is uncharacterized, and its asynchronous, collective, shape-constrained interface defeats shared-memory intuition. We first characterize TMEM from a CUDA-core perspective, measuring transfer latency and sustained throughput, and identify collective TMEM-register transfers as the only practical data path. Based on these findings, we propose RECEM, a Register-Centered Execution Model that treats TMEM as a software-managed extension of register capacity: inactive live state resides in TMEM, while registers hold only the active working set, on which CUDA cores perform all computation. Applied to temporally blocked stencils, whose state-of-the-art implementations are bounded by register capacity, RECEM enables deeper temporal blocking or greater occupancy. On eight representative 2D and 3D stencils on NVIDIA GB200, the best RECEM realization outperforms the strongest eligible state-of-the-art implementation in 15 of 16 FP32/FP64 comparisons. It achieves geometric-mean speedups of 2.08x in FP32 and 1.53x in FP64, with maximum speedups of 3.79x and 2.36x, respectively. The code is available at https://github.com/neozhang307/PPoPP27-RECEM.
+
+论文链接　https://ppopp27.sigplan.org/info/ppopp-2027-preliminary-program#:~:text=Pushing%20the%20Stencil%20Frontier%20with%20Repurposed%20Tensor%20Memory
+录用依据　会议官网录用名单、论文集或正式日程
+核对链接　https://ppopp27.sigplan.org/info/ppopp-2027-preliminary-program
+摘要来源　同题预印本，可能与最终版不同　https://arxiv.org/abs/2612.33381

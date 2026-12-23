@@ -1,0 +1,16 @@
+﻿题目　Context into Weights: Self-Distillation for Teaching a Small Model a Programming Language It Cannot Write
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Programming Languages；Natural Language Processing
+
+摘要
+Small language models can transfer algorithmic knowledge across programming languages, yet may fail to express that knowledge in languages whose syntax and libraries are poorly represented in their pretraining. The standard post-training recipe, supervised fine-tuning (SFT) followed by reinforcement learning with group relative policy optimisation (GRPO), breaks at both stages here: there is no high quality corpus to fine-tune on, and when no sampled program passes its tests, GRPO has no learning signal. Yet **the missing knowledge is small and usable in context**: with a short syntax sheet in its prompt, base Qwen3-8B solves 28 of 30 elementary Ballerina programming language problems, and none without it. We therefore replace both stages with self-distillation, in which **the model with the language documentation in its context teaches the same model without it**. Self-distilled supervised fine-tuning (SD-SFT) fine-tunes the model on its own documentation-conditioned programs that pass the tests. Self-distillation policy optimisation (SDPO) then trains every token of the model's own attempts toward a teacher that also sees the documentation and the compiler's feedback. On Ballerina, where Gemma 4 E4B scores 0% pass@1, SD-SFT reaches 55.4% and SDPO **60.8%**. The same incremental ordering holds across other models and languages. Because the recipe needs no corpus in the target language, only a compiler, tests and the syntax sheet, it offers a route to adapting small models to low-resource languages. We release all the language agnostic training data, implementation and the model weights.
+
+论文链接　https://openreview.net/forum?id=mw63qSHu1t
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=mw63qSHu1t&noteId=CKBr8wk3gQ
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

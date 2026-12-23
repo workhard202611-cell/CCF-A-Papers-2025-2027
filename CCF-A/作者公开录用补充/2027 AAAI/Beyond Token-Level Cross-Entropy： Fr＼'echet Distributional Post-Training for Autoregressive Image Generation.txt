@@ -1,0 +1,15 @@
+﻿题目　Beyond Token-Level Cross-Entropy: Fr\'echet Distributional Post-Training for Autoregressive Image Generation
+会议　2027 AAAI
+展示形式　未核实具体展示形式
+录用类别　作者明确声明已录用，未计入主目录统计
+论文类别　作者说明未细分或未核实轨道
+
+关键词（自动提取自题目和摘要）　Token-Level Cross-Entropy；echet Distributional Post-Training；Autoregressive Image Generation
+
+摘要
+Autoregressive image generators are commonly pretrained with token-level cross-entropy under teacher forcing, yet evaluated by the distributional quality of decoded images. This creates an objective mismatch, because categorical errors have unequal image-level consequences, and a context mismatch, because inference conditions on model-generated histories. We adapt the FD loss of Yang et al.\ to post-train a pretrained discrete generator using representation-space Fr\'echet distance as the sole objective. A dual-pass scheme first constructs detached rollout contexts through gradient-free generation under the model's native inference configuration, then performs differentiable replay with a probability-level straight-through estimator (STE) that reuses the sampled tokens in the forward pass while propagating image-level gradients through temperature-scaled probabilities. Only the generator is updated, while the tokenizer and feature extractors remain frozen. Across eight completed configurations from four generator families on class-conditional ImageNet at $256\times256$, FD-loss post-training reduces FID and $\mathrm{FD}_{r6}$ by 41.4% and 52.0% on average. TiTok-B-64 reaches the lowest post-training FID, improving from 2.42 to 1.43 without adding parameters or inference steps.
+
+论文链接　https://arxiv.org/abs/2608.00562
+录用依据　arXiv 作者提交的公开说明，记录更新于 2026-12-03
+摘要来源　作者预印本，可能与会议最终版本不同
+备注　录用说明原文或节选　Accepted to AAAI 2027. Code: https://github.com/CVL-UESTC/FDPT-AR

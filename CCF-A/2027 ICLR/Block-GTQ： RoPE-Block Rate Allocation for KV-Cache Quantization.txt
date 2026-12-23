@@ -1,0 +1,16 @@
+﻿题目　Block-GTQ: RoPE-Block Rate Allocation for KV-Cache Quantization
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　KV-cache quantization；efficient LLM inference；long-context language models；mixed-precision bit allocation；rotary position embeddings (RoPE)
+
+摘要
+Larger models and longer contexts make the KV cache a memory and bandwidth bottleneck. We introduce \emph{Block-GTQ}, a framework that uses the two-dimensional frequency blocks of rotary position embeddings (RoPE) to allocate cached-key precision. A blockwise logit-error bound motivates a label-free query--key energy score, which we combine with codec-dependent rate penalties. Under equal-cost budgets and diminishing marginal gains, largest-marginal-gain allocation exactly minimizes the separable integer proxy. Our TurboQuant-MSE (TQ-MSE) instantiation groups equal-rate blocks and supports attention over packed caches without materializing a decoded fp16 KV cache. Across ten model/path configurations, K-only diagnostics reduce layer-averaged logit mean absolute error by about $32$--$80\%$ relative to uniform TQ-MSE, improving all $367$ layers at both 2- and 3-bit average logical key rates. At K2V2 (2 average logical bits per K/V coordinate) on Llama-3.1-8B-Instruct, Block-GTQ raises the six-task needle-in-a-haystack (NIAH) average from $70.6$ to $97.4$ and LongBench-EN from $33.7$ to $44.9$; K2V2 gains also hold on the tested 32B and 70B models. On DeepSeek-R1-Distill-Qwen-7B at K3V2, without fp16 sink or recent-token buffers, it achieves $49.6/38.8\%$ avg@8 on AIME 2024/2025 versus fp16’s $54.2/37.9\%$, where uniform TQ-MSE scores zero on both. On Qwen2.5-3B-Instruct, packed K3V3 serving on one H800 reduces resident KV footprint by a factor of $3.24$ and retains perplexity close to fp16 at 128K, while uniform TQ-MSE degrades severely. At a 1M-token context, Block-GTQ reduces decode latency by 8.0\% relative to FP16 FlashAttention-2.
+
+论文链接　https://openreview.net/forum?id=rS9IUWWuiX
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=rS9IUWWuiX&noteId=cI4CqSqXLQ
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

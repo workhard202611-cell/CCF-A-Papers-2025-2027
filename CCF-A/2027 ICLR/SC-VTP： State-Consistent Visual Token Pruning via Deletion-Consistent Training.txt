@@ -1,0 +1,16 @@
+﻿题目　SC-VTP: State-Consistent Visual Token Pruning via Deletion-Consistent Training
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Visual Token Pruning；Document Understanding；Hybrid Vision-Language Models；Differentiable Selection；Efficient Inference
+
+摘要
+Learned visual-token pruning relies on differentiable training surrogates that faithfully reflect deployment-time physical deletion. In hybrid vision-language decoders that combine causal self-attention with depthwise causal convolutions and recurrent memory (such as Gated DeltaNet), standard attention masking blocks key access while leaving discarded tokens active in convolutional history and recurrent state updates, creating a severe training-deployment mismatch. We introduce State-Consistent Visual Token Pruning (SC-VTP), a training-time execution operator that coordinates attention key access, convolutional history advancement, and recurrent memory decay and writes through a single shared differentiable retention gate. We formalize a compositional deletion contract showing when binary-gated dense execution recovers exact native physical deletion while preserving original logical rotary coordinates, and deploy the learned selector using unmodified native hard top-K gathering with zero custom inference hooks. On frozen Qwen3.5-9B with a 0.52M-parameter selector trained on 26,143 DocVQA questions, SC-VTP outperforms identically controlled attention-only training by +5.74 ANLS on average across three paired seeds (+8.82 on the primary seed, reaching 93.67 ANLS vs. 94.68 full input) and improves by +10.38 ANLS on a separately trained Qwen3.8-27B pair. Full-data 2x2 component ablations, crossed soft/hard execution diagnostics, and two additional full-data soft-path and temperature controls (93.89 ANLS for convex decay, +9.04 over attention-only; 93.13 ANLS at terminal temperature 0.03) isolate the gain directly to training-operator consistency. SC-VTP also surpasses native-deletion policy gradients at 50% retention on DocVQA (93.67 vs. 93.05 ANLS) and zero-shot TextVQA transfer (84.18% vs. 83.66%), while candidly revealing where direct-deletion policy gradients excel (zero-shot 25% compression) and where end-to-end latency remains bounded by vision encoding and unfused recurrent decoding (1.16x for 1-token and 1.04x for 32-token generation).
+
+论文链接　https://openreview.net/forum?id=kTGyTfi86X
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=kTGyTfi86X&noteId=bh3m3QoUc9
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

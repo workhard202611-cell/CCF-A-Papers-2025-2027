@@ -1,0 +1,14 @@
+﻿题目　Type-Alias Analysis: Enabling LLVM IR with Accurate Types
+会议　2025 ISSTA
+展示形式　【Oral】
+论文类别　主会论文
+
+关键词（自动提取自题目和摘要）　Type-Alias Analysis；LLVM IR；Type Copilot；single-type design；opaque pointers
+
+摘要
+LLVM Intermediate Representation (IR) underpins the LLVM compiler infrastructure, offering a strong type system and a static single-assignment (SSA) form that are well-suited for program analysis. However, its single-type design assigns exactly one type to each IR variable, even when the variable may legitimately correspond to multiple types. The recent introduction of opaque pointers exacerbates this limitation: all pointers in the IR are uniformly represented with a generic pointer type (ptr) that erases concrete pointee type information, making many type-based analyses ineffective. To address the limitations of single-type design, we introduce type-alias analysis, a multiple-type design that maintains type-alias sets for IR variables and infers types across IR instructions. We have developed Type Copilot, a prototype that recovers concrete pointee types for opaque-pointer-enabled LLVM IR generated from C programs. Type Copilot achieves 98.57% accuracy with 94.98% coverage, allowing existing analysis tools to retain their effectiveness despite the adoption of opaque pointers. To foster further research and security applications, we have open-sourced Type Copilot, providing the community with a practical foundation for precise, type-aware security analyses on modern LLVM IR.
+
+论文链接　https://doi.org/10.1145/3728974
+录用依据　DBLP 所列正式论文集 Proc. ACM Softw. Eng. · 2-ISSTA · 2203-2226
+核对链接　https://conf.researchr.org/track/issta-2025/issta-2025-papers
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W4411522861

@@ -1,0 +1,14 @@
+﻿题目　Phantom Neighbors: Information Leakage and Its Prevention in Access-Controlled Vector Databases
+会议　2027 SIGMOD
+展示形式　未核实具体展示形式
+论文类别　SIGMOD Research Papers · Round 2
+
+关键词（自动提取自题目和摘要）　Phantom Neighbors；restricted vectors；Access-Controlled Vector Databases；Information Leakage；Prevention
+
+摘要
+Access-controlled vector databases ensure that each user retrieves only authorized vectors, yet we show that permitted similarity search results systematically leak information about restricted vectors the user cannot access. Restricted vectors still shape the geometry of the embedding space, so they leave detectable signatures, which we call phantom neighbors, in filtered results. These signatures open three leakage channels (distance distribution skew, neighborhood topology distortion, and cross-query triangulation) through which an authorized user can detect restricted vectors from a single query, infer their direction, and localize them by combining multiple queries. We formalize the channels and prove a leakage--utility lower bound: any mechanism with nontrivial recall must leak. Our defense combines differentially private top- k selection, a per-query privacy budget allocated by local leakage risk, and synthetic decoy vectors. We prove that no mechanism that only perturbs relevance scores can close all three channels, so a structural remedy (decoys) is needed; that the risk-based allocation is optimal under per-query leakage and total-budget constraints; and that, given the retrieved candidates, the composed mechanism satisfies (?, ?)-differential privacy across queries. The framework plugs into existing approximate nearest neighbor (ANN) indexes without changing the embedding model. On clinical, legal, enterprise, and vision datasets, it lowers the attack AUC (0.5 is random guessing) from up to 0.89 to 0.53--0.55 while still returning at least 80% of the true top-10 neighbors (Recall@10 ≥ 0.80) at ? = 1.0; it costs at most 8.3% in throughput up to 20M vectors and is robust across embedding models of 384 to 3072 dimensions. Code, datasets, and scripts are available at https://doi.org/10.5281/zenodo.23440702.
+
+论文链接　https://doi.org/10.1145/3856361
+录用依据　SIGMOD 2027 研究论文录用名单与 PACMMOD 第 4 卷第 6 期出版记录
+核对链接　https://2027.sigmod.org/sigmod_papers.shtml
+摘要来源　ACM 在 Crossref 登记的正式摘要　https://api.crossref.org/works/10.1145/3856361

@@ -1,0 +1,14 @@
+﻿题目　Acyclic Cost-Effective Requester-Stalls Hardware Transactional Memory
+会议　2026 MICRO
+展示形式　【Oral】
+论文类别　Session 7D: Cache & Memory-Level Parallelism
+
+关键词（自动提取自题目和摘要）　Requester-Stalls Hardware Transactional Memory；requester-stalls policies；Conflict resolution；HighwayTM
+
+摘要
+Conflict resolution remains a central challenge in best-effort Hardware Transactional Memory (HTM). Commercial implementations favor requester-wins for its simplicity but suffer from excessive squashed work due to transaction aborts and cannot guarantee progress under contention. Requester-stalls alternatives avoid many of these aborts, yet existing designs face a fundamental burden: cyclic dependencies between stalled transactions. In state-of-the-art requester-stalls policies, conservative cycle detection frequently leads to futile stalls. This work presents HighwayTM, a requester-stalls conflict resolution policy that can guarantee progress under contention whilst avoiding cyclic dependencies and futile stalls. Our key insight is that combining a lightweight dynamic priority (which we call a lane) with the static, yet simple and already available CoreID yields both cycle freedom and dependency awareness at negligible hardware cost. Lanes are assigned at conflict time and elevate transactions already part of a dependency chain over newcomers, effectively addressing the inherent problems from dynamically established dependencies. The entire mechanism fits in a 7-bit register per core with no centralized clock or global state. Evaluated in gem5 full-system simulation with a variety of benchmarks on a 16-core system, HighwayTM can reduce execution time by 22% and 15% over commercial-like requester-wins and state-of-the-art requester-stalls policies, respectively, while halving futile stalled cycles and reducing stalled transactions to under a third, with consistent results on additional concurrent data structures and in-memory applications.
+
+论文链接　https://www.microarch.org/micro59/program/#:~:text=Acyclic%20Cost-Effective%20Requester-Stalls%20Hardware%20Transactional%20Memory
+录用依据　会议官网录用名单、论文集或正式日程
+核对链接　https://www.microarch.org/micro59/program/
+摘要来源　PaperHub 整理库所列英文摘要（按 MICRO 2026 报告场次和题名比对，可能与最终版有差异） https://xuanway.github.io/paperhub/MICRO/2026/Session-7D/acyclic-cost-effective-requester-stalls-hardware-transactional-memory/

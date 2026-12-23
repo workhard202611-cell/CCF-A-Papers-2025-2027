@@ -1,0 +1,16 @@
+﻿题目　Termination Calibration Recovers Answers That Reasoning Models Compute but Never Express
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　reinforcement learning from verifiable rewards；reasoning models；inference efficiency；token budgets；reward design；large language models
+
+摘要
+Large reasoning models trained with reinforcement learning from verifiable rewards (RLVR) achieve state-of-the-art performance, but they are evaluated under generous token limits while deployment imposes hard budgets. We show that under such budgets, these models fail primarily through ***termination failure*** rather than capability failure: nearly half of a distilled model's truncated generations already contain the correct answer---computed, but never expressed. Existing efficiency methods do not resolve this. Length-penalized rewards teach models to be shorter, yet their stopping points remain coupled to whatever budget is available; and we find the standard correctness-only RLVR recipe can actively worsen termination, lengthening typical traces and dropping tight-budget accuracy below that of the untrained base model. We introduce ***termination calibration*** through **R3**, a single trajectory-level reward granting full credit only when a correct answer terminates within a threshold that tracks the policy's own recent correct-solution lengths. Our design (i) requires no auxiliary judge, token-level labels, or curriculum, and (ii) includes a matched correctness-only control that isolates the causal mechanism. Against six specialized efficiency methods, R3 scores higher in 81 of 90 budget--dataset comparisons while generating the fewest tokens on MATH; its learned stopping rule is budget-invariant yet extends adaptively to problems harder than any seen in training, and the effect replicates across three backbones. Efficient reasoning, we argue, is less about learning to be brief than learning when to stop.
+
+论文链接　https://openreview.net/forum?id=af6VzO3o3W
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=af6VzO3o3W&noteId=f69uLMlusB
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

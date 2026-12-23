@@ -1,0 +1,16 @@
+﻿题目　Statistical Rank Transport for Efficient Conformal Recalibration After Model Updates
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　conformal prediction；uncertainty quantification；recalibration；model updates；prediction sets；model compression；pruning；efficient inference
+
+摘要
+A model update makes cached conformal scores stale, and full recalibration reruns the updated model on all $n$ calibration examples. We study arbitrary fixed updates through statistical rank transport. A small sample fits a monotone (isotonic) map from cached scores to updated scores. An independent residual sample of size $r_E$ then sets a band radius equal to its largest residual. Some calibration points may fall outside their bands. An order-statistic argument that tolerates a bounded number of such violations localizes the updated threshold to a contiguous block of the cached order, and only that block is rescored. The largest residual gives a distribution-free beta-binomial bound on the number of violations, even for discrete residual laws. The violation allowance therefore follows directly from $r_E$ and a failure probability $\delta_V$. The threshold targets the usual conformal rank $k$, and a rank margin set by a second failure probability $\delta_Q$ gives a training-conditional (PAC) guarantee. With probability at least $1-\delta_V$, the recalibrated set contains the full-recalibration set. When the block would be too large, the method rescores every calibration point and returns a protected rank that keeps both guarantees. We evaluate backbone low-rank adaptation (LoRA) of Llama-3-8B and quantization and pruning of ViT-B/16. There, the marginal setting uses about 6--18\% of the forward passes of full recalibration, while stale thresholds undercover. For marginal coverage alone, a random calibration subset of the same size (mini split) gives smaller sets. Against PAC mini split at the same budget and failure probability, PAC transport lowers mean set growth by about 3 percentage points in the evaluated moderate-cache regime. At fixed $r_E$ this advantage reverses for much larger caches, and scaling $r_E$ with $\sqrt n$ extends it.
+
+论文链接　https://openreview.net/forum?id=gxTTerbmox
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=gxTTerbmox&noteId=cfL7C8s1rg
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

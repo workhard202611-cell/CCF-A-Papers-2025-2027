@@ -1,0 +1,15 @@
+﻿题目　Tux: Efficient Drop-in Networking for Database Systems
+会议　2026 VLDB
+展示形式　【Oral】 【Poster】
+论文类别　PVLDB Vol. 19 No. 3（至少 8 页）
+
+关键词（自动提取自题目和摘要）　Database Systems；Tux；Efficient Drop-in Networking；compatibility；byte-stream interface
+
+摘要
+Modern high-performance OLTP systems are increasingly bottlenecked by kernel network stack and the high cost of dispatching requests to database worker threads. While kernel-bypass TCP stacks improve performance, they often sacrifice compatibility and robustness, in addition to leaving performance opportunities on the table due to TCP’s byte-stream interface. We present Tux,a kernel-bypass networking stack designed for database systems that achieves high performance without giving up compatibility and robustness. Tux addresses these challenges by (1) introducing a message-based transport protocol that decouples reliability from in-order delivery and natively preserves message boundaries without framing or copy overhead inherent in byte-stream interface; (2) providing a flexible pushdown abstraction that lets database engines execute DBMS-specific logic closer to the NIC to avoid context-switch overhead and to exploit message-based interface; and (3) leveraging eBPF/XDP to reuse well-maintained kernel NIC drivers for compatibility and operational ease. We implement Tux in a library called Libtux, offering both zero-change “compatibility” mode and minimal-change “pushdown” mode. Our implementation, Libtux, evaluated on VoltDB, Redis, ScyllaDB, Memcached, and LeanStore, improves throughput up to 2.3x, reduces median and 99th percentile latencies by up to 2.6x and 4.7x, compared to existing kernel-bypass systems with minimal modifications to the evaluated DBMSes.
+
+论文链接　https://www.vldb.org/pvldb/vol19/p334-zhou.pdf
+录用依据　会议官网录用名单、论文集或正式日程
+核对链接　https://www.vldb.org/pvldb/volumes/19/
+摘要来源　PVLDB 论文首页，按双栏提取　https://www.vldb.org/pvldb/vol19/p334-zhou.pdf
+备注　Oral 依据为会议官网的论文报告场次或报告时间表。 https://vldb.org/2026/program.html Poster 依据为会议公布的逐篇海报安排。

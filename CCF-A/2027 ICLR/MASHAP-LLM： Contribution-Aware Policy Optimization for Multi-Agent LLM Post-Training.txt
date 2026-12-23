@@ -1,0 +1,16 @@
+﻿题目　MASHAP-LLM: Contribution-Aware Policy Optimization for Multi-Agent LLM Post-Training
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　LLM multi-agent systems；reinforcement learning；credit assignment；Shapley values；LLM post-training
+
+摘要
+Multi-agent large language model (LLM) systems face a credit assignment problem during training. Shared rewards give every agent the same feedback regardless of its contribution, so policy updates have no explicit signal of which agent's behavior to reinforce. Measuring each agent's contribution by rerunning the task with subsets of agents, called coalition rollouts, is costly. We propose MASHAP-LLM, a multi-agent LLM post-training algorithm that rewards each agent according to its contribution and needs coalition rollouts only early in training. MASHAP-LLM builds on proximal policy optimization (PPO) and assigns rewards using Shapley values. At its core is LLM-SHAP, a learned component that reads the task and the agents' trajectories and estimates the coalition values used to compute these contributions. LLM-SHAP is trained on coalition rollouts scored by a verifier during an early fitting phase and then frozen. After freezing, LLM-SHAP scores each coalition from the full-team trajectory with the outputs of absent agents masked, so no smaller team is generated or verified. MASHAP-LLM turns the resulting Shapley credits into per-agent rewards through a rescaling that preserves the total team reward. We evaluate 3B models from the Qwen2.5 family on three math benchmarks and three coding benchmarks. Under method-specific fixed training schedules, MASHAP-LLM exceeds the strongest baseline in each of nine settings by 2.69 percentage points on average with two agents and 4.48 points with three agents. When every method trains to the same GPU-hour budget, three-agent MASHAP-LLM leads all six baselines on all four evaluated benchmarks, by 1.79 points on MATH500 and 0.64 points on Codeforces over the strongest competitor.
+
+论文链接　https://openreview.net/forum?id=Q3ojlBqivs
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=Q3ojlBqivs&noteId=RwhJ7EPWZQ
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

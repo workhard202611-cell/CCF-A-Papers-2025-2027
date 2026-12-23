@@ -1,0 +1,15 @@
+﻿题目　GraphCom: Communication Hierarchy-aware Graph Engine for Distributed Model Training
+会议　2025 WWW
+展示形式　【Oral】 【Poster】
+论文类别　Research Track
+
+关键词（作者关键词（OpenReview / Paper Copilot））　Communication hierarchy；message aggregation；communication domain；graph processing；Graph500
+
+摘要
+Efficient processing of large-scale graphs with billions to trillions of edges is essential for training graph-based large language models (LLMs) in web-scale systems. The increasing complexity and size of these models create significant communication challenges due to the extensive message exchanges required across distributed nodes. Current graph engines struggle to effectively scale across hundreds of computing nodes because they often overlook variations in communication costs within the interconnection hierarchy. This paper presents GraphCom, a communication-efficient message graph engine for graph processing on supercomputers. Our key idea is to leverage the network topology information to perform communication hierarchy-aware message aggregation, where messages are (i) gathered to the responsible nodes (referred to as monitors) in the source domains, (ii) transferred between monitors, and (iii) scattered to the target nodes in the target domains. GraphCom's aggregation is more aggressive in that each source domain (instead of the source node). We have implemented GraphCom on top of MPI. We demonstrate GraphCom's effectiveness with synthetic benchmarks and real-world graphs, utilizing up to 79,024 nodes and over 1.2 million processor cores, demonstrating that GraphCom surpasses leading graph- parallel systems and state-of-the-art counterparts in both throughput and scalability. Moreover, we have deployed GraphCom on a production supercomputer, where it consistently outperforms the top solutions on the Graph500 list. These results highlight the potential GraphCom has to significantly improve the efficiency of distributed large-scale graph-based LLM training by optimizing communication between distributed systems, making it an invaluable graph engine for distributed training tasks on web-scale graphs.
+
+论文链接　https://doi.org/10.1145/3696410.3714741
+录用依据　DBLP 所列正式论文集 WWW · 786-795
+核对链接　https://dblp.org/rec/conf/www/GanLWZSYLL25
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W4410090059
+备注　展示形式按作者及摘要核对 Paper Copilot 收录的 OpenReview 信息。https://openreview.net/forum?id=CSwXx8DhYj 按主会公开的逐篇海报分配表核对，原论文编号 2444。 https://archives.iw3c2.org/www2025/poster-session/ 排程原题为 Communication Hierarchy-aware Graph Engine for Distributed Model Training。 主会报告时段见 https://archives.iw3c2.org/www2025/full-schedule/

@@ -1,0 +1,14 @@
+﻿题目　GhostAccess: Attacking the GPU on the Multi-tenant Cloud via CPU LLC under Unified Memory
+会议　2026 MICRO
+展示形式　【Oral】
+论文类别　Session 4B: Side-Channel Attacks & Confidential Computing
+
+关键词（自动提取自题目和摘要）　GhostAccess；GPU；CPU LLC；Unified Memory；Multi-tenant Cloud
+
+摘要
+The emergence of CUDA Unified Memory (UM) provides a unified virtual address space shared by CPUs and GPUs, simplifying programming and enabling memory oversubscription to mitigate GPU memory shortages. However, such technologies may involve a substantial number of CPU-side operations. Whether these behaviors introduce new security risks merits careful investigation. To answer this question, we reverse-engineered a UM performance API, cudaMemAdviseSetPreferredLocation, which enables the GPU to directly access system memory via the CPU page tables by establishing a mapping. Through this reverse engineering, we discover that when the GPU issues write operations to CPU memory through UM mapping, the data is loaded into the CPU last-level cache (LLC), thereby exposing a new attack surface to adversaries. Building on this observation, we propose GhostAccess, a cross-tenant GPU attack framework. GhostAccess can establish a high-bandwidth channel between a trojan residing on the victim tenant's GPU and a spy in another tenant, achieving a channel capacity of up to 1.02 Mbps with an error rate of 0.3%, which is 12.7x faster than the state-of-the-art GPU-assisted cross-tenant covert channel. In addition, we design a cross-tenant GPU side-channel attack for GhostAccess. We evaluate GhostAccess in four scenarios: fingerprinting six machine-learning applications, extracting parameters from K-means and CNN models, and fingerprinting LLM workloads. GhostAccess achieves accuracies of 99.6%, 99.8%, 99.6%, and 99.8%, respectively.
+
+论文链接　https://www.microarch.org/micro59/program/#:~:text=GhostAccess%3A%20Attacking%20the%20GPU%20on%20the%20Multi-tenant%20Cloud%20via%20CPU%20LLC%20under%20Unified%20Memory
+录用依据　会议官网录用名单、论文集或正式日程
+核对链接　https://www.microarch.org/micro59/program/
+摘要来源　PaperHub 整理库所列英文摘要（按 MICRO 2026 报告场次和题名比对，可能与最终版有差异） https://xuanway.github.io/paperhub/MICRO/2026/Session-4B/ghostaccess-attacking-the-gpu-on-the-multi-tenant-cloud-via-cpu-llc-under-unified-memory/

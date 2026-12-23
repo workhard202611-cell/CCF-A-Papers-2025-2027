@@ -1,0 +1,16 @@
+﻿题目　Concordia: Self-Improving Synthetic Tables for Federated LLMs
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　federated learning；synthetic tabular data；large language models；LoRA adaptation；GRPO；utility scorer；cross-silo privacy；class imbalance；limited-shot communication
+
+摘要
+Adapting large language models (LLMs) to tabular prediction in regulated cross-silo settings is difficult when institutions cannot share raw records, validation sets, synthetic tables, generators, or downstream model updates. This challenge is amplified by non-IID client distributions, extreme class imbalance, and limited communication budgets, where only one or two rounds may be feasible. Synthetic tables offer a natural on-premise training substrate, but existing pipelines often treat generation as static or optimize proxy objectives disconnected from the evolving downstream learner. We propose Concordia, a three-level, few-round framework that turns private validation utility into an online signal for refining client-local synthetic generation. Each client performs local LoRA adaptation on synthetic tables, learns a capacity-limited utility scorer from private validation feedback to reweight synthetic samples, and uploads only this scorer. The server pools and redistributes scorers within each task, and each client uses the pooled scorer feedback to refine its own generator with group-relative policy optimization (GRPO). Across finance and healthcare tabular benchmarks, Concordia improves early-round MCC under severe heterogeneity and imbalance, with the clearest gains on the long-tail Travel task where positives are near 0.01; the finance tasks are single-client streams and measure local self-improvement, while healthcare evaluates multi-client scorer pooling. Generator audits further suggest that scorer-guided refinement changes the support of synthetic training data, preserving coherent feature dependencies in finance and emphasizing multi-feature risk patterns in healthcare.
+
+论文链接　https://openreview.net/forum?id=GBn937E0mq
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=GBn937E0mq&noteId=hTBOxIvTPQ
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

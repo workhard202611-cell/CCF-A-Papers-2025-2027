@@ -1,0 +1,16 @@
+﻿题目　CSQuant: Cross-Block Smoothing for Accurate and Efficient Low-Bit LLM Quantization
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Efficient Low-Bit LLM Quantization；Post-Training Quantization；Low-Bit Inference
+
+摘要
+Low-bit quantization is essential for efficient large language model (LLM) inference, but aggressive quantization remains vulnerable to activation outliers that amplify quantization error. Orthogonally rotating activations alleviates quantization error but incurs additional online computation, particularly in adaptive methods that use intermediate permutations, which prevent multiple rotations from being combined and introduce explicit data movement. We propose CSQuant, an accurate and efficient post-training quantization framework comprising two key modules: Cross-Block Smoothing and LiteBoA. Cross-Block Smoothing replaces intermediate permutations with a normalized cross-block Hadamard transform, enabling cross-block outlier redistribution while allowing two adaptive rotations to be merged into a single online transformation. This separable structure further enables CUDA kernel fusion with adjacent operations, reducing intermediate tensor materialization and global-memory traffic. LiteBoA selectively applies attention-aware second-order compensation to value projection matrices and employs head-shared Hessians to reduce calibration cost while preserving quantization accuracy. Experiments on LLaMA-1/2/3 demonstrate improved quantization accuracy across W4A4KV4 and weight-only settings, with particularly strong performance at 2-bit weights. CSQuant achieves a 2.25$\times$ prefill speedup over FP16 under W4A4KV4 quantization with a sequence length of 2048 and a batch size of 4, while our fusion strategy further accelerates existing Hadamard-based rotation methods. CSQuant also substantially reduces peak GPU memory during post-training quantization.
+
+论文链接　https://openreview.net/forum?id=qNTM1tmIOT
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=qNTM1tmIOT&noteId=N7H2KL5u9h
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

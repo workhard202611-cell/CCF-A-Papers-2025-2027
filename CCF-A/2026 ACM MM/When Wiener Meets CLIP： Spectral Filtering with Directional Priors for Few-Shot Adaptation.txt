@@ -1,0 +1,14 @@
+﻿题目　When Wiener Meets CLIP: Spectral Filtering with Directional Priors for Few-Shot Adaptation
+会议　2026 ACM MM
+展示形式　【Poster】
+论文类别　Main Track
+
+关键词（自动提取自题目和摘要）　Few-Shot Adaptation；Directional Priors；Wiener Meets CLIP；Spectral Filtering；residual directions
+
+摘要
+Few-shot adaptation of vision-language models (VLMs) aims to surpass zero-shot performance with minimal labels while preserving out-of-distribution (OOD) robustness. However, existing methods share a critical yet overlooked assumption: that all feature directions can be corrected uniformly using statistics estimated from a tiny support set. This ignores feature prior asymmetry: directions aligned with the frozen text space inherit a strong semantic prior from large-scale pretraining and are inherently trustworthy, while residual directions must be estimated from noisy few-shot examples with no equivalent prior. Applying uniform corrections risks contaminating this reliable prior with noisy estimates. This insight aligns with the classic Wiener filtering framework, which optimally balances signal preservation and noise suppression based on directional reliability. To this end, we propose WienerCLIP for few-shot adaptation, a Wiener-inspired spectral filter that assigns adaptive gains based on directional priors. WienerCLIP constructs a semantic anchor subspace from frozen text weights—directions here receive the Wiener-limit gain of 1, reflecting their strong pretraining prior. For residual directions, we estimate signal-to-noise ratios from the support set and apply a calibrated Wiener gain, which quantifies support-anchor alignment and acts as a prior confidence parameter. This yields stronger shrinkage when the prior is well-aligned with the support and gracefully relaxes to identity when alignment is low. The operator is closed-form, training-free, and plug-and-play with any adaptation head. Extensive experiments on 5 baselines, 11 in-domain, and 4 OOD benchmarks demonstrate consistent gains in the few-shot regime while preserving zero-shot OOD robustness with <0.1% runtime overhead.
+
+论文链接　https://doi.org/10.1145/3767308.3835458
+录用依据　会议官网录用名单、论文集或正式日程
+核对链接　https://2026.acmmm.org/site/technical-programme.html
+摘要来源　会议官网

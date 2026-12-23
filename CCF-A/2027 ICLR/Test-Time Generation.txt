@@ -1,0 +1,16 @@
+﻿题目　Test-Time Generation
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　test-time training；fast weights；conditional generation；rectified flow；in-context retrieval；long-context language modeling
+
+摘要
+Long-context models increasingly rely on fast-weight and test-time-training memories---state-space and linear-attention layers that compress a growing context into a fixed-size state and recall it in linear time. But they read that state through deterministic regression, which under squared loss maps a query key to the conditional mean of its bindings and averages competing values away. Our contribution is to recast the readout, not the memory, as conditional generation: casting fast weights as a conditional associative memory, we show that a key-conditioned denoising readout augments key-space similarity with a value-space posterior term---the term a squared-error endpoint map discards. We realize this as Test-Time Generation ( TTG ), a drop-in readout that leaves the write operator and fixed-size state untouched and so stays orthogonal to the memory architecture: online updates supervise noisy versions of the observed bindings, and a query is answered by sampling a short denoising trajectory rather than regressing to a point. A compressed memory then need not recall by averaging to a single endpoint, but can use the cue to sample the binding it stored. A controlled two-values-per-key probe isolates the mechanism: no deterministic readout---not even one granted a much larger memory---recovers both competing values on any key, whereas the generative readout does at low retrieval load, and freezing its sampling noise removes the effect. The same readout improves both long-context language modeling and novel view synthesis over deterministic baselines, without enlarging the memory or its peak footprint, at a modest readout cost. On language modeling a single readout step already suffices for the gain, so readout depth is matched to training rather than scaled at test time. TTG thus turns a fixed limitation of test-time memory into a readout we can design.
+
+论文链接　https://openreview.net/forum?id=SpLs5saqpk
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=SpLs5saqpk&noteId=9KYefqQMR7
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

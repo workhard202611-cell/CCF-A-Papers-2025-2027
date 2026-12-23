@@ -1,0 +1,15 @@
+﻿题目　SAFusion: Efficient Tensor Fusion with Sparsification Ahead for High-Performance Distributed DNN Training
+会议　2025 HPDC
+展示形式　【Oral】
+论文类别　Main Conference Papers
+
+关键词（自动提取自题目和摘要）　tensor fusion；Sparsification；SAFusion；High-Performance Distributed DNN Training；convergence performance
+
+摘要
+Distributed deep neural networks (DNN) training systems deployed across workers have been widely used in various domains, while the communication overhead among workers for synchronizing gradient tensors often becomes the performance bottleneck. To optimize communication efficiency, state-of-the-art studies often apply both two techniques: i) gradient sparsification compression, which truncates the gradient to its largest elements to reduce the communication traffic, and ii) tensor fusion, which merges multiple gradient tensors within a fusion buffer to transmit them together to reduce the communication startup overhead. However, we find that existing studies often apply gradient sparsification after tensor fusion (we call sparsification-behind tensor fusion ), which leads to a fact that a lot of fused gradient tensors are missed after the sparsification, thus impairing the convergence performance. In this paper, we propose a new tensor fusion mechanism for high-performance distributed DNN training, called SAFusion, which performs sparsification on each of gradient tensors before merging them during tensor fusion, instead of sparsification-behind tensor fusion, so as to avoid gradient tensor missing and thus improve the convergence performance. Further, we find that SAFusion will face two limitations: the long synchronization waiting time across different workers and many waiting periods within each worker during tensor fusion, so we propose two efficient (inter-worker and intra-worker) tensor fusion schemes to address the two limitations. We prototype SAFusion, and experiments on local and cloud clusters show that SAFusion improves the training throughput by 49.71%-144.42% over training without tensor fusion, and by 18.96%-60.89% over state-of-the-art tensor fusion schemes, while maintaining approximately the same convergence performance as the non-compression baseline.
+
+论文链接　https://doi.org/10.1145/3731545.3731581
+录用依据　DBLP 所列正式论文集 HPDC · 5:1-5:14
+核对链接　https://dblp.org/rec/conf/hpdc/MingHZZ025
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W4414210491
+备注　Oral 依据为主会正式日程，按出版 DOI 或作者与题名核对。 https://hpdc.sci.utah.edu/2025/program.html

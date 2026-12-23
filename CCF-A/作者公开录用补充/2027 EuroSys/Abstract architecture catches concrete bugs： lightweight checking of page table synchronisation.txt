@@ -1,0 +1,15 @@
+﻿题目　Abstract architecture catches concrete bugs: lightweight checking of page table synchronisation
+会议　2027 EuroSys
+展示形式　未核实具体展示形式
+录用类别　作者公开稿明确标明会议及 DOI，未计入主目录统计
+论文类别　EuroSys 2027 作者公开稿
+
+关键词（论文首页关键词）　Software Testing；Operating Systems；Programming Languages；Semantics；Computer Architecture；Virtualization
+
+摘要
+Computer security relies on systems code to correctly manage the underlying hardware, in particular the virtual memory mechanisms used to enforce controlled sharing between processes and virtual machines. This management requires delicate synchronisation around page table accesses, to handle the subtle relaxed concurrency phenomena of virtual memory. These are not supported by conventional testing, semantics, or verification methods, so systems programmers have nothing but code review by domain experts to ensure correctness of these software components. We present a lightweight technique to find bugs caused by insufficient virtual-memory synchronisation. Our approach is to explicitly capture a discipline of programming implicitly followed by production systems code. We do so in the form of Casemate, a novel, semantics-driven abstraction of the underlying relaxed hardware architecture semantics, focusing on Arm-A. As such, Casemate gives a clear account of the subtle but ad-hoc and informal discipline relied on by the code used in production. Casemate works by tracking the effect of accesses to page tables and relevant instructions, checking that they follow the expected discipline as they happen. We implement Casemate as a library that works both as a monitor integrated in systems code, and as a standalone offline checker over logs. We give a pen-and-paper proof of refinement, showing that, once made precise, the discipline that systems code tries to follow and that Casemate enforces is sound. We apply Casemate to two production hypervisors: Google’s pKVM for Android and FreeBSD’s bhyve. Casemate detected one security-critical bug in each before release, as well as a variety of synthetic page table synchronisation bugs. We also found several other synchronisation bugs along the way. We argue that delicate code like this, whether de novo code like pKVM, or ported from other architectures like bhyve, needs to be checked precisely, and that the design of such a precise tool can only emerge through semantics-driven design from architectural models.
+
+论文链接　https://www.cl.cam.ac.uk/~pes20/2027-EuroSys-casemate.pdf
+录用依据　作者公开的 EuroSys 2027 论文首页、会议引文及 DOI
+摘要来源　作者公开的论文 PDF 首页　https://www.cl.cam.ac.uk/~pes20/2027-EuroSys-casemate.pdf
+备注　论文首页印有 EuroSys 2027 卷标及 DOI 10.1145/3842654.3848565，未核实正式出版状态。

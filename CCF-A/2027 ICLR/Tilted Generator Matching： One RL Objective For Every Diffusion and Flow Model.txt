@@ -1,0 +1,16 @@
+﻿题目　Tilted Generator Matching: One RL Objective For Every Diffusion and Flow Model
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　diffusion language models；discrete diffusion；continuous diffusion；flow matching；flow maps；reinforcement learning；RL post-training；reward fine-tuning；KL-regularized RL；forward-process RL；tilt matching；GRPO；masked diffusion；uniform diffusion；few-step generation；language models
+
+摘要
+Diffusion and flow models are a flexible framework for generative modeling: they can corrupt data in almost any way, live on almost any state space, and generate with almost any sampler. This flexibility, however, makes them hard to post-train. Reinforcement learning (RL) methods for diffusions and flows have been built one at a time, and none applies across this zoo of models. To fix this, we introduce Tilted Generator Matching (TGM), a single RL objective for every model expressible in the generator matching framework. This encapsulates nearly all standard generative models, such as flow matching, score-based diffusion, and discrete diffusion. Our key insight is that RL reduces to weighted pretraining: each step of KL-regularized RL is solved exactly by the model's own pretraining loss, tilted by exponentiated reward. TGM is therefore likelihood-free, works with any sampler, and on-policy. We study TGM on diffusion and flow language models (DLMs), which span discrete and continuous state spaces and masked, uniform, and Gaussian noise. TGM is the first RL method demonstrated on uniform-noise DLMs and the first designed for Gaussian DLMs, as well as for few-step flow-map language models. On Sudoku, GSM8K, and sentiment tasks, a single configuration improves every DLM family and matches or beats family-specific methods, in one case more than doubling accuracy ($17.0 \to 37.2$ on GSM8K for uniform DLMs). On flow maps, TGM-Map lifts the entire accuracy--NFE frontier, matching base accuracy with up to $36\times$ fewer sampling steps, and learns from rollouts that are up to $16\times$ cheaper to generate, at no cost in final accuracy.
+
+论文链接　https://openreview.net/forum?id=wgAXxOgnEE
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=wgAXxOgnEE&noteId=sQe8tV8aC3
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

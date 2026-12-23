@@ -1,0 +1,16 @@
+﻿题目　DivOPD: Spread Wide, Look Close for Asynchronous On-Policy Distillation of Multi-turn Agents
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　On-policy distillation；LLM agents；multi-turn interaction；batch composition；trajectory diversity；knowledge distillation
+
+摘要
+On-policy distillation (OPD) trains student agents through teacher supervision on their own interactions with an environment. However, in asynchronous multi-turn training, arrival-order batching can allow a few early or long rollouts to dominate learner updates while other valid rollouts become stale before being used, wasting already-generated experience. To address this problem, we introduce DivOPD, a simple learner-side batch-selection method that spreads a fixed turn budget across more rollouts and, within each rollout, prioritizes turns with larger cumulative teacher–student disagreement. Turns without usable teacher feedback are excluded. The per-turn loss and optimizer remain fixed; selection only changes which student-visited turns receive training weight. For no-progress rollouts, an optional extension briefly hands control to the teacher before returning it to the student. Across six teacher–student settings on the simulated ALFWorld, ScienceWorld, and WebShop benchmarks, with 1.5B–7B students, DivOPD raises cross-setting mean peak success rate from $77.4$ to $84.4$ and mean success over the last five evaluations from $71.5$ to $78.6$. It reaches all reported setting-specific targets with geometric-mean speedups of $1.84\times$ in training tokens and $1.87\times$ in learner GPU time relative to vanilla OPD. Teacher intervention further raises this last-five mean to $82.4$ while retaining about $1.7\times$ learner-GPU speedup over vanilla OPD. Anonymized code and configuration files are included in the supplementary material.
+
+论文链接　https://openreview.net/forum?id=UVPZsieErl
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=UVPZsieErl&noteId=jMCisueTpP
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

@@ -1,0 +1,13 @@
+﻿题目　WasmPi: An Efficient Certified Interpreter for WebAssembly 3.0 with Verified Mutually Iso-Recursive Subtyping
+会议　2027 POPL
+展示形式　【Oral】
+论文类别　Research Papers
+
+关键词（自动提取自题目和摘要）　WasmPi；Iso-Recursive Subtyping；Efficient Certified Interpreter；Execution；specification
+
+摘要
+WebAssembly 3.0 introduces the language’s first genuine subtyping, a declared, mutually iso-recursive relation over the recursive struct and array types its garbage-collection extension adds. Execution now depends on runtime subtyping queries that a faithful interpreter must decide on ordinary runtime data, and reasoning about types becomes as demanding as reasoning about the operational semantics. We present WasmPi, an efficient, certified interpreter for WebAssembly 3.0 in Lean 4 that passes the official conformance suite in full. Its central result is the first mechanised correctness proof for WebAssembly 3.0’s mutually iso-recursive subtyping algorithm, which terminates even on malformed input. Under the required context conditions, the algorithm is sound with respect to the specification’s shipped relation without assuming the compared types valid, and complete when they are. The interpreter reads each outcome back onto the specification as a certificate, produced along the same execution path the conformance suite exercises. Its dynamic reference-type instructions, which ordinary execution reaches through casts like the type-safe indirect call inherited from WebAssembly 1.0, consume this subtyping decision under a small runtime validity invariant, generalising WasmCert-Coq’s premise-free interface to the case where the invariant is not free, a design that also suits certified execution beyond WebAssembly. WasmPi uses Lean’s functional-but-in-place compilation optimisation to perform efficient memory operations that match or improve on previous mechanised interpreters, which required additional bespoke memory implementations or verification; its verified subtype queries are also on par with or faster than those of the official reference interpreter on deep subtype chains. Verifying the interpreter and its subtyping algorithm discovered and fixed 23 bugs and issues in the official specification and reference interpreter, several of them soundness-level and some amending the declared-subtyping rules the standard defines.
+
+论文链接　https://popl27.sigplan.org/details/POPL-2027-popl-research-papers/2/WasmPi-An-Efficient-Certified-Interpreter-for-WebAssembly-3-0-with-Verified-Mutually
+录用依据　会议官网录用名单、论文集或正式日程
+摘要来源　会议官网报告详情　https://popl27.sigplan.org/details/POPL-2027-popl-research-papers/2/WasmPi-An-Efficient-Certified-Interpreter-for-WebAssembly-3-0-with-Verified-Mutually

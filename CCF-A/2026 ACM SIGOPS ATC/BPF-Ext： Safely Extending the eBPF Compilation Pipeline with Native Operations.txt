@@ -1,0 +1,14 @@
+﻿题目　BPF-Ext: Safely Extending the eBPF Compilation Pipeline with Native Operations
+会议　2026 ACM SIGOPS ATC
+展示形式　【Oral】
+论文类别　主会正式论文集
+
+关键词（自动提取自题目和摘要）　native code；BPF-Ext；eBPF Compilation Pipeline；Native Operations；JIT
+
+摘要
+eBPF safely extends OS kernels in production by verifying bytecode before execution, and many of its uses are performance critical. However, its design favors safety over speed: the instruction set is designed to be verifiable, and the kernel just-in-time compiler (JIT) stays simple to remain trustworthy, translating one opcode at a time. As a result, eBPF takes up to twice as long to run as native code, and the clearest losses come from hardware idioms, operations that CPUs execute as a single instruction but eBPF lacks. Current approaches like optimizing the bytecode cannot emit these instructions, and adding them to the eBPF instruction set requires changing the compiler, the verifier, and the JIT for each architecture. Optimizing in the JIT instead enlarges the trusted computing base (TCB). We present BPF-Ext, an extension interface that lets kernel modules introduce new operations, such as native instructions, without further kernel patches or verifier changes. Our key insight is that a new operation can be verified through an equivalent vanilla eBPF form, while the CPU runs its native code. The verifier checks the eBPF form but never sees the native code, so the code that generates it is the only code each operation adds to the TCB. We prove in Lean 4 that it matches its eBPF form. Using BPF-Ext, we build Kinsn, seven hardware-idiom operations such as rotate and conditional select. On x86-64 and ARM64, Kinsn speeds up microbenchmarks by 24% and 22% and production applications by up to 12%. The same interface also supports replacing whole programs with native code, speeding up Cilium by 19% at the cost of a larger TCB.
+
+论文链接　https://doi.org/10.1145/3828523.3857078
+录用依据　Crossref 出版登记 · Proceedings of the 2026 ACM SIGOPS Annual Technical Conference · 1668-1681
+核对链接　https://atc.sigops.org/2026/schedule.html
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W7228825691

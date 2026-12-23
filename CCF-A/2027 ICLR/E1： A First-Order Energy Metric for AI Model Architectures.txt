@@ -1,0 +1,16 @@
+﻿题目　E1: A First-Order Energy Metric for AI Model Architectures
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Energy；Systems；Infrastructure；Energy Estimation；Energy Efficiency；Analytical Modeling
+
+摘要
+Energy is a primary constraint on AI inference at scale, yet models are designed and compared on accuracy alone. A trustworthy energy number requires an optimized implementation, which arrives long after the architecture is fixed, and only for the ideas that well-resourced teams choose to engineer. We introduce E1, an infrastructure-agnostic energy metric computed from unoptimized PyTorch code. E1 lowers the model to a graph of einsums, searches the tiling and fusion schedules of that graph on an abstract accelerator architecture with a finite on-chip buffer, and sums the energy of the arithmetic operations and off-chip data movement. The resulting E1 score represents what an ideally optimized implementation of the model could achieve, without any system optimization work by the developer. We validate E1 against energy measured on NVIDIA H100 GPUs for individual kernels, production LLM-serving kernels across implementations and across two years of their development, and for full model forward passes. E1 tracks measured energy over three orders of magnitude; optimized implementations land $1.9$ - $6\times$ above it and eager PyTorch about an order of magnitude higher; and when one mixture-of-experts model runs under two implementations whose measured energy differs by $8\times$, E1 does not move. Our target is a reliable, infrastructure-agnostic metric that will enable fair accuracy-energy studies. We plan to open-source E1.
+
+论文链接　https://openreview.net/forum?id=yz0fwcjvp9
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=yz0fwcjvp9&noteId=oEKlExsM9D
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

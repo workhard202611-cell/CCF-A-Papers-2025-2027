@@ -1,0 +1,14 @@
+﻿题目　ExoMem: OS-Governed Memory for Local Large-LLM Inference on Mobile Edge Devices
+会议　2026 MobiCom
+展示形式　【Oral】
+论文类别　主会正式论文集
+
+关键词（自动提取自题目和摘要）　ExoMem；OS-Governed Memory；Local Large-LLM Inference；Mobile Edge Devices；physical pages
+
+摘要
+High-quality large language model inference is increasingly used on mobile edge, from satellites to smart homes, where limited connectivity or privacy requirements motivate local model inference. In many such settings, token generation is inherently compute-limited and added latency may be acceptable, but output quality, memory feasibility and crash-free execution are essential. However, on today's mobile edge with unified-memory architectures, running a large model near the device limit can trigger non-deterministic out-of-memory failures. This is because deep learning frameworks retain freed buffers inside caching pools, thus continuing to occupy shared DRAM, which the OS cannot reclaim. During inference, fragmentation and conservative reuse can produce growing memory usage, eventually exceeding the memory availability. In this paper, we present ExoMem, an OS-governed middleware that restores OS authority over physical pages without sacrificing framework compatibility. ExoMem keeps model topology and operators in the framework, while anchoring weights in OS-managed mappings, and introduces a dormant state, whose virtual addresses remain stable for correctness but whose physical pages are immediately reclaimable when needed, leveraging standard OS page caching as an implicit multi-tier hierarchy. Implemented as a plug-and-play extension, ExoMem enables stable local inference for substantially larger LLMs on mobile edge, including 72B-class models on 64GB NVIDIA Jetson devices, while preserving headroom for concurrent workloads.
+
+论文链接　https://doi.org/10.1145/3795866.3844471
+录用依据　Crossref 出版登记 · Proceedings of the 32nd Annual International Conference on Mobile Computing and Networking · 1051-1066
+核对链接　https://www.sigmobile.org/mobicom/2026/program.html
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W7223129773

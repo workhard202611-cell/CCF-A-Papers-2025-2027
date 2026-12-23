@@ -1,0 +1,16 @@
+﻿题目　ParSer: Read in Parallel, Reason in Depth for Long-Context LLM Agents
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　long-context；LLM agent；question answering；RLVR
+
+摘要
+Reasoning over documents far beyond an LLM's context window remains challenging, as evidence may be sparsely distributed across hundreds of thousands of tokens. Sequential memory agents stream documents chunk by chunk into a compact recurrent memory, enabling bounded-context processing of arbitrarily long inputs. However, because every reading step immediately updates the memory on which subsequent processing depends, these agents couple document traversal with sequential reasoning. This coupling makes the reasoning sensitive to evidence position and forces the sequential inference path to grow with document length. We introduce **ParSer** (**Pa**rallel **R**eading, **Se**quential **R**easoning), a framework that separates document reading from question reasoning. To realize this separation, ParSer assigns local reading to chunk-bound subagents and global reasoning to a lead agent. The subagents read in parallel under the lead agent's queries; the lead agent integrates their findings and iteratively refines its queries as evidence accumulates. This decoupled design concentrates all learnable behavior in the lead agent and optimizes it with reinforcement learning, while the lightweight chunk readers remain frozen off-the-shelf models. On multi-hop QA with contexts ranging from 7K to 896K tokens, ParSer with a 4B backbone beats the strongest sequential memory baseline by 5.7 points on average and by 12.0 points at 896K tokens. With a 9B backbone, ParSer surpasses DeepSeek-V4-Pro by 6.3 points. Experiments show that ParSer remains robust to changes in evidence position, order, and distance that cause large accuracy swings in sequential methods. Under single concurrency, parallel document coverage enables ParSer to cut inference latency by up to 16× at 896K-token context
+
+论文链接　https://openreview.net/forum?id=38g8xo5YsN
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=38g8xo5YsN&noteId=QLQii8UpcW
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

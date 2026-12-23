@@ -1,0 +1,16 @@
+﻿题目　PRISM: Principal-Residual Activation Sparsity via Structure-Aware Budget Allocation for Efficient LLM Inference
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Large Language Model Inference；Activation Sparsity；Efficient Inference；Sparse Computation
+
+摘要
+Training-free activation sparsity accelerates Large Language Model (LLM) inference by skipping computations on selected activation channels, without requiring additional training. Existing methods usually construct sparse computation patterns by selecting channels in the original activation coordinates. However, under high sparsity, the few retained channels may fail to cover sufficient output-relevant information, leading to large projection errors. Beyond the issue of channel selection, existing sparsity allocation methods commonly estimate module sensitivity with a single metric, overlooking structural dependencies inside Transformer blocks and the impact of error propagation. To address these limitations, we propose PRISM, a training-free activation sparsity framework with principal-residual computation and structure-aware sparsity allocation. PRISM first preserves low-dimensional principal components of linear-layer inputs through a compact dense path, and then applies sparse computation only to the residual activation. This dual-path design reduces the information loss caused by direct channel selection. PRISM further allocates sparsity budgets according to structural dependencies in Attention and MLP modules, avoiding overly aggressive sparsification of sensitive components. Experiments on representative LLMs show that PRISM better preserves model performance under high sparsity while providing practical inference speedup. At 75\% sparsity, PRISM improves average reasoning accuracy by 3.7 points over the strongest sparse baseline and achieves up to 1.82$\times$ end-to-end generation speedup.
+
+论文链接　https://openreview.net/forum?id=MOXMLB8vi3
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=MOXMLB8vi3&noteId=oFk3gKQHRi
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

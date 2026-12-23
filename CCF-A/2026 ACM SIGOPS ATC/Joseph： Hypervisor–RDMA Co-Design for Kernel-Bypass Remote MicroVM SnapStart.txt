@@ -1,0 +1,14 @@
+﻿题目　Joseph: Hypervisor–RDMA Co-Design for Kernel-Bypass Remote MicroVM SnapStart
+会议　2026 ACM SIGOPS ATC
+展示形式　【Oral】
+论文类别　主会正式论文集
+
+关键词（自动提取自题目和摘要）　Joseph；Hypervisor；RDMA Co-Design；Kernel-Bypass Remote MicroVM SnapStart
+
+摘要
+Modern serverless platforms such as AWS Lambda increasingly use MicroVM SnapStart to pair lightweight isolation with fast startup. However, restoring snapshots from remote disaggregated memory to local DRAM induces layered copies and fault-driven stalls along the NIC → kernel → VMM → guest datapath, inflating latency and limiting scalability under high concurrency. We present Joseph, a hypervisor–RDMA co-designed system that treats the hypervisor as a first-class RDMA endpoint for fast remote MicroVM SnapStart. Joseph’s key principle is a network-to-guest placement contract: each RDMA read targets the guest frame of the faulting page, and the EPT mapping is installed only after the corresponding RDMA completion. This couples network transfer with guest-memory visibility in a single VMM/RNIC operation. Joseph builds a kernel-bypass RNIC → guest data path to place snapshot data directly into guest pages, bypassing kernel buffers and coalescing remote page fetches to amortize latency. By integrating RNIC-driven data placement into the hypervisor’s memory path, Joseph (i) enables direct access to remote snapshot pages, (ii) pipelines scatter–gather page fetches within the VMM pager, and (iii) uses RNIC-offloaded guest-memory fetch for in-situ page mapping, enabling zero-copy restoration and reducing CPU contention. Implemented on Firecracker/KVM, Joseph achieves up to 77% (87%) lower SnapStart latency, 2 × (3 ×) higher concurrency, and 81% (56%) higher memory efficiency under high-concurrency workloads, compared to FaaSnap (TrEnv).
+
+论文链接　https://doi.org/10.1145/3828523.3857060
+录用依据　Crossref 出版登记 · Proceedings of the 2026 ACM SIGOPS Annual Technical Conference · 383-398
+核对链接　https://atc.sigops.org/2026/schedule.html
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W7230039808

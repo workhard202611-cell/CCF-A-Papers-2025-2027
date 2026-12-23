@@ -1,0 +1,16 @@
+﻿题目　CovRA: LoRA Rank Allocation via Conditional Marginal Gain
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　LoRA；parameter-efficient fine-tuning；rank allocation；conditional marginal gain；calibration gradients；per-sample responses；low-rank adaptation；parameter efficiency
+
+摘要
+Low-rank adaptation (LoRA) is a widely used method for parameter-efficient fine-tuning, and its effectiveness is shaped by rank allocation and weight initialization. Existing pre-fine-tuning rank-allocation methods typically determine module ranks from importance scores of modules or candidate rank-one updates, but these scores are computed once and not updated as candidates are selected. When different candidates within a module exhibit similar first-order loss-sensitivity patterns across calibration samples, independent scores may count this overlap repeatedly, overstating the additional value of candidates similar to those already selected. We propose Coverage-based Rank Allocation (CovRA). Using a small calibration set on a frozen model, CovRA constructs candidate rank-one updates for each module and takes their per-sample first-order loss sensitivities as responses. It then selects candidates sequentially within each module: at each step, it reevaluates all unselected candidates, treats the part of their responses explained by selected candidates as already covered, and defines the residual response energy as their additional value, yielding a conditional marginal gain. These gains are standardized across modules and used to assign integer ranks under a fixed parameter budget. CovRA additionally reuses the input directions retained during allocation to initialize LoRA. Across two base models and three tasks, CovRA outperforms standard LoRA at the same parameter budget in every setting. On Llama-3.1-8B-Base, it improves GSM8K accuracy over standard LoRA by 5.16 percentage points. In a controlled comparison with random initialization and fixed α, replacing independent valuation with conditional marginal valuation improves accuracy by 1.31 points. In the same setting, with random initialization and constant effective scaling, conditional valuation improves mean accuracy by 1.23 percentage points over independent valuation.
+
+论文链接　https://openreview.net/forum?id=Cmoq84uVjS
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=Cmoq84uVjS&noteId=JxXwiznIm6
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

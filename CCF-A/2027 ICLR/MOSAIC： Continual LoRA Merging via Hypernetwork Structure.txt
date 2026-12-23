@@ -1,0 +1,16 @@
+﻿题目　MOSAIC: Continual LoRA Merging via Hypernetwork Structure
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　model merging；continual model merging；hypernetworks；low-rank adaptation；large language models
+
+摘要
+Hypernetworks offer an efficient alternative to LoRA fine-tuning by directly generating adapters from conditioning inputs, such as document chunks or task descriptions. However, in streaming settings, retaining every generated LoRAs increases storage and leaves information distributed across separate LoRAs. Existing weight-space merging approaches consolidate these adapters without exploiting their shared hypernetwork, whose decoder relates generating coordinates to adapter behavior. To address this, we propose MOSAIC, a continual merging method that uses the hypernetwork structure to merge generated LoRAs in hypernetwork coordinates. MOSAIC measures adapter differences through their layer-output contributions on frozen target-model activation probes and pulls the resulting activation-induced metric back to hypernetwork coordinates through the frozen decoder's Jacobian, yielding a matrix-weighted barycenter formulation with additive sufficient statistics. This formulation enables one-pass updates and order-invariant accumulation with memory independent of stream length, producing a single deployable LoRA after each arrival. MOSAIC further applies covariance shrinkage to stabilize the accumulated functional metric. Experiments across multiple hypernetwork-based LoRA generation families and target LLMs demonstrate the effectiveness of MOSAIC in continually merging generated LoRAs.
+
+论文链接　https://openreview.net/forum?id=wwHFoX9QWl
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=wwHFoX9QWl&noteId=tFqKJaP9KV
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

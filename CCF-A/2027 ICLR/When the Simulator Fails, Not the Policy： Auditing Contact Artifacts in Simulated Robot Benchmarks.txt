@@ -1,0 +1,16 @@
+﻿题目　When the Simulator Fails, Not the Policy: Auditing Contact Artifacts in Simulated Robot Benchmarks
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　robot manipulation；policy evaluation；simulation benchmarks；physical validity；contact dynamics；benchmark auditing
+
+摘要
+Simulation benchmarks score robot policies by success rate, and every failed episode counts against the policy. Testing over ten vision language action and world action models on five benchmarks, we find that failures in which the policy has placed the object and the simulator then throws it out are frequent, and that the benchmark's own scripted demonstrations fail the same way. We present SimuGuard, an auditing plugin for LIBERO, RoboTwin, RoboCasa, RoboDojo and RoboLab. At every physics step, it records the state and flags an object that starts moving at a contact faster than the robot's contact or gravity account for. It replays a recorded episode bit for bit, and it reruns the episode with one solver parameter changed. With it we trace each such episode to a false contact. A fixed threshold in PhysX's collision detection makes the engine report an overlap of about two centimeters between the placed object and the thin wall of its container, where the two do not touch. The solver removes the whole overlap in one step and throws the object out at several meters per second. With a smaller threshold, LingBot-VA succeeds in 98 of 100 new episodes against 89, and no episode has an artifact. Across five models, the ranking in the repaired engine follows the ranking on a real robot. SimuGuard also finds two other simulation errors: objects that start inside their support, and objects stuck to an open gripper. SimuGuard lets a benchmark separate what the policy did from what the solver did.
+
+论文链接　https://openreview.net/forum?id=uVwuqLwFRC
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=uVwuqLwFRC&noteId=ezgXNqz9AV
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

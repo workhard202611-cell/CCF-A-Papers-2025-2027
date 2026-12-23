@@ -1,0 +1,16 @@
+﻿题目　SIGCell: Sketched Isotropic Gaussianization of Cell Tokens for Transferable Cytometry Set Encoder
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　cytometry foundation model；set representation learning；self-supervised learning；immunology；biology；single-cell；cross-institution transfer
+
+摘要
+Cytometry measures dozens of protein markers on hundreds of thousands of single cells in a blood sample and is a standard tool for profiling the human immune system. However, even with the same marker panel, cytometry data varies greatly across institutions, so a model trained at one institution does not transfer smoothly to another. Existing pretrained cytometry encoders have largely been evaluated within the data they were trained on, or fine-tuned anew with labels for each downstream dataset, so whether a frozen encoder transfers to another institution remains open. We introduce a cell-SIGReg loss term that improves the transferability of masked set encoders, and present SIGCell (Sketched Isotropic Gaussianized Cell set encoder), a transferable cytometry set encoder trained with it. We identify a sample-context bias in masked set encoders: a cell's token depends strongly on which sample it is encoded with, which is associated with poor transfer of source-fitted cell-type read-outs across samples and institutions. Cell-SIGReg applies the sketched isotropic Gaussian regularizer to the cell tokens pooled over a mini-batch of samples, penalizing the separating structure between samples. We benchmark SIGCell against other pretrained cytometry encoders and classical baseline algorithms. SIGCell transfers a source-fitted COVID-19 detection rule across institutions without target-cohort labels (AUROC $.959$ and balanced accuracy $.878$ on samples from three external institutions, COVID-19 cases from two, averaged over three pretraining seeds, first among ten models), and on a breast-tumour dataset measured with a different marker panel it gives the best frozen sample representation on all three clinical tasks. Ablations and token-level analyses show that the gain comes with a much weaker sample-context bias: the share of cell-token variance that lies between samples falls from $.91$--$.98$ to $.10$--$.27$ over three pretraining seeds. Cell-level latent regularization is thus a simple way to improve cross-institution transfer in cytometry masked set encoders.
+
+论文链接　https://openreview.net/forum?id=NWJi0waxCm
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=NWJi0waxCm&noteId=y2r9zjG6j2
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

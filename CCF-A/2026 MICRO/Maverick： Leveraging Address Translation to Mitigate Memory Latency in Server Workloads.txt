@@ -1,0 +1,14 @@
+﻿题目　Maverick: Leveraging Address Translation to Mitigate Memory Latency in Server Workloads
+会议　2026 MICRO
+展示形式　【Oral】
+论文类别　Session 2B: Memory System Power, Refresh & Predictive Prefetching
+
+关键词（自动提取自题目和摘要）　Server Workloads；Translation；Maverick；Memory Latency；cache hierarchy
+
+摘要
+Long memory latency remains a major performance bottleneck in modern processors. To mitigate this cost, processors rely on the cache hierarchy, which is designed for low-latency access on a hit. On a miss, however, the request pays the lookup latency of each cache that misses before reaching a lower level in the memory hierarchy. This paper identifies two highly exploitable characteristics of address translation that can be used to eliminate part of the on-chip cache latency. First, when a translation misses in the TLB hierarchy, the resulting page walk fetches translation data such as page-table entries through the cache hierarchy. Because dedicated structures such as TLBs and page walk caches filter out high-locality translation accesses before cache access, page walk requests exhibit fundamentally different locality characteristics from instruction/data requests. Second, because address translation precedes dependent instruction and data accesses, the level at which a translation is resolved in the translation hierarchy correlates with the level at which the resulting instruction and data requests are ultimately served in the memory hierarchy. A similar trend also holds within the translation process itself, where later page walk requests follow the locality implied by the earlier translation requests. Based on these observations, we propose Maverick, a mechanism that exploits address translation to reduce on-chip cache-traversal latency for translations as well as instruction and data accesses, all of which are critical bottlenecks in server workloads. Maverick bypasses ineffective upper-level cache accesses for translation requests and uses translation-driven off-chip prediction to overlap long-latency memory accesses with cache traversal. Our evaluation with 359 Google server traces from the 4th Data Prefetching Championship shows that Maverick reduces stall cycles due to off-chip memory requests by 20.99% on average and improves geomean performance by 5.12%, outperforming prior off-chip predictors.
+
+论文链接　https://www.microarch.org/micro59/program/#:~:text=Maverick%3A%20Leveraging%20Address%20Translation%20to%20Mitigate%20Memory%20Latency%20in%20Server%20Workloads
+录用依据　会议官网录用名单、论文集或正式日程
+核对链接　https://www.microarch.org/micro59/program/
+摘要来源　PaperHub 整理库所列英文摘要（按 MICRO 2026 报告场次和题名比对，可能与最终版有差异） https://xuanway.github.io/paperhub/MICRO/2026/Session-2B/maverick-leveraging-address-translation-to-mitigate-memory-latency-in-server-workloads/

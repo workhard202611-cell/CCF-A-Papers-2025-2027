@@ -1,0 +1,14 @@
+﻿题目　JITPrune: An Efficient Online Feature Pruning Framework for Embedding-Based DLRM Training
+会议　2026 ICDE
+展示形式　【Oral】
+论文类别　Industry & Applications (I&A) Papers
+
+关键词（自动提取自题目和摘要）　JITPrune；Embedding-Based DLRM Training；Online Feature Pruning Framework；model size
+
+摘要
+Deep Learning Recommendation Models (DLRMs) rely on massive embedding tables, leading to significant memory and computational costs during training, especially within prevalent hierarchical storage systems. While in-training feature pruning offers a promising solution to reduce model size, existing methods are semi-online, requiring global traversals of the embedding table that stall the GPU training pipeline. This blocking operation severely degrades training throughput and increases model deployment latency, making it unsuitable for real-time systems. To address this challenge, we propose JITPrune, an efficient, purely online in-training feature pruning framework that eliminates GPU stalls. JITPrune incorporates a lightweight FilterPrune stage, pruning only the embeddings accessed within a small training period. This design decouples the pruning process from the main training pipeline, enabling non-blocking, continuous training. To enable this, JITPrune introduces another two key technical contributions. First, we introduce a Dynamic Pruning Regulator, which employs a PID-based controller to precisely maintain the model size around a predefined budget and uses a sampling-based querier to efficiently determine the pruning threshold. Second, we propose a Comprehensive Importance Metric, which provides a robust assessment of each feature's importance by fusing its access frequency, magnitude, and gradient norm based on a rigorous theoretical analysis. Extensive experiments on large-scale industrial datasets demonstrate that JITPrune achieves up to $2.18 \times$ end-to-end training speedup compared to the state-ofthe-art method AdaEmbed in a hierarchical storage architecture, while maintaining comparable model accuracy (AUC).
+
+论文链接　https://doi.org/10.1109/ICDE65706.2026.00284
+录用依据　DBLP 所列正式论文集 ICDE · 3820-3833
+核对链接　https://icde2026.github.io/program_details.html
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W7202255166

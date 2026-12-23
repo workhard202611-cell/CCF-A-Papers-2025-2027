@@ -1,0 +1,15 @@
+﻿题目　Improving the Accuracy of Dense Retrieval on the Quantized Indexes via Gradient Optimization of the Target Embeddings
+会议　2026 AAAI
+展示形式　【Oral】 【Poster】
+论文类别　Technical Track
+
+关键词（自动提取自题目和摘要）　Quantized Indexes；Target Embeddings；Dense Retrieval；Gradient Optimization；Accuracy
+
+摘要
+Dense retrieval models commonly use flat indexes to achieve high-precision retrieval by computing exact distances between embedding vectors. However, flat indexes are memory-intensive and inefficient, limiting their scalability in large-scale retrieval tasks. In contrast, quantized indexes enable faster retrieval with significantly lower memory usage, but their accuracy tends to decrease. Therefore, we propose a scalable and efficient training method for the dual-encoder models to improves the retrieval accuracy on quantized indexes. Our approach combines the direct gradient update to the cached target embeddings with large scale negative sampling based on similarity, significantly reducing computational overhead and GPU memory usage. Target embeddings are initialized with a pre-trained encoder and stored in a memory buffer, which is directly updated via backpropagation, thus avoiding the repeated re-encoding of the full corpus. To build a rich set of negatives, we retrieve the top-k most similar targets for each query from cached embeddings using the quantized index, including both query-specific and cross-batch top-k results. This design effectively approximates the truncated softmax distribution. The experiments show that our method achieves performs exceptionally well on quantized indexes, providing a practical and scalable solution for real-world retrieval systems.
+
+论文链接　https://doi.org/10.1609/aaai.v40i39.40601
+录用依据　Proceedings of the AAAI Conference on Artificial Intelligence, Vol. 40 No. 39
+核对链接　https://ojs.aaai.org/index.php/AAAI/article/view/40601
+摘要来源　AAAI 在 Crossref 登记的摘要
+备注　Oral 日程　https://aaai.org/wp-content/uploads/2026/01/Main-track-oral-talks.pdf#page=12　Poster 日程　https://aaai.org/wp-content/uploads/2026/01/Main-track-poster-presentations-1.pdf#page=50

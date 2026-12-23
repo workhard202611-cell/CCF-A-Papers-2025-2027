@@ -1,0 +1,16 @@
+﻿题目　Better Positions or Different Values? Rethinking Confidence Ranking in Guided Masked Image Generation
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　masked image generation；sampling temperature；classifier-free guidance；parallel decoding
+
+摘要
+Confidence ranking in masked image generation commits the positions whose candidate tokens are most probable, and its advantage over random positions depends on the sampling temperature. Hayakawa et al. (2026) explained it as implicit cooling on an unconditional image model. With assumptions about complete generation, we turn this cooling interpretation into a temperature rule for text-to-image models with classifier-free guidance. We develop the rule on one model and test it on three more. As the rule predicts, confidence ranking helps at temperatures above the best tested temperature for random positions, and little of its advantage remains at that temperature. On MMaDA-8B, confidence ranking improves Fréchet Inception Distance (FID) by up to 51.8 at a high temperature, whereas the released confidence ranking worsens FID by 14.1 at the best tested temperature for random positions. After each sampler receives its own best tested temperature, the one-sided 95% upper limit of ranking's FID gain is below 2 in all 12 held-out evaluations at released step counts. We extend the single-step analysis to many simultaneous commits and to position scores computed from probabilities at temperature one. This improves predictions of committed values and provides a starting point for tuning ranking strength. Drawing committed values from this law at random positions reproduces 95–104% of ranking's FID gain at a shared temperature on the four text-to-image models and a class-conditional MaskGIT. A controlled change to position scores shows that selection can weaken the guidance reflected in committed values even when candidate-value sampling stays fixed. These findings call for temperature-calibrated baselines and guidance controls when the scoring rule changes effective guidance.
+
+论文链接　https://openreview.net/forum?id=7sGDiOzoVT
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=7sGDiOzoVT&noteId=dUhqAGdHIr
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

@@ -1,0 +1,14 @@
+﻿题目　CAM: Asynchronous GPU-Initiated, CPU-Managed SSD Management for Batching Storage Access
+会议　2025 ICDE
+展示形式　【Oral】
+论文类别　Research Papers
+
+关键词（自动提取自题目和摘要）　CPU-Managed SSD Management；Batching Storage Access；CAM；GPU
+
+摘要
+With the wide adoption of GPU and the explosion in data volumes, existing accelerator-centric systems require massive storage access. They adopt high-performance storage devices like NVMe SSDs to scale up single-node systems cost-effectively and leverage the CPU to manage these SSDs. However, they suffer from performance bottlenecks because of the high CPU OS kernel overhead and the CPU memory intermediated data transfer. To address this issue, GPU-initiated and GPU-managed SSD management is proposed to allow the GPU to fully manipulate SSDs: 1) direct data transfer from SSD to GPU memory (data plane) and 2) GPU-managed SSD control (control plane). This can potentially enable these GPU systems to fully leverage the SSD bandwidth. However, we still identify two severe issues. First, the GPU-management SSD control leads to low GPU Streaming Multiprocessor utilization. Second, it leads to the serial execution of SSD accesses with GPU computation, which slows down the overall computing task. To this end, we propose CAM, the first asynchronous GPU-initialized, CPU-managed SSD management for batching storage access. It 1) offloads the SSD control plane from GPU to CPU, thus maximizing GPU streaming multiprocessor utilization, and 2) adopts asynchronous user-friendly APIs that allow programmers to easily overlap GPU computation and SSD I/O operations while keeping a synchronous programming experience. As such, CAM enables us to achieve the best of two worlds: high performance and high programmability. The experimental results show that CAM can perform GNN model training, mergesort, and GEMM up to $\mathbf{1.84}\times, \mathbf{1.5}\times$, and $\mathbf{1.84}\times \mathbf{faster}$ compared to the existing state-of-the-art GPU systems, while keeping high programmability.
+
+论文链接　https://doi.org/10.1109/ICDE65448.2025.00175
+录用依据　DBLP 所列正式论文集 ICDE · 2309-2322
+核对链接　https://ieee-icde.org/2025/research-papers/
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W4413361173

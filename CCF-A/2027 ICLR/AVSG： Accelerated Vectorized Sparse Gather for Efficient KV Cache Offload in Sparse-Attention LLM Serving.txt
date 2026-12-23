@@ -1,0 +1,16 @@
+﻿题目　AVSG: Accelerated Vectorized Sparse Gather for Efficient KV Cache Offload in Sparse-Attention LLM Serving
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Large Language Model Inference；Sparse Attention；KV Cache Offloading；Vectorized Hash Matching
+
+摘要
+Dynamic sparse attention reduces long-context attention computation by selecting only a subset of tokens, but still requires access to the full key-value (KV) cache, leaving serving memory-bound. Offloading the KV cache to host memory reduces device memory pressure but places host-to-device (H2D) transfers on the decoding critical path. In DeepSeek Sparse Attention (DSA), substantial overlap in selected KV entries across decoding steps creates an opportunity for device-resident reuse. Exploiting this reuse efficiently, however, presents three critical challenges: (1) costly matching of selected tokens against entries retained in the HBM buffer, (2) uneven distribution of the remaining H2D transfers across accelerator cores, and (3) retaining frequently accessed KV entries within limited HBM capacity. We present AVSG (Accelerated Vectorized Sparse Gather), an operator that addresses these challenges for DSA while preserving its exact token selections. AVSG uses vectorized hash matching to identify reusable HBM-buffer slots and reserve slots for entries requiring transfer, then evenly partitions these H2D transfers across accelerator cores. Lifetime-based buffer management retains frequently accessed KV entries in the device buffer across decoding steps, and shared slot reservations extend reuse across tokens within a multi-token prediction iteration. On a single NPU, vectorized hash matching is $2.80\times$ faster than scalar dual-pointer matching, miss-only transfer raises effective H2D bandwidth by up to $34.44\times$ over request-level assignment at batch one and 25\% reuse, and an 8K-entry buffer reaches a $94.83\%$ hit rate on real requests. These gains translate into end-to-end improvement: on a serving stack processing a real-world production dataset, AVSG reduces mean time per output token by 40.2\% and achieves $1.35\times$ output throughput over KV offload without HBM-buffer reuse; compared with GatherSelection at the same KV-slot budget, it reduces mean time per output token by 13.3\% and increases output throughput by 11.7\%, demonstrating the benefit of efficient matching, balanced transfer, and effective HBM residency in production-scale serving.
+
+论文链接　https://openreview.net/forum?id=PLMwexalMk
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=PLMwexalMk&noteId=vFicm1VsN7
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

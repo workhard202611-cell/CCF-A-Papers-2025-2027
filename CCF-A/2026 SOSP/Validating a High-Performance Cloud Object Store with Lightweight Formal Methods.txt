@@ -1,0 +1,14 @@
+﻿题目　Validating a High-Performance Cloud Object Store with Lightweight Formal Methods
+会议　2026 SOSP
+展示形式　未核实具体展示形式
+论文类别　主会论文
+
+关键词（自动提取自题目和摘要）　Lightweight Formal Methods；High-Performance Cloud Object Store；Validating；timeouts
+
+摘要
+We report on our experience validating S3 Express One Zone, a high-performance Amazon S3 storage class launched in November 2023. We focused on its distributed metadata index, which implements a hierarchical namespace using distributed transactions. We check strong consistency and durability under crashes, network delays, and timeouts. Building on our prior work on lightweight formal methods, we combined executable reference models with property-based testing and stateless model checking. Applying these techniques to a production distributed system required three new techniques: a white-box approach to checking serializability; compositional validation of the data and control planes; and long-running canaries that use reference models to check correctness across deployments. We extended Shuttle, our open-source stateless checker, to support a production async Rust runtime and failure injection, including cancelled operations and timeouts. Our main finding is that this approach is sustainable at engineering scale. After launch, the engineering team took ownership of models and test infrastructure, increasing its share of validation commits from 41% to 84% and independently extending the models for conditional writes, object append, and atomic rename, with little involvement from the formal methods team.
+
+论文链接　https://doi.org/10.1145/3830418.3843899
+录用依据　DBLP 所列正式论文集 SOSP · 698-712
+核对链接　https://dblp.org/rec/conf/sosp/JoshiKFSWRWM26
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W7214745300

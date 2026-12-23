@@ -1,0 +1,14 @@
+﻿题目　A Novel AI-Native GPU Kernel Programming Language for Autonomous Kernel Tuning
+会议　2026 ACM SIGOPS ATC
+展示形式　【Oral】
+论文类别　主会正式论文集
+
+关键词（自动提取自题目和摘要）　GPU Kernel Programming Language；Autonomous Kernel Tuning；warp specialisation；H800 GPU；pass
+
+摘要
+Autonomous LLM-driven kernel tuners have proliferated in 2025–2026, yet none produces kernels that match vendor libraries on the operators those libraries target, such as cuBLAS GEMM or cuSPARSELt sparse GEMM on Hopper GPUs. Two critical gaps explain this ceiling. First, every existing system tunes parameters within a human-supplied skeleton, so the agent cannot explore architectural alternatives such as warp specialisation, pipeline topology, or persistence mode. Second, the programming substrates these systems rely on impose compounding obstacles: large per-iteration token footprints, coupled code sites that fan a single structural change into many scattered edits, and absent compile-time feedback when a configuration is infeasible. This paper presents the first AI-native GPU kernel programming language, co-designed with AI tuning to close both gaps. In a six-DSL comparison on the same agent, H800 GPU, and iteration budget, our approach is the only programming substrate whose AI-tuned kernels consistently outperform vendor libraries, averaging 1.23 × across cuBLAS, CUTLASS, and cuSPARSELt on 95 production shapes. Trajectory analysis shows that the breakthroughs stem from structural kernel discoveries (warp specialisation, pipeline staging, TMA) rather than parameter search alone, enabled by two co-design axes. Syntax–context co-design makes structural edits practical: decoupled primitives yield the fewest code sites per feature, cutting the token footprint 1.6 × below equal-expressiveness DSLs and raising compile pass@1 to 85.7% (95.6% pass@5). Compiler–harness co-design amplifies this through compile-time pruning and structured diagnostics, sustaining 82.1% pass@1 on dynamic-shape kernels (Triton 48%) and 82.3% under moderate-capacity models where competing DSLs collapse (Triton 65.8%).
+
+论文链接　https://doi.org/10.1145/3828523.3857041
+录用依据　Crossref 出版登记 · Proceedings of the 2026 ACM SIGOPS Annual Technical Conference · 1275-1289
+核对链接　https://atc.sigops.org/2026/schedule.html
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W7227177935

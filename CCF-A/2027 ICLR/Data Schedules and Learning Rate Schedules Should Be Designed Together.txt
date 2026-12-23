@@ -1,0 +1,16 @@
+﻿题目　Data Schedules and Learning Rate Schedules Should Be Designed Together
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　LLM Pretraining；Data Mixing；Optimization
+
+摘要
+Mid-training (MT) or continual pretraining has become a common stage in modern large language model training pipelines. It follows the pretraining (PT) on web data, and includes smaller but higher-value data such as mathematics, code, reasoning traces, synthetic demonstrations, or long-context corpora. Although this practice is now widespread, it is still mostly treated as a practical technique rather than as a principal way of evolving training data distributions over time. In this work, we propose to view PT and MT as two phases of a unified data scheduling problem, in which the training distribution gradually shifts from broad web-scale coverage toward increasingly targeted objectives. This temporal choice is inherently coupled with optimization. The data schedule determines which distribution supplies the gradient at each point in training, while the learning rate (LR) schedule determines how strongly that gradient changes the model. Under this view, we reveal a critical but underexplored factor of data scheduling: the data schedule should be coordinated with the learning rate (LR) schedule. We find that while partially replaying PT data in MT substantially outperforms directly shifting data distribution from PT to MT data in the commonly used warmup-stable-decay LR schedule, its advantage diminishes when using a constant LR. Motivated by this contrast, we align the onset of LR decay with the increase in the MT data ratio. This matched decay range produces a better tradeoff between PT and MT loss than the other LR schedules we compare. Finally, we develop a tractable theoretical model that explains why the optimal allocation of a fixed MT data budget changes across analytically solvable LR schedules. Our results show that data and LR schedules should be designed jointly.
+
+论文链接　https://openreview.net/forum?id=63OoLgC19E
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=63OoLgC19E&noteId=c3UUdqhqEI
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

@@ -1,0 +1,15 @@
+﻿题目　Harnessing Inter-GPU Shared Memory for Seamless MoE Communication-Computation Fusion
+会议　2025 PPoPP
+展示形式　【Oral】
+论文类别　Main Conference Papers
+
+关键词（自动提取自题目和摘要）　CCFuser；Harnessing Inter-GPU；Seamless MoE Communication-Computation Fusion；model quality；Memory
+
+摘要
+The Mixture of Experts (MoE) architecture enhances model quality by scaling up model parameters. However, its development is hindered in distributed training scenarios due to significant communication overhead and expert load imbalance. Existing methods, which only allow for coarse-grained overlapping of communication and computation, slightly alleviate communication costs but at the same time, they introduce a notable impairment of computational efficiency. Furthermore, current approaches to addressing load imbalance often compromise model quality. We introduce CCFuser, a novel framework designed for efficient training of MoE models. CCFuser replaces the costly All2All operations typical in MoE architectures with efficient inter-GPU shared memory access. This allows for the concurrent computation of local and remote data within a fused kernel, achieving substantially higher compute FLOPS for GEMM operations. Additionally, CCFuser addresses load imbalance with a resource-efficient expert reassignment strategy, which optimizes the use of computational resources in expert reassignment through equivalent graph transformations without sacrificing statistical accuracy. By integrating these optimizations, CCFuser significantly enhances GPU utilization efficiency. Experiments conducted on A100 servers show that CCFuser outperforms state-of-the-art methods FastMoE and FasterMoE by an average of 2.96x and 2.48x, respectively, achieving a maximum speedup of 4.34x.
+
+论文链接　https://doi.org/10.1145/3710848.3710868
+录用依据　DBLP 所列正式论文集 PPoPP · 170-182
+核对链接　https://dblp.org/rec/conf/ppopp/WangXY0C25
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W4408029536
+备注　Oral 依据为会议官网的 Talk 或 Poster 分项日程。 https://ppopp25.sigplan.org/track/PPoPP-2025-Main-Conference-1

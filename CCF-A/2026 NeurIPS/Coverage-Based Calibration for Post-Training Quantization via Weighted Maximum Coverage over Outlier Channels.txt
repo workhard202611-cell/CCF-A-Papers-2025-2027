@@ -1,0 +1,15 @@
+﻿题目　Coverage-Based Calibration for Post-Training Quantization via Weighted Maximum Coverage over Outlier Channels
+会议　2026 NeurIPS
+展示形式　【Poster】
+录用类别　Accept (poster)
+论文类别　主会研究论文
+
+关键词（自动提取自题目和摘要）　Post-Training Quantization；Weighted Maximum Coverage；Coverage-Based Calibration；Outlier Channels；COVERCAL
+
+摘要
+Post-training quantization (PTQ) compresses large language models using a small calibration set, making sample selection consequential for low-bit deployment. We study calibration selection for weight-only PTQ, where data determines activation-conditioned weight reconstruction and scale search. We formulate selection as weighted maximum coverage over module-level input channels with rare, high-magnitude activations. Each sequence covers the channels it activates above a reference threshold, with weights combining activation magnitude and squared weight-column norm. The objective is monotone submodular, so greedy selection admits the classical $(1-1/e)$ approximation guarantee for coverage. We instantiate this formulation in *COVERCAL*, a backend-agnostic selector operating on cached activation masks. On LLaMA-3-8B at $K=128$, *COVERCAL* improves MMLU by $1.4$ points over random calibration under AWQ and $1.6$ under GPTQ, and by $0.5$ points over ZipCal under both backends. Controlled interventions connect weighted event selection to AWQ scale-search outcomes and GPTQ activation statistics. Additional experiments cover instruction-tuned Llama, Mistral, and Qwen models, a 70B checkpoint, and a second candidate corpus. The gains are empirical and most useful at small calibration budgets: larger random sets approach the same quality, while *COVERCAL* reaches that regime with less measured calibration time, including profiling.
+
+论文链接　https://openreview.net/forum?id=BsTRAPk0F8
+录用依据　NeurIPS 正式会议日程
+核对链接　https://neurips.cc/virtual/2026/poster/154675
+摘要来源　NeurIPS 官网

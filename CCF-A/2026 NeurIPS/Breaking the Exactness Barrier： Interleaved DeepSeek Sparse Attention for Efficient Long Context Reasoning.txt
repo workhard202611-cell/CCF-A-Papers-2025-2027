@@ -1,0 +1,15 @@
+﻿题目　Breaking the Exactness Barrier: Interleaved DeepSeek Sparse Attention for Efficient Long Context Reasoning
+会议　2026 NeurIPS
+展示形式　【Poster】
+录用类别　Accept (poster)
+论文类别　主会研究论文
+
+关键词（自动提取自题目和摘要）　Interleaved DeepSeek Sparse Attention；Exactness Barrier；Efficient Long Context Reasoning；exact Top；DSA
+
+摘要
+Token-level dynamic sparse attention exemplified by DeepSeek Sparse Attention (DSA) selects the globally most relevant key-value tokens via an exact Top-$K$ operator, achieving superior model quality over block-level alternatives. However, this exact selection creates a severe distributed inference bottleneck: enforcing an exact global Top-$K$ across GPUs inevitably incurs either redundant full-context retrieval or costly multi-stage cross-device synchronization, which largely negates the computational advantages of DSA at long context lengths. We first show that the exact Top-$K$ bound is unnecessary during inference: once the truly critical tokens are recalled, admitting additional context can preserve or potentially improve accuracy. Leveraging this insight, we propose \emph{Interleaved DeepSeek Sparse Attention} (IDSA), which distributes tokens across GPUs in an interleaved layout so that each device performs only a relaxed local Top-$m$ selection. Under this layout, the union of independent per-GPU Top-$m$ selections near-completely covers the globally most relevant Top-$K$ tokens. This allows each device to proceed with its local selection with minimal cross-GPU overhead while avoiding both expensive full-context Top-$K$ computation and multi-stage cross-GPU merging, enabling a not only distributed but also synchronization-efficient inference pipeline. Without any retraining, IDSA delivers substantial efficiency gains in sparse token selection, particularly for long sequences exceeding 100K tokens while preserving generally comparable task performance on DeepSeek-V3.2 and GLM-5 series across AIME, NIAH, and selected RULER tasks.
+
+论文链接　https://openreview.net/forum?id=B2d9y3Xf62
+录用依据　NeurIPS 正式会议日程
+核对链接　https://neurips.cc/virtual/2026/poster/154778
+摘要来源　NeurIPS 官网

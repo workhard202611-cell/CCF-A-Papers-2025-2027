@@ -1,0 +1,14 @@
+﻿题目　Communication-Efficient Distributed Inference for Video Diffusion Models with Latent Parallelism
+会议　2027 NSDI
+展示形式　未核实具体展示形式
+论文类别　Spring Accepted Papers
+
+关键词（自动提取自题目和摘要）　Video Diffusion Models；Latent Parallelism；LP；communication overhead；Communication-Efficient
+
+摘要
+Video diffusion models (VDMs) perform attention computation over the 3D spatio-temporal domain. Compared to large language models (LLMs) processing 1D sequences, their memory consumption scales cubically, necessitating parallel serving across multiple GPUs. Traditional parallelism strategies partition the computational graph, requiring frequent high-dimensional activation transfers that create severe communication bottlenecks. To tackle this issue, we exploit the local spatio-temporal dependencies inherent in the diffusion denoising process and propose Latent Parallelism (LP), the first parallelism strategy tailored for VDM serving. \textcolor{black}{LP decomposes the global denoising problem into parallelizable sub-problems by dynamically rotating the partitioning dimensions (temporal, height, and width) within the compact latent space across diffusion timesteps, substantially reducing the communication overhead compared to prevailing parallelism strategies.} To ensure generation quality, we design a patch-aligned overlapping partition strategy that matches partition boundaries with visual patches and a position-aware latent reconstruction mechanism for smooth stitching. Experiments on three benchmarks demonstrate that LP reduces communication overhead by up to 97\% over baseline methods while maintaining comparable generation quality. As a non-intrusive plug-in paradigm, LP can be seamlessly integrated with existing parallelism strategies, enabling efficient and scalable video generation services.
+
+论文链接　https://www.usenix.org/conference/nsdi27/presentation/wu-zhiyuan
+录用依据　USENIX 公开录用名单
+核对链接　https://www.usenix.org/conference/nsdi27/spring_accepted_papers
+摘要来源　按作者及题名变体核对的预印本，可能与最终版不同　https://arxiv.org/abs/2512.07350　预印本题名　Communication-Efficient Serving for Video Diffusion Models with Latent Parallelism

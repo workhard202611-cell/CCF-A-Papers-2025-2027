@@ -1,0 +1,16 @@
+﻿题目　Know Before You Route: Dual-Signal Expert Prefetching with Conformal Coverage Guarantees for Sparse MoE LLMs
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Mixture-of-Experts；expert prefetching；LLM serving；expert routing；conformal prediction；efficient inference
+
+摘要
+Sparse Mixture-of-Experts (MoE) LLMs achieve high capacity with sparse activation, but under GPU memory constraints the full expert pool may not fit on device, forcing expert-weight transfers from host memory onto the decode critical path. We introduce CEPA, a retraining-free dual-signal expert prefetching framework. An early velocity-corrected cross-layer proxy initiates transfers of its top-ranked experts, while a later signal evaluated on the non-extrapolated layer-boundary residual constructs a calibrated expert set. The boundary residual remains a proxy for the post-attention router input, yet corrected lower-tail conformal calibration provides layerwise marginal whole-active-set coverage when calibration and test score--set pairs are exchangeable; the deployed runtime uses a gate-weighted variant that bounds the expected missed gate weight. CEPA speculates only on transfer timing: exact routing and expert computation are preserved by fetching every missing active expert on demand. Across four sparse MoE LLMs spanning 14.3B--35B total parameters under a 12,GB GPU memory budget, CEPA reduces decode latency by up to $1.37\times$ and retains a $1.32\times$ speedup against a matched CUDA-Graph baseline. The calibrated set lowers latency by 2.0--11.1% over the early signal alone, most where the early signal is least precise.
+
+论文链接　https://openreview.net/forum?id=33lQVcqZsA
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=33lQVcqZsA&noteId=ICW0GFsY3q
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

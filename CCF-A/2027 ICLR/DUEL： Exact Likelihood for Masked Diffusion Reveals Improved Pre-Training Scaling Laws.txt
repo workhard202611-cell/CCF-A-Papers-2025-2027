@@ -1,0 +1,16 @@
+﻿题目　DUEL: Exact Likelihood for Masked Diffusion Reveals Improved Pre-Training Scaling Laws
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　masked diffusion models；discrete diffusion；diffusion language models；likelihood evaluation；exact likelihood；evidence lower bound (ELBO)；deterministic unmasking；confidence-based sampling；any-order autoregressive models；perplexity；scaling laws；sampler selection；language model evaluation
+
+摘要
+Masked diffusion models (MDMs) are trained to predict tokens in every order but generate in one. As such, MDM likelihood is an intractable sum over all orders. The evidence lower bound (ELBO) is used as a proxy, but it is a loose bound and assumes positions are unmasked uniformly at random. Frontier MDMs, however, select positions with deterministic rules such as confidence. To resolve this mismatch, we introduce DUEL, a framework that unifies common deterministic MDM samplers. DUEL allows for likelihood computation that is both exact and under the sampler that is actually used: replay generation, reveal the true tokens instead of sampled ones, and sum their log-probabilities. DUEL is a simple plug-and-play algorithm applicable to any pretrained MDM with no retraining. Evaluating with DUEL instead of the ELBO changes what we conclude about MDMs. The perplexity gap between MDMs and autoregressive (AR) models shrinks by up to 32% in-domain and 82% zero-shot. In scaling laws, the reported $16\times$ MDM--AR compute gap is $9\times$ under DUEL: between $1/3$ and $1/2$ of it was an evaluation artifact. Scoring multiple-choice answers with DUEL improves LLaDA-8B accuracy on all six tasks, by up to 9.7 points. DUEL also selects samplers correctly: it matches a gold-standard LLM judge on every decided comparison, which generative perplexity and MAUVE fail to do. DUEL reveals that MDMs are ultimately more competitive with AR models than the ELBO suggests.
+
+论文链接　https://openreview.net/forum?id=hkyBDlvrLe
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=hkyBDlvrLe&noteId=bdQzbqEYwN
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

@@ -1,0 +1,16 @@
+﻿题目　Factored Q-Chunking
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　offline-to-online reinforcement learning；action chunking；Q-learning；robotic control
+
+摘要
+Reinforcement learning (RL) from demonstrations can teach robots long-horizon manipulation skills despite sparse rewards. Q-chunking, a simple and effective recipe for this setting, has the policy output a short sequence (a chunk) of future actions and scores the whole chunk with one critic. However, it commits every joint of the robot to the same chunk, even though many robots combine parts that act on different time scales, such as a mobile base carrying two arms, or an arm carrying a dexterous hand. Letting some joints re-plan mid-chunk breaks value learning, because a critic over the full chunk then scores actions that are never executed. We propose Factored Q-Chunking (FQC), which commits a slow part of the action for the full chunk and re-plans a fast part halfway through. FQC gives each part its own critic that scores exactly the actions that part executes, and it selects actions by ranking candidates with these critics. The embodiment gives a natural default for the slow part, and the gain does not depend on this choice. Ranking candidates is itself the largest single step over released Q-chunking, so we compare with a single critic that ranks the same candidates. Against it, FQC improves online fine-tuning on DexJoCo (arm and hand; pooled success 0.231 to 0.327) and is on par on BiGym (base and two arms; 0.440 and 0.480). We also validate FQC on a real humanoid robot with a dexterous hand, where it succeeds in 40 of 60 evaluation episodes against 28 for the same baseline. Ablations show that matching each critic to what is actually executed is essential.
+
+论文链接　https://openreview.net/forum?id=Auhy9UCA8h
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=Auhy9UCA8h&noteId=ojeeJh61LY
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

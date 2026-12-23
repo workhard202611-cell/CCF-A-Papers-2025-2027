@@ -1,0 +1,16 @@
+﻿题目　SPARCQuant: Sparse Adaptive Repair of Critical Channels for MLLMs Quantization
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　multimodal large language models；low-bit quantization
+
+摘要
+Post-training quantization (PTQ) of multimodal large language models (MLLMs) is challenging because text, vision, and audio tokens exhibit distinct activation distributions inside a shared decoder. Standard channel-wise smoothing estimates a single scaling vector from mixed calibration data, which can be skewed by one modality and degrade others. We observe that this cross-modal smoothing mismatch is heavily concentrated in a small fraction of input channels. Motivated by this observation, we propose **SPARCQuant**, a framework for sparse adaptive repair of critical channels in MLLM quantization. SPARCQuant keeps a single shared quantized weight for all modalities and repairs only the channels that diverge most from a selected base modality. For each linear module, it picks a representative base modality for shared smoothing, ranks non-base channels by activation-weighted range discrepancy, searches the per-module channel budget automatically via regularized reconstruction, and fits selected-channel ridge compensation to correct residual errors. Across vision-language and omni-modal models, SPARCQuant improves low-bit accuracy consistently, with the largest gains at W4A6: it raises the five-task average on Qwen3-VL-2B/8B by 4.13/5.42 points and cuts speech recognition word error rate by up to 63.3% on MiniCPM-o-2.6 and 56.4% on InteractiveOmni-4B relative to the strongest baseline. A custom CUDA runtime achieves 2.66x--2.87x end-to-end inference speedup over BF16.
+
+论文链接　https://openreview.net/forum?id=CAAyqk9d58
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=CAAyqk9d58&noteId=42uGRqMo1E
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

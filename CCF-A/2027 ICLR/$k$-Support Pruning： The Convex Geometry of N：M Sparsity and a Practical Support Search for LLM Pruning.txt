@@ -1,0 +1,16 @@
+﻿题目　$k$-Support Pruning: The Convex Geometry of N:M Sparsity and a Practical Support Search for LLM Pruning
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　N:M sparsity；large language model pruning；structured pruning；convex optimization；k-support norm
+
+摘要
+Semi-structured (N:M) sparsity — keeping N of every M weights, the form that supported sparse kernels can accelerate — is the dominant hardware-realizable way to prune large language models. Choosing which N survive is combinatorial, and current methods approximate that choice: one-shot methods use saliency rankings or iterative reconstruction, and learnable-mask methods descend a nonconvex surrogate through the model. We characterize the convex geometry of blockwise N:M sparsity. Per block, the convex hull of the N-sparse unit-ℓ2 ball is exactly the unit ball of the k-support norm at k = N: the tight per-block relaxation, and, among the classical structured penalties we consider, the one that carries the budget N itself. The relaxation is constructive. Its exact closed-form proximal operator is governed by one water level per block, found in a single sorted pass: what stands above it survives, shrunk, and the rest is exactly zero. It turns the layerwise pruning objective into a one-shot convex program and gives a per-block condition under which rounding the relaxed solution back to N:M incurs no additional reconstruction loss. Magnitude and activation-scaled saliency reappear as its zero-iteration gates, and under diagonal curvature with a separation condition, hardening and refitting it returns the combinatorial optimum. Read across matrices rather than within a block, that same water level gives an analytical price for the sparsity budget, so one object characterizes both which weights to keep and where sparsity is spent. The convex program is our analytical reference; the empirical gains come from the practical method it leads to, an exact blockwise support-selection search on the same objective and a latency-priced allocator driven by measured values. Under identical refitting at 2:4, this search beats ALPS on both evaluated models in less than half the time. Across seven models it takes the best accuracy in six of seven columns under 2:4 and eight of ten cells on each metric at 75% sparsity. On a 70B model, keeping zero-speedup projections dense beats uniform N:M at matched measured latency, and pricing the remaining budget by latency adds further gains.
+
+论文链接　https://openreview.net/forum?id=cT1RKn40jF
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=cT1RKn40jF&noteId=i7wAizaxBx
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

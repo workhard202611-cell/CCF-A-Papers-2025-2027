@@ -1,0 +1,15 @@
+﻿题目　JouleShare: Request-Level Energy Attribution for Batched LLM Serving
+会议　2027 AAAI
+展示形式　未核实具体展示形式
+录用类别　作者明确声明已录用，未计入主目录统计
+论文类别　作者说明未细分或未核实轨道
+
+关键词（自动提取自题目和摘要）　JouleShare；Request-Level Energy Attribution；Batched LLM Serving；static batching；continuous batching
+
+摘要
+Batched LLM serving improves throughput but complicates energy accounting. GPU power telemetry is aggregate, whereas sustainability reporting, chargeback, and workload analysis often require request-level energy charges. Existing inference-energy benchmarks report model-, phase-, or token-level energy, and recent carbon-accounting work motivates Shapley fairness conceptually. Neither provides a measured request-level Shapley reference to serve as ground truth, so how far the accounting rules used in practice deviate from a fair allocation has remained unknown. We present JouleShare, a request-level energy attribution framework. JouleShare has two components. First, an offline harness establishes this reference by replaying request subsets under vLLM with a reproducible protocol, integrating GPU power telemetry, and computing exact Shapley energy for each request. Second, a lightweight calibration model, JCalib, learns to predict Shapley shares from cheap request features for use at serving time. Across 16 model/workload runs, token-proportional attribution differs from exact Shapley by 0.440 normalized L1 on average under static batching and by 0.458 under continuous batching, a gap that reproduces across three data-center GPUs. JCalib reduces this error to 0.116 under static batching and 0.177 under continuous batching, below a standalone-measurement baseline that is unavailable online, while preserving exact batch-energy efficiency. Sampled Shapley extends the measured reference to larger group sizes, where the gap persists, and a single offline calibration remains the most accurate deployable rule. The results show that token attribution is not a reliable proxy for marginal energy under batched execution, and that a measured Shapley reference can calibrate low-cost request features toward fairer attribution. Code: https://github.com/rocky-lq/LLM-Energy-Attribution
+
+论文链接　https://arxiv.org/abs/2608.00026
+录用依据　arXiv 作者提交的公开说明，记录更新于 2026-12-07
+摘要来源　作者预印本，可能与会议最终版本不同
+备注　录用说明原文或节选　Accepted at AAAI-27. 12 pages, 4 figures

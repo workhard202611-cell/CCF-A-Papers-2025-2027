@@ -1,0 +1,14 @@
+﻿题目　Ray-by-Ray: Fine-Grained Resource Management for GPU Ray Tracing Units
+会议　2026 MICRO
+展示形式　【Oral】
+论文类别　Session 1A: GPU Microarchitecture & Numerical Precision
+
+关键词（自动提取自题目和摘要）　Fine-Grained Resource Management；GPU Ray Tracing Units；GPU SIMT；Ray-by-Ray
+
+摘要
+Ray tracing (RT) generates photorealistic images by simulating the physical behavior of light as it interacts with surfaces in a virtual scene. In film production and high-end rendering pipelines, this technique computes global illumination, reflections, refractions, and soft shadows by tracing millions of light rays per frame and accurately modeling their bounces and attenuation. Contemporary GPUs incorporate specialized ray tracing hardware to accelerate key operations in the traversal pipeline. By accelerating these stages in hardware, the unit enables real-time ray tracing for complex scenes that previously required offline computation. However, ray tracing introduces substantial control and data divergence. Each ray may traverse a different set of nodes in the acceleration structure, encounter distinct materials, or terminate at varying depths. This irregularity reduces thread coherence and exposes a fundamental disparity between the GPU SIMT and per-thread execution model of dedicated RT units, where each ray progresses independently. In this work, we seek to validate assumptions made in open-source infrastructure and identify potential inefficiencies in resource management within the ray tracing pipeline. To address inefficiency caused by mismatches between SIMT and RT granularities, we propose Ray-by-Ray, which decomposes on-chip buffers into the granularity of individual rays and introduces lightweight management structures that enable more warps to run in parallel without increasing buffer capacity. This approach improves ray tracing unit utilization and increases memory-level parallelism. Experimental results show that Ray-by-Ray achieves an average performance improvement of 1.91x over the baseline, with an area overhead of 0.19%.
+
+论文链接　https://www.microarch.org/micro59/program/#:~:text=Ray-by-Ray%3A%20Fine-Grained%20Resource%20Management%20for%20GPU%20Ray%20Tracing%20Units
+录用依据　会议官网录用名单、论文集或正式日程
+核对链接　https://www.microarch.org/micro59/program/
+摘要来源　PaperHub 整理库所列英文摘要（按 MICRO 2026 报告场次和题名比对，可能与最终版有差异） https://xuanway.github.io/paperhub/MICRO/2026/Session-1A/ray-by-ray-fine-grained-resource-management-for-gpu-ray-tracing-units/

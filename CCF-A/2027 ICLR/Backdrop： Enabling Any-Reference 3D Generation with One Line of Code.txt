@@ -1,0 +1,16 @@
+﻿题目　Backdrop: Enabling Any-Reference 3D Generation with One Line of Code
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　3D generation；3D stylization；style transfer；image-conditioned 3D generation；reference-based control；cross-attention；attention sinks；training-free
+
+摘要
+We propose Backdrop, a one-line-of-code intervention that enables controllable 3D generation from arbitrary image references. Existing image-conditioned 3D generators provide a convenient interface for reference-based control, but this interface implicitly assumes object-centric images. When the reference is instead a texture, scene, painting, or material photograph, existing stylization methods can severely distort or fragment the generated geometry. We trace this failure to a mismatch in conditioning structure: object-centric references contain a large population of background patch tokens that absorb substantial cross-attention in deeper generator blocks, while full-frame references do not. Removing these tokens from object references reproduces the failure, while restoring them to non-object references repairs it. Backdrop exploits this observation by appending a cached set of patch tokens from a single blank image to the reference condition. This restores the generator's expected fallback population without changing the reference, retraining the model, optimizing per instance, or altering the underlying control method. On TRELLIS.2, across diverse textures, scenes and artistic images, and with different 3D stylization methods, Backdrop consistently improves geometric integrity while preserving strong reference transfer and content shape, making arbitrary images reliable controls for 3D generation. Results and code are available at https://backdrop-3d.pages.dev/.
+
+论文链接　https://openreview.net/forum?id=hj0TMJW3sk
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=hj0TMJW3sk&noteId=aG0HFjocPT
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

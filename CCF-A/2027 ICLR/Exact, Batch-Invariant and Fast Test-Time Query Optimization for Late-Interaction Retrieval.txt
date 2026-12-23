@@ -1,0 +1,16 @@
+﻿题目　Exact, Batch-Invariant and Fast Test-Time Query Optimization for Late-Interaction Retrieval
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Information Retrieval；Late Interaction；Test-Time Optimization；Query Refinement；Batch Invariance；Reproducibility；Tensor Cores；MaxSim
+
+摘要
+Test-time query optimization (TTO) refines a query embedding with a few gradient steps against a frozen candidate pool. With late-interaction retrievers, the outcome depends on how each step's scans are executed: TF32 tensor cores change maxima and selected vectors, and library matrix products change their bits with the batch a request is served in, so the same request can return different rankings under different traffic or kernels. We present ExactTTO, an executor whose TTO runs are bitwise identical to a fixed-order FP32 reference and therefore independent of batching. Approximation only decides which products are computed: tensor cores filter candidates whose FP32 maxima are then recomputed exactly, certified working sets skip rescans that cannot change the result, and a fused loop applies each step's gradient and Adam update in a fixed order. Under the protocols of GQR and ReFIT on ViDoRe and BEIR, every query keeps its reference ranking under every batching we test, whereas switching FLASH-MaxSim from FP32 to TF32 reorders the full-corpus top-100 of 81.6% of refined ReFIT queries and changes its membership for 23.3%. In batches of 64 requests, ExactTTO serves 5.93× as many queries per second as GQR's FP32 scorer, 4.76× as many as a tuned batch-invariant FP32 matrix product and 1.29× as many as FLASH-MaxSim's inexact TF32 path.
+
+论文链接　https://openreview.net/forum?id=36IAuaaGIZ
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=36IAuaaGIZ&noteId=JgsdkRRkMr
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

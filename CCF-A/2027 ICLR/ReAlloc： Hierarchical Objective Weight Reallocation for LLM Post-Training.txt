@@ -1,0 +1,16 @@
+﻿题目　ReAlloc: Hierarchical Objective Weight Reallocation for LLM Post-Training
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Large Language Model；Post-Training；Reinforcement Learning；On-Policy Distillation
+
+摘要
+Post-training is central to improving the reasoning capabilities of large language models (LLMs). While existing post-training methods differ in optimization objectives, they all require aggregating these objectives across sampled training data to form the batch objective. Standard practices typically aggregate objectives through averaging, with recent research generally prioritizing sampled data at a single granularity level of training units and tailoring to specific algorithms. In this work, we revisit objective aggregation as a hierarchical weight allocation problem over three granularity levels, i.e., prompts, rollouts and tokens, and identify signals that can guide the allocation of optimization weight at each level. At the prompt level, we connect outcome variance to the gradient of expected accuracy and find that prompts with mixed outcomes exhibit greater learning potential. At the rollout level, we show that incorrect trajectories closer to the centroid of correct rollouts preserve more coherent reasoning and exhibit less redundant gradient structure. At the token level, we find that local entropy prominence identifies reasoning transitions more precisely than entropy magnitude alone. Based on these findings, we propose **ReAlloc**, a hierarchical objective weight reallocation framework that leverages these level-specific signals into aggregation weights over three levels while leaving the underlying objective unchanged. This design allows ReAlloc to be applied to different post-training algorithms. Experiments with GRPO and OPD across three models and seven benchmarks demonstrate consistent improvements, with only minor extra computational overhead.
+
+论文链接　https://openreview.net/forum?id=LDoqsPDOg5
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=LDoqsPDOg5&noteId=W8zjI74AZ0
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

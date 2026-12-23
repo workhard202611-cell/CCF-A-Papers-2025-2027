@@ -1,0 +1,15 @@
+﻿题目　Automatic, Expressive, and Scalable Fuzzing with Stitching
+会议　2026 CCS
+展示形式　【Oral】
+论文类别　主会正式论文集
+
+关键词（自动提取自题目和摘要）　STITCH；Scalable Fuzzing；API；blocks；fuzzer
+
+摘要
+Dynamic testing is crucial for finding bugs in deployed software, but modern libraries expose far more behavior than existing automation can exercise. Automated harness generators help by synthesizing harnesses across an API, but each harness must commit to a fixed sequence of API calls to test. Dynamic API fuzzers, in contrast, explore new sequences of API calls---but quickly drown users in invalid reports because they cannot enforce the semantic constraints that govern real API use. This paper introduces stitching, a technique that encodes API usage constraints in ''blocks'' that a fuzzer assembles at runtime. Each block describes how to validly invoke one library function; ''stitched'' together, blocks define a large space of valid interactions among functions, objects, and data. To prevent the fuzzer from stitching blocks in invalid ways, we propose the combination of a static type system (to govern the flow of objects between blocks) and extrinsic typestate (to update and check arbitrary metadata across blocks). This makes it possible to express specifications like ''this object came from this parent document'' or ''this pointer currently represents an array'', so that the fuzzer can explore new API sequences without reporting crashes from obvious misuse. We build STITCH , an implementation of stitching for C/C++ libraries. Because real usage constraints are scattered across headers, source code, comments, documentation, GitHub issues, error messages, etc., STITCH uses LLMs to infer initial specifications and then refine those specifications using compilation and testing feedback. We evaluate STITCH in two ways: (1) in a controlled head-to-head against four state-of-the-art systems on 33 benchmarks, STITCH achieves the highest coverage on 21 benchmarks and finds 3× more true-positive bugs than all other tools combined; (2) in an autonomous real-world deployment on 1365 widely used open-source projects, STITCH automatically configures targets, infers specifications, tests code, refines specifications, and produces reproducible bug reports. Across both experiments cumulatively, STITCH reported 142 bugs across 102 projects, 103 of which have already been patched.
+
+论文链接　https://doi.org/10.1145/3830454.3846663
+录用依据　Crossref 出版登记 · Proceedings of the 2026 ACM SIGSAC Conference on Computer and Communications Security · 1582-1596
+核对链接　https://sigsac.org/ccs/CCS2026/program/accepted-papers.html
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W7131296635
+备注　Oral 依据为会议官网的论文报告场次或报告时间表。 https://www.sigsac.org/ccs/CCS2026/program/schedule.html

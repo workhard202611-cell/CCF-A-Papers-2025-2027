@@ -1,0 +1,15 @@
+﻿题目　Signed-Permutation Coordinate Transport for RMSNorm Transformers
+会议　2026 NeurIPS
+展示形式　【Poster】
+录用类别　Accept (poster)
+论文类别　主会研究论文
+
+关键词（自动提取自题目和摘要）　Signed-Permutation Coordinate Transport；RMSNorm Transformers；residual charts
+
+摘要
+Modern LLM workflows increasingly move coordinate-indexed objects across checkpoints: steering vectors, sparse autoencoders, top-$k$ neuron sets, attribution lists, LoRA updates, optimizer states, and merge alignments. This is only well-posed after fixing the model's residual-stream gauge. We show that the native coordinate-preserving orthogonal gauge is architecture-dependent: LayerNorm residual charts have permutation gauge $S_d$ up to a global sign flip, while RMSNorm residual charts with generic per-channel gains have signed-permutation gauge $B_d = S_d \ltimes \{\pm 1\}^d$. Thus permutation-only alignment is symmetry-incomplete for RMSNorm models. We introduce sign-marginalized Hungarian matching and prove a sharp population failure mode: with decorrelated source coordinates, raw signed-correlation matching has a structural permutation-accuracy ceiling equal to the positive-sign fraction in the true gauge up to $O(d 2^{-d})$, whereas sign-marginalized matching removes this obstruction. Omitting signs introduces expected squared error $2\|\Delta W\|_F^2$ on learned weight updates and loses coordinate orientation on vectors and AdamW first moments, while RMSNorm gains and AdamW second moments permute without signs. Controlled reparameterization tests confirm these exact transport laws: a Qwen2.5-1.5B SST-2 LoRA adapter retains 0.944 accuracy from a 0.945 source under $B_d$ transport versus 0.523 under $S_d$, and multi-behavior steering preserves effects to $<10^{-4}$ while raw top-10 coordinate overlap drops to zero. Across natural checkpoints, inherited parameter slots serve as a strong default for same-base descendants (96.2%–100% retention across Qwen2.5 and DeepSeek-R1-Distill lineages), whereas cross-generation pairs support only sparse prompt-stable subsets on which negative fitted signs are causally decisive ($+0.185$ vs. $-0.010$ at $8\sigma$ on Qwen2/2.5-0.5B; $+0.189$ vs. $-0.021$ on Qwen2/2.5-1.5B). Along gauge-instrumented fine-tuning trajectories, composing local $B_d$ gauges recovers 91.1% of cross-run Qwen2.5-1.5B coordinates at 1,500 steps versus 60.3% for direct endpoint matching while localizing rare step failures. Coordinate-preserving merge tests and gauge-sweep interpretability audits confirm the same boundary: coordinate names are reproducible only relative to an explicit $B_d$ gauge.
+
+论文链接　https://openreview.net/forum?id=CSyPlMeiph
+录用依据　NeurIPS 正式会议日程
+核对链接　https://neurips.cc/virtual/2026/poster/154588
+摘要来源　NeurIPS 官网

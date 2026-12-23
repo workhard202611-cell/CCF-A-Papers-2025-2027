@@ -1,0 +1,15 @@
+﻿题目　One Unified Representation: Resolving the Appearance-Semantics Dilemma via Structural Regularization
+会议　2026 NeurIPS
+展示形式　【Poster】
+录用类别　Accept (poster)
+论文类别　主会研究论文
+
+关键词（自动提取自题目和摘要）　Unified Representation；Appearance-Semantics Dilemma；Structural Regularization；linear-probe accuracy；teacher features
+
+摘要
+The Representation Autoencoder (RAE) shows that a frozen high-dimensional semantic ViT representation supports both image reconstruction and DiT-based generation. However, its frozen encoder omits appearance details needed for more accurate reconstruction. Unconstrained full fine-tuning can recover those details but catastrophically damages the semantic latent. In our ImageNet 256×256 evaluation, linear-probe accuracy falls from 83.8 to 10.6 and generation FID (gFID) rises from 2.40 to 20.95, even as rFID improves to 0.05. This trade-off motivates encoder adaptation that preserves the structure of the pretrained representation. We propose Semantic Structure Regularization (SSR), a self-distillation framework with a frozen semantic teacher and a student encoder adapted through LoRA. In addition to final-layer latent alignment, we introduce two complementary structural constraints. First, spatial self-similarity distillation matches the patch-wise affinity patterns of student and teacher features. These patterns describe relationships among spatial tokens, providing a target for relational structure while allowing the student to encode additional appearance information. Second, structure-anchored alignment supplies an explicit structural target from a different view of the image. A Fourier-domain high-pass transform emphasizes edges and boundaries while suppressing low-frequency appearance, and the teacher's features of this view guide the student's features of the original image. Together, these constraints allow reconstruction-driven adaptation while limiting degradation of the teacher's semantic organization. On ImageNet 256×256, SSR improves reconstruction over a matched frozen RAE baseline (rFID 0.59 to 0.38, PSNR 19.27 to 22.26), matches its linear-probe accuracy (83.8), keeps dense-task performance close, and modestly improves unguided gFID (2.40 to 2.30). The result is one latent that supports reconstruction, perception, and generation at a chosen operating point, rather than maximizing reconstruction alone. Code is available at https://github.com/reid-yeung/SSR
+
+论文链接　https://openreview.net/forum?id=h8OZt7oFDM
+录用依据　NeurIPS 正式会议日程
+核对链接　https://neurips.cc/virtual/2026/poster/150578
+摘要来源　NeurIPS 官网

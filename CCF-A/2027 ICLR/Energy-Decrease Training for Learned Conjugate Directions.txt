@@ -1,0 +1,16 @@
+﻿题目　Energy-Decrease Training for Learned Conjugate Directions
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　learned iterative solvers；neural operators；conjugate directions；energy minimization
+
+摘要
+Learned iterative solvers are often trained without solution labels by minimizing the residual a step leaves behind. For a symmetric positive-definite system this has a blind spot: the residual weights each error eigenmode by $\lambda^2$, while the energy norm weights it by $\lambda$, so smooth, low-eigenvalue error can be large in the solution yet small in the residual. We show that, in a learned conjugate-direction solver, changing only the training objective substantially changes how much of this error is removed. Energy-DCDM (E-DCDM) rewards the exact energy decrease of each step, divided by the error energy visible on a small coarse space (32 sine modes); it needs no solution labels and leaves the deployed solver unchanged. Trained on the same solver states, E-DCDM lowers solution error after eight operator products by at least $3.3\times$ on every paired seed of public Darcy and screened-Poisson problems: $6.6$ to $9.8\times$ under a shared optimizer recipe, and $3.3$ to $5.4\times$ on screened Poisson with each loss tuned separately (Darcy, with the transferred settings: $7.8$ to $9.0\times$). The sign is stable: every instance, every tested optimizer configuration on screened Poisson, and every tested 2D coarse weighting favors it, whereas energy decrease weighted by $1/\|r\|_2^2$ does not. On 47 held-out 3D operators, a coarse-free variant, which does not reproduce the gain in 2D, lowers one-step error $1.8\times$ and improves every operator. The limits are clear: residual error can be higher, the method and main comparison were designed after earlier methods were scored on the same data, and with stencil access, algebraic multigrid is far more accurate on Darcy.
+
+论文链接　https://openreview.net/forum?id=bxZoZLJULf
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=bxZoZLJULf&noteId=uWmgk2iKDR
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

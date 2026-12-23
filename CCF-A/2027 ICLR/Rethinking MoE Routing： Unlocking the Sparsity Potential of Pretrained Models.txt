@@ -1,0 +1,16 @@
+﻿题目　Rethinking MoE Routing: Unlocking the Sparsity Potential of Pretrained Models
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Mixture of Expert；Inference Acceleration；Sparse Model；Self Distillation
+
+摘要
+Mixture-of-experts (MoE) models expand capacity through sparse activation and are widely used in large language models. However, fixed Top-$K$ routing assigns every token the same expert budget, creating redundant computation. Training-free skipping based on routing scores or importance estimates can compromise quality under aggressive pruning, while jointly adapting routers and experts requires optimizing a large pretrained parameter set. Our analysis reveals that pretrained MoEs can retain their capabilities under smaller expert budgets by relearning expert selection, while adaptive budgets across tokens and layers further reduce computation without sacrificing quality. Guided by these findings, we develop BEAM (Binary Expert Activation Masking), which combines hidden states with a routing prior to select which candidate experts execute. Under a shared sparsity objective, mask routers distribute a global expert budget across tokens and layers, while layer-wise self-distillation preserves the original model's representations and predictions with pretrained weights frozen. The learned policy exhibits dynamic sparsity, retaining computation for sensitive tokens and layers while pruning redundant activations elsewhere. On Qwen3-30B-A3B, BEAM preserves over 99\% of the original model's performance while reducing expert activations by 50\%. To deploy dynamic MoEs efficiently, we optimize BEAM kernels for high-performance inference engines. With our kernels integrated into vLLM, BEAM achieves up to $1.29\times$ throughput and $1.91\times$ TPOT speedups over the original MoE.
+
+论文链接　https://openreview.net/forum?id=tz4ZUcL75E
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=tz4ZUcL75E&noteId=NsK3kJwfr9
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

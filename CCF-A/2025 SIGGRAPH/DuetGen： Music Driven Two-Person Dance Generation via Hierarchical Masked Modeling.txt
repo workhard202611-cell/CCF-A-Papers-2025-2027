@@ -1,0 +1,15 @@
+﻿题目　DuetGen: Music Driven Two-Person Dance Generation via Hierarchical Masked Modeling
+会议　2025 SIGGRAPH
+展示形式　【Oral】
+论文类别　Technical Papers · Conference Track
+
+关键词（自动提取自题目和摘要）　Music；DuetGen；Two-Person Dance Generation；Modeling；transformers
+
+摘要
+We present DuetGen, a novel framework for generating interactive two-person dances from music. The key challenge of this task lies in the inherent complexities of two-person dance interactions, where the partners need to synchronize both with each other and with the music. Inspired by the recent advances in motion synthesis, we propose a two-stage solution: encoding two-person motions into discrete tokens and then generating these tokens from music. To effectively capture intricate interactions, we represent both dancers’ motions as a unified whole to learn the necessary motion tokens, and adopt a coarse-to-fine learning strategy in both the stages. Our first stage utilizes a VQ-VAE that hierarchically separates high-level semantic features at a coarse temporal resolution from low-level details at a finer resolution, producing two discrete token sequences at different abstraction levels. Subsequently, in the second stage, two generative masked transformers learn to map music signals to these dance tokens: the first producing high-level semantic tokens, and the second, conditioned on music and these semantic tokens, producing the low-level tokens. We train both transformers to learn to predict randomly masked tokens within the sequence, enabling them to iteratively generate motion tokens by filling an empty token sequence during inference. Through the hierarchical masked modeling and dedicated interaction representation, DuetGen achieves the generation of synchronized and interactive two-person dances across various genres. Extensive experiments and user studies on a benchmark duet dance dataset demonstrate state-of-the-art performance of DuetGen in motion realism, music-dance alignment, and partner coordination. Code and model weights are available at https://github.com/anindita127/DuetGen .
+
+论文链接　https://doi.org/10.1145/3721238.3730741
+录用依据　DBLP 所列正式论文集 SIGGRAPH (Conference Paper Track) · 53:1-53:11
+核对链接　https://dblp.org/rec/conf/siggraph/Ghosh0D0GTS025
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W4412595661
+备注　Oral 依据为会议日程的逐篇报告时间。 https://s2025schedule.siggraph.org/index.html%3Fpost_type=page&p=14&id=papers_1165&sess=sess150.html

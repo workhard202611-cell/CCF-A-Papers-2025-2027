@@ -1,0 +1,15 @@
+﻿题目　Unifying Stacking and Cascading for Efficient Ensemble Inference
+会议　2026 ICML
+展示形式　【Poster】
+录用类别　Accept (regular)
+论文类别　主会研究论文
+
+关键词（作者关键词，OpenReview）　ensemble learning；model cascades；early exit；inference efficiency；LLM routing；cost-aware prediction；Markov decision process
+
+摘要
+We introduce LazyStack, a method for efficient model ensemble inference. The core idea is intuitive: after each model executes, we check whether accumulated evidence is sufficient to exit confidently. Sometimes one model suffices; other times we aggregate predictions from several models via trained meta-learners before reaching confidence. Two insights make this work. First, most inputs follow only 3 to 8 execution trajectories. This reduces the training problem from exponential to linear: we learn aggregators only for these common paths, not all possible model combinations. Second, we formulate trajectory selection as an MDP and use value iteration to compute the optimal routing policy, which reveals counterintuitive model orderings. On intrusion detection, starting with a moderately expensive model outperforms starting with the cheapest, because its higher confidence enables earlier overall exit. Across vision, text, tabular, and LLM tasks, we achieve up to 38x speedup at 97\%+ accuracy retention compared to a complete ensemble. The result: ensemble-quality predictions at cascade-level cost. Code and a project page are available at https://ashwincolaco.github.io/lazystack.
+
+论文链接　https://openreview.net/forum?id=XJLcR8dZcv
+录用依据　ICML 正式会议日程
+核对链接　https://icml.cc/virtual/2026/poster/63422
+摘要来源　ICML 官网

@@ -1,0 +1,16 @@
+﻿题目　CreditFilter: Calibrated Token Weights over the Within-Response Entropy Rank for RLVR
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Reinforcement learning with verifiable rewards；LLM reasoning
+
+摘要
+Critic-free reinforcement learning with verifiable rewards (RLVR) typically assigns a uniform advantage to every token. Token-reweighting heuristics like the 80/20 mask favor high-entropy tokens, but fail to measure a token's actual impact on the outcome. We formalize this impact as the forking value: the variance of the success probability over the policy's next-token choices. Because the expected forking values along a sequence sum exactly to the reward variance, token credit acts, in expectation, as a budget each response spends at its own forks; this motivates weights that redistribute credit within a response. Mathematically, the forking value factorizes into a fork consequence, which requires costly continuations to estimate, and a fork probability, which is intrinsically provided by the softmax. On Qwen3-8B-Base, this fork probability decays exponentially with a token's within-response entropy rank at class-specific rates, revealing that most tokens carry negligible forking value. CreditFilter weights each token by an exponential window over the same rank, calibrated to this fork-probability envelope under an approximately flat fork consequence. It needs no extra forward passes and is stabilized by difficulty damping and an entropy-gated fallback. CreditFilter outperforms GRPO and DAPO by 4--5 points on MATH500 and 8--10 on the AIME sets, and its dynamically adaptive variant matches it. The ablations show that both parts matter: ranking tokens within each response rather than across the batch, and matching the window's decay rate to the envelope.
+
+论文链接　https://openreview.net/forum?id=fQ8BgQXIQU
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=fQ8BgQXIQU&noteId=HnFL5ftpxO
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

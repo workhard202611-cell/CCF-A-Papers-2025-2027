@@ -1,0 +1,16 @@
+﻿题目　Database Context Compression for Text-to-SQL on Real-World Large Databases
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Text-to-SQL；large databases；context compression；schema linking；natural language interfaces to databases
+
+摘要
+Recent progress on Text-to-SQL has been driven by stronger language models and richer prompting strategies, yet performance on real enterprise benchmarks such as Spider 2.0 and BIRD remains far below that on classical academic datasets. We argue that a central bottleneck on such benchmarks is the way the database is presented to the model. Real databases contain wide tables with repeated audit columns, large families of homogeneous partitioned tables, opaque machine-generated identifiers whose meaning lives only in column descriptions, and long data dictionaries in which only a small, query-dependent fraction is actually relevant. Existing query-aware approaches---schema linking, broadly construed to include retrieval-style schema subsetting---attempt to filter this raw context, but often operate on a representation that is structurally redundant, semantically verbose and documentation-heavy. We re-frame the problem as one of database context compression: a database-side rewrite that increases the information density of schema structure and semantic descriptors, complemented by query-aware purification of external documents. We introduce the SGCF (Support--Gain Component Factorization) principle as a common accounting abstraction for repeated column groups, isomorphic table templates and shared semantic-tag components; question-relevant evidence purification addresses the distinct, query-dependent document layer. Building on this abstraction, we present DBCC, a two-phase database-side middleware that performs query-agnostic structural and semantic re-encoding offline, and lightweight query-aware evidence purification online. DBCC is model-agnostic and pipeline-agnostic, and can be inserted before schema linking or generation in existing Text-to-SQL systems. On Spider~2.0-Snow and BIRD, DBCC reduces input tokens by up to 75x (on the most challenging Large bucket of Spider 2.0-Snow, from 2.6 M to 34.7K tokens). On that bucket, where the raw input is over budget and produces no completed predictions, the compressed input reaches 56.5% strict recall under DeepSeek-V3.2 and 63.1% under Claude-Opus-4.7. DBCC also yields a 1.8-1.9 percentage-point end-to-end EX improvement when stacked on top of each of three recent Text-to-SQL systems. Code and evaluation artifacts are available in the anonymous repository at https://anonymous.4open.science/r/SchemaCompression/.
+
+论文链接　https://openreview.net/forum?id=Ysfb5v0XRb
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=Ysfb5v0XRb&noteId=jsSLFDJ8GP
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

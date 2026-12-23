@@ -1,0 +1,14 @@
+﻿题目　Quantifying the Cost of Software-Managed Synchronization on Multi-Host CXL Memory
+会议　2026 SC
+展示形式　【Oral】
+论文类别　Technical Papers
+
+关键词（自动提取自题目和摘要）　Software-Managed Synchronization；Multi-Host CXL Memory；Cost；Quantifying
+
+摘要
+Current multi-host CXL platforms provide shared, byte-addressable memory, but no cross-host cache coherence or atomic operations. As a result, the main challenge is not remote-memory latency itself, but the software overhead required to ensure visibility and synchronization.We quantify this overhead on a real four-host CXL shared-memory system, covering raw memory performance, software-managed publish/observe visibility, and synchronization built from explicit flushes and polling. On our platform, one-way cross-host visibility is about 1 µs, and each lock acquisition costs 3–5 µs, roughly an order of magnitude higher than local hardware spin locks. These overheads dominate synchronization-heavy workloads: BFS gains nothing from adding a second host; it requires frequent barriers and cross-host exchange. In contrast, triangle counting, which is read-dominated with little synchronization, does speed up when scaling from 32 to 32+32 threads across two hosts. Overall, suitability depends on remote-write intensity, synchronization frequency, and whether hot metadata stays in local DRAM.
+
+论文链接　https://sc26.supercomputing.org/proceedings/papers/paper_pages/pap281.html
+录用依据　会议官网录用名单、论文集或正式日程
+核对链接　https://sc26.supercomputing.org/proceedings/papers/index.html
+摘要来源　会议官网

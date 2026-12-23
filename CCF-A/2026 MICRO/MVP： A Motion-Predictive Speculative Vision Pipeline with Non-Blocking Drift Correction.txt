@@ -1,0 +1,14 @@
+﻿题目　MVP: A Motion-Predictive Speculative Vision Pipeline with Non-Blocking Drift Correction
+会议　2026 MICRO
+展示形式　【Oral】
+论文类别　Session 2D: Accelerators for Robotics, Vision & Graph Workloads
+
+关键词（自动提取自题目和摘要）　MVP；Motion-Predictive Speculative Vision Pipeline；Non-Blocking Drift Correction；energy；latency
+
+摘要
+Continuous Vision (CV) systems underpin real-time applications such as autonomous driving and augmented reality, where latency, throughput, and energy are tightly constrained on mobile platforms. Modern CV SoC pipelines, however, still serialize image capture and processing, leading to high end-to-end latency. Prior work reduces this latency by predicting future frames and running pixel-domain backend inference speculatively, but incorrect predictions force re-execution on real frames, increasing energy and complexity. We present MVP, a motion-predictive speculative vision pipeline that operates entirely in the motion domain. Instead of forecasting full images, MVP predicts future motion vectors and uses them to extrapolate perception results from previously processed frames before the next frame arrives. A lightweight hardware extension in the Image Signal Processor (ISP) reuses existing motion-estimation logic to predict motion with minimal area and energy cost. MVP introduces a scheduling model that treats motion extrapolation as the default path, while full backend inference runs periodically in the background for drift correction off the critical path. It also supports optional frontend scaling, allowing the system to reduce sensor sampling under low or predictable motion to save energy. We evaluate MVP on object detection, demonstrating up to 66.8% reduction in tail latency and 46% energy savings, at a small accuracy cost.
+
+论文链接　https://www.microarch.org/micro59/program/#:~:text=MVP%3A%20A%20Motion-Predictive%20Speculative%20Vision%20Pipeline%20with%20Non-Blocking%20Drift%20Correction
+录用依据　会议官网录用名单、论文集或正式日程
+核对链接　https://www.microarch.org/micro59/program/
+摘要来源　PaperHub 整理库所列英文摘要（按 MICRO 2026 报告场次和题名比对，可能与最终版有差异） https://xuanway.github.io/paperhub/MICRO/2026/Session-2D/mvp-a-motion-predictive-speculative-vision-pipeline-with-non-blocking-drift-correction/

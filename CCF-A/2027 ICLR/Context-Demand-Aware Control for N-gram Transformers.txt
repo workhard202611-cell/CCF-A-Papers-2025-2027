@@ -1,0 +1,16 @@
+﻿题目　Context-Demand-Aware Control for N-gram Transformers
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　N-gram embeddings；N-gram Transformers；language modeling；adaptive computation；residual gating；adaptive attention span；attention feedback control；layer skipping
+
+摘要
+N-gram embeddings encode local context before attention, but using them only as input features leaves their potential to guide later computation unexplored. We introduce context-demand-aware control for N-gram Transformers, repurposing the N-gram branch as a token-level runtime control signal. A learned certainty score coordinates attention-output gating and embedding recall along depth with attention span and locality bias along the sequence. A shared predictive-reactive controller updates this score using layerwise attention statistics. At 1.3B parameters, the full model reduces held-out perplexity from $13.79$ to $12.75$ across three seeds, a $7.5\%$ improvement at $3.1\%$ training-time overhead, and it also lowers bits per byte on public WikiText-103. At 350M, the four actuators driven by learned constants keep $68\%$ of the gain, reading per-token certainty adds $24\%$, and its refinement the remaining $8\%$. A context-removal probe links low certainty to greater dependence on distant context, also under joint controls for frequency, local surprisal, difficulty, position, and document, and in a backbone trained without the controller. Matched-data comparisons and signal-replacement ablations further separate the control signal's contribution from the enriched input representation. Single-seed results at 2.8B and 3.93B support the observed ordering. At 1.3B, optional certainty-driven skipping yields a measured $10.7\%$ speedup for a $0.16$ PPL increase and keeps $90\%$ of the downstream accuracy gain on five tasks. These results support using an existing N-gram branch to coordinate computation, within the evaluated N-gram architectures and language-modeling setting.
+
+论文链接　https://openreview.net/forum?id=UuFCfFazKi
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=UuFCfFazKi&noteId=9v0ePPjF3B
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

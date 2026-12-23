@@ -1,0 +1,16 @@
+﻿题目　Revisiting Momentum Teachers for Pixel-Space Generative Self-Alignment
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Self-supervised Learning；Generative Models
+
+摘要
+Generative self-alignment methods such as Self-Representation Alignment (SRA) and Self-Flow supervise a generator's intermediate features with targets from a momentum teacher, an exponential-moving-average (EMA) copy of the network. SimSiam showed that a stop-gradient and a predictor can replace this copy for representation learning; we ask whether it is needed for pixel-space image generation. We call the construction without it SiamFlow: both noisy views pass through one network, and the target path, which sees the cleaner view and supplies deeper features, receives no gradient. On ImageNet $256\times256$ with JiT-L/16, SiamFlow obtains FID $2.13$, compared with $2.33$ for the same recipe with an EMA teacher and $2.39$ without alignment. Taking the targets from the current network instead of the EMA copy also lowers FID in the SRA recipe adapted to JiT, and SiamFlow lowers FID at JiT-XL/16 and at $512\times512$. The preferred teacher depends on the recipe: with an MLP + LN projector and neither variance regularization nor token standardization, the online run's FID oscillates and the EMA teacher gives lower FID; adding variance regularization reverses the ranking. Cross-noise instance retrieval ranks the two teachers in the opposite order to FID across training, so this retrieval criterion does not predict the teacher choice for generation. Every model is still sampled with EMA weights.
+
+论文链接　https://openreview.net/forum?id=j4vMkppnJb
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=j4vMkppnJb&noteId=WlVTY9WmIs
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

@@ -1,0 +1,16 @@
+﻿题目　Dimension Is Free, Horizon Is Not: When Evolution Strategies Rival Policy Gradients for LLM Fine-Tuning
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　evolution strategies；policy gradient；RL fine-tuning of language models；gradient estimator variance；credit assignment；effective horizon；intrinsic dimensionality；zeroth-order optimization
+
+摘要
+Policy gradient (PG) methods such as GRPO dominate LLM fine-tuning, yet recent work showed that Evolution Strategies (ES) also scale to fine-tuning models with billions of parameters (Qiu et al., 2026). Which method needs fewer samples, and on which tasks, remains unclear. To answer this question, we view the two methods as estimators of the same gradient that differ in where they explore. Because ES perturbs parameters, its noise naively grows with the number of parameters, and because PG samples actions, its noise grows with the number of generated tokens. Only noise along the directions that change the reward slows learning. Once this is taken into account, the cost of ES depends on the effective dimension, the number of independent skills a task requires rather than its parameter count, while the cost of PG depends on the effective horizon, which counts only the tokens that share both credit and weights with the reward-carrying ones. To test these predictions, we train both methods on a synthetic task in which the number of skills and the effective horizon can be varied separately. PG is cheaper when the horizon is short, ES becomes cheaper once it is long enough, and this crossover moves to longer horizons as the number of skills grows. We then measure the effective horizons of 20 NLP, mathematical reasoning, and agentic tasks and compare the two methods on them with Qwen2.5-7B. PG leads on short-horizon tasks, the two tie on the moderate-horizon math ones, and no task has a horizon in the regime where the theory predicts an ES advantage. Terminal-Bench has a far longer horizon. There, in a preliminary comparison with Qwen3.5-4B, ES without any credit assignment reaches a higher success rate than the PG checkpoint released with Tmax (Ivison et al., 2026), as the theory predicts. We conclude that ES should have the advantage on long-horizon tasks with few independent skills and a nonvanishing reward signal. Current benchmarks are only at the onset of this regime, so ES should become more competitive as agentic tasks grow longer.
+
+论文链接　https://openreview.net/forum?id=59ufz75SkM
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=59ufz75SkM&noteId=JkBRiocQ44
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

@@ -1,0 +1,16 @@
+﻿题目　Temporal-Aware Trajectory Self-Distillation for Fast and Accurate Diffusion LLM
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Diffusion Large Language Models；Distillation
+
+摘要
+Trajectory distillation is a promising training-based approach for accelerating diffusion large language models (dLLMs) by adapting them to generate more tokens per forward pass. However, existing methods construct trajectories from the base model alone and supervise masked tokens without distinguishing their decoding horizons, which limits the knowledge transferred through distillation and yields a suboptimal accuracy–parallelism trade-off. Enriching the knowledge carried by these trajectories and tailoring supervision to temporal decoding dynamics remain open challenges. Inspired by learning with privileged information, and motivated by our observation that the teacher--student distributional gap varies systematically with a token's time to reveal, we propose \textbf{TAD}, a \textbf{T}emporal-\textbf{A}ware trajectory self-\textbf{D}istillation framework. TAD conditions a frozen teacher on target responses available only during training to construct informative decoding trajectories. It then partitions masked tokens into near and distant subsets according to their temporal distance to decoding, applying hard cross-entropy supervision to near tokens for confident parallel decoding and soft distribution matching to distant tokens to avoid premature decisions while preserving future-planning knowledge. Across mathematical reasoning and code generation benchmarks, TAD improves the average accuracy of LLaDA-8B-Instruct from 46.1\% to 51.5\% and Dream from 58.9\% to 61.2\%. Its speed-oriented configuration further achieves the highest average Accuracy Under Parallelism scores of 256.6 and 193.9 on the two backbones respectively, which validate that TAD establishes a superior accuracy-parallelism frontier, simultaneously enhancing task accuracy and decoding throughput. Our code is available at \href{https://anonymous.4open.science/r/TAD-B9D0/}{https://anonymous.4open.science/r/TAD-B9D0/}.
+
+论文链接　https://openreview.net/forum?id=KeVhglxNFI
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=KeVhglxNFI&noteId=1csMQT7Tb7
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

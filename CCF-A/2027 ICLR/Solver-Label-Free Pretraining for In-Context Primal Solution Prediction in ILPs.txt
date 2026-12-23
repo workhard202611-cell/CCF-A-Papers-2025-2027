@@ -1,0 +1,16 @@
+﻿题目　Solver-Label-Free Pretraining for In-Context Primal Solution Prediction in ILPs
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Integer Linear Programming；Learning to Optimize
+
+摘要
+Integer linear programs (ILPs) are a foundational tool for modeling discrete decision-making problems, but solving large-scale ILPs remains computationally challenging due to their NP-hardness. This has motivated machine learning (ML) methods that predict the values of the variables in high-quality solutions, a task known as primal solution prediction. These predictions then guide an exact solver, which narrows its search to promising regions of the solution space. However, most of these methods are trained on solver-labeled instances, which requires hundreds of solver runs, each taking up to an hour, for every problem class. We propose PrimalPFN, a framework that instead uses in-context learning (ICL), predicting solutions for a new instance from a few solved instances of the same class given as input, without retraining. Following prior-data fitted networks (PFNs), we acquire the ICL capability without any solver labels by pretraining on synthetic tasks, in which instances from standard problem generators are labeled by randomly sampled rules that favor feasible, high-quality assignments. At inference time, an exact solver provides the solutions of the few input instances, so the model predicts the solution that solver would find for the new instance. For each problem class covered by the pretraining prior, PrimalPFN requires only two solver-labeled instances rather than hundreds, and shares them across all new instances of that class. Across three ILP problem classes, it is competitive with class-specific supervised predictors and finds better solutions on one class, with a gap to the best known solutions about 40\% smaller. Compared with an unsupervised baseline that likewise requires no solver labels for training, PrimalPFN reduces the gap by up to 79\%.
+
+论文链接　https://openreview.net/forum?id=NcylgTdPFB
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=NcylgTdPFB&noteId=r3vPWe0UCV
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

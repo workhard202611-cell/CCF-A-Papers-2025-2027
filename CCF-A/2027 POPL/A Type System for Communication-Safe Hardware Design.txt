@@ -1,0 +1,14 @@
+﻿题目　A Type System for Communication-Safe Hardware Design
+会议　2027 POPL
+展示形式　【Oral】
+论文类别　Research Papers
+
+关键词（自动提取自题目和摘要）　Type System；Communication-Safe Hardware Design；components；Pact；Communication safety
+
+摘要
+Hardware components communicate through clock-cycle-sensitive protocols. Hardware Description Languages (HDLs), however, provide limited support for expressing these protocols or for checking that independently developed components agree on them. When components disagree, the composed design can perform unsynchronized exchanges or stop making progress. We call these failures communication-safety violations. Communication safety is thus a global property, determined by interactions between components. This makes it difficult to check modularly. This paper presents Pact, a typed extension of Anvil for modular verification of communication safety in synchronous hardware. Pact types describe message-passing, control-flow, and clock-cycle behaviour. Each component is checked against its type. Compatible types guarantee that the components compose into a communication-safe system. Pact also supports incremental design. It can check a subsystem before the rest of the system exists. The check produces a summary type that captures the communication behaviour left for future compositions. To reduce annotation burden, Pact infers types by abstracting payload values while preserving communication, timing, control, and fairness. These inferred types are optimal for the checker: whenever some checker-accepted types can prove compatibility, the inferred types can prove it as well. Type inference and type checking are decidable, and compatibility is decided by a sound and complete algorithm. We implement Pact by extending the Anvil compiler and evaluate it along five dimensions: detecting communication errors in incremental design, expressiveness on ten clock-cycle-accurate translations of open-source hardware IPs, compatibility-checking time, generated hardware overhead, and annotation burden. Pact expresses realistic protocols and verifies all ten benchmarks in reasonable time.
+
+论文链接　https://conf.researchr.org/track/popl-2027/popl-2027-popl-research-papers#:~:text=A%20Type%20System%20for%20Communication-Safe%20Hardware%20Design
+录用依据　会议官网录用名单、论文集或正式日程
+核对链接　https://conf.researchr.org/track/popl-2027/popl-2027-popl-research-papers
+摘要来源　同题预印本，可能与最终版不同　https://arxiv.org/abs/2610.26599

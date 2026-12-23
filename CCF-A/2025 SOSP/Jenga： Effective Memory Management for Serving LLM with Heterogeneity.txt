@@ -1,0 +1,14 @@
+﻿题目　Jenga: Effective Memory Management for Serving LLM with Heterogeneity
+会议　2025 SOSP
+展示形式　【Oral】
+论文类别　主会论文
+
+关键词（自动提取自题目和摘要）　Jenga；Memory Management；Serving LLM；Heterogeneity；sizes
+
+摘要
+Large language models are widely used but expensive to run. To reduce costs, it is crucial to maximize request batch size through efficient GPU memory management. Existing approaches, such as PagedAttention, struggle with modern LLMs because of the growing heterogeneity in the sizes of models' internal embeddings and attention mechanisms. In this paper, we present Jenga, a memory allocation framework for these heterogeneous LLMs. Jenga tackles two key challenges: (1) memory fragmentation caused by embeddings of different sizes, and (2) unpredictable memory usage from varying attention mechanisms across layers. Jenga employs an attention-property-aware allocator, leveraging the least common multiple (LCM) of embedding sizes to optimize memory usage and performing cache eviction based on attention patterns to enhance memory reuse. We implement Jenga in vLLM, and evaluate it with diverse LLMs, datasets, and GPUs. Evaluations show that Jenga improves GPU memory utilization by up to 83% and serving throughput by up to 2.16× (1.46× on average).
+
+论文链接　https://doi.org/10.1145/3731569.3764823
+录用依据　DBLP 所列正式论文集 SOSP · 446-461
+核对链接　https://sigops.org/s/conferences/sosp/2025/schedule.html
+摘要来源　同题预印本，可能与最终版不同　https://arxiv.org/abs/2503.18292

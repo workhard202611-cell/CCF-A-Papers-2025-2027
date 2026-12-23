@@ -1,0 +1,16 @@
+﻿题目　Not Every Action Needs Every Token: Dynamic Visual Token Allocation for Vision-Language-Action Models
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Vision-Language-Action Models；Visual Token Pruning；Dynamic Token Allocation
+
+摘要
+Vision-Language-Action (VLA) models repeatedly execute the vision-language backbone at every control step, where visual tokens constitute a dominant portion of the inference cost. Existing visual-token pruning methods reduce inference cost using fixed budgets, heuristic adaptation, or learned token selection. However, we observe that sensitivity to sustained token reduction varies across tasks and control steps within a rollout. A uniform ratio can therefore miss opportunities to reduce computation while preserving task performance. To address this issue, we propose **D**ecision-importance-driven **V**isual-token **A**llocation (**DVA**), a dynamic token allocation framework that determines the retention ratio online based on the current observation and instruction. The key idea is to introduce **D**ecision **I**mportance (**DI**), a per-step supervision signal derived from counterfactual suffix rollbacks, which quantifies the downstream degradation caused by sustained token reduction starting at a given control step. A lightweight importance predictor learns to estimate DI from features already available in VLA models, and a monotone calibrator converts the predicted importance into the deployed retention ratio. DVA serves as a plug-in module for existing token pruners, introducing only about 1\% per-step latency overhead while keeping both the pruning strategy and the policy parameters unchanged. Experiments show improved performance-efficiency trade-offs over fixed-ratio pruning. On OpenVLA-OFT, retaining 37\% of visual tokens yields a success rate comparable to the full-token baseline at a 1.20× speedup, while retaining 22\% maintains a 96.2\% success rate at a 1.28× speedup. Budget controls achieve similar success at 37\% retention, while at 22\% DVA achieves 1.1 and 0.8 percentage points higher success than task-static and progress-only allocation, respectively. At matched average retention targets, DVA outperforms fixed-ratio pruning across three action heads, three pruning methods, and two benchmarks, demonstrating its effectiveness and generalization ability. Code and models will be released publicly.
+
+论文链接　https://openreview.net/forum?id=eaD0svlELb
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=eaD0svlELb&noteId=XxF5pfsv3q
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

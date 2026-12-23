@@ -1,0 +1,16 @@
+﻿题目　PriorBPB: Reducing the Target Length Confound of Bits-per-Byte While Improving Accuracy Prediction
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　bits-per-byte；language model evaluation；length bias
+
+摘要
+Bits-per-byte (BPB) normalises log-likelihood (in bits) by bytes rather than tokens to stay tokeniser-independent, and is widely used to compare language models across heterogeneous tasks. It also depends on how long the answer strings are. The bits a model spends on a gold string can be written as $\beta + \alpha/n + \varepsilon$, with $\alpha$ a fixed overhead, $\beta$ a per-byte rate, $(\alpha,\beta)$ the least-squares fit in length, and $\varepsilon$ the rest. Since the residuals sum to zero, total bits over total bytes is exactly $\beta + \alpha/\bar{n}$, with $\bar{n}$ the task's mean gold length. Because costs that do not scale with length are spread over the answer, tasks with long answers score better, as do long items within a task. Averaging per-item BPB has the same dependence. Across an 18-task suite on Qwen3 models, this BPB correlates with mean gold length at Spearman $-0.79$ to $-0.84$, and on OLMo-3-7B at $-0.77$. Among the Qwen3 instruct models we tested, the smallest model appears to score best (an apparent inverse scaling behaviour) due primarily to differences in the overhead. Of the 0.32 bits per byte by which the smallest instruct model is ahead of the largest, 0.30 come from the overhead, which is largest when evaluated with its chat template. We propose a less length-biased metric, PriorBPB, which estimates a per-(model,task) marginal per-byte cost curve from per-token surprisal and averages it under one shared length prior instead of under each task's own length distribution. This cuts the mean absolute Spearman correlation with answer length from $0.50$ to $0.14$ across 201 base checkpoints from five model families. Across 25 different pre-training data mixes, PriorBPB on models of 4M and 20M parameters predicts which of two recipes is the more accurate at 1B parameters for 0.77 of the pairs ($4,141$ of pairs $5,400$ correct), compared to 0.71 for BPB ($3,827$ of $5,400$ pairs correct).
+
+论文链接　https://openreview.net/forum?id=kB8Lwd90Io
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=kB8Lwd90Io&noteId=ixjZsLUcPh
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

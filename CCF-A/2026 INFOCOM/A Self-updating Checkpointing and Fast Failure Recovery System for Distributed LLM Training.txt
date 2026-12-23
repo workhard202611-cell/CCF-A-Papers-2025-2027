@@ -1,0 +1,14 @@
+﻿题目　A Self-updating Checkpointing and Fast Failure Recovery System for Distributed LLM Training
+会议　2026 INFOCOM
+展示形式　【Oral】
+论文类别　Main Technical Program
+
+关键词（自动提取自题目和摘要）　CPU memory；Self-updating Checkpointing；Failure Recovery System；Distributed LLM Training；regular training traffic
+
+摘要
+Checkpointing is the most prominent mechanism for large-scale deep learning training to ensure reliability, against frequent failures. Existing checkpointing systems suffer from significant communication overhead of transmitting checkpoints to remote storage or remote CPU memory. This leads to checkpointing-induced stalls, which then slows down the training. This paper presents Zoetic, a novel checkpointing system that performs checkpointing at every iteration without impairing training efficiency. The key idea behind Zoetic is to enable a machine to update remote checkpoints in its CPU memory by leveraging regular training traffic, inherent in gradient synchronization of data-parallelism. In contrast to traditional checkpoint transmission, Zoetic reduces checkpointing traffic to one-sixth or even zero, effectively eliminating checkpointing-induced stalls. We orchestrate the transmission of gradients from GPU HBM to CPU memory to avoid interfering with regular training traffic, and design an enhanced CPU checkpoint optimizer to overlap its operation with GPU training computations. We further propose a fast recovery method, which utilizes direct remote GPU access and non-serialized transmission to reduce recovery latency. Experimental results show that Zoetic achieves iteration-wise checkpointing without prolonging training time, while existing approaches slow down training by up to 41.5%. Additionally, Zoetic exhibits an 11.7 × faster checkpoint loading efficiency.
+
+论文链接　https://doi.org/10.1109/INFOCOM59046.2026.11571256
+录用依据　DBLP 所列正式论文集 INFOCOM · 1-10
+核对链接　https://infocom2026.ieee-infocom.org/main-technical-program
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W7166522080

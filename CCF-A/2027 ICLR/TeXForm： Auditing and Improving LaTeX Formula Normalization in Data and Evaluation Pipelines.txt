@@ -1,0 +1,16 @@
+﻿题目　TeXForm: Auditing and Improving LaTeX Formula Normalization in Data and Evaluation Pipelines
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　LaTeX normalization；mathematical expression recognition；document parsing；OCR；benchmark evaluation
+
+摘要
+LaTeX normalization maps the many equivalent forms of a formula to one canonical string. Formula-recognition data pipelines and the formula tracks that rank today's vision-language models all silently rely on normalizers, yet not one of these normalizers states what it preserves. Our experiments reveal failures accumulated invisibly for years: normalization in dataset construction changes what its inputs render to, with case studies exposing symbol loss and structural truncation; inside three widely used benchmarks (UniMER-Test, OCRBench v2, and OmniDocBench), the official scoring pipelines falsely reject 19-26% of render-equivalent prediction-label pairs and accept some pairs that render differently (false-accept candidates). Beyond traditional text metrics, CDM, the recently proposed render-aware metric, also embeds a normalizer that alters what 14% of inputs render to. To address this systematically, we introduce LaTeX normalization as a formal task with four measurable properties (safety, canonicity, idempotence, and coverage), and characterize when normalize-then-match is a valid equivalence test. Guided by this formalization, we build TeXForm, a LaTeX normalizer driven by an explicit knowledge base of command argument structure and rewrite rules. Among all normalizers we evaluate, TeXForm alone preserves the rendering of over 97% of its inputs while folding 37-47% of render-equivalent pairs into one string. On UniMER-Test, OCRBench v2, and OmniDocBench, replacing built-in normalization with TeXForm recovers 38.05%, 44.44%, and 89.83% of previously rejected render-equivalent pairs, respectively. The audited normalization configurations change model rankings, including a leader reversal on UniMER-Test. We release TeXForm, including its knowledge base, as open source.
+
+论文链接　https://openreview.net/forum?id=1pcXCy4igE
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=1pcXCy4igE&noteId=mTiqxU0RXM
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

@@ -1,0 +1,16 @@
+﻿题目　What Did the Agent Learn From? Cross-Episode Memory Attribution for Self-Improving Agents
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　memory attribution；LLM agents；self-improving agents；credit assignment；identifiability；Shapley value；agentic attribution；benchmark
+
+摘要
+Agentic attribution identifies which component of an LLM agent system caused an observed success or failure. This supports debugging, accountability, and targeted improvement. Existing methods are largely within-episode: they assign outcomes to agents, actions, tool calls, or prompt context in the current trace. Persistent memory agents break this assumption because the relevant cause may not appear in that trace. A memory written many episodes earlier can affect an outcome directly through retrieval or indirectly through memories written later. We introduce memory-level attribution for self-improving agents and formalise these two paths as retrieval influence and generation influence. If no allowed intervention retrieves a memory, retrieval-only data may contain no evidence that distinguishes it from an absent memory. In our deployed retrieval configuration, individually deleting the never-retrieved memories leaves every measured top-k list unchanged. Retrieval-only data therefore do not record effects passed through later memories in these cases. This limitation matters at scale. At the deployed retrieval budget, 87–92% of a 278-memory pool is never retrieved. We therefore propose a visibility-aware attribution framework that matches the attribution unit to what can be observed. MemAttr-V computes individual-memory Shapley values on the visible set, and MemAttr-B computes lineage-band Shapley values on the observed shadow. Across three environments and four agent LLMs, MemAttr-V’s correlation with measured leave-one-in utility is positive in every evaluated cell, while MemAttr-B’s mean correlation is positive in every environment within task splits. We release the memory pools, generation lineages, and measured targets as MemAttr-Bench.
+
+论文链接　https://openreview.net/forum?id=g57t6h0f3Q
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=g57t6h0f3Q&noteId=PkUv7HlNqJ
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

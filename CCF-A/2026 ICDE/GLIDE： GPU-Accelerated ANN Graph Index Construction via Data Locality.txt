@@ -1,0 +1,14 @@
+﻿题目　GLIDE: GPU-Accelerated ANN Graph Index Construction via Data Locality
+会议　2026 ICDE
+展示形式　【Oral】
+论文类别　Research Papers
+
+关键词（自动提取自题目和摘要）　Data Locality；GLIDE；ANN Graph Index Construction
+
+摘要
+Graph-based ANN indexes offer state-of-the-art search performance, but suffer from prohibitively long construction times on CPUs. Although recent studies leverage GPU parallelism to accelerate graph construction, they still face key limitations, including redundant computations and poor scalability. To address these issues, we propose GLIDE, a GPUaccelerated graph construction method that leverages data locality. First, GLIDE adopts a locality-aware partitioning strategy to better group vectors, and designs a fine-grained parallel paradigm to efficiently construct high-locality sub-graphs. These sub-graphs allow most nodes to connect with their neighbors, dramatically reducing redundancy. Second, GLIDE presents a lightweight merging technique that treats boundary points as key connectors, which completely eliminates ANN searches during merging. Since all phases of construction operate without all vectors into GPU memory, GLIDE scales effectively to large-scale vector datasets. Third, by leveraging the enhanced data locality, GLIDE further introduces a query-aware search algorithm that restricts the search space to regions likely to contain relevant neighbors, improving search efficiency. Comprehensive experiments demonstrate that, compared to state-of-the-art method, GLIDE achieves up to $3.0 \times$ faster construction while delivering competitive search performance. Notably, GLIDE constructs a graph index for SIFT100M in just 13 minutes, and the average query latency is$3 \mu ~\mathrm{s}$at recall@10 of 95%.
+
+论文链接　https://doi.org/10.1109/ICDE65706.2026.00250
+录用依据　DBLP 所列正式论文集 ICDE · 3405-3418
+核对链接　https://icde2026.github.io/program_details.html
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W7202269524

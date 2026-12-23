@@ -1,0 +1,16 @@
+﻿题目　RELOAD: Packed Future-State Re-Encoding for Low-Latency Exact Speculative Diffusion
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　speculative diffusion；diffusion models；future-state re-encoding；parallel drafting；inference acceleration；exact sampling
+
+摘要
+Exact speculative diffusion accelerates a designated stochastic sampler through drafting and verification. Autoregressive drafting requires sequential neural calls, while predicting all future steps from one anchor leaves later predictions without their evolving source states. RELOAD supplies these missing inputs with a coarse trajectory. A second neural pass re-encodes the coarse states independently in a packed batch; its predictions rebuild candidate states from the same anchor and per-step random noise. Role-LoRA adapts this second pass with 267,264 trainable parameters. The construction preserves prefix causality, allowing the unchanged reflection verifier to preserve the target-chain law in exact arithmetic under matched-covariance assumptions. At horizon eight, re-encoding raises mean accepted length from 2.02 to 4.52, and role adaptation further raises it to 4.77 in a one-GPU component study. On 256 paired ImageNet-256 cases, RELOAD reduces mean sampling latency by 10.0% relative to reproduced strict FREE, a 1.111× speedup under the same eight-rank allocation. Eight-way verification yields a 2.286× latency speedup over one-active-rank TARGET.
+
+论文链接　https://openreview.net/forum?id=c1q5SbSiJz
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=c1q5SbSiJz&noteId=TxXLZzZ6DN
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

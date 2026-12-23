@@ -1,0 +1,14 @@
+﻿题目　GJP: Fast and Efficient Join-Project Query Processing on GPUs Using Density-Aware Matrix Multiplication
+会议　2027 SIGMOD
+展示形式　未核实具体展示形式
+论文类别　SIGMOD Research Papers · Round 2
+
+关键词（自动提取自题目和摘要）　join-project queries；GJP；GPUs；Density-Aware Matrix Multiplication；Efficient Join-Project Query Processing
+
+摘要
+Graphics Processing Units (GPUs) have emerged as attractive hardware accelerators for data analytics workloads involving join-project queries, such as set similarity, graph reachability, and recommendation systems. Many of these workloads rely on join-project queries over relational data, where a join is followed by a projection that eliminates duplicates. These queries can produce intermediate join results that are much larger than the final output. Prior CPU-based join-project algorithms leverage matrix multiplication (MM) to avoid explicitly materializing and deduplicating these intermediates. However, no MM-based join-project algorithm is tailored to GPUs. Directly applying existing GPU-accelerated MM-based join algorithms to join-project queries (1) incurs substantial preprocessing overhead, (2) performs unnecessary computation and data movement to produce numeric outputs that join-project queries do not need, and (3) can yield suboptimal execution plans as a fixed global threshold does not adapt well to varying input densities. In this paper, we propose GJP, a fast and efficient density-aware MM-based join-project algorithm for GPUs. GJP first reduces preprocessing overhead with an optimized mapping and data transformation pipeline that converts input relations into matrix representations while avoiding unnecessary random GPU memory accesses. GJP then employs two MM-based join-project execution schemes: (1) DT-SparseBMM for sparse inputs, which provides dynamic load balancing and efficiently handles large numbers of join candidates, and (2) DenseWIT for dense inputs, which performs warp-aligned word-wise intersections for efficient matching and memory access. After that, GJP uses a cost-driven execution strategy selector to choose the fastest execution path for a given workload. Our evaluation on an NVIDIA RTX 3090 GPU using 12 real-world datasets shows that GJP achieves a geometric mean speedup of 3.95x over TCUDB.
+
+论文链接　https://doi.org/10.1145/3856347
+录用依据　SIGMOD 2027 研究论文录用名单与 PACMMOD 第 4 卷第 6 期出版记录
+核对链接　https://2027.sigmod.org/sigmod_papers.shtml
+摘要来源　ACM 在 Crossref 登记的正式摘要　https://api.crossref.org/works/10.1145/3856347

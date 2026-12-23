@@ -1,0 +1,16 @@
+﻿题目　Gradient Rebalancing: Mitigating Exposure-Induced Routing Drift in MoE Fine-Tuning
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Mixture-of-Experts；MoE Fine-Tuning；Sparse Routing；Routing Drift；Gradient Rebalancing
+
+摘要
+Pretrained mixture-of-experts (MoE) models develop expert specialization across different input patterns. Narrow downstream distributions shift the relative frequencies of these patterns, naturally leading to imbalanced expert utilization under the pretrained router. Enforcing uniform utilization during fine-tuning may therefore disrupt useful pretrained routing preferences. However, simply removing load balancing leaves exposure asymmetry in router training unaddressed. Frequently selected experts receive direct gradient signals from more tokens. Their router updates can therefore have greater influence on routing boundaries than those of rarely selected experts. This imbalance creates a mismatch with the more balanced training conditions of pretraining, which may amplify deviations from pretrained routing behavior. To address this issue, we propose Gradient Rebalancing (GR) to mitigate exposure-induced routing drift without imposing load-balancing constraints. GR targets each expert's self-region tendency, a first-order estimate of the change in its routing-region mass induced by its own router update. We decompose this tendency into token-level contributions to region expansion and contraction. GR selectively attenuates these contributions to bring each expert's estimated tendency close to zero, regardless of its exposure. This limits exposure-driven asymmetry in boundary adjustments, helping reduce drift from pretrained routing behavior. By preserving the signs of individual gradient signals, GR retains flexibility for task-driven router adaptation. Experiments across diverse tasks and datasets show that GR achieves the best overall performance among the evaluated methods and substantially reduces routing drift with only a small computational overhead.
+
+论文链接　https://openreview.net/forum?id=zN8oCFWHrS
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=zN8oCFWHrS&noteId=kZXm4zgEF2
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

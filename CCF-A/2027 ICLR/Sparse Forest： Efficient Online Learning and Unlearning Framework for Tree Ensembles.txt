@@ -1,0 +1,16 @@
+﻿题目　Sparse Forest: Efficient Online Learning and Unlearning Framework for Tree Ensembles
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Online Learning；Machine Unlearning；Random Forest；Sparsity；Exactness
+
+摘要
+Evolving data and limited computational resources pose two coupled challenges for deploying machine learning system in practice. Online learning and unlearning enable models to incorporate new observations and remove obsolete records, while the computational efficiency of tree ensembles makes them attractive for resource-constrained deployment. However, inexpensive training and inference do not imply inexpensive maintenance: a single sample insertion or deletion can trigger costly whole-tree reconstruction. We introduce *Sparse Forest* that addresses this bottleneck through three complementary forms of sparsity. *Structural sparsity* limits the complexity of the maintained trees, reducing the fundamental cost of node statistics updates. *Reconstruction sparsity* prunes the reconstruction through in-place subtree repair, reusing existing descendants and propagating changes in sample membership. *Split-change sparsity* reduces the frequency of structural changes by retaining satisfactory splits under a controlled suboptimality tolerance. Together, these principles control how much structure must be maintained, how much work each repair requires, and how often repairs necessitates. By formalizing $(\varepsilon,\varphi)$-suboptimality for tree ensembles, Sparse Forest makes exactness an explicit, configurable property rather than a fixed design choice. At $\varepsilon = 0$, Sparse Forest maintains a model that is *bit-identical* to retraining from scratch on the updated dataset. To our knowledge, this is the first such guarantee for online learning and unlearning in tree ensembles, going beyond equality in distribution. Relaxing this condition ($\varepsilon > 0$) trades retraining equivalence for substantially fewer structural changes at negligible accuracy cost. Experiments across nine datasets demonstrate a $25.68\times$ average speedup over DynFrs on online learning and unlearning at $\varepsilon=0.1$, with comparable predictive performance, establishing Sparse Forest as a practical alternative for real-world deployment.
+
+论文链接　https://openreview.net/forum?id=gxUJiBISEh
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=gxUJiBISEh&noteId=2IbeLoQzUF
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

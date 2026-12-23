@@ -1,0 +1,15 @@
+﻿题目　Cross-Validation for Longitudinal Datasets with Unstable Correlations
+会议　2025 SIGKDD
+展示形式　【Oral】 【Poster】
+论文类别　Research Track
+
+关键词（自动提取自题目和摘要）　Unstable Correlations；CV；Longitudinal Datasets；Cross-Validation；multiple folds
+
+摘要
+Cross-validation (CV) approaches are widely used in machine learning model development. They select hyperparameters associated with models with high average performance across multiple folds sampled from training data. Popular CV approaches do this sampling either randomly (random CV) or temporally (block CV). Averaging performance across multiple folds is intended to result in robust models; however, it can mask a model's reliance on unstable correlations - transient relationships between inputs and outputs that do not hold over time - which can make a model fail over time. In this paper, we show, both theoretically and empirically, that random and block CV often select hyperparameters corresponding to models that rely on unstable correlations over stable correlations. In light of this shortcoming, we propose a novel CV approach that is more likely to result in models that rely on stable correlations over unstable correlations, compared to random and block CV. Our proposed approach leverages the fact that when a model relies on features whose relationship with the outcome is stable, random and block CV result in the same estimated model performance; it does not matter how you split the training data into CV folds. However, when a model relies on features whose relationship with the outcome is unstable, random and block CV result in different estimates of model performance. We use this difference as a signal that a model relies on an unstable correlation and propose a model selection technique that selects hyperparameters that minimize this difference. When combined with standard model performance criteria, our approach results in models with higher average and more stable performance over time compared to random and block CV. Applied to the task of predicting 5-year survival among individuals with lung cancer, our approach leads to models that perform better in the long term compared to the next best approach (0.850, IQR: [0.824, 0.853] vs. 0.804, IQR: [0.753, 0.850]). In high-stakes dynamic domains like healthcare, where good performance over time is crucial, our approach can help result in models that perform consistently well despite unstable correlations in the training set. Code to implement our approach and reproduce all experiments in the paper is available at https://github.com/mld3/cv_unstable_correlations.
+
+论文链接　https://doi.org/10.1145/3711896.3736898
+录用依据　DBLP 所列正式论文集 KDD (2) · 1219-1228
+核对链接　https://kdd.org/kdd2025/research-track-papers-2/
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W4412826012
+备注　展示形式按会议口头日程和海报分配表核对。https://kdd.org/kdd2025/author-presentation-instructions/

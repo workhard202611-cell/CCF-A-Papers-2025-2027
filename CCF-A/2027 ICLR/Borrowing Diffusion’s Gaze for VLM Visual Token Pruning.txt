@@ -1,0 +1,16 @@
+﻿题目　Borrowing Diffusion’s Gaze for VLM Visual Token Pruning
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Vision-Language Model；Visual Token Pruning；Diffusion Model；Reinforcement Learning
+
+摘要
+Vision--language models (VLMs) encode images into many visual tokens, most of which are query-irrelevant yet computationally expensive. Existing methods perform one-shot or layer-wise pruning based on visual sensitivity, feature redundancy, or text–visual attention. However, these signals are largely derived from the target VLM itself and may be affected by structural biases such as attention sinks, limiting their reliability as indicators of query-relevant visual evidence. We introduce a Layer-0 pruning framework that draws on the strong text--image alignment of pretrained diffusion models to improve query-relevant visual evidence selection. Specifically, we distill diffusion text--image attention into \textbf{DiffScorer}, a lightweight scorer that provides an external signal for selecting query-relevant visual tokens before LLM prefill. To preserve this strong distilled prior while correcting its residual attention biases, \textbf{counterfactual Swap-GRPO} explores budget-preserving token exchanges around DiffScorer's deterministic selection and optimizes the swap trajectories with answer rewards from a frozen VLM. Only DiffScorer is updated in both stages. Extensive experiments across VLM architectures, pruning ratios, and visual understanding benchmarks demonstrate that DiffScorer consistently outperforms competitive one-shot, layer-wise, and learned pruning methods. Notably, for high-resolution inputs containing over 10K visual tokens, DiffScorer achieves a $1.50\times$ improvement in end-to-end generation throughput while preserving 99.5\% of the unpruned accuracy.
+
+论文链接　https://openreview.net/forum?id=VrqTtI50Vj
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=VrqTtI50Vj&noteId=SrCnWPnEOo
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

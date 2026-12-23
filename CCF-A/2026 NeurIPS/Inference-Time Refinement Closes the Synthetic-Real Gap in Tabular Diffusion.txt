@@ -1,0 +1,15 @@
+﻿题目　Inference-Time Refinement Closes the Synthetic-Real Gap in Tabular Diffusion
+会议　2026 NeurIPS
+展示形式　【Poster】
+录用类别　Accept (poster)
+论文类别　主会研究论文
+
+关键词（自动提取自题目和摘要）　Inference-Time Refinement；real data；Tabular Diffusion；Synthetic-Real Gap；reverse diffusion
+
+摘要
+Diffusion-based generators set the current state of the art for synthetic tabular data, deployed downstream wherever direct access to real records is restricted. These methods approach but rarely exceed real-data utility on downstream tasks, and closing this synthetic–real performance gap has so far been pursued mostly at training time, via architectural advances, scaling, and retraining of monolithic generators. The inference-time alternative, i.e., refining the outputs of a pre-trained backbone with parameters left untouched, has remained largely unexplored for tabular synthesis. We introduce TARDIS (Tabular generation through Refinement, Distillation, and Inference-time Sampling), an inference-time search framework over a frozen pre-trained backbone: per dataset, a Tree-structured Parzen Estimator configures score-level guidance during reverse diffusion, with each trial's objective set by an inner grid search over post-hoc sample selectors and an optional soft-label distillation step. The search space encodes a mathematical pattern we name Bidirectional Chamfer Refinement (BCR): the symmetric Chamfer functional between synthetic and real samples is minimized both continuously, via a score-level gradient during reverse diffusion, and discretely, via batch-ranking post-generation. On 9 of 15 datasets the search selects BCR-aligned configurations over the alternatives encoded in the search space. Across 15 binary, multiclass, and regression benchmarks and at the cardinality selected by the search, TARDIS achieves a median $+8.6\%$ downstream-task improvement over models trained on real data (mean $+9.8\%$, 95% CI of the mean $[+3.8, +16.4]$, Wilcoxon $p=0.008$, 12/15 strict wins) and improves over the underlying TabDiff backbone on all 15 datasets (mean $+13.1\%$, $p<10^{-4}$), matching the backbone on manifold fidelity, diversity, and sample-level privacy proxies. At output size matched to the real data, it still improves over the backbone on 11 of 15 datasets while reaching parity with real data: cardinality selection is an integral part of the method. The synthetic–real gap is therefore not primarily a training-time problem: on the studied corpus, inference-time refinement of a pre-trained tabular diffusion backbone reaches and exceeds real-data utility, at an apply-time cost of 1 to 80 minutes on a single consumer-grade GPU after a one-time configuration search. Project page: https://github.com/eugeniolomurno/tardis
+
+论文链接　https://openreview.net/forum?id=b4cH8bQHbT
+录用依据　NeurIPS 正式会议日程
+核对链接　https://neurips.cc/virtual/2026/poster/151371
+摘要来源　NeurIPS 官网

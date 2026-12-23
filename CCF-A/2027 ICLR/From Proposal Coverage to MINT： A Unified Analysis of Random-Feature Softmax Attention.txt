@@ -1,0 +1,16 @@
+﻿题目　From Proposal Coverage to MINT: A Unified Analysis of Random-Feature Softmax Attention
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Linear attention；random features；self-normalized importance sampling；proposal coverage；finite-budget output risk；proposal calibration
+
+摘要
+Efficient softmax approximation is important across deep learning, particularly for computing attention in large language models. Random-feature methods approximate softmax attention at linear cost, but can miss regions that contribute strongly to query–key interactions. Reducing kernel error or large-sample output variance need not reduce output error at a fixed feature count. To precisely characterize the approximation error in attention computation and make related work comparable, we unify standard positive features and their geometry-adapted variants by relating kernel error to proposal coverage: how well sampling covers contributing regions. Attention normalizes these kernel estimates before combining values, so output error depends on changes in relative weights and differences between values. Following these errors through both operations yields an exact expression for expected squared output error at a fixed feature count, for independent features and for independent blocks including orthogonal random features. This leads to Mixture Importance-Tilted random features (MINT), which covers multiple contributing regions with a Gaussian mixture. MINT# additionally adapts the component shapes. Mixture weights are selected using a numerical approximation of this expected squared output error at the chosen feature count, with optional continuous refinement. Importance correction preserves the softmax kernel in expectation. With component locations and shapes fixed, this weight calibration reduces output error compared with calibration based on coverage or large-sample output variance. At matched feature counts, MINT and MINT# improve next-token accuracy by 4.14–7.44 and 2.86–5.37 percentage points, respectively, over FAVOR# when replacing 25% of Qwen3-4B-Base's query heads. On OLMo 3, MINT# lowers mean error relative to FAVOR# in all 15 attention, logit, and decoding comparisons using six fixed heads. Code at: [https://anonymous.4open.science/r/mint-submission](https://anonymous.4open.science/r/mint-submission).
+
+论文链接　https://openreview.net/forum?id=WBN8dZAYBd
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=WBN8dZAYBd&noteId=242KeYKa45
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

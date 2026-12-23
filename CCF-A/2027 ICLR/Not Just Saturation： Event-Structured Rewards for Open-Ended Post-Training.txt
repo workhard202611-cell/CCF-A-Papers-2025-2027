@@ -1,0 +1,16 @@
+﻿题目　Not Just Saturation: Event-Structured Rewards for Open-Ended Post-Training
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　LLM post-training；reinforcement learning；reward modeling；LLM-as-a-judge；rubric-based rewards；preference learning；open-ended generation
+
+摘要
+During post-training for open-ended generation, judge scores for responses to the same prompt can concentrate within a narrow range as policy quality improves. We find that the issue is not the disappearance of reward differences, but whether the remaining differences within this narrow range reliably rank candidates by quality. When a limited judge struggles to distinguish closely matched responses, using these differences to estimate relative advantages can introduce noise or misdirect policy updates. Fine-grained rubric-based evaluation can reveal defects that holistic scores overlook, but directly aggregating the resulting diagnoses can introduce new problems. One underlying defect may be reported under multiple criteria, while several independent defects may be collapsed into a single criterion-level score. Poorly calibrated penalties can also overstate the impact of minor flaws and distort candidate rankings. We introduce CARMA, an event-structured reward framework that separates two questions: which diagnoses refer to the same defect, and how strongly each independent defect should affect reward. CARMA groups evidence-linked diagnoses that can be resolved by the same semantic repair into a single event and learns defect costs from same-prompt preferences. CARMA adjusts an independently obtained holistic score using event-level penalties, rather than assigning separate costs to multiple diagnoses of the same defect. In open-ended generation evaluations on Qwen3-8B and Qwen3.5-27B, CARMA-trained policies outperform the tested baselines in pairwise preference comparisons. It also yields more accurate near-tie rankings and advantage vectors that agree more closely with independently constructed references. Integrating event-structured signals into pairwise and feedback-driven training yields further gains over the corresponding methods without CARMA, supporting defect events as a reusable basis for open-ended post-training.
+
+论文链接　https://openreview.net/forum?id=E3zB17tCkW
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=E3zB17tCkW&noteId=HX5Vv2t0iA
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

@@ -1,0 +1,15 @@
+﻿题目　Beyond Clipping: Signed Logarithmic Smoothing for Policy Optimization
+会议　2026 NeurIPS
+展示形式　【Poster】
+录用类别　Accept (poster)
+论文类别　主会研究论文
+
+关键词（自动提取自题目和摘要）　Signed Logarithmic Smoothing；Policy Optimization；Clipping；KRAFT
+
+摘要
+Policy optimization algorithms that use rollouts often optimize $\rho A$ where $\rho$ is the importance ratio from the current policy to the rollout policy and $A$ is an advantage estimate. Widely-used algorithms such as PPO and GRPO apply clipping to the ratio $\rho$ as a way to smooth it out, which, depending on $\rho$, zeros out the gradient. Trading off bias and variance, clipping helps optimization. However, *is clipping the best we can do?* In this paper, we propose an alternative smoothing operator called signed logarithmic smoothing (Signed LS), $\psi_\beta(z) = \mathrm{sgn}(z)\cdot\beta^{-1}\log(1+\beta|z|)$ and apply it to the ratio times the advantage $\rho A$ rather than the ratio $\rho$ alone. Building on Signed LS, we introduce KRAFT, a GRPO-style objective that replaces clipping with Signed LS. In an off-policy contextual bandit model, we establish theoretical results characterizing high-probability approximation error bounds of smoothing operators. Our analysis shows that, depending on the smoothing level, clipping and Signed LS show different tradeoffs. In particular, with best tuning parameters, we show that Signed LS achieves a better bound than clipping. In contextual bandit experiments, KRAFT outperforms clipping baselines and shows lower hyperparameter sensitivity. We also validate our approach by fine-tuning three LLMs for mathematical reasoning. KRAFT matches or exceeds GRPO's average benchmark accuracy, with comparable or lower reference KL and higher policy entropy at the end of training.
+
+论文链接　https://openreview.net/forum?id=O4LWIO9opj
+录用依据　NeurIPS 正式会议日程
+核对链接　https://neurips.cc/virtual/2026/poster/153088
+摘要来源　NeurIPS 官网

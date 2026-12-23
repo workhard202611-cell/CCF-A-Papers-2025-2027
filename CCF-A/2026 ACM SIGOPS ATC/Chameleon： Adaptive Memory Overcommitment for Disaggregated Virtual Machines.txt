@@ -1,0 +1,14 @@
+﻿题目　Chameleon: Adaptive Memory Overcommitment for Disaggregated Virtual Machines
+会议　2026 ACM SIGOPS ATC
+展示形式　【Oral】
+论文类别　主会正式论文集
+
+关键词（自动提取自题目和摘要）　Chameleon；Adaptive Memory Overcommitment；Disaggregated Virtual Machines；EPT TLB invalidation
+
+摘要
+Memory disaggregation enables cold-memory overcommitment for virtual machines (VMs), but two challenges limit its effectiveness: the page-granularity dilemma, where reclaiming 2 MB transparent huge pages (THPs) suffers from hot-bloat issues while splitting them into 4 KB pages sacrifices translation locality and amplifies swap overhead; and the high cost of extended page table (EPT) translation lookaside buffer (TLB) invalidation, where each reclamation flushes all cached translations of the entire VM. To address these challenges, in this paper, we propose Chameleon, an adaptive memory-overcommitment framework for disaggregated VMs, built on two insights: the optimal page-management granularity often lies between the two extremes, and EPT TLB invalidation needs only to be eventually consistent with memory reclamation. Accordingly, Chameleon continuously adapts page granularity to runtime access skewness, exposing cold memory hidden in hot-bloat huge pages while preserving the translation and swap efficiency of larger mappings; it further decouples guest-side reclamation steps from EPT TLB invalidation, allowing expensive EPT TLB flushes to be deferred, batched, and amortized. Under a 5% slowdown bound, Chameleon reclaims on average 3.4 × (up to 4.3 ×) as much memory as HyperAlloc and 2.3 × (up to 2.9 ×) as much as HyperAlloc+Memtis.
+
+论文链接　https://doi.org/10.1145/3828523.3857025
+录用依据　Crossref 出版登记 · Proceedings of the 2026 ACM SIGOPS Annual Technical Conference · 334-351
+核对链接　https://atc.sigops.org/2026/schedule.html
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W7229991617

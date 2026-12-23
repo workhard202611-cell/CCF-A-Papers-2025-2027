@@ -1,0 +1,15 @@
+﻿题目　AMDP: Asynchronous Multi-Directional Pipeline Parallelism for Large-Scale Models Training
+会议　2026 ICML
+展示形式　【Poster】
+录用类别　Accept (regular)
+论文类别　主会研究论文
+
+关键词（作者关键词，OpenReview）　Asynchronous Pipeline Parallelism；Convergence Optimization；Multi-directional Pipelines；Parameter Mismatch Reduction；Gradient Accumulation
+
+摘要
+Pipeline parallelism is essential for large-scale model training, but existing asynchronous approaches often degrade convergence due to parameter mismatch between forward and backward passes. We propose Asynchronous Multi-Directional Pipeline parallelism (AMDP) to mitigate this issue while sustaining high utilization. AMDP limits the first stage of each pipeline to process at most two minibatches before backpropagation, bounding the number of parameter updates between forward and backward passes. To alleviate the resulting pipeline bubbles, AMDP launches multiple concurrent pipelines and adapts their number according to pipeline depth. In addition, AMDP accumulates gradients across minibatches and applies them in a single update, ensuring that only a bounded number of minibatches experience parameter mismatch, limited to within one optimization step. Experiments on GPT- and BERT-style models demonstrate that AMDP significantly accelerates training while preserving convergence.
+
+论文链接　https://openreview.net/forum?id=phG3K0m7xt
+录用依据　ICML 正式会议日程
+核对链接　https://icml.cc/virtual/2026/poster/61488
+摘要来源　ICML 官网

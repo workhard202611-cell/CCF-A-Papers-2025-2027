@@ -1,0 +1,15 @@
+﻿题目　FicusDB: Scalable Multi-Versioned Authenticated Archival Storage
+会议　2026 EuroSys
+展示形式　【Oral】
+论文类别　主会论文
+
+关键词（自动提取自题目和摘要）　FicusDB；Multi-Versioned Authenticated Archival Storage；dominant bottleneck
+
+摘要
+As consensus protocols scale, storage has become the dominant bottleneck in modern blockchains. Systems must maintain historical versions, generate integrity proofs, and sustain high throughput as state grows. Prior work often redesigns the authenticated data structure (ADS), but such changes sacrifice compatibility and require disruptive hard forks. We take the complementary approach: redesigning the storage layer while preserving the existing ADS interface. We present FicusDB , a log-structured archival storage system for copy-on-write tries. FicusDB introduces three innovations: (i) append-only logs with location-based identifiers that eliminate compaction, (ii) a CoW-aware tree-structured cache that avoids LRU thrashing, and (iii) the Aggregated Hash Array (AHA) , which decouples proof correctness from storage durability by treating child-hash arrays as verifiable hints. Together, these techniques cut write amplification, improve read locality, and accelerate proof computation. On 11.5 million Ethereum blocks (≈1B keys), FicusDB achieves 3.7× higher storage throughput and a 66% smaller footprint compared to Geth, while remaining fully compatible. More broadly, FicusDB shows that substantial performance gains are possible without changing ADS semantics, reframing persistence itself as a locus of innovation for blockchain scalability.
+
+论文链接　https://doi.org/10.1145/3767295.3803601
+录用依据　DBLP 所列正式论文集 EuroSys · 1062-1077
+核对链接　https://dblp.org/rec/conf/eurosys/ZhangYR26
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W7155556757
+备注　Oral 依据为EuroSys 官网的初步报告日程，场次可能调整。 https://2026.eurosys.org/preliminary-program.html

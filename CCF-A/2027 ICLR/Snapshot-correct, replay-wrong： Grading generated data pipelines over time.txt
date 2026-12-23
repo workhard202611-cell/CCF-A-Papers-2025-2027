@@ -1,0 +1,16 @@
+﻿题目　Snapshot-correct, replay-wrong: Grading generated data pipelines over time
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　benchmark；LLM agents；code generation；data pipelines；data engineering；evaluation methodology；replay invariance；idempotence；metamorphic testing；stateful code；silent failures；program repair
+
+摘要
+Language-model agents now write data pipelines, scripts that keep a table up to date as new records arrive, and benchmarks grade each script by running it once on a fixed input. In production it runs once per delivery, and records can arrive twice, late or out of order, so a script that is correct on one run can silently corrupt its table on a later one. We build 40 tasks with an oracle that recomputes the correct table from the complete record log and re-run each stored pipeline under schedules that duplicate, delay, reorder or retry its input. Across eleven models, 86.0–100.0% of the pipelines that run pass the single-run test, yet 7.0–79.2% of those leave a wrong table under replay, and dbt’s built-in uniqueness tests catch few of them. On 13 tasks written by two data engineers outside the project, 28.5–92.4% of the passing pipelines of three smaller models are still wrong under replay. On the same tasks as written, GPT-5.6 Sol reaches zero, while Opus 5 and Kimi K3 leave 6.2% and 13.5% of passing pipelines wrong. Once the prompt lists the hazards, all three reach zero on both task sets. In exploratory analyses, a running sum fails redelivery where an overwrite or a maximum absorbs it, and checking each record’s identity on arrival repairs much of that failure. Listing the hazards lowers the share of wrong tables in every model but leaves their order nearly intact. Stateful generated code should be tested under many delivery histories.
+
+论文链接　https://openreview.net/forum?id=Vb3uGkQ6gI
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=Vb3uGkQ6gI&noteId=ZXoBHM6C1E
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

@@ -1,0 +1,15 @@
+﻿题目　Mind the Heap: Preventing Capability Leakage Across CHERI Compartments
+会议　2026 CCS
+展示形式　【Oral】
+论文类别　主会正式论文集
+
+关键词（自动提取自题目和摘要）　Preventing Capability Leakage；CHERI Compartments；privileged capabilities；unnecessary sharing；Heap
+
+摘要
+CHERI enforces spatial memory safety and referential pointer integrity by replacing integer pointers with unforgeable capabilities that carry bounds and permissions. This rules out many conventional pointer-fabrication attacks and shifts exploitation toward the reuse of existing privileged capabilities obtained through vulnerabilities or unintended disclosure. CheriBSD's library compartmentalization reduces such disclosure by isolating per-compartment execution stacks. However, heap memory remains shared across compartments, and may lead to capability leakage through both reuse and explicit sharing. In this paper, we show that CHERI's compartmentalization guarantees can be bypassed through two distinct attack vectors, even in the absence of allocator bugs. First, cross-compartment reuse of freed heap regions can leak privileged capabilities through residual allocator state. Second, unnecessary sharing of compartment-owned heap objects can leak capabilities to less-trusted compartments through ordinary program data structures and interfaces. To mitigate unnecessary sharing of live capabilities, we introduce type-directed capability sealing, which uses static analysis of library interfaces and CHERI sealing to preserve opaque-handle semantics for library-owned objects. As a complementary defense against residual capability reuse, we adapt the established practice of per-compartment allocation pools to CheriBSD's library-compartmentalization runtime. Our design integrates with CheriBSD's existing library compartmentalization mechanisms without requiring application or library modifications. Experimental results on micro- and macrobenchmarks show that the combined system incurs minimal overhead (less than 5% on average) while preventing capability leakage through both heap reuse and unnecessary cross-compartment sharing.
+
+论文链接　https://doi.org/10.1145/3830454.3846803
+录用依据　Crossref 出版登记 · Proceedings of the 2026 ACM SIGSAC Conference on Computer and Communications Security · 3564-3578
+核对链接　https://sigsac.org/ccs/CCS2026/program/accepted-papers.html
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W7225892150
+备注　Oral 依据为会议官网的论文报告场次或报告时间表。 https://www.sigsac.org/ccs/CCS2026/program/schedule.html

@@ -1,0 +1,15 @@
+﻿题目　FedGD: Group-Debiased Federated Learning for Personalized Reward Modeling
+会议　2027 SIGKDD
+展示形式　未核实具体展示形式
+录用类别　作者明确声明已录用，未计入主目录统计
+论文类别　Research Track
+
+关键词（自动提取自题目和摘要）　FedGD；Personalized Reward Modeling；Group imbalance
+
+摘要
+Large language models are increasingly aligned to human preferences via reward modeling, but user preference data are sensitive and often cannot be centralized. Federated learning keeps such data local while learning a shared initial reward model, which is later personalized for each client through local fine-tuning. Because users often assign opposite labels to the same pair of responses, existing federated methods address preference heterogeneity by clustering similar clients and training one reward model per group, assuming that each group requires its own initialization. We show that this assumption is unnecessary. Under balanced preference groups, a single FedAvg model, despite starting at nearly random accuracy, surpasses reward models trained separately for each ground-truth group after only a few local optimization steps. We attribute this phenomenon to the flatness of the shared initialization: averaging across all clients learns richer shared representations that distinguish responses while canceling conflicting preference directions, leaving the model near a decision boundary that can be rapidly adapted. Group imbalance breaks this effect as the cancellation becomes asymmetric and leaves minority clients too far from the boundary to recover. Motivated by this observation, we propose FedGD (Federated Learning with Group Debiasing), which discovers latent preference groups during federated training and learns a single reward model using group-debiased client sampling. By counteracting the effect of group imbalance, FedGD learns an initialization that remains highly adaptable, enabling effective personalization without prior knowledge of the underlying groups. Our code is available at https://github.com/curisam/FedGD.
+
+论文链接　https://arxiv.org/abs/2608.01556
+录用依据　arXiv 作者提交的公开说明，记录更新于 2026-12-22
+摘要来源　作者预印本，可能与会议最终版本不同
+备注　录用说明原文或节选　Extended version of the paper accepted to KDD 2027 (Research Track). 22 pages

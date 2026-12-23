@@ -1,0 +1,16 @@
+﻿题目　Calibrated Tool Use via Learned Adapters to Compiled Neural Programs
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　neuro-symbolic learning；large language models；differentiable programming；probabilistic inference；tool use；uncertainty calibration；out-of-distribution generalization
+
+摘要
+Language models typically call a tool with a single set of arguments, even when several readings of the input remain plausible. This discards useful information, and as a result, reinforcement learning for tool use must estimate credit by sampling many trajectories. We propose SPACE-LLM: Sampling-free Probabilistic Adapters for Calibrated Execution in Large Language Models. Learned adapters over LLM hidden states predict distributions over the arguments of a compiled neural program, a symbolic program written as tensor operations that execute inside the model's own forward pass. Retaining these argument belief distributions allows inference to combine support for an answer across ambiguous readings and enables training to compute analytic gradients from a ground truth answer. Because SPACE executes the program over the whole distribution of argument readings, the answer is conditioned on the program accepting the reading, a built-in form of constrained decoding, and its probabilities are calibrated without a calibration-specific loss. Using only answer-level supervision, SPACE reaches out-of-distribution accuracy and Brier scores comparable to finetuning on argument labels, from a single pass without sampling or a recalibration step. On identical training sets, SPACE matches or exceeds the accuracy of GRPO, often with a lower Brier score, in about 2\% of its training time. These advantages are limited to domains in which maintaining the factored belief state is tractable, the answer carries enough information to credit each argument, and the order of operations is known in advance.
+
+论文链接　https://openreview.net/forum?id=XBI1GeYezN
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=XBI1GeYezN&noteId=jej55kyWC5
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

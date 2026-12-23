@@ -1,0 +1,15 @@
+﻿题目　Improved Leverage Score Sampling for Constrained Active Linear Regression
+会议　2026 NeurIPS
+展示形式　【Spotlight】 【Poster】
+录用类别　Accept (spotlight)
+论文类别　主会研究论文
+
+关键词（自动提取自题目和摘要）　Leverage Score Sampling；Constrained Active Linear Regression；eff；text；lower bound showing
+
+摘要
+In this paper we study active learning for constrained linear regression. Given a design matrix $A \in \mathbb{R}^{n \times d}$, a constraint set $\mathcal{C} \subseteq \mathbb{R}^d$, and query access to a response vector $b \in \mathbb{R}^n$, we seek to output an approximate solution to the constrained least-squares problem $\min_{x\in \mathcal{C}} \lVert Ax - b\rVert_2^2$ using as few queries to $b$ as possible. This problem arises in many scientific and engineering applications, and _randomized leverage score sampling_ provides a powerful method to solve it. However, existing leverage score methods either ignore the constraint or encode it only through ridge regularization, thereby suffering unfavorable query complexity for anisotropic constraint sets. We propose _ellipsoid-regularized leverage scores_, where we first approximate the constraint set by an outer ellipsoid and then use its shape matrix to bias sampling toward directions that matter under the constraint geometry. We prove that the resulting query complexity is governed by a natural _anisotropic effective dimension_ $d_{\text{eff}}(\mathcal{C})$, which is at most $d$. In particular, with an appropriate choice of parameters, $O(d_{\text{eff}}(\mathcal{C})\log d/\varepsilon^2)$ queries to $b$ suffice to return a point in $\mathcal{C}$ whose objective value is at most $(1+\varepsilon)$ times the optimum. This bound can substantially improve on the standard leverage-score bound, since anisotropic constraints can make $d_{\text{eff}}(\mathcal{C})$ much smaller than $d$. Furthermore, for convex constraints, we show how to improve the dependence on $\varepsilon$ from $1/\varepsilon^2$ to $1/\varepsilon$. We complement these upper bounds with two lower bounds: first, a lower bound showing that the $d/\varepsilon^2$ dependence is unavoidable without convexity assumptions on $\mathcal{C}$, and second, a lower bound showing that, in some regimes, the corresponding effective dimension dependence $d_{\text{eff}}(\mathcal{C})/\varepsilon$ is necessary for ellipsoidal constraints. We also perform experiments on synthetic regression problems and a parametric heat conduction problem to show that our method achieves lower regression error than standard baselines for similar query budget.
+
+论文链接　https://openreview.net/forum?id=4DVNqdoLKl
+录用依据　NeurIPS 正式会议日程
+核对链接　https://neurips.cc/virtual/2026/poster/155618
+摘要来源　NeurIPS 官网

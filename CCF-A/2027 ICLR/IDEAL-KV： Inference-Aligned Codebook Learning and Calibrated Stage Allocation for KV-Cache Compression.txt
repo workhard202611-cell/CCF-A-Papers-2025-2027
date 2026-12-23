@@ -1,0 +1,16 @@
+﻿题目　IDEAL-KV: Inference-Aligned Codebook Learning and Calibrated Stage Allocation for KV-Cache Compression
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Large language models；KV-cache compression；residual vector quantization；multi-rate codebooks；rate allocation
+
+摘要
+Residual-codebook quantization reduces key--value (KV) cache storage, but preserving prediction quality at high compression ratios depends on both the learned codewords and the allocation of residual stages. Reconstruction error alone does not fully characterize the predictive effects of these decisions. We propose IDEAL-KV, which combines inference-aligned codebook learning with continuation-calibrated global allocation. With the language-model backbone frozen, IDEAL-KV learns structured Key and Value codebooks by aligning attention maps, attention outputs, and continuation distributions with the dense model. It then measures the continuation KL induced by each layer--component--depth choice in an otherwise dense cache and uses the resulting additive scores to allocate residual stages under a global KV-payload budget. The selected offline policy retains all historical tokens and supports packed-code attention without materializing the full historical KV cache during decoding. Across three LLM backbones, IDEAL-KV achieves near-BF16 performance on LongBench, RULER-32K, and GSM8K at approximately $8\times$ historical-KV payload compression. At approximately $16\times$, LongBench and RULER-32K averages remain within 0.67 and 3.96 points of BF16, respectively. Code is available at https://anonymous.4open.science/r/IDEAL-KV-7562/README.md.
+
+论文链接　https://openreview.net/forum?id=1mmsBjYOlx
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=1mmsBjYOlx&noteId=F6Va9Os9Y8
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

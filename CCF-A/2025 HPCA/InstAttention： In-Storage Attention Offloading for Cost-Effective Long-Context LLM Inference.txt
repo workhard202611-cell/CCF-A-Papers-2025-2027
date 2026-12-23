@@ -1,0 +1,15 @@
+﻿题目　InstAttention: In-Storage Attention Offloading for Cost-Effective Long-Context LLM Inference
+会议　2025 HPCA
+展示形式　【Oral】
+论文类别　主会论文
+
+关键词（自动提取自题目和摘要）　InstAttention；In-Storage Attention Offloading；Cost-Effective Long-Context LLM Inference；CSDs；GPU VRAM
+
+摘要
+The widespread of Large Language Models (LLMs) marks a significant milestone in generative AI. Nevertheless, the increasing context length and batch size in offline LLM inference escalate the memory requirement of the key-value (KV) cache, which imposes a huge burden on the GPU VRAM, especially for resource-constrained scenarios (e.g., edge computing). Several cost-effective solutions leverage host memory or SSDs to reduce storage costs for offline inference scenarios and improve the throughput. Nevertheless, they suffer from significant performance penalties imposed by intensive KV cache accesses due to limited PCIe bandwidth. To address these issues, we propose InstAttention, a novel LLM inference system that offloads the most performance-critical computation (i.e., attention in decoding phase) and data (i.e., KV cache) parts to Computational Storage Drives (CSDs), which minimize the enormous KV transfer overheads. InstAttention designs a dedicated flashaware in-storage attention engine with KV cache management mechanisms to exploit the high internal bandwidths of CSDs instead of being limited by the PCIe bandwidth. The optimized P2P transmission between GPU and CSDs further reduces data migration overheads. Experimental results demonstrate that for a 13B model using an NVIDIA A6000 GPU, InstAttention improves throughput for long-sequence inference by up to $11.1 \times$, compared to existing SSD-based solutions such as FlexGen.
+
+论文链接　https://doi.org/10.1109/HPCA61900.2025.00113
+录用依据　DBLP 所列正式论文集 HPCA · 1510-1525
+核对链接　https://dblp.org/rec/conf/hpca/PanLLLSZLWZ25
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W4409248688
+备注　Oral 依据为会议官网的论文报告场次或报告时间表。 https://hpca-conf.org/2025/main-program/

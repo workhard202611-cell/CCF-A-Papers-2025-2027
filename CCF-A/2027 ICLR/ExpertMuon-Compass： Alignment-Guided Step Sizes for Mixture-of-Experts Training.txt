@@ -1,0 +1,16 @@
+﻿题目　ExpertMuon-Compass: Alignment-Guided Step Sizes for Mixture-of-Experts Training
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Muon；mixture of experts；matrix optimizers；orthogonalized momentum；adaptive step size；gradient alignment；language model pretraining
+
+摘要
+Mixture-of-experts (MoE) language models send each token to a few experts, so each expert is trained on a different part of the data, and this part changes during training. With a shared learning rate, Muon applies updates of roughly the same size to expert matrices of the same shape, even when an expert's update is poorly aligned with its current gradient. We here propose ExpertMuon-Compass (Compass), which multiplies the Muon step of each expert by two factors. A family factor compares the cosine between the expert's orthogonalized update and its gradient with the same cosine for the other experts in its layer. A scalar radius aggregates the alignment between corresponding rows of the update and gradient into one step-length multiplier. Compass keeps the update direction and the momentum buffer of Muon. In pretraining on FineWeb-Edu, Compass with Nesterov momentum on all matrices performs as well as or better than Muon, NorMuon, and other optimizers. Adding its factors to NorMuon gives the same or a lower loss than NorMuon. Further, added to NorMuon, Compass lowers its loss under language blocks and at 65.5M tokens of shuffled data, gives a similar loss at 262M and 1.05B tokens, and is ahead early in training in shuffled multilingual runs. Thus, Compass is the most effective when the data seen by each expert varies during training, for example, as when the languages of a multilingual corpus arrive in separate blocks or in continual-learning settings. With Compass, the expert load stays balanced, and the router assigns tokens to experts more decisively. We also prove a perturbation bound for the two factors.
+
+论文链接　https://openreview.net/forum?id=TZhaKP3ihm
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=TZhaKP3ihm&noteId=xSDYI793Pg
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

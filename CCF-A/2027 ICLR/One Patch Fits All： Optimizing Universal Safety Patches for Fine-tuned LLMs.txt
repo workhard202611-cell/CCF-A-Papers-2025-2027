@@ -1,0 +1,16 @@
+﻿题目　One Patch Fits All: Optimizing Universal Safety Patches for Fine-tuned LLMs
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Harmful Fine-tuning；LLM；Safety Alignment
+
+摘要
+The fine-tuning-as-a-service paradigm allows users to customize large language models (LLMs) with their own data, but also exposes a security risk: adversaries can craft fine-tuning datasets that erode the model's safety alignment. Existing defenses either require per-request computation that scales linearly with the volume of fine-tuning jobs, or add a fixed safety vector via task arithmetic, which assumes that a vector extracted at one checkpoint has the same effect on any other. This translation-invariance assumption does not hold in general. In this work, we propose \textsc{OPUS} (Optimizing Patches for Universal Safety), which learns transferability by directly optimizing a universal safety patch. The framework consists of three stages: (1) it simulates a diverse set of fine-tuned checkpoints by constructing a perturbation bank through fine-tuning and interpolation, (2) it optimizes a patch so that the patched model refuses harmful queries while a KL term anchors it to the unpatched fine-tuned model to preserve utility, and (3) it deploys the pre-computed patch to incoming fine-tuned models via a single weight addition, requiring neither additional training nor user data. Extensive experiments across four models, four tasks, and three out-of-distribution attack sources demonstrate that \textsc{OPUS} achieves the lowest average harmful score in every setting while keeping task utility close to that of undefended fine-tuning, and incurs negligible per-request overhead.
+
+论文链接　https://openreview.net/forum?id=6ZdRmR5sxG
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=6ZdRmR5sxG&noteId=6Dunn1CIfZ
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

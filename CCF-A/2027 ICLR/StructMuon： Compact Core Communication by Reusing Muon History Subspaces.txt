@@ -1,0 +1,16 @@
+﻿题目　StructMuon: Compact Core Communication by Reusing Muon History Subspaces
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Muon；communication compression；LLM pretraining；distributed optimization
+
+摘要
+Muon improves large model training through momentum orthogonalization, but scaling requires efficient communication across devices. Low-rank compression can reduce communication costs, but existing methods compute their projection bases separately from the optimizer and must transmit these bases or recompute them with SVDs. Can the optimizer itself provide these bases? We find that Muon's momentum accumulates gradient history, while its orthogonalized update retains paired left and right singular directions. We extract history subspaces from these shared optimizer states, and each worker can reproduce them locally. We propose StructMuon, which uses these subspaces as communication bases and transmits a compact $r\times r$ core. A residual channel exploits concentrated residual energy to send information outside these subspaces, while local error feedback retains unsent information. With contractive residual compression, we prove communication error contraction without SVD safeguards and derive a nonconvex stationarity bound that tightens with better subspace capture. Experiments on GPT-2 Large and NanoGPT-124M over 25K optimizer updates show 95.5--99.0\% less communication than Full Muon at matched validation perplexity. These results suggest that communication can reuse the optimizer's own structure.
+
+论文链接　https://openreview.net/forum?id=77V7BF6UKE
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=77V7BF6UKE&noteId=7BdtYNinPX
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

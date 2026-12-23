@@ -1,0 +1,16 @@
+﻿题目　SeqGuard: Length-Independent Stopping for Streaming Hallucination Detection
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　hallucination detection；streaming detection；sequential testing；anytime-valid inference；e-values；test supermartingales；conformal prediction；false-alarm control；retrieval-augmented generation；faithfulness
+
+摘要
+Streaming detectors can score a language model's output for hallucinations while it is being written. The rule for when to interrupt is still a threshold on the score, and a threshold, whether tuned by hand or calibrated to a false-alarm budget on complete calibration outputs, spends that budget as outputs get longer: calibrated on short RAGTruth outputs and deployed on 500 word summaries at a budget of $\alpha = 0.1$, the tuned threshold falsely interrupts 13% of faithful outputs. We introduce SeqGuard, a stopping rule that turns any streaming detector's scores into a sequential test whose false-alarm bound holds at every output length. Each score is ranked against scores from known-faithful outputs, the rank becomes a bet, and the output is interrupted once the accumulated winnings reach $1/\alpha$; Ville's inequality bounds the probability of ever interrupting a faithful output by $\alpha$. On the same long outputs SeqGuard falsely interrupts 4.6%, and its certified variant 3.9%. We report two rules. The certified rule conditions each bet on position and the previous score; it is the rule the theorem covers (under a stated Markov-type assumption), it held its budget in every setting we ran, and it keeps 71-80% of the marginal rule's power. The marginal rule held its budget in-domain, under benchmark shift, and under length shift, but a direct test shows its payoffs are not a true super-martingale, and with small calibration sets of long outputs it exceeds $\alpha = 0.05$. We claim no power advantage: at matched false-alarm rates a memoryless threshold on the same detectors is as powerful on two of three RAGTruth domains and detects faster. The claim is a false-alarm rate that holds across output lengths, at a delay of 32-73 tokens in-domain and about 155 on long outputs.
+
+论文链接　https://openreview.net/forum?id=8JQvMNNMGC
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=8JQvMNNMGC&noteId=h2zOZLb86f
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

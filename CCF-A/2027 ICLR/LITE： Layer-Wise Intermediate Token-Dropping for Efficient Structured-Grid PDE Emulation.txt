@@ -1,0 +1,16 @@
+﻿题目　LITE: Layer-Wise Intermediate Token-Dropping for Efficient Structured-Grid PDE Emulation
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　PDE Surrogates；Transformer-Based Neural Operators；Token Dropping
+
+摘要
+Transformer-based neural surrogates for partial differential equations achieve strong predictive accuracy on structured grids, but their training cost grows rapidly with resolution, and in three dimensions it becomes the binding constraint on what can be trained at all. We introduce LITE (Layer-wise Intermediate Token-dropping), which makes sparse--dense token processing work in hierarchical PDE transformers. Rather than routing tokens around the entire network, LITE applies a drop--process--reconstruct cycle independently at each encoder and decoder stage while keeping the latent stage dense. Before each stage an $\ell_2$-norm importance score retains one token per spatial block, concentrating computation on physically active regions. The stage's transformer blocks operate on that subset alone. A depthwise spread convolution then propagates the result to the dropped positions, and a learned linear fusion recombines it with the dense features carried past the stage untouched. Because full resolution is restored between stages, multi-scale feature flow and skip connections remain intact and no full-token fine-tuning phase is needed, so peak memory never returns to that of the dense model. In 2D, LITE halves wall-clock training time while reducing normalized RMSE by $23\%$ on a 16-equation benchmark. Whole-network dropping at the same keep rate degrades sharply over a ten-step rollout, ending up worse than the dense model it aims to accelerate. In 3D at $256^3$, dropping cuts per-sample latency and peak memory by $2.0$--$2.8{\times}$ without increasing terminal rollout error, so a 167M-parameter model trains with lower latency and less memory than a 42M-parameter dense backbone. On full $384^3$ volumes, three times the linear extent used in prior work on this data, the dense baselines exhaust memory, while LITE trains and improves rollout accuracy. At these resolutions token dropping is thus a precondition for training rather than an optimization.
+
+论文链接　https://openreview.net/forum?id=5lR5j3jlMI
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=5lR5j3jlMI&noteId=udoOZtsQu8
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

@@ -1,0 +1,13 @@
+﻿题目　LinAC: Exposing Reduction Parallelism in Linear Attention through Affine Composition
+会议　2027 ASPLOS
+展示形式　未核实具体展示形式
+论文类别　Volume 1
+
+关键词（自动提取自题目和摘要）　Linear Attention；LinAC；Exposing Reduction Parallelism；Affine Composition；associative form
+
+摘要
+Linear attention replaces softmax attention with recurrent state updates, reducing time and memory complexity to linear in sequence length. However, the resulting sequential dependence along the sequence dimension severely limits GPU utilization. To address this, our key insight is that the composition of affine functions remains affine, enabling a bottom-up dataflow analysis that transforms general linear attention recurrences into an associative form, unlocking additional reduction parallelism. We realize this insight in LinAC , a compilation-based optimization system that automatically extracts and exploits reduction parallelism from linear attention recurrences. LinAC introduces a second-order array combinator-based abstraction that uniformly represents linear attention recurrences, and applies dataflow analysis to canonicalize them into associative form. On top of this, LinAC further turns the exposed parallelism into efficient GPU execution while controlling the resulting memory overhead. Evaluated on H100 GPUs with typical linear attention models, LinAC accelerates attention modules by 2.06× and end-to-end inference by 1.24× on average over state-of-the-art works.
+
+论文链接　https://doi.org/10.1145/3845814.3850088
+录用依据　Crossref 出版登记 · Proceedings of the 32nd ACM International Conference on Architectural Support for Programming Languages and Operating Systems, Volume 1 · 609-625
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W7225227423

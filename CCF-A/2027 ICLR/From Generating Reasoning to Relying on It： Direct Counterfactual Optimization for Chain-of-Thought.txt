@@ -1,0 +1,16 @@
+﻿题目　From Generating Reasoning to Relying on It: Direct Counterfactual Optimization for Chain-of-Thought
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Chain-of-Thought Reasoning；Causal Redundancy；Causal Reliance；Reasoning faithfulness；Post-training
+
+摘要
+A model can give a correct answer and a plausible chain-of-thought (CoT) even when that CoT has little causal influence on the answer. We examine whether training to improve answer accuracy or favor low-redundancy rationales reduces the CoT's causal redundancy with respect to the answer. We assess training effects through complementary behavioral and activation-based probes: Causal Redundancy of Reasoning via Disruption (CORD) and all-layer activation patching, respectively. Outcome-based RLVR improves accuracy, and DPO changes generated CoTs, but neither consistently lowers held-out CORD. This leaves open whether causal redundancy is difficult to change or these training signals fail to reach the relevant answer behavior. We compare trajectory-level scalar rewards with direct gradients on counterfactual answer likelihood. Under the tested protocols, direct optimization substantially lowers CORD, whereas scalar credit does not consistently do so. Naive direct optimization, however, harms normal-task accuracy. We propose Direct Counterfactual Optimization (DCO), a training objective that discourages premature recovery of the original answer from insufficient reasoning while protecting the model's behavior on intact question-CoT paths. It uses a reference-relative target to limit suppression under early, question-masked CoT prefixes and a KL budget to allow limited changes on intact inputs. Across three held-out mathematical-reasoning sets, DCO achieves matched $\Delta\mathrm{CORD}$ of $-0.347$ to $-0.197$, with accuracy changes of $-0.6$ to $+0.4$ percentage points. All-layer patching shows that DCO and naive direct optimization reduce sensitivity to question replacement and increase sensitivity to CoT replacement, unlike DPO and auxiliary-reward RLVR.
+
+论文链接　https://openreview.net/forum?id=2avgS6ZkFu
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=2avgS6ZkFu&noteId=ts8q5l7DW1
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

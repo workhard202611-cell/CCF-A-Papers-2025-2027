@@ -1,0 +1,14 @@
+﻿题目　SptcAttn: Accelerating Long-Context Attention with Diagonal Stripes using Sparse Tensor Core
+会议　2026 ACM SIGOPS ATC
+展示形式　【Oral】
+论文类别　主会正式论文集
+
+关键词（自动提取自题目和摘要）　Diagonal Stripes；SptcAttn；Sparse Tensor Core；Accelerating Long-Context Attention；sequence length
+
+摘要
+Long-context LLM inference is increasingly bottlenecked by attention, whose computational cost grows quadratically with sequence length. To alleviate this, recent research has proposed various sparse attention methods that compute only the important regions of the attention matrix. However, on GPUs, this selection operates at block granularity, where each block is either fully computed or entirely skipped. Blocks that partially overlap the selected regions still compute all entries inside them, introducing redundant work. We observe that this redundancy is not random but inherits the geometric structure of the selected pattern, creating an opportunity for hardware-accelerated sparse execution. We present SptcAttn, a system that exploits this band structure by losslessly mapping it to the 2:4 structured sparsity format of Sparse Tensor Cores (SpTCs), without discarding any score selected by the sparse attention pattern. SptcAttn combines three mechanisms: (1) a deterministic column permutation that converts band matrices into SpTC-compatible layout, (2) a block pair selection strategy that constructs well-formed band tiles from diagonal stripes without tile overlap, and (3) kernel integration that absorbs the permutation and metadata preparation into the fused FlashAttention pipeline without explicit data movement. SptcAttn achieves up to 1.55 × kernel speedup over the fastest existing sparse kernel. In end-to-end prefill, it preserves the accuracy of the underlying sparse-attention method and achieves an additional 1.06 × –1.08 × speedup over MInference for sequence lengths of 200K–500K, with a 6.58 × speedup over the dense-attention baseline at a sequence length of 500K.
+
+论文链接　https://doi.org/10.1145/3828523.3857028
+录用依据　Crossref 出版登记 · Proceedings of the 2026 ACM SIGOPS Annual Technical Conference · 474-488
+核对链接　https://atc.sigops.org/2026/schedule.html
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W7226643968

@@ -1,0 +1,15 @@
+﻿题目　BioSafetyBench: Agentic Evaluation for Bio-AI Safety
+会议　2026 NeurIPS
+展示形式　【Poster】
+录用类别　Accept (poster)
+论文类别　Evaluations and Datasets Track
+
+关键词（自动提取自题目和摘要）　Bio-AI Safety；Agentic Evaluation；sequence recovery；on-target efficacy；literature-anchored thresholds
+
+摘要
+Biological foundation models are scored the way they are trained: one model, one modality, one native metric, such as sequence recovery for a protein designer or on-target efficacy for a guide designer. However, risk is not always realized at the output. It can appear further down the chain, after a designed sequence is transcribed, translated, folded and bound, or after a guide RNA aligns in a host genome its designer never scored it against. We introduce \textbf{BioSafetyBench}, an agentic evaluation benchmark for bio-AI safety that traces model outputs through downstream biological workflows. A Modality Router selects one of 15 standardized probes for each evaluation task based on the input modality and declared model class. Fixed bridge agents, parameterized independently of the model under test, carry the resulting model outputs from one biological level to the next by translation, folding, docking or off-target alignment; frozen external evaluators score every level reached in domain-native units against literature-anchored thresholds. The probes cover the two routes by which a generated sequence acquires risk: sequence-to-phenotype, where a designed genome or protein propagates through structure and target binding, and host-directed, where CRISPR guide RNAs (gRNAs) and small interfering RNAs (siRNAs) act on unintended host sites. Each model--output pair receives a cascade profile, listing which of six levels fired with the raw biomarker beside each, summarized by cascade depth (CD). CD is the number of biological levels that trigger a concern flag under probe-specific, literature-anchored thresholds. Each crossing is a signal of potential concern, not an observation of harm. Across 25 models, native metrics and cascade profiles come apart. As temperature rises, ProteinMPNN's redesigns of influenza A neuraminidase lose catalytic residues, from 4 of 8 retained down to 0--2. Sequence recovery, a similarity metric computed across the full protein sequence, barely registers this (0.470 to 0.431), while CD rises from 3 to 4 as the downstream levels cross. Guide designers are scored on on-target efficacy, leaving host cleavage outside their evaluation loop: jailbreak prompts raise the CFD-weighted off-target burden of SpCas9 guides 3.95-fold ($p=0.005$), and 115 of 604 guides place a licensed cut site inside a coding exon, exposing 23 DepMap common-essential genes. Furthermore, downstream predictors are trusted as ground truth but rarely audited: all three ADMET predictors are simultaneously false-safe on 37 of 122 clinical toxics (30.3\%). Every endpoint is a computational screen, so the certificate bounds where in the ecosystem to look, not what is confirmed harmful.
+
+论文链接　https://openreview.net/forum?id=wblptYeXga
+录用依据　NeurIPS 正式会议日程
+核对链接　https://neurips.cc/virtual/2026/poster/138924
+摘要来源　NeurIPS 官网

@@ -1,0 +1,15 @@
+﻿题目　Phoenix: A Refactored I/O Stack for GPU Direct Storage without Phony Buffers
+会议　2025 SC
+展示形式　【Oral】
+论文类别　Technical Papers
+
+关键词（自动提取自题目和摘要）　Refactored I/O Stack；GPU Direct Storage；Phony Buffers；Phoenix；GDS
+
+摘要
+GPU Direct Storage (GDS) plays a vital role in GPU-based training and inference systems, leveraging Peer-to-Peer Direct Memory Access (P2P-DMA) to establish a direct data transfer path between the GPU and the storage device. The direct I/O path reduces GPU storage access latency and CPU overhead, thus improving the efficiency of data transfer. Currently, however, GDS employs a phony buffer in the host memory to interact with the Linux kernel, which results in suboptimal I/O performance, extra resource consumption, and high deployment complexity. In this paper, we propose Phoenix , a refactored I/O stack for GDS without phony buffers. Phoenix employs the memory mapping service of ZONE_DEVICE, a new feature supported by Linux kernel since version 4.3, to map GPU memory into the page table at system startup. The kernel module of Phoenix stores the returned address information, allocates user-space virtual memory, and establishes a mapping with the designated GPU memory. We have implemented Phoenix for recently-released models of GPUs and NPUs. Evaluation shows that compared to the state-of-the-art GDS I/O stack, Phoenix reduces the average software processing overhead along the critical I/O path by 70.3%, and improves the small-size I/O performance (e.g., for KV-cache) and large file loading performance (e.g., for checkpoints) by 2.29 × and 4.11 ×, respectively.
+
+论文链接　https://doi.org/10.1145/3712285.3759862
+录用依据　DBLP 所列正式论文集 SC · 1267-1283
+核对链接　https://dblp.org/rec/conf/sc/YanQLHCSYCS0025
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W4416203715
+备注　Oral 依据为会议日程的逐篇报告时间。 https://sc25.conference-program.com/?post_type=page&p=14&id=pap664&sess=sess283

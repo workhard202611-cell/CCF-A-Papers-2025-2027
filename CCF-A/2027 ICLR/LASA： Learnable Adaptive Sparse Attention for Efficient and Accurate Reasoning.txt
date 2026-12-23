@@ -1,0 +1,16 @@
+﻿题目　LASA: Learnable Adaptive Sparse Attention for Efficient and Accurate Reasoning
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　sparse attention；adaptive computation；efficient inference；large reasoning models；long-context decoding；knowledge distillation
+
+摘要
+In long chain-of-thought reasoning, every decoding step reads an ever-growing KV cache, and this memory traffic becomes the inference bottleneck. Sparse attention reduces this cost by accessing only a subset of the KV cache. Most existing methods focus on improving the quality of \emph{ranking} KV tokens, while using a fixed token count (top-$k$) for \emph{budgeting}. Some adaptive-budget methods instead vary token counts according to a fixed target for retained attention mass (top-$p$). Both rely on \emph{a priori} targets shared across layers, KV heads, and queries, rather than learning from model output quality where more or less computation is needed. We introduce \method{} (Learnable Adaptive Sparse Attention), which makes budgeting a learned and fine-grained decision. Given a block ranking distilled from dense attention, a ${\sim}0.6$M-parameter predictor sets a threshold for each layer, KV head, and decoding step, and uses simple elementwise comparisons to select blocks whose normalized ranker scores exceed it. The predictor is trained end-to-end through output-level distillation under a relaxed token budget, with both the backbone and ranker frozen. Our extensive evaluation shows that \method{} substantially improves the accuracy--density Pareto frontier over existing sparse attention methods, retaining near-full-attention accuracy while under 1K average attended tokens. Our efficient kernels and vLLM integration translate these savings into up to $13\times$ attention-kernel and $4.1\times$ end-to-end decoding speedups over dense attention on H20 GPUs.
+
+论文链接　https://openreview.net/forum?id=mzuHSEMM3U
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=mzuHSEMM3U&noteId=s9ya5LTbNa
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

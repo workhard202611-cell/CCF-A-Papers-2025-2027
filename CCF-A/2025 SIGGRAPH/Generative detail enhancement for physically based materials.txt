@@ -1,0 +1,15 @@
+﻿题目　Generative detail enhancement for physically based materials
+会议　2025 SIGGRAPH
+展示形式　【Oral】
+论文类别　Technical Papers · Conference Track
+
+关键词（自动提取自题目和摘要）　diffusion model；inverse rendering；Generative detail enhancement；object
+
+摘要
+We present a tool for enhancing the detail of physically based materials using an off-the-shelf diffusion model and inverse rendering. Our goal is to increase the visual fidelity of existing materials by adding, for instance, signs of wear, aging, and weathering that are tedious to author. To obtain realistic appearance with minimal user effort, we leverage a generative image model trained on a large dataset of natural images. Given the geometry, UV mapping, and basic appearance of an object, we proceed as follows: We render multiple views of the object and use them, together with an appearance-defining text prompt, to condition a diffusion model. The generated details are then backpropagated from the enhanced images to the material parameters via inverse rendering. For inverse rendering to be successful, the generated appearance has to be consistent across all the images. We propose two priors to address the multi-view consistency of the diffusion model. First, we ensure that the noise that seeds the diffusion process is itself consistent across views by integrating it from a view-independent UV space. Second, we enforce spatial consistency by biasing the attention mechanism via a projective constraint so that pixels attend strongly to their corresponding pixel locations in other views. Our approach does not require any training or finetuning of the diffusion model, is agnostic to the used material model, and the enhanced material properties, i.e., 2D PBR textures, can be further edited by artists. We demonstrate prompt-based material edits exhibiting high levels of realism and detail. This project is available at https://generative-detail.github.io .
+
+论文链接　https://doi.org/10.1145/3721238.3730751
+录用依据　DBLP 所列正式论文集 SIGGRAPH (Conference Paper Track) · 164:1-164:11
+核对链接　https://dblp.org/rec/conf/siggraph/HadadanBZNRMHWZ25
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W4412596333
+备注　Oral 依据为会议日程的逐篇报告时间。 https://s2025schedule.siggraph.org/index.html%3Fpost_type=page&p=14&id=papers_1278&sess=sess123.html

@@ -1,0 +1,16 @@
+﻿题目　Sensitivity-Weighted Reconstruction Mitigates Priority Dilution in LLM Pruning
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Large Language Models；Model Pruning；One-shot Pruning；Loss-aware Reconstruction
+
+摘要
+One-shot pruning compresses large language models by matching sparse module outputs to dense counterparts. Existing reconstruction objectives assign unit weight to every calibration token occurrence, despite differences in how local reconstruction errors affect the global loss. We define occurrence sensitivity as the squared norm of the loss gradient at the module output. Across 11 models, the most sensitive 10\% of occurrences account for a median of 63\% of the sensitivity mass. This concentration exposes Uniform reconstruction to \emph{priority dilution}: abundant low-sensitivity occurrences can reduce the reconstruction priority of more sensitive ones. We propose \emph{Sensitivity-Weighted Reconstruction} (SWR), which converts raw occurrence sensitivities into normalized, clipped reconstruction weights and inserts them into existing solvers. With fixed pruning masks, adding the least sensitive half at unit weight raises perplexity in 8 of 11 models; replacing those unit weights with SWR weights reduces this degradation in 10 of 11. Across five pruning methods and 11 models at 70\% unstructured sparsity, SWR achieves a median relative reduction of 3.0\% in WikiText-2 perplexity. The median improvement in mean accuracy across seven zero-shot tasks is 0.38 percentage points. Further analysis controlling for position, frequency, and byte length finds that high-sensitivity occurrences are more strongly associated with the token being processed for K/V and generally with the token being predicted next for Q/O/FFN.
+
+论文链接　https://openreview.net/forum?id=dBnjPyGMhk
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=dBnjPyGMhk&noteId=XIpdVEXBKV
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

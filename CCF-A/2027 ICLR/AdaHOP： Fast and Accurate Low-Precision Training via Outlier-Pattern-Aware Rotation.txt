@@ -1,0 +1,16 @@
+﻿题目　AdaHOP: Fast and Accurate Low-Precision Training via Outlier-Pattern-Aware Rotation
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Low-Precision Training；Quantization for training
+
+摘要
+Hadamard transforms have become a standard tool for stabilizing MXFP4 LLM training by spreading outliers within its 32-element scaling blocks. We show that their effectiveness depends on a simple geometric factor: how outliers are oriented relative to the scaling axis. Outliers perpendicular to the axis create within-block concentration that Hadamard mixing can effectively reduce, whereas outliers aligned with the axis enlarge the shared block scales, leaving a scale-driven component that rotation does not directly address. We call this the scaling-axis blind spot. Measurements of LLM training tensors reveal stable Row-wise, Column-wise, and None outlier patterns whose combinations vary across GEMMs; notably, 97.8--100\% of weight-gradient GEMMs contain a blind-spot operand. We introduce \textbf{AdaHOP}, an outlier-pattern-aware MXFP4 training framework that identifies these patterns in a short calibration phase, uses Inner Hadamard Transform (IHT) as the low-precision backbone, and selectively extracts only the blind-spot outlier rows or columns into a small BF16 path. With fused Triton kernels, AdaHOP-Lv1 executes less than 1\% of GEMM FLOPs in BF16 while trailing BF16 by only 0.23 points in average zero-shot accuracy across models from 1B to 8B. On Llama3.1-8B, it reduces activation memory by $3.6\times$ and accelerates end-to-end training by $ 1.45\times $ over BF16.
+
+论文链接　https://openreview.net/forum?id=nFLnHIUMlx
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=nFLnHIUMlx&noteId=Z307rEvnqf
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

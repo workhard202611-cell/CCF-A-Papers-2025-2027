@@ -1,0 +1,16 @@
+﻿题目　OARS: On Post-Training for Cost-Efficient Heterogeneous Multi-Agent Systems
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Efficient LLMs；LLM agents；multi-agent systems；LLM post-training
+
+摘要
+Frontier large language models (LLMs) are powerful agentic problem solvers, but deploying them at every step of a long-horizon task incurs substantial inference cost. Such tasks involve many rounds of LLM reasoning and environment interaction, yet not every step requires the same level of model capability. We introduce OARS (Orchestrator-Aware Role Specialization), which reduces reliance on expensive large models by organizing specialized small models to perform delegated work. Specifically, a frozen large-model orchestrator decomposes and delegates tasks to small-model workers through a unified work-order protocol that governs information isolation and exchange. Workers return only concise, task-relevant findings rather than their full execution histories, thereby reducing the orchestrator's computational workload and context growth. We post-train small-model workers within the complete multi-agent system. A central challenge is the *free-rider problem*: workers can be rewarded for collective success regardless of their own contribution, as a strong orchestrator or other workers may compensate for unhelpful worker reports. We address this with contribution-aware training that uses worker-level progress rewards to distinguish individual contributions from collective success. Our hierarchical credit normalization further prevents episodes with more workers or longer trajectories from receiving disproportionate training weight. On BrowseComp-Plus, OARS—with 8B workers assisting 230–550B-parameter models—improves accuracy by 6.3 percentage points on average while being up to 10.6× more cost-efficient than standalone large-model agents. On DR-256, OARS improves accuracy by 19.9 percentage points on average while achieving up to a 4.2× reduction in cost per correct answer. OARS further extends to agentic coding, cutting cost per resolved task by 66.5% on SWE-bench Verified while maintaining accuracy. We will release the code upon publication.
+
+论文链接　https://openreview.net/forum?id=xVUT9vghTf
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=xVUT9vghTf&noteId=Mjqj4Ka7Q3
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

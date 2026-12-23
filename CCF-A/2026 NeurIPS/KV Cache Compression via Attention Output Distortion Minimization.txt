@@ -1,0 +1,15 @@
+﻿题目　KV Cache Compression via Attention Output Distortion Minimization
+会议　2026 NeurIPS
+展示形式　【Poster】
+录用类别　Accept (poster)
+论文类别　主会研究论文
+
+关键词（自动提取自题目和摘要）　KV Cache Compression；Attention Output Distortion Minimization；token；entry；attention-output distortion
+
+摘要
+Efficient long-context inference requires compressing the KV cache under strict memory budgets without degrading model outputs. We formulate this problem as a constrained optimization: minimize the total attention-output distortion subject to a shared average bit-width budget, where each token's KV entry can be assigned a bit-width ranging from 0 (eviction), through mixed precision, to 16 (no compression). The central challenge is to estimate each token's contribution to attention-output distortion. We address this via a first-order perturbation analysis of the attention mechanism, which motivates a separable approximation to the distortion. Specifically, we approximate each token's compression cost by the product of (i) a token-specific risk score that captures the sensitivity of the attention output to perturbations of that entry, and (ii) a precision-dependent quantization error determined by the chosen bit-width. Building on this approximation, we allocate bits via Lagrangian relaxation, reducing the relaxed problem to independent per-token decisions. Experiments on LongBench and RULER with Llama-3.1-8B-Instruct and Qwen3-8B show that our method achieves comparable accuracy to uniform 4-bit quantization while using an average of 2 bits per entry. At an average of 1 bit, our method maintains substantially higher accuracy than both uniform quantization and token eviction baselines, which deteriorate sharply in this regime. We also implement a native mixed-bit inference system for ODM-KV that reduces GPU memory usage and can improve decoding throughput at larger batch sizes. Our code is available at https://github.com/yiiwang118/ODM-KV.
+
+论文链接　https://openreview.net/forum?id=IZ1HIOsJHX
+录用依据　NeurIPS 正式会议日程
+核对链接　https://neurips.cc/virtual/2026/poster/153808
+摘要来源　NeurIPS 官网

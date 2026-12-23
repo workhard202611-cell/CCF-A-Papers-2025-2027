@@ -1,0 +1,16 @@
+﻿题目　FactorKV: A Marginal Coverage Selector for Low-Budget KV Cache Compression in LVLMs
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　LMM；KV cache compression
+
+摘要
+Large vision-language models (LVLMs) rely on growing key-value (KV) caches for autoregressive generation, making cache compression important for long visual contexts. Existing methods improve how limited capacity is allocated across attention heads and how individual KV pairs are scored. Yet under tight budgets, top-k selection can retain tokens from answer-relevant regions while still producing answers with missing or incorrect words. Static ranking can favor overlapping content, leaving complementary answer details insufficiently represented. We propose FactorKV, a KV cache selector based on utility-weighted marginal coverage of the full compressible history in key space. Given a host compressor's budget, protected positions, and utility scores, FactorKV first constructs a pool of high-scoring candidates. It then greedily selects the candidate that provides the greatest additional coverage and updates the represented content after each selection. Historical positions already well covered contribute less to subsequent gains, allowing candidates that represent complementary details to gain priority. Each retention decision therefore accounts for both the utility of the historical content and the coverage supplied by the current selected set. FactorKV integrates with existing compressors without requiring retraining or increasing the cache budget. Experiments show gains across multiple cache allocators and LVLMs, particularly under tight budgets. FactorKV repairs some omission and substitution errors made by the original methods, while others remain unresolved. Under low-budget, decoding latency remains comparable to the base methods, and total latency remains lower than FullKV despite additional prefill computation.
+
+论文链接　https://openreview.net/forum?id=xuJym90sgB
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=xuJym90sgB&noteId=hLyHClvFQf
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

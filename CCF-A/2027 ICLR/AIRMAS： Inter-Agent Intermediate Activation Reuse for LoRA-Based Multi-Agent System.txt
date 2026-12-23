@@ -1,0 +1,16 @@
+﻿题目　AIRMAS: Inter-Agent Intermediate Activation Reuse for LoRA-Based Multi-Agent System
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Multi-agent system；LoRA；Large Language Model
+
+摘要
+LLM-based multi-agent systems assign a different role to each agent. Fine-tuning a separate model for every role is expensive in both compute and storage. To reduce the burden, recent systems share one frozen base model and give each agent an additional role-specific LoRA adapter. When the agents run in sequence, each agent receives the context produced so far and appends its own output. Because every adapter transforms the same tokens differently, each agent prefills the shared context again and keeps its own KV cache. Prefill cost and memory therefore increase with the context length. To address this issue, recent work splits the value cache into two parts. All agents share the base cache computed with the frozen backbone weights, and each agent keeps a small low-rank part from its own LoRA adapter. Reusing the low-rank part across agents requires every adapter to share a single down-projection. Adapters with independently trained down-projections cannot reuse it. We propose AIRMAS, an inference framework that addresses this limitation. Instead of sharing a single down-projection matrix, AIRMAS maps the stored low-rank cache of an earlier agent to the current agent with an $r\times r$ matrix precomputed from the two down-projections. On agentic question-answering benchmarks, AIRMAS improves accuracy by up to 3.33\% over BaseLRShared, the low-rank cache sharing scheme of LRAgent. It requires no change to the adapters, and its time-to-first-token stays within 2.4\% of that scheme.
+
+论文链接　https://openreview.net/forum?id=nbnfkKOiAI
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=nbnfkKOiAI&noteId=4oEpZX845T
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

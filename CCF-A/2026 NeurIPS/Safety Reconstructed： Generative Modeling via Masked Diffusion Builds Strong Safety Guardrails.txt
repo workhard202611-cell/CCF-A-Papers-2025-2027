@@ -1,0 +1,15 @@
+﻿题目　Safety Reconstructed: Generative Modeling via Masked Diffusion Builds Strong Safety Guardrails
+会议　2026 NeurIPS
+展示形式　【Spotlight】 【Poster】
+录用类别　Accept (spotlight)
+论文类别　主会研究论文
+
+关键词（自动提取自题目和摘要）　Generative Modeling；Builds Strong Safety Guardrails；language model
+
+摘要
+Guard models are the last line of defense between a language model and a harmful output, yet their training objective is surprisingly narrow. Existing guards learn to predict a single verdict token from a conversational context, concentrating supervision on a single target. The consequences are structural: models latch onto shortcut features, are overconfident, and remain sensitive to where safety evidence appears in the sequence rather than its role in the full context. We propose a different framing. Rather than predicting a label from text, our $\textbf{LLaDA-Guard}$ asks which label better explains the text: scoring the prompt or response under each label hypothesis and classifying based on their difference. This shifts supervision to every token in the moderated region, forcing the model to account for full content rather than its most discriminative fragments. We instantiate this idea with a masked diffusion language model, fine-tuning LLaDA-8B-Instruct with a class-conditional reconstruction objective using LoRA and requiring no architectural changes beyond the base model. LLaDA-Guard leads on average rank against discriminative baselines trained on stronger backbones across seven held-out safety benchmarks, while exhibiting substantially better confidence calibration (ECE 0.0875 vs. 0.1384 for Qwen3Guard), less over-defense on benign prompts with $\texttt{unsafe}$-looking cues, and less prompt leakage when moderating responses. Its generative nature further enables token-level risk localization as a natural byproduct, yielding a pipeline for rewriting $\texttt{unsafe}$ prompts into $\texttt{safe}$ equivalents without additional training and achieving a $60.7\%$ average conversion-to-$\texttt{safe}$ rate. Code and the trained checkpoint are available at https://github.com/Gertlek/LLaDA-Guard2026.
+
+论文链接　https://openreview.net/forum?id=oIxNRF9huQ
+录用依据　NeurIPS 正式会议日程
+核对链接　https://neurips.cc/virtual/2026/poster/149672
+摘要来源　NeurIPS 官网

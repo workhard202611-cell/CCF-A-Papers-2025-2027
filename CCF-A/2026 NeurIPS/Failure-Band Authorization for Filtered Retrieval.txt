@@ -1,0 +1,15 @@
+﻿题目　Failure-Band Authorization for Filtered Retrieval
+会议　2026 NeurIPS
+展示形式　【Poster】
+录用类别　Accept (poster)
+论文类别　主会研究论文
+
+关键词（自动提取自题目和摘要）　Failure-Band Authorization；Filtered Retrieval；128GB RAM；PACER
+
+摘要
+Filtered vector search in CPU-only retrieval-augmented generation must protect retrieval latency under fixed RAM and SSD budgets. Across recurring workloads, we identify a failure band in which changes in vector–metadata alignment reverse execution-plan rankings and produce 3–6× P95 spread. Within this band, similar predicted winning margins conceal sharply different realized regret, making the cost of a dispatch error central to retrieval control. PACER addresses this instability through runtime authorization: it adjusts four execution plans to a common recall floor, tests top-candidate latency-interval containment and normalized tail width, and vetoes unreliable winners in favor of a regime-local feasible fallback. On a dual-AMD EPYC 7543 server with 128GB RAM, identical-model, identical-action controls isolate the effect: PACER reduces failure-band P95 from 49 to 37ms relative to winner-only dispatch and from 42 to 37ms relative to calibrated confidence, closing 75% of the winner-to-oracle gap at 0.951 Recall@20. Paired evaluation across 25 seeds gives a -12ms P95 difference against winner-only, with a 95% interval of [-14,-10]ms. The criterion-defined band recurs on three public workloads, and authorization improves both learned-planner and SSD-backend compositions. Across the enterprise request mixture, P95 falls from 46 to 34ms relative to Qdrant. Recall-adjusted authorization thus connects a recurring workload failure to a transferable dispatch intervention for predictable retrieval.
+
+论文链接　https://openreview.net/forum?id=JxfZ6eyRMh
+录用依据　NeurIPS 正式会议日程
+核对链接　https://neurips.cc/virtual/2026/poster/153631
+摘要来源　NeurIPS 官网

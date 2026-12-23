@@ -1,0 +1,16 @@
+﻿题目　Optimality and Load Balance of Group-Limited Routing in Mixture-of-Experts
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　mixture of experts；group-limited routing；load balancing；linear programming；column generation；large language model inference
+
+摘要
+Mixture-of-experts (MoE) language models activate only a few experts for each token, and large deployments place groups of experts on different devices. Group-limited routing bounds the number of groups per token, but not how much work each group receives. On single-domain batches of real text, the busiest group receives on average nearly twice its fair share; when groups work in parallel, it sets the pace for all of them, and a group with a buffer of fixed size must drop whatever does not fit. We give a novel analysis of group-limited routing that describes each route by how many experts it takes from each group. With this analysis, we determine exactly at which shapes the selection rule released with DeepSeek-V3-style models is score-optimal. We then prove what the existing rules cannot guarantee: with this rule, the routing score on some batches stays well below the best balanced score, whatever the group prices, and on bursty traffic every fixed bias either overloads a group or loses score. Prices set for each batch succeed there. When a linear programme sets one price per group and each token selects exactly its best route at these prices, the programme splits only a few tokens between routes. Rounding them jointly keeps every group within a fixed allowance of its target at any batch size, with a routing score at least that of the best routing that meets the target. On some batches, no routing reaches this score without an allowance. The resulting router, **HYPERSPACE**, needs no retraining and drops nothing. Our empirical results on 159,776 recorded batches of user conversations, including prefill batches of up to 16,384 tokens, show that **HYPERSPACE** meets both guarantees on every batch, whereas the baselines, group prices on the released rule and static replication, miss one of them on some batches. In every one of eight text domains on three MoE models, **HYPERSPACE** has a lower next-token loss than dropping the overflow. On GSM8K and HumanEval, its accuracy stays within four points of the model's own router; dropping loses 5.5 points on GSM8K.
+
+论文链接　https://openreview.net/forum?id=TnxNM3bO7e
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=TnxNM3bO7e&noteId=IvumfAyXCh
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

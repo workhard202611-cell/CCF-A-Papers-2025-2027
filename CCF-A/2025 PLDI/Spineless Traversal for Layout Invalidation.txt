@@ -1,0 +1,14 @@
+﻿题目　Spineless Traversal for Layout Invalidation
+会议　2025 PLDI
+展示形式　【Oral】
+论文类别　主会论文
+
+关键词（自动提取自题目和摘要）　Spineless Traversal；Layout Invalidation；incremental layout algorithm；latency-critical interactions；elements
+
+摘要
+Latency is a major concern for web rendering engines like those in Chrome, Safari, and Firefox. These engines reduce latency by using an incremental layout algorithm to redraw the page when the user interacts with it. In such an algorithm, elements that change frame-to-frame are marked dirty, and only those elements are processed to draw the next frame, dramatically reducing latency. However, the standard incremental layout algorithm must search the page for dirty elements, accessing auxiliary elements in the process. These auxiliary elements add cache misses and stalled cycles, and are responsible for a sizable fraction of all layout latency. We introduce a new, faster incremental layout algorithm called Spineless Traversal. Spineless Traversal uses a cache-friendlier priority queue algorithm that avoids accessing auxiliary nodes and thus reduces cache traffic and stalls. This leads to dramatic speedups on the most latency-critical interactions such as hovering, typing, and animation. Moreover, thanks to numerous low-level optimizations, Spineless Traversal is competitive across the whole spectrum of incremental layout workloads. Spineless Traversal is faster than the standard approach on 83.0% of 2216 benchmarks, with a mean speedup of 1.80× concentrated in the most latency-critical interactions.
+
+论文链接　https://doi.org/10.1145/3729322
+录用依据　DBLP 所列正式论文集 Proc. ACM Program. Lang. · 9-PLDI · 1791-1813
+核对链接　https://conf.researchr.org/track/pldi-2025/pldi-2025-papers
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W4411269428

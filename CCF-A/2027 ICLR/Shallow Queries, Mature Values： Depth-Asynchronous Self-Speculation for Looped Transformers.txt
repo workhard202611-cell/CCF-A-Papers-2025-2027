@@ -1,0 +1,16 @@
+﻿题目　Shallow Queries, Mature Values: Depth-Asynchronous Self-Speculation for Looped Transformers
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Speculative Decoding；Looped Transformers
+
+摘要
+Looped Transformers reuse a shared block across recurrent depths, making autoregressive decoding expensive because every generated token requires many sequential recurrent passes. Self-speculative decoders reduce this cost by drafting at an early depth and verifying at full depth, but typically bind draft computation to prefix representations from the same recurrent depth. We find that queries and keys approach their final-depth representations earlier than values, and controlled prefix-channel interventions show that mature values substantially improve shallow draft predictions. Motivated by this asymmetry, we introduce **Depth-Asynchronous Self-Speculation (DAS)**, which decouples the depth of draft computation from the depth of verified-prefix representations it reads. Its **Mature-V** primitive lets shallow queries retrieve full-depth prefix values without additional recurrent computation. We further develop **DAS-Wave**, which combines depth-asynchronous prefix reads with carried parallel refinement, progressive block growth, and an independent full-depth verifier. Across four recurrent-model checkpoints and mathematics, code, and general-language workloads, DAS-Wave achieves **3.87–6.96×** mean throughput speedup over paired full-depth autoregressive decoding in the same inference stack. These results identify prefix-information depth as an effective design axis for recurrent self-speculation.
+
+论文链接　https://openreview.net/forum?id=zlEesEteMm
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=zlEesEteMm&noteId=AlqnP0vUGZ
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

@@ -1,0 +1,16 @@
+﻿题目　ANOTHER SAMPLE OR A BETTER VERIFIER? WHAT INFERENCE BUDGET BUYS FOR CONSISTENT AGENTS
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　test-time compute；inference-time scaling；LLM agents；tool use；agent reliability；consistency；pass^k；budget-constrained allocation；verification；majority voting；self-consistency；retry；tau-bench；trace-driven evaluation；exact evaluation
+
+摘要
+An agent that processes customer refunds must succeed reliably across repeated requests. Benchmarks measure this reliability as consistency using pass k, the probability that all k attempts at a task succeed. We ask how to divide a fixed inference budget per conversation among generating candidate trajectories, verifying candidates, voting among candidates, and retrying after tool errors. The answer depends on the cost of reading a candidate relative to producing one. We evaluate allocation policies exactly by replaying 6,428 released tau-bench and tau2-bench trajectories without querying a model. Across four frontier models and three domains, single-attempt success averages 56.3%, while success on all four attempts averages 41.4%. Allocating across operations raises pass4 by +1.76 points at equal bytes and by +4.49 at equal dollars. Under a byte meter that charges equally for reading and generating transcript bytes, a perfect verifier must spend half the candidate budget on reads. It reaches 43.6%, no better than voting. Making verification free raises performance to 53.2%. At relative read prices implied by list pricing, 0.03 to 0.10 of a sample, the ordering reverses. Perfect verification beats voting by +8.0 points, and even the weakest verifier gains +3.1. We call the dependence on relative reading cost the cost-over-accuracy rule and derive a proposition predicting the break even read cost. The rule motivates a verifier that reads only a candidate’s write actions, the tool calls that change external state. Reading 2% of transcript bytes, the write-action verifier reaches 47.7% and beats voting at every relative read price up to 0.85. Two expectations stated before the study were refuted. Optimizing for consistency did not change the selected allocation thresholds, and a learned controller matched but did not outperform a tuned rule. The main findings replicate on a second release.
+
+论文链接　https://openreview.net/forum?id=7st3nKkVy8
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=7st3nKkVy8&noteId=uP4aBx3erO
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

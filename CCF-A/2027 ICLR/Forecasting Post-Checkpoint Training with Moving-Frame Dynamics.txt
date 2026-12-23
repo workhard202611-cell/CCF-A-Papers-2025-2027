@@ -1,0 +1,16 @@
+﻿题目　Forecasting Post-Checkpoint Training with Moving-Frame Dynamics
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Training dynamics；post-checkpoint forecasting；moving-frame analysis；stochastic optimization；conformal prediction
+
+摘要
+We study how far a training run can be forecast from its current checkpoint. Forecasting future learning curves and their uncertainty matters for understanding learning dynamics and could inform the allocation of limited compute across multiple runs in pre/post-training. Most existing methods extrapolate only the observed learning curve; they do not use the model and optimizer states contained in the checkpoint and become less accurate as the prediction horizon grows. A straightforward use of this information is a neural tangent kernel approximation, but learned features continue to evolve and coordinates fixed at the checkpoint become rapidly inaccurate. To make better use of the checkpoint, we introduce a moving-frame predictor that transports the checkpoint-conditioned mean and covariance while updating the frame with optimizer-induced feature motion. Moving Frame aims to approach the best learning-curve forecast available from checkpoint information, and we also investigate the theoretical limit of learning-curve prediction itself. Future minibatch randomness is unavailable at the checkpoint, so even the exact conditional mean of the future training state has MSE locally linear in the prediction horizon. This is the irreducible component of the learning-curve prediction identified in this study. Freezing feature evolution adds avoidable training-state error with a local quartic upper bound. Our experiments on end-to-end multilayer perceptrons and Transformers for next-token prediction on real text verify this error decomposition and show that the moving-frame predictor substantially outperforms baselines. In the 16-MLP horizon study, its training-state MSE remains near the measured diffusion floor, consistent with approaching this limit. These results separate error reducible by modeling feature learning from uncertainty in future training paths that checkpoint information cannot remove.
+
+论文链接　https://openreview.net/forum?id=oIFSl9dna3
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=oIFSl9dna3&noteId=bNFgg8fMOT
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

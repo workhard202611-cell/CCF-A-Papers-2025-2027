@@ -1,0 +1,15 @@
+﻿题目　Visual-Advantage On-Policy Distillation for Vision-Language Models
+会议　2026 NeurIPS
+展示形式　【Poster】
+录用类别　Accept (poster)
+论文类别　主会研究论文
+
+关键词（自动提取自题目和摘要）　Visual-Advantage On-Policy Distillation；Vision-Language Models；On-policy knowledge distillation；teacher；tokens
+
+摘要
+On-policy knowledge distillation has proven effective for language models, yet its application to vision-language models (VLMs) remains underexplored. We observe that standard on-policy distillation can improve a student's output quality while producing only a small change in the teacher-scored visual sensitivity of its rollouts: task accuracy increases, yet the teacher's predictions along the student's realized tokens show little increase in their dependence on fine-grained visual detail. To make this difference observable, we introduce *visual advantage* (VA), the non-negatively rectified token-level log-probability difference when the teacher scores a student-generated rollout with the original versus pixelated image, keeping the question and preceding tokens fixed. VA is concentrated in a small minority of tokens, and controlled token-loss masking shows that these high-VA tokens carry a disproportionate share of useful visual supervision. This motivates a distillation objective that treats them differently from language scaffolding, so their contribution is not diluted by the abundant surrounding language tokens. We propose **Visual-Advantage On-Policy Distillation (VA-OPD)**, which uses VA at two granularities: rollout-level reweighting by trajectory-averaged VA, and token-level KL averaged within high-VA and low-VA groups separately. We train on two math datasets (Geometry3K and ViRL39K) and evaluate on eight benchmarks covering both mathematical reasoning and visual understanding, across three teacher sizes (4B, 8B, and 32B) on the Qwen3-VL family. VA-OPD improves over standard on-policy distillation on every benchmark, with aggregate gains increasing along the tested teacher-size and data-scale comparisons. Independent OCR-token and attention analyses further support the association between VA and image-conditioned generation. Code is available at [GitHub](https://github.com/handsome-rich/VA-OPD).
+
+论文链接　https://openreview.net/forum?id=o6AFRNewXC
+录用依据　NeurIPS 正式会议日程
+核对链接　https://neurips.cc/virtual/2026/poster/149701
+摘要来源　NeurIPS 官网

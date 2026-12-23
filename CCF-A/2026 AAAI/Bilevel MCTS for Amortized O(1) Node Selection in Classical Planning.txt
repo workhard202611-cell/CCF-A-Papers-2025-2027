@@ -1,0 +1,15 @@
+﻿题目　Bilevel MCTS for Amortized O(1) Node Selection in Classical Planning
+会议　2026 AAAI
+展示形式　【Oral】 【Poster】
+论文类别　Technical Track
+
+关键词（自动提取自题目和摘要）　Node Selection；Classical Planning；Amortized O；MCTS；runtime
+
+摘要
+We study an efficient implementation of Multi-Armed Bandit (MAB)-based Monte-Carlo Tree Search (MCTS) for classical planning. One weakness of MCTS is that it spends a significant time in deciding which node to expand next. While selecting a node from an OPEN list with N nodes has O(1) runtime complexity with traditional array-based priority-queues for dense integer keys, the tree-based OPEN list used by MCTS requires O(log N), which roughly corresponds to the search depth d. In classical planning, d is arbitrarily large (e.g., 2^k-1 in k-disk Tower-of-Hanoi) and the runtime for node selection is significant, unlike in game tree search, where the cost is negligible compared to the node evaluation (rollouts) because d is inherently limited by the game (e.g. d≦361 in Go). To improve this bottleneck, we propose a bilevel modification to MCTS that runs a best-first search from each selected leaf nodes with an expansion budget proportional to d, which achieves amortized O(1) runtime for node selection, equivalent to traditional queue-based OPEN list. In addition, we introduce Tree Collapsing, an enhancement that reduces action selection steps and further improves the performance.
+
+论文链接　https://doi.org/10.1609/aaai.v40i43.40933
+录用依据　Proceedings of the AAAI Conference on Artificial Intelligence, Vol. 40 No. 43
+核对链接　https://ojs.aaai.org/index.php/AAAI/article/view/40933
+摘要来源　AAAI 在 Crossref 登记的摘要
+备注　Oral 日程　https://aaai.org/wp-content/uploads/2026/01/Main-track-oral-talks.pdf#page=10　Poster 日程　https://aaai.org/wp-content/uploads/2026/01/Main-track-poster-presentations-1.pdf#page=10

@@ -1,0 +1,16 @@
+﻿题目　Agent Safety From Within: Detecting Harmful Trajectories from LLM Internal States
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　LLM Safety；Agentic LLM；Internal Representations；Harmfulness Detection；Content Moderation
+
+摘要
+Language model agents can now perform sophisticated sequences of actions via tools and harnesses, which has increased the scope of the damage they can cause. Guard models, however, are mainly built for content moderation and thus are not well-suited to detecting this agentic risk. To address this, we proceed by first conducting a representational analysis, then use the resulting insights to build a solution. In our analysis, we focus on two types of trajectory-level agentic harms: harmful content, which is expressed directly, and unsafe tool use, which depends on whether an action is consistent with the interaction that produced it. We investigate how open-source guard models represent these two types of harm and find that they are linearly readable inside the model, even though guard models predict no better than chance on pairs that differ only in the called tool's schema. The two harm types also follow nearly orthogonal internal directions, and neither reliably serves as a proxy for the other. These results motivate reading trajectory safety directly from internal states. We introduce TACIT, a readout of a frozen backbone's internal states that decodes no tokens. With the same backbone, training data and test split, the frozen refined readouts are on par with full safety fine-tuning. Applied to a fine-tuned model, they improve on its decoded label, for both backbones and for three guards fine-tuned on the same data. With each benchmark held out of training entirely, the refined readouts still lead the strongest released guard, 65.7 against 61.1. Trained on six trajectory-safety benchmarks, they raise mean macro-F1 from 62.3 for the strongest released guard to 86.2. The probe trains about one millionth as many parameters as full fine-tuning in about a sixth of the time, and TACIT has the lowest latency of the guards we evaluate. Our results establish internal representations as a practical basis for detecting harm in agent trajectories.
+
+论文链接　https://openreview.net/forum?id=XFHXlREKbQ
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=XFHXlREKbQ&noteId=xo3CmcndFV
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

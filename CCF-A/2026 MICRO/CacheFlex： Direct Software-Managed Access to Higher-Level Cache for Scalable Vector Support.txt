@@ -1,0 +1,14 @@
+﻿题目　CacheFlex: Direct Software-Managed Access to Higher-Level Cache for Scalable Vector Support
+会议　2026 MICRO
+展示形式　【Oral】
+论文类别　Session 6D: CXL-Based Tiered Memory & Storage
+
+关键词（自动提取自题目和摘要）　CacheFlex；VL；Direct Software-Managed Access；Higher-Level Cache；Scalable Vector Support
+
+摘要
+Modern CPUs demand urgent upgrades to keep up with the AI revolution. While peak compute throughput can be multiplied by widening vector/SIMD lanes, significant improvements of the cache system remain challenging. We pinpoint L1 data cache capacity as the single design parameter that yields the highest performance and efficiency gains. However, L1 capacity is constrained by its tight coupling within the core pipeline and the single-digit-cycle latency requirement, so we turn to the private L2 cache that provides an order of magnitude more capacity but is conventionally inaccessible from software. This work proposes CacheFlex, an ISA and microarchitecture co-design that enables software-managed, direct access to private L2 SRAM by allowing runtime conversion of parts of L2 into a scratchpad memory (SPM). Through a lightweight ISA extension, software explicitly controls data placement and lifetime within the L2. CacheFlex integrates into an out-of-order pipeline with cross-domain memory consistency and OS context-switch support, with merely 2.02% area overhead relative to the L2 in a post-layout 12 nm implementation. We prototype CacheFlex based on the Armv8-A SVE ISA, model it in gem5, and evaluate it using optimized general matrix multiplication (GEMM) kernels with diverse model-derived shapes, FlashAttention-based fused attention, and full-layer workloads from LLaMA-3.2-1B and BERT-Base in the prefill phase. As the vector length (VL) scales from VL = 4 (512-bit) to VL = 16 (2048-bit), CacheFlex's kernel-level geometric-mean speedup and memory-subsystem energy reduction grow from 1.12× and 26% to 1.44× and 40%, respectively, bridging the widening gap between per-instruction data demand and memory performance. On full transformer layers combining CacheFlex with FlashAttention, the design delivers up to 1.78× speedup and 45% memory-subsystem energy savings (BERT-Base, sequence length T = 4096, VL = 16; LLaMA-3.2-1B: 1.64× and 38%). CacheFlex is complementary to hardware prefetching, and its benefit grows as vector width and peak compute throughput increase for compute-intensive AI kernels.
+
+论文链接　https://www.microarch.org/micro59/program/#:~:text=CacheFlex%3A%20Direct%20Software-Managed%20Access%20to%20Higher-Level%20Cache%20for%20Scalable%20Vector%20Support
+录用依据　会议官网录用名单、论文集或正式日程
+核对链接　https://www.microarch.org/micro59/program/
+摘要来源　PaperHub 整理库所列英文摘要（按 MICRO 2026 报告场次和题名比对，可能与最终版有差异） https://xuanway.github.io/paperhub/MICRO/2026/Session-6D/cacheflex-direct-software-managed-access-to-higher-level-cache-for-scalable-vector-support/

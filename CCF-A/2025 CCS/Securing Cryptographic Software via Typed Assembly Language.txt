@@ -1,0 +1,15 @@
+﻿题目　Securing Cryptographic Software via Typed Assembly Language
+会议　2025 CCS
+展示形式　【Oral】
+论文类别　Main Conference Papers
+
+关键词（自动提取自题目和摘要）　Securing Cryptographic Software；Language；timing behavior；secrets；rewriting
+
+摘要
+Authors of cryptographic software are well aware that their code should not leak secrets through its timing behavior, and, until 2018, they believed that following industry-standard constant-time coding guidelines was sufficient. However, the revelation of the Spectre family of speculative execution attacks injected new complexities. To block speculative attacks, prior work has proposed annotating the program's source code to mark secret data, with hardware using this information to decide when to speculate (i.e., when only public values are involved) or not (when secrets are in play). While these solutions are able to track secret information stored on the heap, they suffer from limitations that prevent them from correctly tracking secrets on the stack, at a cost in performance. This paper introduces SecSep , a transformation framework that rewrites assembly programs so that they partition secret and public data on the stack. By moving from the source-code level to assembly rewriting, SecSep is able to address limitations of prior work. The key challenge in performing this assembly rewriting stems from the loss of semantic information through the lengthy compilation process. The key innovation of our methodology is a new variant of typed assembly language (TAL), Octal , which allows us to address this challenge. Assembly rewriting is driven by compile-time inference within Octal . We apply our technique to cryptographic programs and demonstrate that it enables secure speculation efficiently, incurring a low average overhead of 1.2%.
+
+论文链接　https://doi.org/10.1145/3719027.3765116
+录用依据　DBLP 所列正式论文集 CCS · 141-155
+核对链接　https://dblp.org/rec/conf/ccs/SongDNZEC025
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W4416549323
+备注　Oral 依据为ACM CCS 官网的分场报告时间表。 https://www.sigsac.org/ccs/CCS2025/schedule/

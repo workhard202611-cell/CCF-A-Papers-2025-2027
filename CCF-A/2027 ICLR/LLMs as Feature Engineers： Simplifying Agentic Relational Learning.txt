@@ -1,0 +1,16 @@
+﻿题目　LLMs as Feature Engineers: Simplifying Agentic Relational Learning
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　relational learning；relational databases；large language models；agents；automated feature engineering
+
+摘要
+Relational forecasting tasks, such as predicting customer churn from a database of customers, transactions, and products, can be solved by transforming the database into a single table of entity features and training a standard tabular model on it. The main difficulty of this approach is feature engineering, and recent works delegate it to large language models (LLMs). In particular, RelAgent gives an LLM agent control over the entire pipeline: the agent explores the database, writes SQL feature programs, chooses the downstream model and its hyperparameters, and revises all these decisions using validation feedback over many iterations. In this work, we ask which of these responsibilities actually require an LLM. We study a simple pipeline in which the LLM acts only as a feature engineer. Given a static description of the database, it writes several SQL feature programs independently, using a single request per program and receiving no predictive feedback. Model tuning and aggregation of predictions are handled by standard methods. On $21$ classification and regression tasks from RelBench, this pipeline outperforms the features engineered by an expert data scientist on average and is competitive with our same-data RelAgent rerun, with $77.35$ vs. $76.28$ average AUROC and $0.845$ vs. $0.884$ normalized MAE. At the same time, one of our programs requires $146\times$ fewer LLM requests and about $1{,}200\times$ fewer processed input tokens than one search rollout of RelAgent. Across all tasks, the tuned pipeline incurs about $25\times$ lower API charges than the $60$-turn RelAgent rerun. In the original backbone comparison, when a top-tier proprietary LLM is replaced with a much smaller open-source one, the average AUROC of our pipeline decreases by $2.59$ points, compared with $8.25$ points for RelAgent. Our analysis shows that a static database description is as informative as interactive exploration on most tasks and that conventional tuning further improves frozen LLM-generated features. These results suggest that LLMs are most useful in relational learning as feature engineers, while model tuning and selection can be left to conventional methods.
+
+论文链接　https://openreview.net/forum?id=dkZUPystu5
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=dkZUPystu5&noteId=o0RP53A70s
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

@@ -1,0 +1,16 @@
+﻿题目　Judging RLVR Boundary Comparisons Against Their Own Measured Noise
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　reinforcement learning with verifiable rewards；reasoning boundary；pass@k；evaluation protocol；seed noise；LLM post-training
+
+摘要
+Whether reinforcement learning with verifiable rewards (RLVR) expands a base model's reasoning boundary is disputed in print. We show that both published answers can be read off one fixed (base, RLVR) pair at every sampling budget we report from k=8 to k=512 by moving only sampling temperature and scoring rule; the raw grid counts behind this are not floor-judged, and the base-ahead ones concentrate in chat-template cells at low temperature. Every movement is then judged against measured noise. Of the 30 seed-0 comparisons between the two temperatures this debate uses, 11 are unjudgeable, moving less than the largest valid noise floor of their comparison group; the rest sit on two Minerva cell pairs, and the 11 of them that were reseeded clear again in all 53 measurable replicate comparisons. In the sharpest instance the crossover point k⋆ moves from 10 to 48 on the same problems, scoring rule and seed. A post hoc observation at k=1 points to a mechanism: temperature lowers the base arm's pass@1 relative to the RLVR arm's, and the sign of that asymmetry matches the direction k⋆ moves in every seed-0 cell of the standard slice where it has a direction under the case-study scoring rule (12 of 12), though a constant rule matches all but one. We turn the measurement into a decision procedure that returns AHEAD, CAUGHT or UNJUDGEABLE for a pair under a protocol, with its false-AHEAD rate set by a null control of two draws from one arm; neither the measured noise floor nor this null-calibrated gate has a counterpart we found in this literature. On seven released pairs the verdict changes with temperature for two of them at the null-calibrated gate. The Llama-3.1-8B change from CAUGHT to AHEAD persists under every truncation screen and, under the primary rule alone, at every gate from g=0.025; the Mistral-7B change from CAUGHT to AHEAD appears under the primary rule only at g=0.25, survives 2 of 13 truncation screens, and its RLVR arm truncates 35.6–74.8% of its samples. For the model pairs and tasks studied here, evaluation choices can change the finite-budget verdict, which names a finite-budget advantage rather than a support relation. The harness, the noise-floor and lineage instruments, and judge_boundary.py are in the supplementary material.
+
+论文链接　https://openreview.net/forum?id=fnMHUImLl3
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=fnMHUImLl3&noteId=6x3Xg1JAcG
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

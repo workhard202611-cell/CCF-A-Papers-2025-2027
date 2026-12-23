@@ -1,0 +1,16 @@
+﻿题目　The KV-Surgeon: Compensation-Aware Offline KV-Cache Compaction
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　KV cache compression；long-context inference；efficient LLM inference；token eviction；cache compaction
+
+摘要
+Offline compaction of the key-value cache (KV-cache) reduces the cost of repeatedly querying a fixed context by constructing a smaller cache once and reusing it subsequently. The central challenge of compaction is deciding which cache entries to delete and which to retain. Existing methods score each candidate for deletion on its own, with the rest of the cache being held fixed. However, softmax renormalization of the attention operation couples these decisions in a nonlinear manner: removing one entry changes the attention weights of every remaining one. In this work, we introduce KV-Surgeon, which uses calibration data to take interactions into account in a tractable way. We derive a quadratic surrogate that admits closed-form expressions for jointly making the optimal greedy removal decision as well as compensation within the remaining entries. Across benchmark datasets, such as QuALITY, LongHealth, and Long Code Arena, and at every evaluated compaction ratio, KV-Surgeon substantially advances the cost-accuracy Pareto frontier of dense and mixture-of-experts models from 4B to 30B parameters. We observe gains of up to four accuracy points on question-answering at $50\times$ compaction, exceeding the state of the art, attention matching (Zweiger et al., 2026), at comparable cost. Lastly, we introduce an even faster variant, which also exceeds the state-of-the-art while requiring only two fifths of its cost.
+
+论文链接　https://openreview.net/forum?id=50wZa8inrE
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=50wZa8inrE&noteId=rhjyNXdU1P
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

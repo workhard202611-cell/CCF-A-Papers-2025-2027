@@ -1,0 +1,14 @@
+﻿题目　GPipeANN: Taming Throughput-Latency Tradeoff in GPU-SSD ANNS
+会议　2026 ACM SIGOPS ATC
+展示形式　【Oral】
+论文类别　主会正式论文集
+
+关键词（自动提取自题目和摘要）　GPipeANN；GPU-SSD ANNS；Taming Throughput-Latency Tradeoff；high throughput；low latency
+
+摘要
+Billion-scale Approximate Nearest Neighbor Search (ANNS) increasingly adopts a GPU-SSD architecture, where GPU fetches and processes fine-grained, SSD-resident data on-demand. However, since GPUs lack native support for I/O scheduling, existing ANNS systems are trapped in a severe throughput-latency tradeoff. They either delegate scheduling to best-effort host drivers, achieving high throughput but suffering severe latency inflation due to interference, or poll I/O completion directly inside the kernel, which achieves low latency but starves GPU utilization. This paper demonstrates that this tradeoff is not fundamental. Our key insight is that ANNS exhibits strict per-hop performance predictability in both computation and I/O, which can make scheduling lightweight enough to be onloaded directly into the GPU kernel. We thus present GPipeANN, which deterministically and lightly switches among multiple query contexts at hop boundaries to achieve perfect compute-I/O overlap. Evaluations on billion-scale datasets show GPipeANN shifts the Pareto frontier, achieving high throughput and low latency simultaneously. GPipeANN is available at https://github.com/ruc-system/GPipeANN.
+
+论文链接　https://doi.org/10.1145/3828523.3857011
+录用依据　Crossref 出版登记 · Proceedings of the 2026 ACM SIGOPS Annual Technical Conference · 786-794
+核对链接　https://atc.sigops.org/2026/schedule.html
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W7230332118

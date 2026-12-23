@@ -1,0 +1,16 @@
+﻿题目　On the SPOT: Enhancing Speculative Decoding for Diffusion Language Models via Commit-Order Prediction
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　diffusion language models；speculative decoding；masked diffusion；lossless acceleration；drafter；tree verification；Gumbel noise coupling
+
+摘要
+Diffusion language models (DLMs) promise parallel text generation, but in practice face an unresolved speed-quality trade-off. Exact decoding fills in only one masked position per model pass, while faster multi-token decoding schemes are lossy. Speculative decoding is the standard lossless acceleration for autoregressive models. However, it does not transfer directly to DLMs, which must choose both what to generate and where. We show that this order is the missing piece: the model's own predictions from the previous pass already give the right token at 92-100% of positions, but not which position comes next. Based on this observation, we introduce Speculating Positions Order Trajectory (SPOT), which learns to predict this order. A 0.62M-parameter model reads only the target's output distributions and proposes a tree of candidate continuations, and the target verifies all of them in a single pass by checking whether each equals its own next state. On the verification side, our analysis shows that prior block-diffusion verification approaches either assume T=0 or a sequential proposal interface. To support tree-based speculation at any temperature, we propose using coupled-noise match verification for diffusion blocks, following shared-Gumbel-noise coupling approaches. Our comprehensive experiments show that SPOT cuts target passes by up to 6.8× and reaches up to 3.2× the throughput of standard decoding, beating the calibrated and training-free drafting baselines in every task and budget at T=0 and T=1. In addition, we show that the learned drafter transfers across models, demonstrating successful transfer across six different DLMs. Code is available at: https://anonymous.4open.science/r/spot-speculative-decoding-E354
+
+论文链接　https://openreview.net/forum?id=3iP01ustNZ
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=3iP01ustNZ&noteId=DlztXNnO4S
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

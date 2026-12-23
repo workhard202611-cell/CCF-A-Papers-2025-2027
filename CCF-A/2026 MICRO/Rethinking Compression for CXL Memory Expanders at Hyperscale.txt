@@ -1,0 +1,14 @@
+﻿题目　Rethinking Compression for CXL Memory Expanders at Hyperscale
+会议　2026 MICRO
+展示形式　【Oral】
+论文类别　Session 5C: CXL, Caching & GPU Bandwidth Management
+
+关键词（自动提取自题目和摘要）　CXL Memory Expanders；Rethinking Compression；Hyperscale；COLA；capacity
+
+摘要
+DRAM dominates the cost of datacenter servers, and recent AI-driven memory supply shortages are pushing costs even higher. OCP CXL memory expanders address this challenge by attaching legacy DRAM as a slower capacity tier and increasing effective capacity through hardware compression. This paper explores two critical design points of a memory expander: the compression algorithm and the block size. Using cold memory traces measured in a hyperscaler fleet, we show that a more complex algorithm (Zstd) increases effective capacity by 30% while simultaneously reducing access latency by 12% compared to LZ4. This overturns the conventional assumption that memory compression should favor simple algorithms to minimize decompression latency. More complex compression reduces DRAM traffic, which more than offsets the higher decompression time. We find that benchmarks widely used in tiered memory research exhibit fundamentally different locality from production cold memory, leading to potentially misleading design conclusions. To bridge this gap, we propose COLA, a parameterized model of COld memory LocAlity with an integrated trace generator that enables systematic exploration of diverse access patterns. The performance improvements hold across a wide range of access traces, suggesting that next-generation expanders should adopt different algorithms and block sizes. COLA is open-sourced at https://github.com/google-systems-research/cold-memory-model.
+
+论文链接　https://www.microarch.org/micro59/program/#:~:text=Rethinking%20Compression%20for%20CXL%20Memory%20Expanders%20at%20Hyperscale
+录用依据　会议官网录用名单、论文集或正式日程
+核对链接　https://www.microarch.org/micro59/program/
+摘要来源　PaperHub 整理库所列英文摘要（按 MICRO 2026 报告场次和题名比对，可能与最终版有差异） https://xuanway.github.io/paperhub/MICRO/2026/Session-5C/rethinking-compression-for-cxl-memory-expanders-at-hyperscale/

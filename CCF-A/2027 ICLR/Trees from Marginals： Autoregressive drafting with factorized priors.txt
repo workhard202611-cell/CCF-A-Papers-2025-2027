@@ -1,0 +1,16 @@
+﻿题目　Trees from Marginals: Autoregressive drafting with factorized priors
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Speculative Decoding；Large Language Model；Inference；CUDA；Metal
+
+摘要
+On-device applications of autoregressive large language models (LLMs) require fast token generation for individual requests, yet sequential decoding limits generation speed while underutilizing available compute. Speculative decoding trades additional computation for more tokens per target-model forward pass. While factorized drafters have set new records in speculative decoding efficiency by predicting future-token marginals in parallel, their independence assumption causes acceptance rates to degrade sharply at later draft positions, limiting their scalability to large speculative budgets. In this paper, we analyze this limitation and introduce \emph{Weaver}, a lightweight autoregressive adapter that constructs proposal trees from the top-$K$ predictions of a factorized drafter. Weaver scales to large tree budgets by restoring conditional dependencies while avoiding the cost of a full-vocabulary projection. To verify these trees efficiently in recent models with Gated DeltaNet layers, we derive a rollback-free tree-verification algorithm and implement GPU kernels in CUDA and Metal. By combining these model and systems contributions, we achieve average lossless speedups of $4.09\times$ over autoregressive decoding and $1.22\times$ over a DFlash baseline on NVIDIA B200 with Qwen3.6-27B. For local deployment with the same model, we achieve average speedups over autoregressive decoding of $3.11\times$ on Apple M5 Max and $6.29\times$ on NVIDIA DGX Spark, with corresponding speedups of $1.35\times$ and $1.51\times$ over DFlash.
+
+论文链接　https://openreview.net/forum?id=fMak91fLpR
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=fMak91fLpR&noteId=frxd7S6LmE
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

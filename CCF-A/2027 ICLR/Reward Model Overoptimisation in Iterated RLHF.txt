@@ -1,0 +1,16 @@
+﻿题目　Reward Model Overoptimisation in Iterated RLHF
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Overoptimization；Iterated RLHF
+
+摘要
+Reinforcement learning from human feedback (RLHF) is a widely used method for aligning large language models with human preferences. However, RLHF often suffers from reward model overoptimisation, in which models overfit to the reward function, resulting in non-generalisable policies that exploit its idiosyncrasies. A common mitigation is *iterated RLHF*, in which reward models are repeatedly retrained with updated human feedback and policies are re-optimised. Despite its increasing adoption, the dynamics of overoptimisation in this setting remain poorly understood. In this work, we evaluate several iterated RLHF pipelines and measure their effect on overoptimisation. In particular, we systematically analyse how reward model training data is transferred across iterations, which reward function is used for optimisation, and how policies are initialised. Using the controlled AlpacaFarm benchmark with policies of $410$M and $1.4$B parameters and comparing the distributions of proxy and gold rewards, we observe that overoptimisation decreases over successive iterations as reward models increasingly approximate ground-truth preferences, although the gains shrink in later iterations. Reinitialising the policy from the supervised fine-tuned model at every iteration is the most robust choice. Continuing from the previous policy works as long as that policy has not overoptimised, which larger reward models make possible, while an overoptimised policy is hard to recover. Concatenating the preference data of all iterations is the most effective mitigation, and together with policy resets it is the pipeline we recommend.
+
+论文链接　https://openreview.net/forum?id=0n5Xb3mMZA
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=0n5Xb3mMZA&noteId=XGdQMwe3wZ
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

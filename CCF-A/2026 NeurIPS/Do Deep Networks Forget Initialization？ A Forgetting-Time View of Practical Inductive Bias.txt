@@ -1,0 +1,15 @@
+﻿题目　Do Deep Networks Forget Initialization? A Forgetting-Time View of Practical Inductive Bias
+会议　2026 NeurIPS
+展示形式　【Poster】
+录用类别　Accept (poster)
+论文类别　主会研究论文
+
+关键词（自动提取自题目和摘要）　Inductive Bias；initialization memory；Deep Networks；Forgetting-Time View；training pipeline
+
+摘要
+Randomly initialized neural networks induce a prior over functions, but the predictor used in practice is produced only after training. We ask how much of this initial bias survives the training pipeline. To make the question measurable, we introduce initialization memory: the dependence of the validation-selected predictor on the scale of the random initialization. We perform controlled experiments on {BatchNorm} ResNet 9/56/110 (CIFAR-10) and NanoGPT (OpenWebText) where initialization memory already sharply separates training regimes. Low-learning-rate SGD interpolates while still remembering its initialization: ResNet-9 with batch size $b=128$, test accuracy varies by $26.5$ percentage points across initialization scales despite $\ge99.5\%$ training accuracy. In contrast, Adam-family methods largely erase the dependence. SGD can also be made to forget when larger learning rates are paired with explicit $L_2$ norm control. We interpret these findings in terms of the time scale of forgetting: gradient-flow-like dynamics can preserve initialization memory, whereas stochastic finite-step effects, explicit norm decay, and adaptive preconditioning erase it on scales governed by the size of explicit or implicit regularization. The practical inductive bias of a trained network is therefore not the architectural/initialization prior alone, but the architectural prior after being filtered by the forgetting dynamics of the training pipeline. On our grid, training procedures with stronger implicit or explicit regularization tend to both improve generalization and reduce the $\sigma_{w}$-spread. Code is available at https://github.com/mohuadas-neurips/Initialization-Bias-Deep-Neural-Network.
+
+论文链接　https://openreview.net/forum?id=PYoCtCiU8K
+录用依据　NeurIPS 正式会议日程
+核对链接　https://neurips.cc/virtual/2026/poster/152903
+摘要来源　NeurIPS 官网

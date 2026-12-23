@@ -1,0 +1,16 @@
+﻿题目　ReGuide: From Test-Time Guidance to Self-Improving Diffusion Policies
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Diffusion Policies；Test-Time Guidance；Imitation Learning
+
+摘要
+Behavior-cloned diffusion policies are expressive but remain vulnerable to covariate shift: small deviations from demonstrated states can compound into task failure. Existing methods address this either by expanding the training distribution through expert corrections or synthetic augmentation, or by steering a frozen policy at test time with guidance from a learned model. The former can be expensive or assumption-dependent, while the latter discards the corrected trajectories after execution. We introduce **ReGuide**, a self-improving framework that treats guided rollouts as reusable data. ReGuide first uses **Phase-Conditioned Guidance (PCG)** to generate corrective rollouts: it constructs phase-specific latent targets, applies guidance only in the drifted-but-recoverable regime, and guides through the estimated clean action. Successful guided rollouts are then absorbed back into the policy through **ReGuide-FT**, which fine-tunes the current checkpoint, or **ReGuide-FS**, which retrains from scratch on the augmented dataset; the two can also be composed and iterated. On Robomimic Can, Square, Transport, and Tool Hang, absorbing success-filtered rollouts lifts base-policy success by $1.2$–$7.2\times$ from $10$–$80$ demonstrations. At matched training-data volume, rollouts collected under PCG yield a better policy than unguided rollouts: by $0.089$ across three training seeds on Can, and at every rollout count on Square, so guidance improves the quality of self-collected data rather than merely its quantity. PCG's role is to generate training data rather than to improve a single rollout: at test time it matches LPB and DynaGuide on the three tasks where no guidance method separates from the base policy, and beats both on the one where any does. On LIBERO, fine-tuning a pretrained multi-task checkpoint on guided rollouts improves it on the three tasks it handles worst. Code is available at [anonymous.4open.science/r/reguide-anon-27B4](https://anonymous.4open.science/r/reguide-anon-27B4/README.md).
+
+论文链接　https://openreview.net/forum?id=AY81oi4SAT
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=AY81oi4SAT&noteId=GeRow2t27V
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

@@ -1,0 +1,15 @@
+﻿题目　KroQuant: Kronecker-Structured Block Transforms for Efficient Post-Training Quantization of Diffusion Transformers
+会议　2026 NeurIPS
+展示形式　【Poster】
+录用类别　Accept (poster)
+论文类别　主会研究论文
+
+关键词（自动提取自题目和摘要）　Diffusion Transformers；Kronecker-Structured Block Transforms；Efficient Post-Training Quantization；per-channel scaling；quantization accuracy
+
+摘要
+Post-training quantization (PTQ) of diffusion transformers (DiTs) to W4A4 severely degrades output quality, because activations entering each linear layer contain outliers that 4-bit formats cannot represent. The standard fix applies an invertible linear transform to the activations and its inverse to the weights before quantizing both. Normalization layers between blocks force this transform to run online at every denoising step, making its inference computation cost the binding design constraint. Existing options trade quantization quality for inference cost: per-channel scaling (SmoothQuant) is computationally cheap but impacts the magnitude of the channels, which can harm quantization accuracy; fixed Hadamard transforms yield better quantization accuracy but require large block sizes that incur a high online cost; learned full-$d$ invertible transforms calibrate best but entail a prohibitive dense $d \times d$ matrix multiplication (GEMM) per layer per step. We propose KroQuant, a PTQ method that applies a learned Kronecker-structured invertible transform to each 32-element block of the activation, storing less than half the parameters of per-channel scaling. On PixArt-$\Sigma$, SANA, and FLUX.1-schnell at W4A4 (MXFP4e2), KroQuant matches or improves on SVDQuant and LoRaQ for every metric on MJHQ-30K and sDCI. The block-local structure runs as small matrix-core GEMMs or as a five-stage butterfly operation, leveraging the properties of the Kronecker operator. We show on an MI350X GPU that the KroQuant quantizer kernel runs close to parity with the SmoothQuant kernel.
+
+论文链接　https://openreview.net/forum?id=oBmgoOB66g
+录用依据　NeurIPS 正式会议日程
+核对链接　https://neurips.cc/virtual/2026/poster/149685
+摘要来源　NeurIPS 官网

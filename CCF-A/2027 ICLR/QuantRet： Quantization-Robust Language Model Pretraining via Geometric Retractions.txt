@@ -1,0 +1,16 @@
+﻿题目　QuantRet: Quantization-Robust Language Model Pretraining via Geometric Retractions
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　quantization-robust pretraining；post-training quantization；manifold constraints
+
+摘要
+Low-bit post-training quantization (PTQ) can fail when a small number of coordinates set the quantization range or when high-gain directions amplify local errors. \textcolor{blue}{We introduce QuantRet, a pretraining method built on the normalized Transformer (nGPT). We find that a matched nGPT baseline concentrates the energy of its residual stream in one outlier channel, which sets the range of a per-token quantizer and degrades 4-bit activation quantization. QuantRet uses channel-shared residual coefficients, so that channels sharing a quantization range also share a coefficient, and trains hidden matrices with Muon; each change reduces this concentration. Like nGPT, QuantRet retracts activations to fixed-radius spheres and constrains the norms of hidden weight matrices throughout pretraining; its three variants differ in which norm is constrained.} Our analysis connects matrix geometry to directional perturbations and bounds their injection through spherical residual mixing and subsequent propagation. On Qwen3-like models, QuantRet lowers language-modeling loss under round-to-nearest quantization of weights, activations, and the key--value cache, and its strongest variants achieve higher average zero-shot task scores under the same quantization settings. Our measurements show differences in local error amplification and in propagation across layers. These results support geometric constraints during pretraining as a route to improved low-bit PTQ quality.
+
+论文链接　https://openreview.net/forum?id=cDud0Ztrwv
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=cDud0Ztrwv&noteId=NLySTCjclD
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

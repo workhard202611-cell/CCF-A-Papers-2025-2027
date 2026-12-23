@@ -1,0 +1,16 @@
+﻿题目　How Weight Tying Elicits Iterative Computation in Looped Transformers
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　looped transformers；weight tying；mechanistic interpretability；iterative computation；training dynamics
+
+摘要
+Looped transformers apply the same block of layers many times to each input, and have been shown to learn iterative solutions that progress roughly one step per iteration (a staircase). It remains unclear, however, how exactly weight tying leads to such solutions. We investigate this in models trained with a hop curriculum on directed permutation traversal, a task in which a model must report the node reached after $H$ hops from a starting node. Its precisely defined intermediate states let us track the model's progress iteration by iteration and layer by layer using linear probes and causal interventions. We find that, when the weights are tied or nearly tied, the underlying mechanism is gradient pooling, the summing of gradients across repeated uses of the shared block. We test this by giving each iteration its own copy of the block and varying how much of each copy's update comes from the pooled gradient. With more pooling, the task is learned more quickly and reliably, and the solution moves from the layout of untied models, which expose intermediate states only near the output, to the staircase. Conversely, training a looped model on only one iteration's gradient, however it is scaled or sampled, prevents the solution from forming. Pooling thus favors a reusable hop operation which, once formed, is composed across iterations, explaining both the rapid acquisition of multi-hop capability during training and the staircase at inference. Together, these findings provide a mechanistic account of how weight tying elicits iterative computation.
+
+论文链接　https://openreview.net/forum?id=vJgG20sjea
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=vJgG20sjea&noteId=L9WVbAXCba
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

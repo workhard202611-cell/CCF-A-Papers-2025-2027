@@ -1,0 +1,15 @@
+﻿题目　PickleBall: Secure Deserialization of Pickle-based Machine Learning Models
+会议　2025 CCS
+展示形式　【Oral】
+论文类别　Main Conference Papers
+
+关键词（自动提取自题目和摘要）　P ickle B；model scanners；Secure Deserialization；Pickle-based Machine Learning Models；PickleBall
+
+摘要
+Machine learning model repositories, such as the Hugging Face Model Hub, facilitate model exchanges. However, bad actors can deliver malware through compromised models. Existing defenses, such as safer model formats, restrictive (but inflexible) loading policies, and model scanners, have shortcomings: 44.9% of popular models on Hugging Face still use the insecure pickle format, 15% of these cannot be loaded by restrictive loading policies, and model scanners have both false positives and false negatives. Pickle remains the de facto standard for model exchange, and the ML community lacks a tool that offers transparent safe loading. We present P ickle B all to help machine learning engineers load pickle-based models safely. PickleBall statically analyzes the source code of machine learning libraries and computes custom policies that specify a safe load-time behavior for benign models. It then dynamically enforces these policies during load time as a drop-in replacement for the pickle module. P ickle B all generates policies that correctly load 79.8% of benign pickle-based models in our dataset, while rejecting all (100%) malicious examples in the same dataset. In comparison, evaluated model scanners fail to identify known malicious models, and the state-of-the-art loader loads 22% fewer benign models than P ickle B all . P ickle B all removes the threat of arbitrary function invocation from malicious pickle-based models, raising the bar for attackers as they have to depend on code reuse techniques.
+
+论文链接　https://doi.org/10.1145/3719027.3765037
+录用依据　DBLP 所列正式论文集 CCS · 3341-3355
+核对链接　https://dblp.org/rec/conf/ccs/KellasC00SDK0Y25
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W4416549336
+备注　Oral 依据为ACM CCS 官网的分场报告时间表。 https://www.sigsac.org/ccs/CCS2025/schedule/

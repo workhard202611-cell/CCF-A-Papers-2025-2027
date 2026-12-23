@@ -1,0 +1,16 @@
+﻿题目　Beyond the Final Reward: Depth-aware Post-Training for Instructional Video Editing
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Video Editing；Reinforce Learning
+
+摘要
+Post-training with reinforcement learning is the standard route to aligning instruction-guided video editing models with human preferences. Current pipelines realize it by rolling out a full denoising trajectory and scoring only the final decoded video, typically with several specialized reward models whose scores are combined by hand. Such outcome-only supervision only observes the final output of each diffusion-transformer evaluation, treating the evaluation as a single atomic decision. In reality, nevertheless, the prediction is progressively assembled across dozens of instruction-conditioned blocks. Thus, this supervision cannot reveal at which depth editing quality is formed, nor which part of the instruction is responsible for it. To address this issue, we introduce a post-training method for **V**ideo editing through **I**ntermediate **S**elf-evaluation and **T**oken **A**ttribution (**VISTA**). At selected transformer layers, VISTA first decodes groups of intermediate edit candidates, and evaluates them with a single reward model. A return-to-go objective then assigns each layer credit using its own reward and those observed at subsequent layers. The winning candidate is distilled into a token-importance memory that conditions later layers and re-weights a layer-wise GRPO update. By doing this, VISTA converts outcome-only GRPO into depth-aware self-evaluation without composing multiple specialized reward models. We further bound the bias caused by reusing the token-importance memory within a layer update, and give a sufficient condition under which this bias is dominated by genuine descent on the training objective. On OpenVE-Bench and FiVE-Bench, our 5B model improves over its initialization under four independent VLM judges and is competitive with or stronger than baselines of up to 20B parameters, while our 14B model attains the highest average score under both official OpenVE-Bench judges and better preserves source content. Ablations further confirm the complementary roles of intermediate self-evaluation and token attribution.
+
+论文链接　https://openreview.net/forum?id=UCeHWlc9HW
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=UCeHWlc9HW&noteId=fqYq2GsBTv
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

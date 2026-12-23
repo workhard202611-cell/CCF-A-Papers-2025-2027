@@ -1,0 +1,14 @@
+﻿题目　Prefetching for Hierarchical Branch Target Buffers
+会议　2026 MICRO
+展示形式　【Oral】
+论文类别　Session 3A: Branch Prediction & Instruction-Level Prefetching
+
+关键词（自动提取自题目和摘要）　Hierarchical Branch Target Buffers；L1-BTB misses；Prefetching；L2-BTB；BTB-Ferret
+
+摘要
+High-performance CPUs rely on hierarchical branch prediction units (BPUs) to balance the large branch working sets of contemporary workloads against the single-cycle latency required to sustain high fetch throughput. Prior work has overlooked the importance of small, latency-critical L1-BTB and conditional predictor structures, leaving this aspect of microarchitecture unexplored. This paper presents a comprehensive characterization of hierarchical BPUs with an emphasis on L1 structures. We find that, relative to an ideal single-cycle BPU, an iso-capacity hierarchical BPU diminishes performance because the latency of L1 misses is often exposed to the fetch pipeline. L1-BTB misses are primarily responsible for performance degradation, even though nearly all branch targets are found in the L2-BTB. Our analysis reveals that L1-BTB misses commonly occur in back-to-back miss chains associated with transitions to new code regions. Branches immediately preceding such chains are often loop exits and function calls/returns, suggesting that inter-region control-flow transitions are a key source of exposed front-end latency. Motivated by this observation, we propose BTB-Ferret, a metadata-free prefetcher for the L1-BTB that exploits existing BTB metadata to avoid storage overheads. BTB-Ferret identifies conditional branches with bidirectional behaviour and function calls, and prefetches BTB entries from the L2-BTB along the alternate path to the predicted one, thereby anticipating upcoming branches. Given a 128-entry L1-BTB, BTB-Ferret covers 37.3% on average (51.9% max) of L1-BTB misses and improves performance by 1.7% on average (9.7% max) while enjoying a simple and low-cost design.
+
+论文链接　https://www.microarch.org/micro59/program/#:~:text=Prefetching%20for%20Hierarchical%20Branch%20Target%20Buffers
+录用依据　会议官网录用名单、论文集或正式日程
+核对链接　https://www.microarch.org/micro59/program/
+摘要来源　PaperHub 整理库所列英文摘要（按 MICRO 2026 报告场次和题名比对，可能与最终版有差异） https://xuanway.github.io/paperhub/MICRO/2026/Session-3A/prefetching-for-hierarchical-branch-target-buffers/

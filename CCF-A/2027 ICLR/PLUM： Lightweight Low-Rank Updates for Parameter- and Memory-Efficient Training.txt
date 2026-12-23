@@ -1,0 +1,16 @@
+﻿题目　PLUM: Lightweight Low-Rank Updates for Parameter- and Memory-Efficient Training
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Parameter Efficient Pretraining；Low-Rank Optimization；Large Language Models
+
+摘要
+Training large models is constrained by memory for parameters, gradients, and optimizer states. Low-rank parameterization reduces these costs, but factor-wise optimization is not invariant to the non-unique factorization: equivalent representations of the same weight can induce different weight updates. We introduce PLUM (**P**arameter-efficient **L**ow-rank **U**pdates with **M**uon), a lightweight optimizer that represents each weight by an orthonormal subspace basis and a coefficient matrix, separating subspace motion from coefficient changes with a simple implementation. The unit nonzero singular values of Muon's msign update make the Grassmann geodesic and momentum transport particularly simple, reducing both to inexpensive matrix operations without matrix exponentials or repeated QR/polar retractions. A fixed Newton-Schulz approximation further yields a fully GEMM-based implementation with one momentum state per factor and no additional factor- or geometry-specific hyperparameters to tune. We establish an $O(T^{-1/4})$ expected first-order stationarity rate and an $O(T^{-1/2})$ bound on the expected maximum orthogonality error for fixed finite Newton-Schulz iterations under standard assumptions. Experiments on C4 pretraining and GLUE fine-tuning up to models with over 1B parameters show lower pretraining perplexity than prior low-rank methods together with a lightweight, GPU-friendly implementation.
+
+论文链接　https://openreview.net/forum?id=LAhq6RsxnR
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=LAhq6RsxnR&noteId=7V3bqr4a7z
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

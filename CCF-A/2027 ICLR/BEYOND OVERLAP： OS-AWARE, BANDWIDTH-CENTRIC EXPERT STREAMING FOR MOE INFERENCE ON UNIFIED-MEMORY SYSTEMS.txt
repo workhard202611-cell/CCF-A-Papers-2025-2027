@@ -1,0 +1,16 @@
+﻿题目　BEYOND OVERLAP: OS-AWARE, BANDWIDTH-CENTRIC EXPERT STREAMING FOR MOE INFERENCE ON UNIFIED-MEMORY SYSTEMS
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Mixture-of-Experts；MoE Inference；Large Language Models；Unified Memory；OS-Aware Runtime；Storage-Aware Inference；NVMe SSD；Expert Offloading；Expert Streaming；I/O Concurrency；Bandwidth Optimization
+
+摘要
+Mixture-of-Experts (MoE) models reduce per-token computation but can exceed the memory capacity of unified-memory devices, forcing router-selected experts to be streamed from SSD. We show that the resulting bottleneck is not expert computation or unified-memory bandwidth, but the realized bandwidth of the OS-mediated SSD-to-unified-memory path. XStream increases this bandwidth by issuing routed-expert requests concurrently, jointly tuning the codec chunk size and I/O-worker count, and streaming each expert through lossless decompression, the Gate and Up projections, and the dependent Down projection without waiting for the whole expert. On an NVIDIA GB10 system, it achieves 2.07–4.65× the throughput of ZipMoE at matched memory budgets and 1.26–1.52× the throughput of ANS Serial (one expert ahead). Against adapted MoE-Infinity, throughput is 3.57–4.05× as high, and the decode rate is 1.57–1.86× that of the tested Colibrì configurations. These results demonstrate that, when experts must be fetched, exposing and consuming storage parallelism is a first-order requirement for SSD-backed MoE inference.
+
+论文链接　https://openreview.net/forum?id=ubG3iePD3q
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=ubG3iePD3q&noteId=V3M9BWkNOI
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

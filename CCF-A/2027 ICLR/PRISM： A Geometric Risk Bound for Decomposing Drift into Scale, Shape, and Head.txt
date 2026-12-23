@@ -1,0 +1,16 @@
+﻿题目　PRISM: A Geometric Risk Bound for Decomposing Drift into Scale, Shape, and Head
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　representation geometry；representational similarity；Procrustes analysis；generalization and risk bounds；large language models；post-training quantization；parameter-efficient fine-tuning；model diagnostics；interpretability
+
+摘要
+A single base LLM now comes with dozens of post-training variants, quantized, LoRA-adapted, or distilled, and each has to be checked before release. Existing evaluations provide only a partial picture: benchmark scores and likelihood screens say that a variant has degraded, similarity scores such as CKA and SVCCA say how its features moved, and nothing connects the two. We connect them with one structural fact and one design choice: the prediction head is linear, so feature geometry reaches the loss, and we compare the two feature sets through an orthogonal map, which leaves the geometry being measured unchanged. From these we derive PRISM, a closed-form upper bound on the cross-entropy risk gap between a target model and a proxy variant, and show that it splits into three measurable axes: scale, shape, and head. Each axis names a failure mode: low-bit quantization distorts shape and, at the lowest bit-widths, also inflates activation scale; quantizing the output embedding inflates the head term, which ranks how much a higher-precision head would lower the gap; we test a remedy on each axis. Because the shape term is differentiable, the same geometry becomes a regularizer that, within a shared target-task-loss budget, forgets 27–77% less than no regularization, and less than a 32-sequence old-domain replay, in each of the four (model, task) cells we test and, in three of the four, is level with representation KD, of which it is a scale-normalized form. Across two model families and five benchmarks, PRISM ranks quantized variants and Llama-3.1-8B LoRA checkpoints from a single forward pass at mean Spearman above 0.8, and with only eight reference sequences it ranks quantized variants better than 1−CKA and than the risk gap on the same sequences.
+
+论文链接　https://openreview.net/forum?id=mGHHGkYKLK
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=mGHHGkYKLK&noteId=AJwkpWo1ea
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

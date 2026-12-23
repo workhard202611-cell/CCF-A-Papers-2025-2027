@@ -1,0 +1,15 @@
+﻿题目　Robust Class-Incremental Learning from Noisy Data
+会议　2027 AAAI
+展示形式　未核实具体展示形式
+录用类别　作者明确声明已录用，未计入主目录统计
+论文类别　作者说明未细分或未核实轨道
+
+关键词（自动提取自题目和摘要）　RLT；Robust Class-Incremental Learning；Noisy Data；training labels；wrong labels
+
+摘要
+Pre-trained model-based class-incremental learning (PTM-CIL) adapts a frozen pre-trained backbone to learn new classes through prompts or low-rank adaptation (LoRA), and it does not keep data from earlier tasks. Existing PTM-CIL methods assume that the training labels are clean and correct. We study exemplar-free PTM-CIL with noisy labels, where some training labels in each task are wrong, and we find two coupled failures. First, wrong labels corrupt the classifier, the adapted representation, and the class statistics that are estimated from the current task. Second, later updates move the feature space, so the statistics that were stored for old classes no longer match it. Pairs of features of the same images before and after an update can correct this drift, but samples with wrong labels can make the correction worse. We propose Reliable Learning and Transport (RLT), a lightweight module that can be attached to prompt- and LoRA-based methods. RLT scores the reliability of each sample from its neighbors in feature space. It uses this score to weight the training loss, the stored class statistics, and the feature pairs that estimate the drift, and it chooses the strength of each transport step on held-out pairs. RLT then refits the classifier on equal numbers of features sampled from the updated statistics, so it stores no old images. Across eight PTM-CIL methods on three datasets, and two methods on CIFAR-100 Superclass, RLT improves every noisy-label setting that we evaluate, with gains in average accuracy of up to 61.9 points (InfLoRA on CIFAR-100 Superclass with 60% noise), and it generally preserves accuracy under clean labels. We release the code on the project page.
+
+论文链接　https://arxiv.org/abs/2612.27500
+录用依据　arXiv 作者提交的公开说明，记录更新于 2026-12-18
+摘要来源　作者预印本，可能与会议最终版本不同
+备注　录用说明原文或节选　Accepted at AAAI 2027. Extended version with the supplementary material; 27 pages. Project page: https://rlt.singhdan.me

@@ -1,0 +1,15 @@
+﻿题目　SnapAudit: Active Auditing of Differentially Private In-Context Learning via Snapshot-Based Simulation
+会议　2026 NeurIPS
+展示形式　【Poster】
+录用类别　Accept (poster)
+论文类别　主会研究论文
+
+关键词（自动提取自题目和摘要）　SnapAudit；Active Auditing；Private In-Context Learning；Snapshot-Based Simulation；ICL
+
+摘要
+In-context learning (ICL) allows LLMs to adapt to new tasks via a few demonstrations, but those demonstrations may contain sensitive data. Differentially private (DP) ICL mechanisms mitigate this risk by injecting noise into the aggregation step, but verifying that an implementation actually meets its claimed privacy bound currently requires repeated end-to-end membership-inference attacks (MIAs) against the pipeline as a black box, incurring prohibitive LLM cost and yielding unstable empirical privacy estimates. We propose SnapAudit, an active auditing framework that decomposes a DP-ICL pipeline into a deterministic clean-inference stage and a stochastic DP-noise stage, and audits the full pipeline by combining a small snapshot of the former with bootstrap simulation of the latter. Because clean LLM outputs are near-deterministic at low temperature, tens of thousands of clean LLM calls suffice to approximate the snapshot distribution; SnapAudit then bootstraps hundreds of thousands of noisy trials from this snapshot at negligible additional cost, with finite-sample uncertainty controlled via an empirical Bernstein correction. For embedding-based mechanisms, we further introduce a multi-sweep search procedure that constructs maximally separable audit signals. Compared with prior passive auditing, SnapAudit achieves tighter and more stable empirical privacy estimates that closely match theoretical guarantees. When auditing multiple privacy budgets, SnapAudit further reduces total clean-inference LLM calls by reusing the same snapshots across noise configurations, whereas passive auditing requires fresh end-to-end trials for each configuration; across four DP-ICL pipelines and five privacy budgets, this reduces the total wall-clock auditing time by $4.3$--$5.5\times$. Beyond these auditing benefits, SnapAudit uncovers two concrete flaws in existing DP-ICL designs: (i) classical Gaussian noise calibrations underestimate leakage at large privacy budgets, allowing empirical leakage to exceed the theoretical bound; (ii) the sensitivity analysis of an embedding-aggregation mechanism is incorrect when the number of partitions equals one, leading to undersized noise and an outright privacy violation.
+
+论文链接　https://openreview.net/forum?id=e433uTcElT
+录用依据　NeurIPS 正式会议日程
+核对链接　https://neurips.cc/virtual/2026/poster/150952
+摘要来源　NeurIPS 官网

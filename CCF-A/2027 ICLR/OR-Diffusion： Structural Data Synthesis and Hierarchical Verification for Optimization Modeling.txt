@@ -1,0 +1,16 @@
+﻿题目　OR-Diffusion: Structural Data Synthesis and Hierarchical Verification for Optimization Modeling
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　optimization modeling；large language models；data synthetic；discrete diffusion；preference optimization
+
+摘要
+Large language models can translate problem descriptions into solver-executable optimization models, but two challenges limit their utility. First, existing synthesis pipelines mainly paraphrase descriptions or perturb parameters, altering surface phrasing rather than constraint topology. Second, evaluation and training often use un-gated scalar rewards across distinct failure modes, ignoring their strict priority: executability, structural fidelity (modeling), solver-status feasibility, and exact objective match (parameter binding). We introduce OR-Diffusion, which couples structural task synthesis with hierarchy-aware training. It synthesizes structurally novel mixed-integer linear programs (MILPs) via discrete diffusion over bipartite graph specifications, each feasible by construction via a witness point and carrying a solver-certified gold optimum. A Hierarchical Verification Engine (HVE) evaluates candidates along these four ordered dimensions and reports the weakest failing layer. That diagnosis guides pool-routed supervised fine-tuning on executability, structural fidelity, and feasibility, followed by a feasibility-gated preference stage that refines numerical parameter binding exclusively among candidates passing the first three layers. On six public benchmarks, OR-Diffusion raises an 8B backbone from 57.8\% to 78.2\% macro optimal-solution rate, surpassing a 671B generalist (DeepSeek-V3, 73.3\%), its own synthesis teacher (DeepSeek-V4-Flash, 73.6\%), and specialized fine-tuned models (e.g., ORLM-8B, 65.5\%). Controlled ablations confirm that structural synthesis and gated hierarchical training are strongly complementary (+6.5 percentage points over seed fine-tuning), while weakest-layer diagnosis shows fine-tuning largely eliminating syntax errors and gated preference learning improving numerical parameter binding without degrading feasibility.
+
+论文链接　https://openreview.net/forum?id=tQXWMv8Hr3
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=tQXWMv8Hr3&noteId=QonbehWhYs
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

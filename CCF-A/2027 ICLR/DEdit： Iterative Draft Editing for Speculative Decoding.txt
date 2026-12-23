@@ -1,0 +1,16 @@
+﻿题目　DEdit: Iterative Draft Editing for Speculative Decoding
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Speculative Decoding；Large Language Models；Diffusion Drafter；Parallel Drafting；Bidirectional Editing；Iterative Refinement
+
+摘要
+Speculative decoding accelerates autoregressive LLMs by having a lightweight drafter propose tokens that the target model verifies in parallel. Diffusion-based drafters further reduce drafting latency by proposing all tokens at once. However, these tokens are predicted independently, so a single early error causes prefix verification to discard the rest of the draft, even when it contains useful downstream predictions. We introduce DEdit, a diffusion-based drafter that can not only draft by conventional parallel unmasking but also iteratively edit its draft through token-to-token predictions. Through editing, later predictions can serve as bidirectional context for repairing earlier errors and extending the accepted prefix. To teach the model to repair errors while preserving correct predictions, we propose ProposalMix, a training scheme that mixes draft predictions with ground-truth tokens based on first-pass confidence during training. Across seven benchmarks, DEdit achieves the highest macro-average token acceptance among the evaluated drafters for both Qwen3-4B and Qwen3-8B under greedy and stochastic decoding, and its acceptance increases with more editing iterations and wider drafting windows. In our execution setting, speedup follows the same trends, and DEdit reaches the highest macro-average speedups of 5.72x and 5.97x over autoregressive decoding under greedy decoding.
+
+论文链接　https://openreview.net/forum?id=eC6P6sHuT2
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=eC6P6sHuT2&noteId=ahpPRYrQfR
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

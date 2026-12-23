@@ -1,0 +1,14 @@
+﻿题目　Sharing is caring: Attestable and Trusted Cloud Pipelines out of Distrustful Components
+会议　2026 ACM SIGOPS ATC
+展示形式　【Oral】
+论文类别　主会正式论文集
+
+关键词（自动提取自题目和摘要）　Cloud Pipelines；Distrustful Components；in-TEE code；Mica；untrusted host
+
+摘要
+The trust model underlying today’s Trusted Execution Environments (TEEs) is inadequate for modern confidential workloads. TEEs protect private memory and attest initial code and configuration, but they neither constrain nor attest the shared channels through which data enters, leaves, or flows between TEEs or with the untrusted host. As a result, confidentiality remains coupled to trust in the functional correctness of all in-TEE code that may access those channels. This trust assumption is increasingly untenable for agentic applications that generate code at runtime and for cloud pipelines composed of mutually distrustful components. A single misuse of a shared channel is enough to leak confidential data and compromise the entire pipeline. We present Mica , a confidential-computing architecture firmware extension that decouples confidentiality from trust in in-TEE code. Mica lets tenants explicitly define, restrict, and attest channel constraints between TEEs and with the untrusted host, including transitive constraints that span an entire pipeline. It further extends attestation from individual TEEs to groups of communicating TEEs, allowing external parties to verify the confidentiality properties induced by those constraints across a whole pipeline. We implement Mica on Arm CCA by extending the Realm Management Monitor with a small policy language, requiring no hardware changes and only minor changes to QEMU and KVM. Our evaluation shows that Mica supports modern confidential agentic applications and pipeline computations without requiring trust in the functional correctness of in-TEE code. Our implementation increases the TCB by only 7% and incurs infrequent setup costs: 2–4% boot-time overhead, approximately 1.5 s for policy upload, and 246–598 ms for group attestation. Once established, Realm communication is direct, uses protected memory, and requires no Mica intervention or software encryption leading to up to 14.5 × lower cross-TEE message latency than encrypted communication over untrusted memory.
+
+论文链接　https://doi.org/10.1145/3828523.3857024
+录用依据　Crossref 出版登记 · Proceedings of the 2026 ACM SIGOPS Annual Technical Conference · 858-875
+核对链接　https://atc.sigops.org/2026/schedule.html
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W7133782088

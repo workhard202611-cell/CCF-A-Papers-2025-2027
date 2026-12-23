@@ -1,0 +1,16 @@
+﻿题目　Shared Order Marginalization for Training Graph Transformers on Independent Sets
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Neural combinatorial optimization；Graph Transformers；Maximum weight independent set
+
+摘要
+Graph Transformers can learn to select tasks with additive values and pairwise conflicts by constructing independent sets. The reward depends on the selected set, yet policy-gradient training gives different signals to different orders that construct it. Averaging these signals reduces order-dependent noise but requires accounting for the graph deletions caused by every alternative. We propose SOM, Shared Order Marginalization, to train from a broad family of same-solution orders while sharing their graph computation. For policies with fixed vertex selection rates, SOM represents when each vertex remains available across alternative starting positions. This representation supplies the order family's probability and all vertex derivatives without rebuilding the graph for each start. For a solution with $2K$ vertices, it exactly averages $K2^K$ orders in $O(n+m+K^2)$ arithmetic operations, where $n$ and $m$ are the graph's vertex and edge counts. The resulting estimator preserves the expected-reward gradient and reduces covariance under matched sampling. On a unit-rate star, one cyclic average removes a score component that requires quadratically many layers of the specified exact adjacent-pair averaging. On weighted vehicle-routing conflict graphs, a GraphGPS--SOM initializer followed by CHILS has a mean normalized-value difference of $-$0.02\% from native CHILS under the same wall limit, with a paired interval crossing zero. Against fixed-configuration RLOO, SOM reaches the common target 1.22$\times$ faster; separate tuning reduces the speed ratio to 1.11. Graphormer supplies a second-backbone comparison, and the MIS and sparse panels delimit the benefit. Our code is available at https://anonymous.4open.science/r/SOM-DC11 .
+
+论文链接　https://openreview.net/forum?id=t7CI3S8Ms3
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=t7CI3S8Ms3&noteId=rIs7lW9sBY
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

@@ -1,0 +1,16 @@
+﻿题目　Fisher information mispredicts prior sensitivity: curvature-correlated residuals, not noise
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Fisher information；Laplace approximation；Gauss-Newton approximation；prior sensitivity；uncertainty quantification；model misspecification；identifiability；inverse problems
+
+摘要
+Physics-based inverse models resolve what the measurements cannot determine by adding a prior, so part of every recovered quantity comes from the prior rather than from the object measured. Fisher information is the standard tool for predicting how large that part is. We show that the prediction fails, characterise when, and give the mechanism. For a maximum a posteriori fit $\hat x$ whose Fisher matrix $F$ has a near-null direction $v$ with eigenvalue $f_1$, under a prior of precision $\lambda$, the omitted curvature term $C$ multiplies every parameter's prior sensitivity by one scalar, $(f_1 + \lambda)/(f_1 + v^\top C v + \lambda)$, in which the parameter index cancels. The sign of that scalar is the correlation between the fit residual and the model's curvature along $v$. That correlation vanishes for noise independent of the model, which is what the standard justification assumes. On 4,608 clinical MRI exams it does not vanish, and two nulls built from the cohort's own residuals reject both halves of the assumption. Estimates then move 29–38% less than the Fisher prediction at the prior width used, fall short of it in $92.8\%$ to $98.8\%$ of exams, and lose the ordering across exams for $T_1$. Because the error occupies one eigendirection, it can be repaired without computing the curvature: on the cohort, shifting a single eigenvalue recovers 92–99% of the full-Hessian correction at two gradient evaluations, whatever the parameter count. Both the failure and the repair reproduce on public diffusion MRI from another laboratory and on outdoor photovoltaic modules, and both vanish on transit photometry, where the residual is genuinely noise. The same substitution underlies Laplace approximations, influence functions and Fisher-based continual learning, with different consequences in each: it reorders influence estimates and leaves Laplace variances almost unchanged. Measured on a neural network, with weight decay as the prior, Fisher over-predicts how far the weights follow a shifted prior by $2.0$ to $3.4$ times across seven widths, and the exact curvature recovers it. On the clinical images, self-supervised networks differing only in random seed disagree $2$ to $3.2\times$ more along the unconstrained direction than across it. What the measurements cannot determine, the training run decides.
+
+论文链接　https://openreview.net/forum?id=BYfFscESp0
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=BYfFscESp0&noteId=0GRqNHpP7Z
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

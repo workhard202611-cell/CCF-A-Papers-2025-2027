@@ -1,0 +1,16 @@
+﻿题目　DDD3R: Directional Decomposition and Dampening for Recurrent 3D Reconstruction
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　3D reconstruction
+
+摘要
+Recurrent 3D reconstruction models process video streams by iteratively updating a latent state, yet we find that this update process suffers from three compounding failures. Update magnitudes are systematically too large, causing progressive degradation over long sequences. The frame-averaged outputs of existing adaptive gating mechanisms collapse to near-constant values. And update vectors contain substantial directional redundancy, since consecutive per-token updates are strongly aligned. A scalar gate rescales an update without changing its direction, so it cannot change what fraction of the update lies along that repeated direction. Motivated by this diagnosis, we propose **DDD3R** (**D**irectional **D**ecomposition and **D**ampening for Recurrent **3**D **R**econstruction), a training-free module that adds directional decomposition to scalar dampening. **DDD3R** projects each per-token state update onto a tracked drift direction and applies differentiated suppression, strongly attenuating drift while preserving orthogonal, novel information. Constant dampening is the special case of equal weights, and we compare the rule against a scalar temporal brake. Applied as a plug-in to existing models without retraining, a single fixed scalar configuration (DDD3R-brake, chosen on these benchmarks) reduces camera pose error by 62–68% on long indoor sequences (TUM, ScanNet at 1000 frames), or by 36–38% relative to TTT3R. The directional-decomposition variant (DDD3R-ortho) lowers TUM pose error 14% below DDD3R-brake. DDD3R-brake also improves video depth estimation by 11–20% across three benchmarks (KITTI, Bonn, Sintel), while adding no learnable parameters and negligible computational overhead.
+
+论文链接　https://openreview.net/forum?id=1J2r1BfdMJ
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=1J2r1BfdMJ&noteId=uQA94KgChf
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

@@ -1,0 +1,16 @@
+﻿题目　Selecting Natural Long Documents for Context Extension
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Large Language Model；Pretraining
+
+摘要
+Natural long documents are widely used to extend language models to longer contexts, yet length alone does not reveal whether they provide useful long-range supervision. \rev{We study document selection under a controlled 128K protocol, followed by 256K validation.} Using Qwen2.5-3B, 128K-token continued training, and matched 6B-token budgets, we compare repacking shorter documents from the preceding training stage into long sequences, random sampling of natural long documents, and generic-quality, LLM-judge, and likelihood-based selection; HELMET tasks are used for model selection and RULER for held-out evaluation. Random sampling is only slightly better than repacking at shorter evaluation lengths, but leads by approximately 2.5 HELMET points and 3.3 RULER points at 128K. Within a fixed pool of natural long documents, the evaluated generic-quality and LLM-judge pipelines do not exceed random sampling, whereas the likelihood-based long-dependency pipelines achieve higher observed scores. Selecting documents by their density of LongPPL key tokens---tokens whose prediction improves markedly when the long context is available---achieves the highest observed scores among the evaluated pipelines. Its most consistent cross-benchmark gains are retrieval-oriented and widen toward 64K--128K, whereas QA effects are benchmark-dependent and aggregation and variable tracking show no consistent gain. \rev{To reduce scoring cost, \ours{} scores the front half of the reference span: 64K at 128K and 128K at 256K. At 128K, it yields downstream scores close to full-span scoring with a measured $2.28\times$ end-to-end scoring speedup.} \rev{At 256K, \ours{} improves RULER by 2.82 points on average and 4.14 points at the target length over random sampling on Qwen2.5-3B with 6B training tokens. Selection gains also persist for Qwen3-8B and OLMo~3-7B in 20B-token, 66/34 short/long mixtures, and after supervised fine-tuning on LongBench v2 and MRCR.} Overall, we hope the controlled and comprehensive comparisons will provide more practical references for long-context training.
+
+论文链接　https://openreview.net/forum?id=SwGtiMX805
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=SwGtiMX805&noteId=P7YXztPGN7
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

@@ -1,0 +1,13 @@
+﻿题目　Should Linux Kernel Memory Model Dependencies Be Afraid of a Big Bad Optimizing Compiler?
+会议　2027 ASPLOS
+展示形式　未核实具体展示形式
+论文类别　Volume 1
+
+关键词（自动提取自题目和摘要）　Memory Model Dependencies；Big Bad Optimizing Compiler；Linux kernel
+
+摘要
+The reliability of the global compute stack rests on an informal symbiosis between the Linux kernel and its compilers. To scale on weak memory architectures, the kernel relies on fine-grained dependency ordering, a zero-overhead synchronization mechanism preserved by data or control flow. However, a ''compiler gap'' has emerged: while the Linux Kernel Memory Model (LKMM) formalizes these dependencies, modern compilers optimize under C11, which does not recognize them. As optimizations grow more aggressive, this mismatch risks silently eliminating critical synchronization. We present a novel hybrid framework for automatically detecting broken LKMM dependencies at scale in the Linux kernel. It bridges formal semantics with system-level verification through: (1) a rigorous operational characterization of dependencies; (2) a path-sensitive compiler-based analysis integrated into LLVM to identify broken dependency chains; and (3) a model checking phase to prove actual violations. Our analysis of the v6.16 kernel, covering 25,000+ modules and 2 million dependency chains, gives us a high degree of confidence that the kernel remains semantically safe, even after nearly half of all syntactic dependencies are broken. This safety is not due to formal guarantees but rather ''defense-in-depth'': a combination of inline assembly, locks, and luck! This work provides the empirical foundation to resolve a decade-long debate and paves the way for concurrency-aware compilation.
+
+论文链接　https://doi.org/10.1145/3845814.3850075
+录用依据　Crossref 出版登记 · Proceedings of the 32nd ACM International Conference on Architectural Support for Programming Languages and Operating Systems, Volume 1 · 857-873
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W7225243302

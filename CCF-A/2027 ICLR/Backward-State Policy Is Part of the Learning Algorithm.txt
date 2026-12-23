@@ -1,0 +1,16 @@
+﻿题目　Backward-State Policy Is Part of the Learning Algorithm
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　low-precision training；backward-state policy；automatic differentiation；stochastic rounding；gradient correctness；training stability
+
+摘要
+Low-precision training rounds tensors in the forward pass that the backward pass reads again. Each read can receive the forward's rounded value, the unrounded value, or a new random rounding; we call the choice for every read the backward-state policy. Implementations make this choice to save memory, and two checks seem to settle it: how close the copy is to the unrounded value and whether the final loss looks normal. We argue that the policy is part of the learning algorithm, because the value a read receives can change the gradient that training follows. The policy can even decide whether training works. Attention's backward shows why two equally close copies can give different gradients: it multiplies its copy of the output by a gradient computed from the forward's rounding, which can depend on that rounding's error but not on a new one's. In 390M-parameter runs with an emulated FP8 backward and Transformer Engine's FP8 attention, reusing the forward's rounding made training fail, while a new rounding from the same distribution trained normally. A choice that matters this much needs a reference: the gradient of the forward pass as it ran, with gradients passed unchanged through each rounding. By this reference, the right value depends on the read: when a normalization output's rounded value feeds the next layer, the gain's gradient needs its unrounded value, but that layer's weight gradient needs its rounded value. Reading the unrounded value at both reads thus trains that layer on the wrong gradient, an error that training did not remove. Yet final loss did not reveal it: in separate 390M-parameter runs, this policy's final loss stayed within a margin, fixed in advance, of the reference policy's. Since neither check can show whether a read receives the right value, we derive from the reference which values it may receive; in three tests on PyTorch and Transformer Engine operators, without training, every prediction these requirements made about reuse held.
+
+论文链接　https://openreview.net/forum?id=EPzOeblnEh
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=EPzOeblnEh&noteId=Y6hYEtVk4W
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

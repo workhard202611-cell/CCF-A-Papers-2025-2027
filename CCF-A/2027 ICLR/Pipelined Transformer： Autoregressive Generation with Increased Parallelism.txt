@@ -1,0 +1,16 @@
+﻿题目　Pipelined Transformer: Autoregressive Generation with Increased Parallelism
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Autoregressive language modeling；Transformer architectures；pipelined decoding；efficient inference；KV cache efficiency
+
+摘要
+Transformers are slow at generating text. Each token must be *fully* generated *before* work starts on the next token. Diffusion models break this serial decoding bottleneck, but they are non-autoregressive latent-variable models. We propose **PipeT**, a *pipelined* architecture that remains autoregressive and simple to train. Tokens are decoded in parallel while attending to one another bidirectionally, as in diffusion, but token $i+1$ is slightly delayed with respect to token $i$, so it can depend autoregressively on token $i$ and all previous tokens. This architecture decodes faster than a standard Transformer, reduces KV cache size, and is formally more expressive than both recurrent and transformer-based models. Although pretraining and prompt prefilling are slower than in a standard Transformer, this tradeoff may be worth it when generation is a bottleneck, as when generating code or long reasoning traces during RL training or after deployment. We evaluate models with 4M–200M parameters trained on the SlimPajama-6B subset using Chinchilla-style token budgets. At 100M parameters, a 3-layer **PipeT** matches the test loss of a 4-layer standard Transformer of the same size while decoding $1.8\times$ faster with a $3.1\times$ smaller KV cache. It nearly matches a 16-layer standard Transformer (the optimal number of layers that we evaluated at this parameter budget), with only $0.0228$ bpb (1.86%) higher test loss while decoding $4.4\times$ faster with a $6.3\times$ smaller KV cache.
+
+论文链接　https://openreview.net/forum?id=ORnDqWLo1e
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=ORnDqWLo1e&noteId=2mahRBxIXm
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

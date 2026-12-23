@@ -1,0 +1,16 @@
+﻿题目　Octrees as an Explicit 3D Language
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　3D generation；3D understanding；multimodal large language models；octree representation；autoregressive models；hierarchical 3D representation；parameter-efficient adaptation
+
+摘要
+Existing 3D large language models (LLMs) represent shapes as latent codebook indices or coordinate text, which removes spatial structure from what the model observes, and acquire the 3D modality by fine-tuning the backbone, which degrades its general language ability. We present OctLLM, which represents geometry as a sequence of octree occupancy tokens. However, full octree sequences grow rapidly with depth; OctLLM therefore randomly empties penultimate-level nodes and omits descendants while preserving shape, yielding a shorter coordinate- and depth-anchored Sparse Octree (S-Octree) for position-aware mask-modeling generation and 3D understanding. Full fine-tuning and LoRA, the usual ways to add a new modality, both modify the language pathway. OctLLM instead adds 3D capacity in parameters separate from the pretrained ones: mesh tokens are routed through independent trainable branches in a subset of blocks while text and image tokens retain the frozen vision-language pathway, and the two streams interact through shared self-attention. It trains far fewer parameters than full fine-tuning, yet outperforms the compared unified multimodal LLMs on image-to-3D generation and 3D captioning, lowering image-to-3D FID by $17.4\%$ and raising render-grounded captioning by $28.7$ points over ShapeLLM-Omni, while matching the backbone on MMLU and HellaSwag.
+
+论文链接　https://openreview.net/forum?id=bWpGJYlVhB
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=bWpGJYlVhB&noteId=b6zrEV2mKc
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

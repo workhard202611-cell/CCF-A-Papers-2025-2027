@@ -1,0 +1,15 @@
+﻿题目　AGIPC: Adaptive In-Solve Algebraic Coarsening for GPU IPC
+会议　2026 SIGGRAPH
+展示形式　【Oral】
+论文类别　Technical Papers · Conference Track
+
+关键词（自动提取自题目和摘要）　GPU IPC；Adaptive In-Solve Algebraic Coarsening；Implicit time integration；fine mesh；AGIPC
+
+摘要
+Implicit time integration is key to robustly simulating stiff materials and large deformations, but its performance is often dominated by repeatedly solving large linear systems. Adaptive coarsening can reduce this cost by concentrating degrees of freedom (DoF) to where it is most needed, yet conventional explicit remeshing changes connectivity (and often vertex ordering), complicating parallel implementations, harming memory locality, and sometimes being disallowed when it may introduce local geometry intersections. Adaptive subspace approaches avoid topological changes, but basis construction and updates incur irregular data access patterns and typically produce dense system matrices, limiting GPU efficiency and keeping many practical systems CPU-centric. We present algebraic adaptive in-solve coarsening, a GPU-oriented method that dynamically reduces DoF within the Newton solve of implicit time integration without explicit topological modification. Starting from a fine mesh, we express adaptivity as a selective edge-collapse process governed by per-edge tags. Collapsible edges are aggregated in parallel using a warp-level hash mapping scheme that groups fine vertices into coarse “super-nodes”, while protected edges preserve local detail. This defines an implicit coarse mesh whose linear system is assembled algebraically by mapping and reducing fine-scale gradients and Hessians via efficient GPU reduction kernels. We solve the resulting coarse system with a preconditioned conjugate gradient (PCG) method and then prolongate the solution back to the fine mesh. Our approach integrates seamlessly with IPC’s barrier energy and exploits GPU parallelism end-to-end. Across a range of challenging scenarios, we achieve up to 3 × speedup over a state-of-the-art GPU IPC solver while producing visually indistinguishable results.
+
+论文链接　https://doi.org/10.1145/3799902.3811199
+录用依据　DBLP 所列正式论文集 SIGGRAPH (Conference Paper Track) · 154:1-154:11
+核对链接　https://dblp.org/rec/conf/siggraph/WangLLKH26
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W7168734030
+备注　Oral 依据为会议日程的逐篇报告时间。 https://s2026.conference-schedule.org/?post_type=page&p=15&id=papers_1196&sess=sess113

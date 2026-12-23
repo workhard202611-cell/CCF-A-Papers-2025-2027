@@ -1,0 +1,16 @@
+﻿题目　ChunkBalance: Chunk Redistribution for Data-Parallel Balancing in MoE Prefill
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　Machine Learning Systems；Mixture-of-Experts Model；Inference Acceleration
+
+摘要
+Mixture-of-Experts (MoE) models are typically deployed with data parallelism (DP) and expert parallelism (EP). In real-world MoE prefill scenarios, where requests are long and exhibit substantial variation in arrival rates and sequence lengths, DP-EP deployment can suffer from severe DP imbalance caused by two synchronous all-to-all communication barriers, leading to degraded system performance. To address this problem, we propose ChunkBalance, a data-parallel balancing method based on chunk redistribution for MoE prefill. ChunkBalance is built on two-chunk splitting and compute-communication overlap. We observe that: (1) with chunk pipelining, synchronization occurs only at the boundaries between the DP and EP stages, while there is no synchronization barrier within the DP stage; and (2) DP workloads can be flexibly redistributed across the DP group. Based on these observations, ChunkBalance redistributes the DP workloads of the second chunk across the DP group, allowing workloads across chunks to compensate for one another and thereby improving load balance. ChunkBalance operates offline and can be combined with request-level scheduling algorithms and heterogeneous parallelism configurations. Its state-migration overhead involves only a small fraction of the intermediate states and can be effectively hidden through self-overlapping. Experiments on both synthetic workloads and a real-world serving trace show that ChunkBalance reduces MoE prefill end-to-end latency by up to 40\%.
+
+论文链接　https://openreview.net/forum?id=e5KXqZiozQ
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=e5KXqZiozQ&noteId=22mQUwAV9b
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

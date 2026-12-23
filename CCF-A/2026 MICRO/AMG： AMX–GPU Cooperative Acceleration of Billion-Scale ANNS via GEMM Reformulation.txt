@@ -1,0 +1,14 @@
+﻿题目　AMG: AMX–GPU Cooperative Acceleration of Billion-Scale ANNS via GEMM Reformulation
+会议　2026 MICRO
+展示形式　【Oral】
+论文类别　Session 2D: Accelerators for Robotics, Vision & Graph Workloads
+
+关键词（自动提取自题目和摘要）　AMX；AMG；GPU Cooperative Acceleration；Billion-Scale ANNS；GEMM Reformulation
+
+摘要
+Billion-scale Approximate Nearest Neighbor Search (ANNS) is a core bottleneck in modern Retrieval-Augmented Generation (RAG) systems, yet existing GPU-centric designs remain fundamentally constrained by GPU memory capacity and PCIe bandwidth: over 80% of end-to-end query latency is spent on host–device transfers rather than computation. Meanwhile, emerging on-chip matrix engines such as Intel's Advanced Matrix Extensions (AMX) offer substantial compute density, enabling CPU participation to alleviate the PCIe bottleneck. However, they have seen limited success in ANNS due to the dominance of memory-bound GEMV operations, which limit effective utilization of such compute units. This paper presents AMG, to the best of our knowledge, the first framework that makes AMX genuinely useful for ANNS acceleration and effectively alleviates the PCIe bottleneck of single-GPU systems. AMG introduces query grouping, a key algorithmic reformulation that converts fragmented per-query GEMVs into large, compute-bound GEMMs, enabling both AMX and GPUs to operate at high utilization, while substantially reducing data transfer volume by offloading a portion of computation to AMX. AMG further performs shape-aware heterogeneous scheduling, GPU pipelining, and GPU-resident cluster caching, achieving fine-grained AMX–GPU cooperation with minimal runtime overhead. Evaluations on billion-scale datasets show that AMG achieves 2.1–8.8× higher throughput than the state-of-the-art single-GPU design and up to 26.6× over a GEMV-based CPU-only baseline, while preserving high recall rates.
+
+论文链接　https://www.microarch.org/micro59/program/#:~:text=AMG%3A%20AMX%E2%80%93GPU%20Cooperative%20Acceleration%20of%20Billion-Scale%20ANNS%20via%20GEMM%20Reformulation
+录用依据　会议官网录用名单、论文集或正式日程
+核对链接　https://www.microarch.org/micro59/program/
+摘要来源　PaperHub 整理库所列英文摘要（按 MICRO 2026 报告场次和题名比对，可能与最终版有差异） https://xuanway.github.io/paperhub/MICRO/2026/Session-2D/amg-amx-gpu-cooperative-acceleration-of-billion-scale-anns-via-gemm-reformulation/

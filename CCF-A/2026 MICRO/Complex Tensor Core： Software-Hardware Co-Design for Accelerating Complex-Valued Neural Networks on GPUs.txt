@@ -1,0 +1,14 @@
+﻿题目　Complex Tensor Core: Software-Hardware Co-Design for Accelerating Complex-Valued Neural Networks on GPUs
+会议　2026 MICRO
+展示形式　【Oral】
+论文类别　Session 1A: GPU Microarchitecture & Numerical Precision
+
+关键词（自动提取自题目和摘要）　Complex Tensor Core；imaginary values；Software-Hardware Co-Design；CGEMM；Accelerating Complex-Valued Neural Networks
+
+摘要
+Complex-Valued Neural Networks (CVNNs) are a promising class of neural networks that are designed to process complex-valued data across their layers. At the core of CVNNs lies Complex-Valued General Matrix Multiplication (CGEMM), serving much the same purpose as GEMM in real-valued neural networks. However, CGEMM is more computationally expensive, as it requires four multiplications between the real and imaginary matrices. Although modern GPU Tensor Cores have evolved for high-performance GEMMs, they are unaware of complex values, prompting dedicated optimizations for CGEMMs. This work first identifies the challenge of computing CGEMMs on Tensor Cores. Conventionally, CGEMM uses a planar layout, where the real and imaginary values are stored in separate matrices. As each planar fragment holds either real or imaginary values, it must be fetched twice from register files to compute all four products. This leads to redundant register accesses and degrades performance. To address this, this work introduces Complex Tensor Core, an algorithm-hardware co-design that accelerates CVNNs via efficient CGEMM computation. We first propose a novel CGEMM algorithm that exploits an interleaved layout. By collocating real and imaginary values within each fragment, our design fuses two product computations into a single Tensor Core operation. This allows the same fragments to be reused to produce two output components, eliminating redundant register reads. To support this on GPUs, we present a new Tensor Core instruction, CMMA, along with a simple yet effective hardware unit, a Tensor Operand Steering unit. Across representative CVNNs, the proposed design achieves a 16.3% speedup and a 12.8% improvement in GPU energy efficiency over the planar CGEMM on a baseline GPU.
+
+论文链接　https://www.microarch.org/micro59/program/#:~:text=Complex%20Tensor%20Core%3A%20Software-Hardware%20Co-Design%20for%20Accelerating%20Complex-Valued%20Neural%20Networks%20on%20
+录用依据　会议官网录用名单、论文集或正式日程
+核对链接　https://www.microarch.org/micro59/program/
+摘要来源　PaperHub 整理库所列英文摘要（按 MICRO 2026 报告场次和题名比对，可能与最终版有差异） https://xuanway.github.io/paperhub/MICRO/2026/Session-1A/complex-tensor-core-software-hardware-co-design-for-accelerating-complex-valued-neural-networks-on-gpus/

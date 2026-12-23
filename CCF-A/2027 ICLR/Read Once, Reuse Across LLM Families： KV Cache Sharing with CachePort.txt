@@ -1,0 +1,16 @@
+﻿题目　Read Once, Reuse Across LLM Families: KV Cache Sharing with CachePort
+会议　2027 ICLR
+展示形式　未核实具体展示形式
+录用类别　Accept
+论文类别　主会长文
+
+关键词（作者关键词，OpenReview）　KV Cache；Cross-model KV-cache reuse；Efficient LLM inference
+
+摘要
+Multi-model LLM applications repeatedly process the same document or conversation when passing context between models. Reusing key--value (KV) caches could avoid this work, but differences in tokenization, layer and head structure, and learned representations prevent direct reuse across model families. We introduce **CachePort**, a framework for cross-family cache reuse that avoids constructing a complete native receiver cache. CachePort aligns states at shared text boundaries, translates them through measured layer correspondences and full-width affine maps, and combines a lightweight receiver adapter with limited native recomputation. Both models' pretrained weights remain frozen; only the translators and the adapter are trained. Experiments spanning Llama, Qwen, and Mistral demonstrate useful context transfer for language modeling, question answering, and summarization, with quality depending on the transfer direction and recomputation budget. A receiver adapter also supports a source excluded from its training when paired with newly fitted translators. For Llama-3.1-8B to Mistral-7B transfer, an optimized receiver-computation path achieves $1.2-5.3\times$ speedups over full prefill across tested context lengths, excluding serving-system overhead. Separately, a vLLM integration reduces receiver handoff latency from 123.9 to 75.8\,ms at an 8k-token context with a perplexity increase of 0.30 relative to full prefill. These results establish a practical quality--latency trade-off for cross-family context reuse.
+
+论文链接　https://openreview.net/forum?id=UayP4hPa6q
+录用依据　ICLR 2027 程序主席公开决定，2026-12-21 快照，以 OpenReview 论坛 ID 匹配
+核对链接　https://openreview.net/forum?id=UayP4hPa6q&noteId=6pR7uvUV2o
+摘要来源　OpenReview 公开稿（Paper Copilot 快照）
+备注　录用决定未区分 Oral 与 Poster。

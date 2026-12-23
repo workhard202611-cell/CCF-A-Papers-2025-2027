@@ -1,0 +1,14 @@
+﻿题目　Rearchitecting the Thread Model of In-Memory Key-Value Stores with μTPS
+会议　2025 SOSP
+展示形式　【Oral】
+论文类别　主会论文
+
+关键词（自动提取自题目和摘要）　In-Memory Key-Value Stores；μTPS；Thread Model；Rearchitecting
+
+摘要
+This paper presents μTPS, a new thread architecture tailored for in-memory key-value stores (KVSs) that operate at tens of millions of operations per second. We show through analysis and demonstration that the widely used run-to-completion thread architecture, which executes monolithic functions from start to finish, often suffers from cache inefficiencies and contention issues. To address this, we revisit the once widely used thread-per-stage (TPS) architecture, but with a fresh perspective – separating cache-resident, contention-free stages and memory-resident, conflict-prone stages into distinct thread pools, and scheduling them with dedicated hardware resources (e.g., CPU cores, cache ways). This novel division enables independent optimization of each stage, significantly improving cache efficiency and mitigating contention. Additionally, μTPS incorporates reconfigurable RPC, resizable caching, and an auto-tuner to enhance its schedulability and performance. We implement two in-memory key-value stores, μTPS-H and μTPS-T, to demonstrate the effectiveness of this approach. Evaluation results show that μTPS achieves higher performance than the run-to-completion counterparts.
+
+论文链接　https://doi.org/10.1145/3731569.3764794
+录用依据　DBLP 所列正式论文集 SOSP · 1099-1114
+核对链接　https://sigops.org/s/conferences/sosp/2025/schedule.html
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W4414735583

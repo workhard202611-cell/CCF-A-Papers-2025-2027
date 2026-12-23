@@ -1,0 +1,15 @@
+﻿题目　GWrite: Offloading Replication in Disaggregated Memory Systems
+会议　2026 DAC
+展示形式　【Oral】 【Poster】
+论文类别　Research Manuscript
+
+关键词（自动提取自题目和摘要）　GWrite；Offloading Replication；Disaggregated Memory Systems；memory nodes；compute node
+
+摘要
+Disaggregated memory architectures leverage RDMA to decouple compute and memory nodes. In write-intensive, strongly-consistent systems (e.g., distributed transactions, durable key-value stores), synchronous replication makes the compute node's RDMA Network Interface Card (RNIC) a dominant bottleneck: each additional replica multiplies its I/O operations per second (IOPS) and bandwidth cost, quickly degrading write throughput. Meanwhile, memory-side RNICs support full-duplex communication but contribute little outbound traffic during replication, leaving valuable I/O capacity unused. We propose GWrite , a hardware-oriented RDMA primitive that enables CPU-free, autonomous replication on memory nodes, and GWrap , a co-designed software protocol. GWrite shifts replication fan-out from the compute node's RNIC to memory-side RNICs, while GWrap builds hierarchical replication paths and batched confirmations to avoid new bottlenecks. A software prototype on commodity RNICs emulating the GWrite primitive achieves up to 2.18× higher throughput in a distributed transaction system and reduces replication-induced performance degradation from 46.7% to 19.7% in a disaggregated hash table, demonstrating that GWrite can substantially alleviate compute-side RNIC bottlenecks in write-intensive, durable disaggregated systems.
+
+论文链接　https://doi.org/10.1145/3770743.3803976
+录用依据　DBLP 所列正式论文集 DAC · 58:1-58:7
+核对链接　https://dblp.org/rec/conf/dac/ZhuZSW26
+摘要来源　OpenAlex，按 DOI 匹配　https://openalex.org/W7223247442
+备注　Oral 依据为会议日程的逐篇报告时间。 https://63dac.conference-program.com/?post_type=page&p=16&id=RESEARCH444&sess=sess169 Poster 依据为会议日程的RM Poster Session 海报专场。
