@@ -3,229 +3,136 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file: 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
-<title>CCF A 类会议论文库 · 2025–2027</title>
-<style>
-:root{--ink:#152d38;--sea:#086d65;--dim:#546976;--line:#dae3e5;--fade:#f1f6f6;--bg:#f6f8f8;--teal:#e1f2ec;--blue:#1c537c;--nav:#122f3b}
-*{box-sizing:border-box}
-body{margin:0;font:15px/1.6 "Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;color:var(--ink);background:var(--bg);font-variant-numeric:tabular-nums}
-main,header section,footer{max-width:1240px;margin:auto;padding:0 30px}header{background:var(--nav);color:#fff}header section{padding-top:26px;padding-bottom:47px}
-header p{color:#ccdde1;margin:0;font-size:14px}h1{font-weight:610;letter-spacing:.02em;font-size:29px;line-height:1.35;margin:10px 0 6px}
-header .top{display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap}header strong{font-size:12px;color:#91d5c8;letter-spacing:.12em}header nav{display:flex;gap:22px;flex-wrap:wrap}
-a{color:var(--blue);text-decoration:underline;text-underline-offset:.19em;text-decoration-color:#afc7d3}header a{font-size:13px;color:#fff;text-decoration:none}a:hover{text-decoration:underline;color:#0a776d}header a:hover{color:#9cddcb}
-button,input,select{font:inherit;color:inherit}button{cursor:pointer}button:disabled{cursor:default;opacity:.45}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #2aa194;outline-offset:2px}
-.yeargrid{margin-top:-27px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.yeargrid button{background:#fff;border:1px solid var(--line);border-radius:10px;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:17px 21px;text-align:left;box-shadow:0 3px 8px #14354104}
-.yeargrid button:hover,.yeargrid button.active{border-color:var(--sea);box-shadow:inset 0 0 0 1px var(--sea)}
-.yeargrid b{display:block;font-size:15px;color:var(--sea)}.yeargrid strong{display:block;font-size:30px;letter-spacing:-.035em;font-weight:600;line-height:1.3}
-.yeargrid span{font-size:13px;color:var(--dim);text-align:right}
-.switch{border-bottom:1px solid var(--line);display:flex;align-items:center;gap:25px;padding-top:14px;margin-bottom:16px}
-.switch button{background:transparent;padding:12px 0 10px;border:0;border-bottom:3px solid transparent;font-size:16px;color:var(--dim);font-weight:600}
-.switch button[aria-selected=true]{color:var(--sea);border-bottom-color:var(--sea)}
-.small,#status{color:var(--dim);font-size:13px}.switch .small{margin-left:auto}
-.tool{background:#fff;border:1px solid var(--line);border-radius:10px;padding:17px;display:flex;flex-direction:column;gap:13px}
-.searchrow{display:flex;gap:10px}.searchrow input{min-width:1px;flex:1;background:#f8fbfa;font-size:16px}
-input,select,.button{padding:9px 12px;background:#fff;border:1px solid #c8d5d8;border-radius:6px;min-height:41px}
-.button{font-size:14px;color:var(--sea);white-space:nowrap}.primary{background:var(--sea);color:#fff;border-color:var(--sea);min-width:78px}
-.button:hover:not(:disabled){background:var(--fade)}.primary:hover:not(:disabled){background:#075a54}
-.filters{display:grid;grid-template-columns:1.7fr 1fr 1fr 1fr 1.25fr 1.15fr;gap:12px}label{color:var(--dim);display:block;min-width:0;font-size:13px}
-select{display:block;width:100%;font-size:14px;color:var(--ink);padding:7px 6px;margin-top:4px}
-#status{line-height:1.75}.note{background:#fff4d8;color:#79531e;padding:9px 12px;border-radius:6px;font-size:14px}
-.flex{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin:16px 0}h2{margin:0;font-size:17px;font-weight:600}
-.paging{display:flex;gap:10px;align-items:center;font-size:13px;color:var(--dim)}
-.paging .button{min-height:32px;padding:4px 10px;font-size:13px}
-#results,.gridbox{background:white;border:1px solid var(--line);border-radius:10px;overflow:hidden}
-article{padding:16px 20px 15px;border-top:1px solid #e3eaeb}article:first-child{border:0}article[open]{background:#fcfefe}
-.meta,.rowlinks{display:flex;gap:7px;align-items:center;flex-wrap:wrap}.meta{font-size:13px;color:var(--dim);margin-bottom:3px}
-.venue{font-weight:650;font-size:13px;color:var(--sea);margin-right:3px}
-.tag{background:#eef2f4;color:#506474;border-radius:4px;padding:1px 7px;font-size:12px}
-.tOral{background:#e4edfb;color:#174b82}.tPoster{background:var(--teal);color:#17624a}.warn{color:#805613;background:#fff3da}.tSpotlight,.tHighlight{background:#f2eaf8;color:#6c4083}
-.title{display:block;font-size:17px;line-height:1.42;font-weight:600;margin:5px 0 4px;background:transparent;border:0;text-align:left;padding:0;overflow-wrap:anywhere;max-width:100%}
-.title:hover{text-decoration:underline;text-underline-offset:.15em;color:var(--sea)}
-.kw{font-size:14px;color:var(--dim);overflow-wrap:anywhere}.source{color:var(--dim);font-size:12px;background:var(--fade);padding:2px 6px;border-radius:4px;margin-right:9px;display:inline-block}
-.rowlinks{gap:18px;margin-top:7px;font-size:13px}.linkbutton{background:transparent;border:0;padding:0;color:var(--sea);font-weight:550}
-.linkbutton:hover{text-decoration:underline}.abstract{font-family:Georgia,"Times New Roman","Microsoft YaHei",serif;color:#293e4b;line-height:1.68;margin:14px 0 4px;border-left:3px solid #80bdaf;padding:7px 17px;font-size:16px;max-width:100ch;overflow-wrap:anywhere}
-.gridbox{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:710px;font-size:14px}
-th,td{padding:11px 14px;text-align:right;border-bottom:1px solid #e1e9e9}th{background:#eef4f3;color:#455e63;font-weight:600}
-th:first-child,td:first-child{text-align:left}tr:last-child td{border:0}.sector{background:#f2f6f6;color:var(--dim);font-size:13px;font-weight:600}
-td strong{font-size:15px}td small{display:block;color:var(--dim);font-size:12px}td .linkbutton{font-size:15px;min-width:37px;text-align:right}
-tbody tr:not(.sector):hover{background:#f7fbfa}
-.empty{padding:36px;text-align:center;color:var(--dim)}
-footer{padding-top:10px;padding-bottom:40px;color:var(--dim);font-size:13px}footer p{margin:6px 0}
-[hidden]{display:none!important}
-@media(max-width:940px){.filters{grid-template-columns:repeat(3,1fr)}.yeargrid button{display:block;padding:15px}.yeargrid span{text-align:left}.yeargrid span br{display:none}.switch .small{display:none}}
-@media(max-width:620px){main,header section,footer{padding-left:13px;padding-right:13px}header section{padding-top:17px;padding-bottom:44px}header nav{gap:15px}header .top{gap:5px}h1{font-size:23px}header p{font-size:13px}.yeargrid{gap:6px}.yeargrid button{padding:10px 7px}.yeargrid strong{font-size:21px}.yeargrid b{font-size:13px}.yeargrid span{font-size:11px}.yeargrid span br{display:block}.tool{padding:12px}.filters{grid-template-columns:repeat(2,1fr);gap:9px}.switch{gap:23px}.switch button{font-size:15px}.searchrow{gap:6px;flex-wrap:wrap}.searchrow input{flex-basis:100%;max-width:100%}.searchrow button{flex:1}.flex{align-items:baseline}.title{font-size:16px}.abstract{font-size:15px;padding-right:1px;padding-left:11px}article{padding:13px}.paging{gap:8px}h2{font-size:16px}}
-</style>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file: 'wasm-unsafe-eval'; worker-src blob:; style-src 'self' file: 'unsafe-inline'; img-src 'self' file: data:; base-uri 'none'; form-action 'none'">
+<title>研究趋势 · CCF A 类会议论文库</title>
+<link rel="stylesheet" href="研究工具/ui.css">
 </head>
 <body>
-<header><section>
-<div class="top"><strong>CCF 第七版　 /　 2025–2027</strong><nav><a href="先读我.md">收录说明</a><a href="逐年统计.tsv" download>逐年统计 ↓</a><a href="论文索引.tsv" download>论文索引 ↓</a><a href="待补摘要.tsv" download>待补摘要 ↓</a></nav></div>
-<h1>CCF A 类会议论文库</h1><p id="intro">本地论文索引正在加载</p>
-</section></header>
-<main>
-<div class="yeargrid" id="years"></div>
-<div class="switch" role="tablist" aria-label="浏览方式">
-<button role="tab" id="papersTab" aria-controls="search" aria-selected="true">论文检索</button>
-<button role="tab" id="statsTab" aria-controls="stats" aria-selected="false">按会议统计</button>
-<span class="small" id="stamp"></span></div>
-<section role="tabpanel" id="search" aria-labelledby="papersTab">
-<form class="tool" id="tools">
-<div class="searchrow"><input type="search" id="q" aria-label="在题名和关键词中检索" placeholder="检索题名或关键词，多个词用空格分隔" autocomplete="off"><button class="button primary" type="submit">检索</button><button class="button" type="button" id="clear">清空筛选</button></div>
-<div class="filters">
-<label>领域<select id="area"><option value="">全部领域</option></select></label>
-<label>会议<select id="venue"></select></label>
-<label>年份<select id="year"><option value="">全部年份</option><option>2025</option><option>2026</option><option>2027</option></select></label>
-<label>展示形式<select id="format"><option value="">全部形式</option><option>Oral</option><option>Poster</option><option value="both">Oral + Poster</option><option>Spotlight</option><option>Highlight</option><option>Virtual</option><option>Video</option><option>Award Candidate</option><option>未展示</option><option>未排期</option><option value="unknown">未标 Oral 或 Poster</option><option value="blank">展示形式待核实</option></select></label>
-<label>资料状态<select id="has"><option value="">全部状态</option><option value="ok">有摘要</option><option value="gap">待补摘要</option><option value="orig">来源提供关键词</option><option value="auto">自动提取关键词</option><option value="preprint">含预印本来源</option></select></label>
-<label>收录范围<select id="scope"><option value="main">主目录</option><option value="extra">作者公开补充</option><option value="program">日程待复核</option></select></label>
-</div>
-<div id="status">需把“检索数据”文件夹与本页放在一起。亦可直接打开主目录中的 TXT。</div>
-</form>
-<div class="flex" id="top"><h2 id="total" aria-live="polite"></h2><div class="paging" id="topnav"></div></div>
-<div id="results"></div>
-<div class="flex"><span class="small">点击题名可展开摘要，TXT 中附有来源和核对链接。</span><div class="paging" id="bottomnav"></div></div>
-</section>
-<section role="tabpanel" id="stats" aria-labelledby="statsTab" hidden>
-<div class="flex"><h2>会议逐年收录量</h2><a href="逐年统计.tsv" download>下载含展示形式的统计表</a></div>
-<p class="small">点击数字可查看该届论文。“待核”表示尚未核实公开名单，横线表示该年没有对应届次。2027 年包含已公开批次，作者补充单独列出。</p>
-<div class="gridbox"><table><thead><tr><th>会议</th><th>2025</th><th>2026</th><th>2027</th><th>2027 作者补充</th></tr></thead><tbody id="chart"></tbody></table></div>
-</section>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" class="sprites" aria-hidden="true">
+ <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.3"/><path d="m16 16 5 5"/></symbol>
+ <symbol id="i-trend" viewBox="0 0 24 24"><path d="m3 17 6-6 4.5 4.5L21 7M15 7h6v6"/></symbol>
+ <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 4a1 1 0 0 1 1-1h10l5 5v12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1zM14 3v6h6M8 12h8M8 16h6"/></symbol>
+ <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M10 3v18"/></symbol>
+ <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.3"/></symbol>
+ <symbol id="i-reset" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 6m-2-12v6h6"/></symbol>
+ <symbol id="i-export" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+ <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+ <symbol id="i-hot" viewBox="0 0 24 24"><path d="M5 20v-6m7 6V9m7 11V4"/></symbol>
+ <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12m0-12L6 18"/></symbol>
+ <symbol id="i-more" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+ <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+</svg>
+<header><div class="wrap bar">
+ <div class="brand">
+   <svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#087767"/><path d="M8 25V15l6 3v10zM16 28V17l5-4v12z" fill="#b3f1d8"/><path d="M23 12l5-4v13l-5 3z" fill="#fff"/><path d="m8 11 6 3 8-7" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+   <span>CCF A <span class="brandcn">论文库</span></span>
+ </div>
+ <nav role="tablist" aria-label="浏览方式">
+   <button role="tab" id="trendsTab" aria-controls="trends" aria-selected="true"><svg class="ico"><use href="#i-trend"/></svg>趋势探索</button>
+   <button role="tab" id="papersTab" aria-controls="search" aria-selected="false"><svg class="ico"><use href="#i-book"/></svg>论文检索</button>
+   <button role="tab" id="statsTab" aria-controls="stats" aria-selected="false"><svg class="ico"><use href="#i-grid"/></svg>会议统计</button>
+ </nav>
+ <div class="actions"><span class="offline">离线可用</span><button id="help"><svg class="ico"><use href="#i-info"/></svg>使用说明</button></div>
+</div></header>
+<main class="wrap">
+ <div class="pageTop"><div><h1 id="heading">研究热点与趋势</h1><div id="intro">正在读取本地索引…</div></div><div id="stamp"></div></div>
+ <form id="tools" class="box" autocomplete="off">
+   <div class="inputRow">
+     <div class="inputBox">
+       <svg class="ico"><use href="#i-search"/></svg>
+       <input id="q" type="search" placeholder="输入中文方向、英文关键词或缩写，例如 智能体记忆、GNN" aria-label="检索研究方向或论文" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="suggest">
+       <select id="mode" aria-label="匹配方式"><option value="fuzzy">模糊搜索</option><option value="exact">精确短语</option></select>
+       <div id="suggest" role="listbox" aria-label="匹配主题" hidden></div>
+     </div>
+     <button class="primary" id="submit" type="submit">查看趋势</button>
+   </div>
+   <div id="hints" class="chips"></div>
+   <div class="filters">
+     <label><span>领域</span><select id="area"><option value="">全部领域</option></select></label>
+     <label><span>会议</span><select id="venue"></select></label>
+     <label><span>检索字段</span><select id="field"><option value="kw">题名和关键词</option><option value="title">仅题名</option><option value="abstract">含英文摘要</option></select></label>
+     <div class="trendFilters">
+       <label><span>对比年份</span><select id="pair"><option value="2026">2026 → 2027</option><option value="2025">2025 → 2026</option></select></label>
+       <label class="tick"><input id="shared" type="checkbox" checked>仅共同会议</label>
+     </div>
+     <div class="paperFilters" hidden>
+       <label><span>年份</span><select id="year"><option value="">全部年份</option><option>2025</option><option>2026</option><option>2027</option></select></label>
+       <label><span>展示形式</span><select id="format"><option value="">全部形式</option><option>Oral</option><option>Poster</option><option value="both">Oral + Poster</option><option>Spotlight</option><option>Highlight</option><option>Virtual</option><option>Video</option><option>Award Candidate</option><option>未展示</option><option>未排期</option><option value="unknown">未标 Oral 或 Poster</option><option value="blank">展示形式待核实</option></select></label>
+       <label><span>资料状态</span><select id="has"><option value="">全部状态</option><option value="ok">有摘要</option><option value="gap">待补摘要</option><option value="orig">来源提供关键词</option><option value="auto">自动提取关键词</option><option value="preprint">含预印本来源</option></select></label>
+       <label><span>收录范围</span><select id="scope"><option value="main">主目录</option><option value="extra">作者公开补充</option><option value="program">日程待复核</option></select></label>
+     </div>
+     <button type="button" id="clear"><svg class="ico"><use href="#i-reset"/></svg>重置</button>
+   </div>
+ </form>
+ <div id="busy" class="note" role="status" hidden></div>
+ <section role="tabpanel" id="trends" aria-labelledby="trendsTab">
+   <div id="coverage" class="caption"></div>
+   <div class="columns">
+     <div class="left">
+       <section class="box trend" aria-label="检索趋势">
+         <div class="row"><div class="eyebrow" id="chartType">关键词趋势</div><button class="export" id="exportTrend" title="导出逐年趋势和会议明细"><svg class="ico"><use href="#i-export"/></svg>导出趋势</button></div>
+         <div class="row titleRow"><div class="topic"><h2 id="topicName"></h2><div id="aliases"></div></div><button class="smallPrimary" id="toPapers">查看论文<svg class="ico"><use href="#i-arrow"/></svg></button></div>
+         <div class="row metricRow"><div id="metric" aria-live="polite"></div><div class="seg" id="measure"><button value="n" aria-pressed="true">篇数</button><button value="pct" aria-pressed="false">占比</button></div></div>
+         <div id="plot"></div>
+         <div id="points"></div>
+         <div id="insight"></div>
+       </section>
+       <section class="box supporting">
+         <div class="row"><h3>命中会议</h3><button id="allVenues" class="linkbutton">查看全部</button></div>
+         <div id="venueList"></div>
+         <div id="cooccurrence"><h3 id="coTitle">共现热词</h3><div class="chips" id="related"></div></div>
+       </section>
+     </div>
+     <section class="box ranking" aria-label="热词统计">
+       <div class="row rankTitle"><h2><svg class="ico"><use href="#i-hot"/></svg>热词榜</h2><label class="tick" id="withinLabel" title="只统计与当前检索词在同一篇论文中出现的主题"><input id="within" type="checkbox">只看共现</label><button class="export" id="exportRank"><svg class="ico"><use href="#i-export"/></svg>导出榜单</button></div>
+       <div class="row tabsRow"><div id="rankingTabs" class="tabline"><button value="new" aria-pressed="true">新兴方向</button><button value="gain" aria-pressed="false">升温最快</button><button value="freq" aria-pressed="false">高频热词</button></div><select id="dictionary" aria-label="词表来源"><option value="known">精选词表</option><option value="all">全部词表</option></select></div>
+       <div id="thresholds"><label id="beforeLabel"><span id="beforeYear">2026</span> ≤ <input type="number" id="maxBefore" min="0" max="99999" value="5" aria-label="前一年最多篇数"> 篇</label><label id="nowLabel"><span id="nowYear">2027</span> ≥ <input type="number" id="minNow" min="1" max="99999" value="10" aria-label="后一年至少篇数"> 篇</label><span id="ordering"></span></div>
+       <div id="rankHead" class="rankline"></div>
+       <div id="rankBody"></div>
+       <div class="row rankFoot"><span id="rankTotal"></span><div class="paging" id="rankNav"></div></div>
+       <div class="caption" id="rankScope"></div>
+     </section>
+   </div>
+ </section>
+ <section role="tabpanel" id="search" aria-labelledby="papersTab" hidden>
+   <div class="caption" id="status"></div>
+   <div class="row" id="top"><h2 id="total" aria-live="polite"></h2><div class="utilities"><label class="tick"><input type="checkbox" id="showChinese" checked>中文译名</label><button class="export" id="exportPapers"><svg class="ico"><use href="#i-export"/></svg>导出结果</button><div class="paging" id="topnav"></div></div></div>
+   <div id="results"></div>
+   <div class="row" id="bottom"><span class="caption">点击题名可展开原文摘要，TXT 附来源和核对链接。</span><div class="paging" id="bottomnav"></div></div>
+ </section>
+ <section role="tabpanel" class="box" id="stats" aria-labelledby="statsTab" hidden>
+   <div class="row"><h2>会议逐年收录量</h2><a href="逐年统计.tsv" download>下载完整年度统计表 ↓</a></div>
+   <div id="years"></div>
+   <p class="caption">点击数字查看该届论文。待核表示尚未核实公开名单，横线表示无对应届次。2027 年仅有部分批次，作者补充单独列出。</p>
+   <div class="gridbox"><table><thead><tr><th>会议</th><th>2025</th><th>2026</th><th>2027</th><th>2027 作者补充</th></tr></thead><tbody id="chart"></tbody></table></div>
+ </section>
 </main>
-<footer>
-<p>同一篇论文可同时有 Oral 和 Poster，统计按篇去重。“未展示”有大会明确说明。“未排期”表示日程没有为论文列出时段。</p>
-<p>题名、摘要保留原文。自动提取的关键词用于检索，具体收录范围和摘要来源见 <a href="先读我.md">收录说明</a>。 <a href="会议目录.md">会议目录</a>　<a href="作者公开录用补充索引.tsv" download>作者补充索引 ↓</a>　<a href="日程待复核索引.tsv" download>日程待复核索引 ↓</a></p>
-</footer>
+<footer class="wrap"><div>CCF 第七版 · 主目录按篇计数，2027 年收录仍不完整。中文机译仅供参考，引用请核对原文。</div><div><a href="先读我.md">收录说明</a><a href="会议目录.md">会议目录</a><a href="论文索引.tsv" download>论文索引 ↓</a><a href="逐年统计.tsv" download>逐年统计 ↓</a><a href="待补摘要.tsv" download>待补摘要 ↓</a></div></footer>
+<dialog id="guide" aria-label="使用说明">
+ <div class="row"><h2>如何发现新兴方向</h2><button class="dismiss" aria-label="关闭"><svg class="ico"><use href="#i-close"/></svg></button></div>
+ <h3>从一个方向开始</h3>
+ <p>输入 <b>图神经网络</b>、<b>GNN</b> 或 <b>graph neurla network</b> 都可以查看同一组论文。模糊搜索会识别词表里的中英文、缩写、部分单复数及常见英文拼写错误。也可中英混输，如 <b>Agent记忆</b>。中文错别字会尝试提示相近术语，点击建议才会替换。短缩写按整词匹配。输入 <b>distill*</b> 查词首。</p>
+ <p>词表中的短语优先整体匹配。其他多个词用空格表示同时出现，如 <b>GNN 联邦学习</b>。用 <b>RAG | GraphRAG</b> 查任意一项。选择“精确短语”可关闭别名和纠错，保留连续词序，忽略大小写和常见分隔符。无法识别的中文片段还会查题名和关键词译文。机译匹配可能带来误差。</p>
+ <h3>怎样读趋势</h3>
+ <p>趋势仅使用主目录。默认按选定两年都收录的会议对比，第三年也尽量沿用这组会议。缺少数据的年份显示“未收录”，有数据却未命中才表示 0 篇。点击年份可查对应论文。占比 = 当年命中论文数 ÷ 当年所选会议已收录论文数。占比之差以百分点表示。</p>
+ <p>2027 年仅收录部分公开批次，且 ICLR 占比较大。共同会议可减少会议名单变化的影响，各会议规模和公开进度仍会变化。建议切换到单个会议和“仅题名”复核。上年 0 篇仅表示库内未检出，不能证明这一方向首次出现。</p>
+ <h3>怎样读热词榜</h3>
+ <p>输入一个方向，如 <b>智能体</b>，再勾选“只看共现”，就可以在这个方向里找增长的子方向。点击一行，查看两个词同时出现的论文趋势。直接输入 <b>智能体+世界模型</b> 也能要求两项同时出现。加号可用半角或全角，两旁的空格可省略。占比的分母仍是所选会议当年的全部已收录论文。选择“含英文摘要”时不提供共现榜单。</p>
+ <p id="wordHelp"></p>
+ <p>“新兴方向”默认上年不超过 5 篇、本年至少 10 篇。“升温最快”不限制上年篇数。两者要求篇数、占比都增长，按占比增幅排序。“高频热词”按本年命中篇数排序。不同词可命中同一篇论文，每个词对每篇只计一次。共现指论文中同时出现，不能直接说明因果关系。</p>
+ <h3>原文和译文</h3>
+ <p>题名机译、主题词及英译中模型均在本地。首次翻译英文摘要需要加载本地模型。机译可能误译术语、数字和专名，请以原文为准。摘要检索匹配英文原文。没有公开摘要时保留论文链接。</p>
+ <p><a href="先读我.md">收录说明</a>　<a href="作者公开录用补充索引.tsv" download>作者补充索引 ↓</a>　<a href="日程待复核索引.tsv" download>日程待复核索引 ↓</a>　<a href="研究工具/翻译组件说明.md">翻译组件</a></p>
+</dialog>
+<dialog id="sourceDialog" aria-label="会议分布"><div class="row"><h2>会议分布</h2><button class="dismiss" aria-label="关闭"><svg class="ico"><use href="#i-close"/></svg></button></div><div id="sourceTable" class="gridbox"></div></dialog>
 <script src="检索数据/meta.js"></script>
 <script src="检索数据/papers.js"></script>
-<script>
-'use strict';
-window.ABSTRACTS=[];
-const $=id=>document.getElementById(id),num=v=>v.toLocaleString('zh-CN');
-const el=(tag,cls='',text='')=>{let v=document.createElement(tag);v.className=cls;v.textContent=text;return v};
-const btn=(text,callback,cls='linkbutton')=>{const b=el('button',cls,text);b.type='button';b.onclick=callback;return b};
-const link=(label,href)=>{const a=el('a','',label);a.href=href;a.target='_blank';a.rel='noopener noreferrer';return a};
-const fields=['q','area','venue','year','format','has','scope'];
-const size=40,loading=[],cache=[];
-let selected=[],total=0,page=0,delay;
-function getAbs(g){
- if(!loading[g])loading[g]=new Promise((ok,no)=>{
- const s=document.createElement('script');s.src='检索数据/a'+g+'.js';s.onload=()=>ABSTRACTS[g]?ok(ABSTRACTS[g]):no();s.onerror=no;document.head.appendChild(s)});
- return loading[g]
-}
-function useTab(papers){
- $('search').hidden=!papers;$('stats').hidden=papers;
- $('papersTab').setAttribute('aria-selected',String(papers));$('statsTab').setAttribute('aria-selected',String(!papers));
-}
-function venueOptions(){
- let before=$('venue').value;const vals=META.chart.filter(x=>!$('area').value||x[2]===$('area').value).map(x=>x[0]).sort((a,b)=>a.localeCompare(b,'en'));
- $('venue').replaceChildren(new Option('全部会议',''),...vals.map(v=>new Option(v,v)));
- if(vals.includes(before))$('venue').value=before
-}
-function reset(year='',venue='',extra=false){
- clearTimeout(delay);$('tools').reset();venueOptions();$('venue').value=venue;$('year').value=year;$('scope').value=extra?'extra':'main';
- useTab(true);update()
-}
-function table(){
- const table=$('chart');
- for(const field of META.areas){
-  const section=el('tr','sector'),head=el('td','',field);head.colSpan=5;section.append(head);table.append(section)
-  for(const [v,full,area,vals] of META.chart){
-   if(area!==field)continue;
-   const tr=el('tr'),name=el('td');name.append(el('strong','',v),el('small','',full));tr.append(name);
-   for(let j=0;j<4;j++){
-    const yr=String(2025+Math.min(j,2)),val=j===3?vals[2][1]:vals[j][0],td=el('td');
-    if(val){
-      const a=btn(num(val),()=>{reset(yr,v,j===3);window.scrollTo(0,0)});
-      a.title=j===3?'作者公开说明':vals[j][2];a.setAttribute('aria-label',v+' '+yr+' '+a.title+' '+val+' 篇');td.append(a)
-    }else td.append(el('span','small',j===3?'':vals[j][2].includes('无对应')?'—':'待核'));
-    tr.append(td)
-   }table.append(tr)
-  }
- }
-}
-function update(){
- clearTimeout(delay);const [q,area,venue,year,format,state,scope]=fields.map(id=>$(id).value),terms=q.trim().toLowerCase().split(/\s+/).filter(Boolean);
- const add=scope==='program'?'program':scope==='extra';selected=[];page=0;
- for(const b of $('years').children)b.classList.toggle('active',!add&&b.dataset.y===year);
- let hint=add?'作者或所属机构已公开说明录用情况，尚未逐篇对照会方完整名单。这些记录不计入主目录。':'可查找当前题名、已核实的原题名和关键词。选中 Oral 或 Poster 时，同时具备两种标记的论文也会显示。';
- if(add==='program')hint='CVPR 2026 主会手册中有海报安排，当前未在 CVF 论文集与 DBLP 卷目核实出版。这些记录不计入主目录。';
- if(!add&&year==='2027')hint='2027 年只汇总已核实的公开批次。ICLR 录用决定未区分 Oral 和 Poster。';
- if(!add&&year&&venue){const desc=META.chart.find(v=>v[0]===venue)[3][+year-2025][2];if(desc!=='已收录')hint=venue+' '+year+'　'+desc+'。'+(year==='2027'?'后续批次可能变化。':'')}
- $('status').textContent=hint;$('status').className=add?'note':'';
- for(let g=0;g<META.groups.length;g++){
-  const [y,v,a,extra]=META.groups[g];if(extra!==add||year&&String(y)!==year||area&&area!==a||venue&&venue!==v)continue;
-  const rows=PAPERS[g];if(terms.length&&!cache[g])cache[g]=rows.map(x=>(x[0]+' '+x[1]+' '+(x[6]||'')).toLowerCase());
-  for(let i=0;i<rows.length;i++){
-   const tags=rows[i][2],f=rows[i][3];
-   if(format==='both'?(!tags.includes('Oral')||!tags.includes('Poster')):format==='unknown'?tags.includes('Oral')||tags.includes('Poster'):format==='blank'?!!tags:format&&!tags.includes(format))continue;
-   if((state==='gap'&&!(f&1))||(state==='ok'&&(f&1))||(state==='orig'&&(f&2))||(state==='auto'&&!(f&2))||(state==='preprint'&&!(f&4)))continue;
-   if(terms.length&&terms.some(t=>!cache[g][i].includes(t)))continue;
-   selected.push(g*100000+i)
-  }
- }
- total=selected.length;show()
-}
-function nav(id){
- const div=$(id);div.replaceChildren();if(!total)return;
- const n=Math.ceil(total/size);
- const go=i=>{page=i;show();$('top').scrollIntoView({block:'start'})};
- const prev=btn('上一页',()=>go(page-1),'button'),next=btn('下一页',()=>go(page+1),'button');
- prev.disabled=!page;next.disabled=page+1===n;
- div.append(prev,el('span','',(page+1)+' / '+num(n)),next)
-}
-function card(g,i){
- const [y,v,area,extra,folder]=META.groups[g], [title,kw,tags,f,name,url,alt]=PAPERS[g][i];
- const box=el('article'),meta=el('div','meta'),line=el('div','rowlinks'),dir=folder.split('/').map(encodeURIComponent).join('/');
- meta.append(el('span','venue',y+'　'+v));
- if(extra)meta.append(el('span','tag warn',extra==='program'?'日程待复核':'作者公开说明'));
- for(const t of tags?tags.split(','):['未核实展示形式'])meta.append(el('span','tag t'+t.replaceAll(' ',''),t));
- if(f&8)meta.append(el('span','tag warn','含早期日程'));
- if(f&1)meta.append(el('span','tag warn','待补摘要'));
- else if(f&4)meta.append(el('span','tag','预印本来源'));
- const ab=el('div','abstract');ab.hidden=true;ab.id='abstract-'+g+'-'+i;
- const toggle=async()=>{
-   ab.hidden=!ab.hidden;box.toggleAttribute('open',!ab.hidden);button.setAttribute('aria-expanded',String(!ab.hidden));h.setAttribute('aria-expanded',String(!ab.hidden));
-   button.textContent=ab.hidden?'查看摘要':'收起摘要';
-   if(ab.hidden||ab.dataset.loaded)return;
-   if(f&1){ab.textContent=extra?'暂未获取论文原文摘要。可在 TXT 中查看作者或所属机构的录用公告链接。':'暂未获取公开摘要。可通过论文链接查看出版方或会议的最新信息。';return}
-   ab.textContent='正在读取本地摘要…';
-   try{const a=await getAbs(g);if(!a[i])throw Error();ab.textContent=a[i];ab.dataset.loaded='1'}catch{ab.textContent='未能打开本地摘要数据，请使用“打开 TXT”查看原文。'}
- };
- const h=btn(title,toggle,'title'),button=btn('查看摘要',toggle);
- for(const b of [button,h]){b.setAttribute('aria-controls',ab.id);b.setAttribute('aria-expanded','false')}
- const keywords=el('div','kw');keywords.append(el('span','source',f&2?'自动关键词':'来源关键词'),document.createTextNode(kw.replaceAll('；',' · ')));
- line.append(button,link('打开 TXT',dir+'/'+encodeURIComponent(name||title+'.txt')));
- if(/^https?:\/\//i.test(url))line.append(link('论文链接 ↗',url));
- box.append(meta,h);
- if(alt)box.append(el('div','kw','原题名　'+alt));
- box.append(keywords,line,ab);return box
-}
-function show(){
- $('total').textContent=$('scope').selectedOptions[0].textContent+'　'+num(total)+' 篇';
- nav('topnav');nav('bottomnav');const display=document.createDocumentFragment();
- if(!total)display.append(el('div','empty','没有符合条件的记录。可以清空筛选，或切换收录范围。'));
- for(const n of selected.slice(page*size,(page+1)*size))display.append(card(Math.floor(n/100000),n%100000));
- $('results').replaceChildren(display)
-}
-function begin(){
- const sum=Object.values(META.annual).reduce((acc,o)=>acc+o.n,0);
- $('intro').textContent=META.areas.length+' 个领域　·　'+META.chart.length+' 个会议　·　主目录 '+num(sum)+' 篇　·　另有 '+num(META.extra.n)+' 篇作者公开补充';
- $('stamp').textContent='整理至 '+META.date+'　｜　离线检索';
- for(const y of Object.keys(META.annual)){
-  const total=META.annual[y],b=btn('',()=>reset(y),''),l=el('div'),r=el('span');
-  l.append(el('b','',y),el('strong','',num(total.n)));
-  r.append(document.createTextNode(total.editions+' 个会议 '),el('br'),document.createTextNode(y==='2027'?'已公开批次':(total.gap?'待补 '+num(total.gap)+' 篇摘要':'摘要已齐')));
-  b.dataset.y=y;b.append(l,r);$('years').append(b)
- }
- META.areas.forEach(x=>$('area').append(new Option(x,x)));
- $('tools').onsubmit=e=>{e.preventDefault();update()};
- $('tools').onchange=e=>{if(e.target.id==='area')venueOptions();if(e.target.id!=='q')update()};
- $('q').oninput=()=>{clearTimeout(delay);delay=setTimeout(update,190)};
- $('clear').onclick=()=>reset();$('papersTab').onclick=()=>useTab(true);$('statsTab').onclick=()=>useTab(false);
- table();reset()
-}
-if(window.META&&window.PAPERS&&META.groups.length===PAPERS.length)begin();
-else $('intro').textContent='索引数据未加载。请在本地打开检索.html，并保留同目录的“检索数据”文件夹。';
-</script>
+<script src="研究工具/topics.js"></script>
+<script src="研究工具/titles.js"></script>
+<script src="研究工具/keywords.js"></script>
+<script src="研究工具/search.js"></script>
+<script src="研究工具/trends.js"></script>
+<script src="研究工具/translate.js"></script>
+<script src="研究工具/app.js"></script>
 </body>
 </html>
